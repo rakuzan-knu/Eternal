@@ -50,17 +50,19 @@ export class PrekeysRepository implements IPrekeysRepository {
 
       if (!bundle) return null;
 
-      // Atomically find one OPK and delete it
-      const opk = await tx.userOneTimePrekey.findFirst({
-        where: { bundleId: bundle.id },
-        orderBy: { createdAt: 'asc' },
-      });
-
-      if (opk) {
-        await tx.userOneTimePrekey.delete({
-          where: { id: opk.id },
-        });
-      }
+      // Atomically pop one OPK using FOR UPDATE SKIP LOCKED
+      const popped = await tx.$queryRaw<{ id: string; keyId: number; keySpki: string }[]>`
+        DELETE FROM user_one_time_prekeys
+        WHERE id = (
+          SELECT id FROM user_one_time_prekeys
+          WHERE bundle_id = ${bundle.id}
+          ORDER BY created_at ASC
+          FOR UPDATE SKIP LOCKED
+          LIMIT 1
+        )
+        RETURNING id, key_id AS "keyId", key_spki AS "keySpki"
+      `;
+      const opk = popped[0] ?? null;
 
       return {
         userId: bundle.userId,

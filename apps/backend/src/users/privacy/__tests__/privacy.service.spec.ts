@@ -146,7 +146,7 @@ describe('PrivacyService', () => {
       });
 
       expect(mockPrivacyRepo.upsertPrivacyAndUser).toHaveBeenCalledTimes(1);
-      expect(mockRedis.del).toHaveBeenCalledWith('userusr-1');
+      expect(mockRedis.del).toHaveBeenCalledWith('user:usr-1');
       expect(result.avatar).toBe(Visibility.NOBODY);
       expect(result.isPrivate).toBe(true);
     });
@@ -195,7 +195,7 @@ describe('PrivacyService', () => {
         'usr-target',
         ExceptionMode.ALLOW,
       );
-      expect(mockRedis.del).toHaveBeenCalledWith('userusr-1');
+      expect(mockRedis.del).toHaveBeenCalledWith('user:usr-1');
     });
 
     it('removeException deletes exception and invalidates cache', async () => {
@@ -206,7 +206,7 @@ describe('PrivacyService', () => {
         PrivacyDimension.LAST_SEEN,
         'usr-target',
       );
-      expect(mockRedis.del).toHaveBeenCalledWith('userusr-1');
+      expect(mockRedis.del).toHaveBeenCalledWith('user:usr-1');
     });
   });
 });

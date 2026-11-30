@@ -693,9 +693,7 @@ describe('MessengerGateway', () => {
         'c1111111-1111-1111-1111-111111111111',
         'usr-1',
       );
-      expect(mockServer.to).toHaveBeenCalledWith(
-        'conversation:c1111111-1111-1111-1111-111111111111',
-      );
+      expect(mockServer.to).toHaveBeenCalledWith('c1111111-1111-1111-1111-111111111111');
       expect(mockServer.emit).toHaveBeenCalledWith(
         WS_EVENTS.MESSAGE_DELIVERED,
         expect.objectContaining({

@@ -70,13 +70,17 @@ export class WriteCoalescer<K, V> {
     try {
       await this.flushHandler(batch);
     } catch (err) {
+      const code = (err as { code?: string } | null)?.code;
+      const isPermanent = code === 'P2025' || code === 'P2003' || code === '23503';
       this.logger.error(
         `Failed to flush micro-batch (${batch.size} items): ${err instanceof Error ? err.message : String(err)}`,
         err instanceof Error ? err.stack : undefined,
       );
-      // Re-queue non-conflicting items if flush failed and not stopped
-      if (!this.isStopped) {
+      // Re-queue only transient failures up to a bounded cap; drop permanent FK/not-found errors
+      if (!this.isStopped && !isPermanent) {
+        const maxBufferSize = 10_000;
         for (const [key, value] of batch) {
+          if (this.buffer.size >= maxBufferSize) break;
           if (!this.buffer.has(key)) {
             this.buffer.set(key, value);
           }

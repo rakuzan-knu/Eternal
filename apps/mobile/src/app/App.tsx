@@ -30,6 +30,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 // 1. Hardware Keychain & SecureStore token configuration
 configureAuthStorage(mobileSecureStorage);
+void useAuthStore.persist.rehydrate();
 
 // 4. Offline First & TanStack Query Sync
 if (Platform.OS === 'web') NetInfo.configure({ reachabilityShouldRun: () => false });

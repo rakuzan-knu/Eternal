@@ -131,14 +131,9 @@ export class ServerHealthMonitorService implements OnModuleInit, OnModuleDestroy
     } catch {
       this.currentHeapRatio = 0;
     }
-  }
 
-  getHealthStatus(): ServerHealthStatus {
-    let state = ServerDegradationState.NORMAL;
-
-    if (this.simulationState) {
-      state = this.simulationState;
-    } else if (Date.now() >= this.warmupUntil) {
+    // 4. Advance hysteresis counters once per 1s sample cycle (never per-request)
+    if (Date.now() >= this.warmupUntil) {
       const isCritical =
         this.currentEventLoopDelayMs >= this.eventLoopDelayCriticalMs ||
         this.currentCpuPercent >= this.cpuCriticalPercent;
@@ -148,18 +143,17 @@ export class ServerHealthMonitorService implements OnModuleInit, OnModuleDestroy
         this.currentCpuPercent >= this.cpuDegradedPercent ||
         this.currentHeapRatio >= this.heapDegradedRatio;
 
-      if (isCritical) {
-        this.consecutiveCriticalCycles++;
-      } else {
-        this.consecutiveCriticalCycles = 0;
-      }
+      this.consecutiveCriticalCycles = isCritical ? this.consecutiveCriticalCycles + 1 : 0;
+      this.consecutiveDegradedCycles = isDegraded ? this.consecutiveDegradedCycles + 1 : 0;
+    }
+  }
 
-      if (isDegraded) {
-        this.consecutiveDegradedCycles++;
-      } else {
-        this.consecutiveDegradedCycles = 0;
-      }
+  getHealthStatus(): ServerHealthStatus {
+    let state = ServerDegradationState.NORMAL;
 
+    if (this.simulationState) {
+      state = this.simulationState;
+    } else if (Date.now() >= this.warmupUntil) {
       if (this.consecutiveCriticalCycles >= 2) {
         state = ServerDegradationState.CRITICAL;
       } else if (this.consecutiveDegradedCycles >= 2) {

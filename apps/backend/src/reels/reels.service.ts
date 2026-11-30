@@ -1,4 +1,5 @@
 import { DirectUploadsService } from '../common/media/direct-uploads.service';
+import { validateUploadedMedia } from '../common/media/media-upload-validator';
 import {
   BadRequestException,
   ForbiddenException,
@@ -197,8 +198,9 @@ export class ReelsService {
     let blurhash: string | null = null;
 
     if (file) {
-      if (!file.mimetype.startsWith('video/')) {
-        throw new BadRequestException('Uploaded file must be a video');
+      const detected = await validateUploadedMedia(file.buffer, 'story');
+      if (detected.kind !== 'video') {
+        throw new BadRequestException('Uploaded file must be a valid video');
       }
       const maxVideoSize = 20 * 1024 * 1024;
       if (file.buffer.length > maxVideoSize) {
@@ -206,8 +208,7 @@ export class ReelsService {
       }
 
       const fileId = uid(16);
-      const originalExt = file.originalname.split('.').pop() || 'mp4';
-      const ext = /^[a-z0-9]{1,16}$/i.test(originalExt) ? originalExt : 'mp4';
+      const ext = detected.ext || 'mp4';
       const key = `reels/${fileId}.${ext}`;
 
       // Enterprise FastStart Optimization: Move moov atom before mdat for instant progressive streaming
@@ -217,7 +218,7 @@ export class ReelsService {
         bucket: this.bucket,
         key,
         buffer: optimizedBuffer,
-        contentType: file.mimetype,
+        contentType: detected.mime || 'video/mp4',
         publicUrl: this.publicUrl,
         cacheControl: 'public, max-age=31536000, immutable',
       });

@@ -62,7 +62,8 @@ export class NotificationsProcessor implements OnModuleInit, OnModuleDestroy {
       this.connection = new Redis(redisUrl, {
         maxRetriesPerRequest: null,
         connectTimeout: 4000,
-        retryStrategy: (times) => (times > 3 ? null : Math.min(times * 200, 2000)),
+        retryStrategy: (times) =>
+          process.env.NODE_ENV === 'test' && times > 3 ? null : Math.min(times * 200, 10_000),
       });
 
       this.worker = new Worker(
@@ -139,14 +140,7 @@ export class NotificationsProcessor implements OnModuleInit, OnModuleDestroy {
     ) {
       if (!notifData?.userId) return;
 
-      // Perform async notification delivery / push notification fanout
-      if (this.gateway) {
-        this.gateway.emitToUser(notifData.userId, 'notification:new', {
-          type: notifData.type,
-          payload: notifData.payload,
-          createdAt: new Date().toISOString(),
-        });
-      }
+      // Perform async push notification fanout (WS emission is handled in NotificationsService gated by isPushAllowed)
       if (jobName === (NotificationJobType.PUSH as string))
         await this.push?.notify({
           userId: notifData.userId,

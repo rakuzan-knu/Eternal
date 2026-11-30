@@ -123,13 +123,16 @@ export class FamilySafeguardService {
 
   // One authenticated active UTC minute, deduplicated across HTTP/WS/processes.
   async trackScreenTimeTick(userId: string): Promise<number> {
+    const now = new Date().toISOString(),
+      utcDate = now.slice(0, 10),
+      minute = now.slice(0, 16);
+    const where = { userId_utcDate: { userId, utcDate } };
+    const fast = await this.prisma.familyScreenUsage.findUnique({ where });
+    if (fast?.lastMinute === minute) return fast.minutes;
+
     return this.prisma.$transaction(async (tx) => {
       await lockFamilyUsers(tx, [userId]);
       if (!(await hasActiveFamily(tx, userId))) return 0;
-      const now = new Date().toISOString(),
-        utcDate = now.slice(0, 10),
-        minute = now.slice(0, 16);
-      const where = { userId_utcDate: { userId, utcDate } };
       const current = await tx.familyScreenUsage.findUnique({ where });
       if (current?.lastMinute === minute) return current.minutes;
       const usage = await tx.familyScreenUsage.upsert({

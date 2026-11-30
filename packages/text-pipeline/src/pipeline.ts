@@ -80,14 +80,53 @@ function renderLinks(escapedHtml: string, links: readonly LinkSpan[]): string {
   if (links.length === 0) return escapedHtml;
   let out = '';
   let cursor = 0;
-  for (const link of links) {
-    const needle = escapeHtml(link.value);
-    const at = escapedHtml.indexOf(needle, cursor);
-    if (at === -1) continue;
-    out += escapedHtml.slice(cursor, at);
-    out += `<a href="${escapeHtml(link.url)}" rel="noopener noreferrer nofollow">${needle}</a>`;
-    cursor = at + needle.length;
+  let linkIdx = 0;
+  let anchorDepth = 0;
+  let codeDepth = 0;
+
+  while (cursor < escapedHtml.length && linkIdx < links.length) {
+    if (escapedHtml[cursor] === '<') {
+      const tagEnd = escapedHtml.indexOf('>', cursor);
+      if (tagEnd === -1) {
+        out += escapedHtml.slice(cursor);
+        return out;
+      }
+      const tag = escapedHtml.slice(cursor, tagEnd + 1);
+      const lowerTag = tag.toLowerCase();
+      if (/^<a[\s>]/.test(lowerTag)) anchorDepth++;
+      else if (/^<\/a[\s>]/.test(lowerTag) && anchorDepth > 0) anchorDepth--;
+      else if (/^<(code|pre)[\s>]/.test(lowerTag)) codeDepth++;
+      else if (/^<\/(code|pre)[\s>]/.test(lowerTag) && codeDepth > 0) codeDepth--;
+      out += tag;
+      cursor = tagEnd + 1;
+      continue;
+    }
+
+    const nextTag = escapedHtml.indexOf('<', cursor);
+    const textEnd = nextTag === -1 ? escapedHtml.length : nextTag;
+    const textSlice = escapedHtml.slice(cursor, textEnd);
+
+    if (anchorDepth > 0 || codeDepth > 0) {
+      out += textSlice;
+      cursor = textEnd;
+      continue;
+    }
+
+    let localCursor = 0;
+    while (linkIdx < links.length) {
+      const link = links[linkIdx];
+      const needle = escapeHtml(link.value);
+      const at = textSlice.indexOf(needle, localCursor);
+      if (at === -1) break;
+      out += textSlice.slice(localCursor, at);
+      out += `<a href="${escapeHtml(link.url)}" rel="noopener noreferrer nofollow">${needle}</a>`;
+      localCursor = at + needle.length;
+      linkIdx++;
+    }
+    out += textSlice.slice(localCursor);
+    cursor = textEnd;
   }
+
   out += escapedHtml.slice(cursor);
   return out;
 }

@@ -42,7 +42,8 @@ export class LocalDiskStorageService implements IStorageService {
     const targetPath = path.resolve(this.uploadDir, cleanKey);
 
     // Prevent path traversal attack
-    if (!targetPath.startsWith(this.uploadDir)) {
+    const rel = path.relative(this.uploadDir, targetPath);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
       throw new Error('Invalid storage key: directory traversal attempt');
     }
 
@@ -68,7 +69,8 @@ export class LocalDiskStorageService implements IStorageService {
     }
 
     const targetPath = path.resolve(this.uploadDir, relativeKey);
-    if (!targetPath.startsWith(this.uploadDir)) return;
+    const rel = path.relative(this.uploadDir, targetPath);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) return;
 
     try {
       await fs.unlink(targetPath);

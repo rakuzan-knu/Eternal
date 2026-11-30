@@ -291,8 +291,16 @@ export class StoriesRepository {
     views: { storyId: string; viewerId: string; viewedAt?: Date }[],
   ): Promise<void> {
     if (!views || views.length === 0) return;
+    const storyIds = Array.from(new Set(views.map((v) => v.storyId)));
+    const existing = await this.prisma.story.findMany({
+      where: { id: { in: storyIds } },
+      select: { id: true },
+    });
+    const existingSet = new Set(existing.map((s) => s.id));
+    const validViews = views.filter((v) => existingSet.has(v.storyId));
+    if (validViews.length === 0) return;
     await this.prisma.storyView.createMany({
-      data: views.map((v) => ({
+      data: validViews.map((v) => ({
         storyId: v.storyId,
         viewerId: v.viewerId,
         viewedAt: v.viewedAt ?? new Date(),

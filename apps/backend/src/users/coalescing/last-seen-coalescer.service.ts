@@ -37,7 +37,7 @@ export class LastSeenCoalescerService implements OnModuleInit, OnModuleDestroy {
         if (client) {
           const pipeline = client.pipeline();
           for (const { id } of records) {
-            pipeline.del(`users:${id}`);
+            pipeline.del(`user:${id}`);
           }
           await pipeline.exec().catch(() => {});
         }

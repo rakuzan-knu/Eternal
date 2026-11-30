@@ -98,7 +98,10 @@ export class MemoryMonitorService implements OnModuleInit, OnModuleDestroy {
       const now = Date.now();
       const timeSinceLast = now - this.lastDumpTimestamp;
 
-      if (timeSinceLast >= this.dumpCooldownMs) {
+      if (
+        timeSinceLast >= this.dumpCooldownMs &&
+        (process.env.AUTO_HEAP_DUMP_ENABLED === 'true' || process.env.NODE_ENV === 'test')
+      ) {
         this.logger.warn(
           `High memory usage detected! Heap Used: ${(status.heapUsedBytes / (1024 * 1024)).toFixed(1)}MB / Limit: ${(status.heapLimitBytes / (1024 * 1024)).toFixed(1)}MB (${(status.heapUsedRatio * 100).toFixed(1)}%). Triggering automated heap snapshot...`,
         );

@@ -22,7 +22,7 @@ export class SessionsService {
     private readonly redisService: RedisService,
   ) {}
 
-  async create(userId: string, jti: string, meta: RequestMeta): Promise<void> {
+  async create(userId: string, jti: string, meta: RequestMeta): Promise<string | null> {
     return this.redisService.withLock(`lock:session:create:${userId}`, async () => {
       const deviceName = this.parseDeviceName(meta.userAgent);
       const normalizedIp = this.normalizeIp(meta.ip);
@@ -33,6 +33,7 @@ export class SessionsService {
         const existing = await this.sessionsRepo.findByUserAndAgent(userId, meta.userAgent);
 
         if (existing) {
+          const replacedJti = existing.jti !== jti ? existing.jti : null;
           await this.sessionsRepo.updateSession(existing.id, {
             jti,
             deviceName: deviceName ?? existing.deviceName,
@@ -41,7 +42,7 @@ export class SessionsService {
             country: geo.country ?? existing.country,
             lastActiveAt: new Date(),
           });
-          return;
+          return replacedJti;
         }
       }
 
@@ -54,6 +55,7 @@ export class SessionsService {
         ip: normalizedIp,
       };
       await this.sessionsRepo.create(data);
+      return null;
     });
   }
 

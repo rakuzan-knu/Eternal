@@ -37,7 +37,8 @@ import { RedisSelfHealingService } from './redis-self-healing.service';
         const client = new Redis(url as string, {
           maxRetriesPerRequest: 2,
           connectTimeout: 2000,
-          retryStrategy: (times) => (times > 3 ? null : Math.min(times * 100, 1000)),
+          retryStrategy: (times) =>
+            process.env.NODE_ENV === 'test' && times > 3 ? null : Math.min(times * 100, 10_000),
         });
         let hasLoggedError = false;
         client.on('error', (err: Error) => {

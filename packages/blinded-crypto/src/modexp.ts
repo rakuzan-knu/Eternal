@@ -30,13 +30,13 @@ export function modPowBinary(base: bigint, exp: bigint, mod: bigint): bigint {
 }
 
 export function modPow(base: bigint, exp: bigint, mod: bigint): bigint {
-  if (mod === 1n) return 0n;
+  const m = mod < 0n ? -mod : mod;
+  if (m === 0n) throw new BlindedCryptoError('INVALID_MODULUS', 'zero modulus');
+  if (m === 1n) return 0n;
   if (exp < 0n) throw new BlindedCryptoError('INVALID_EXPONENT', 'negative exponent');
   // Small exponents (ticket verification with e=65537 and below): the window
   // table costs more than it saves — binary loop is optimal there.
-  if (exp < 18446744073709551616n) return modPowBinary(base, exp, mod);
-  const m = mod < 0n ? -mod : mod;
-  if (m === 0n) throw new BlindedCryptoError('INVALID_MODULUS', 'zero modulus');
+  if (exp < 18446744073709551616n) return modPowBinary(base, exp, m);
   const b = ((base % m) + m) % m;
   if (exp === 0n) return 1n % m;
 

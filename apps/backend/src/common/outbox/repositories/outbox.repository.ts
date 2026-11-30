@@ -61,7 +61,11 @@ export class OutboxRepository implements IOutboxRepository {
           updated_at AS "updatedAt"
         FROM outbox_events
         WHERE event_type NOT IN (${Prisma.join([...TELEMETRY_EVENTS, ...MESSAGE_BODY_EVENTS, 'public_search.user.sync'])})
-          AND (status = 'PENDING' OR (status = 'FAILED' AND retry_count < ${maxRetries}))
+          AND (
+            status = 'PENDING'
+            OR (status = 'FAILED' AND retry_count < ${maxRetries})
+            OR (status = 'PROCESSING' AND updated_at < NOW() - INTERVAL '60 seconds')
+          )
         ORDER BY created_at ASC LIMIT ${batchSize}
         FOR UPDATE SKIP LOCKED
       `);
@@ -74,7 +78,7 @@ export class OutboxRepository implements IOutboxRepository {
       await tx.outboxEvent.updateMany({
         where: {
           id: { in: eventIds },
-          status: { in: [OutboxStatus.PENDING, OutboxStatus.FAILED] },
+          status: { in: [OutboxStatus.PENDING, OutboxStatus.FAILED, OutboxStatus.PROCESSING] },
         },
         data: {
           status: OutboxStatus.PROCESSING,

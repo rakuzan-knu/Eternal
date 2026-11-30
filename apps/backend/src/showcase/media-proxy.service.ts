@@ -3334,8 +3334,8 @@ export class MediaProxyService {
     if (this.cachedSpotifyToken && this.cachedSpotifyTokenExpiresAt > Date.now() + 120000) {
       return this.cachedSpotifyToken;
     }
-    const clientId = process.env.SPOTIFY_CLIENT_ID || 'b3627072f2ec49d48d1ad97f901b24c3';
-    const clientSecret = process.env.SPOTIFY_CLIENT_SECRET || 'f5b8151538af4b87b3e405351c01a129';
+    const clientId = process.env.SPOTIFY_CLIENT_ID;
+    const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
     if (!clientId || !clientSecret) return null;
 
     try {

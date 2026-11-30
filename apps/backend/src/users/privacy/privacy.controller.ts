@@ -7,6 +7,7 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseEnumPipe,
   Patch,
   Post,
   Query,
@@ -91,7 +92,7 @@ export class PrivacyController {
   @ApiResponse({ status: 204, description: 'Exception removed' })
   removeException(
     @CurrentUser() user: RequestUser,
-    @Param('dimension') dimension: PrivacyDimension,
+    @Param('dimension', new ParseEnumPipe(PrivacyDimension)) dimension: PrivacyDimension,
     @Param('targetId') targetId: string,
   ): Promise<void> {
     return this.privacyService.removeException(user.id, dimension, targetId);

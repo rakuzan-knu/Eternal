@@ -53,8 +53,8 @@ describe('LastSeenCoalescerService', () => {
       { id: 'user-2', lastSeenAt: t1 },
     ]);
 
-    expect(mockPipeline.del).toHaveBeenCalledWith('users:user-1');
-    expect(mockPipeline.del).toHaveBeenCalledWith('users:user-2');
+    expect(mockPipeline.del).toHaveBeenCalledWith('user:user-1');
+    expect(mockPipeline.del).toHaveBeenCalledWith('user:user-2');
   });
 
   it('ignores empty user IDs', async () => {
