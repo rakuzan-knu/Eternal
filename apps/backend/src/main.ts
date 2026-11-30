@@ -114,7 +114,7 @@ async function bootstrap() {
   );
 
   const vercelProjectPattern =
-    /^https:\/\/(eternal|eternalnet)(-[a-z0-9-]+)?(-rakuzan)?\.vercel\.app$/;
+    /^https:\/\/(?:eternalnet|eternal-mobile-web|(?:eternal|eternalnet|eternal-mobile-web)-[a-z0-9-]+-rakuzan)\.vercel\.app$/;
   const customCorsRegex = process.env.CORS_ORIGIN_REGEX
     ? new RegExp(process.env.CORS_ORIGIN_REGEX)
     : null;
@@ -152,16 +152,18 @@ async function bootstrap() {
   }
   app.useWebSocketAdapter(redisIoAdapter);
 
-  const config = new DocumentBuilder()
-    .setTitle('Social Network API')
-    .setDescription(
-      'Social Network backend API documentation with RFC 8594 Deprecation & Versioning',
-    )
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
+  if (process.env.NODE_ENV !== 'production') {
+    const config = new DocumentBuilder()
+      .setTitle('Social Network API')
+      .setDescription(
+        'Social Network backend API documentation with RFC 8594 Deprecation & Versioning',
+      )
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
   app.enableShutdownHooks();
   setupGracefulShutdown(app, redisIoAdapter);
@@ -171,7 +173,7 @@ async function bootstrap() {
   logger.log(`Server running on port ${port}`);
 
   // Fallback forwarder on port 5000 in case legacy GitHub OAuth callback reaches port 5000
-  if (Number(port) !== 5000) {
+  if (process.env.NODE_ENV !== 'production' && Number(port) !== 5000) {
     try {
       const httpModule = await import('http');
       const forwarder = httpModule.createServer((req, res) => {

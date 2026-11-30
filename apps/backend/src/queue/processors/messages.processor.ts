@@ -71,7 +71,8 @@ export class MessagesProcessor implements OnModuleInit, OnModuleDestroy {
       this.connection = new Redis(redisUrl, {
         maxRetriesPerRequest: null,
         connectTimeout: 4000,
-        retryStrategy: (times) => (times > 3 ? null : Math.min(times * 200, 2000)),
+        retryStrategy: (times) =>
+          process.env.NODE_ENV === 'test' && times > 3 ? null : Math.min(times * 200, 10_000),
       });
 
       this.worker = new Worker(

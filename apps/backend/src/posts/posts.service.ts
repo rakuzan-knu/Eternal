@@ -144,7 +144,6 @@ export class PostsService {
       order: number;
     }[] = [];
 
-    if (uploadedFiles.length) this.directUploads.assertLegacyAllowed();
     const directMedia = [];
     const legacyReferences = [];
     for (const item of dto.media ?? []) {
@@ -156,6 +155,7 @@ export class PostsService {
       if (item.poster) await this.directUploads.assertOwnedUrl(authorId, item.poster, 'post');
       directMedia.push(item);
     }
+    if (uploadedFiles.length || legacyReferences.length) this.directUploads.assertLegacyAllowed();
     const gifUrls = dto.gifUrls ?? [];
     if (!Array.isArray(gifUrls) || gifUrls.some((url) => typeof url !== 'string'))
       throw new BadRequestException('GIF references must be an array of URLs');
@@ -577,30 +577,41 @@ export class PostsService {
       return `<!DOCTYPE html><html><head><title>Post Not Found</title></head><body><h1>Post not found</h1></body></html>`;
     }
 
+    const esc = (s: string) =>
+      s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
     const authorName = post.author?.displayName || post.author?.username || 'User';
     const authorHandle = post.author?.username || 'user';
-    const title = `${authorName} (@${authorHandle}) on Eternal`;
-    const description = post.content
+    const title = esc(`${authorName} (@${authorHandle}) on Eternal`);
+    const rawDesc = post.content
       ? post.content.length > 200
         ? post.content.slice(0, 197) + '...'
         : post.content
       : `Check out ${authorName}'s post on Eternal`;
-    const image = post.media?.[0]?.url || post.author?.avatar || '/favicon.svg';
+    const description = esc(rawDesc);
+    const rawImage = post.media?.[0]?.url || post.author?.avatar || '/favicon.svg';
+    const image =
+      rawImage.startsWith('/') || /^https?:\/\//i.test(rawImage) ? esc(rawImage) : '/favicon.svg';
 
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>${title}</title>
-  <meta name="description" content="${description.replace(/"/g, '&quot;')}" />
+  <meta name="description" content="${description}" />
   <meta property="og:site_name" content="Eternal Social Network" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />
-  <meta property="og:description" content="${description.replace(/"/g, '&quot;')}" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${description}" />
   <meta property="og:image" content="${image}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}" />
-  <meta name="twitter:description" content="${description.replace(/"/g, '&quot;')}" />
+  <meta name="twitter:title" content="${title}" />
+  <meta name="twitter:description" content="${description}" />
   <meta name="twitter:image" content="${image}" />
 </head>
 <body>
@@ -626,6 +637,10 @@ export class PostsService {
       }
 
       const option = poll.options.find((o: { id: string }) => o.id === optionId);
+      const expiresAt = (poll as { expiresAt?: Date | string | null }).expiresAt;
+      if (!poll.isActive || (expiresAt && new Date(expiresAt) < new Date())) {
+        throw new BadRequestException('Poll has expired');
+      }
       if (!option) {
         throw new NotFoundException('Poll option not found');
       }
@@ -648,11 +663,15 @@ export class PostsService {
     });
   }
 
-  async getPollVoters(postId: string, _userId?: string) {
+  async getPollVoters(postId: string, userId?: string) {
     const poll = await this.postsRepository.getPollVoters(postId);
 
     if (!poll) {
       throw new NotFoundException('Poll not found');
+    }
+    const authorId = (poll as { authorId?: string }).authorId;
+    if (authorId && (!userId || authorId !== userId)) {
+      throw new ForbiddenException('Only the poll author can view voters');
     }
 
     return poll.options.map((opt: { id: string }) => ({

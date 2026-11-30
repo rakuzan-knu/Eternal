@@ -193,7 +193,9 @@ export async function createUpdater(onRequired: () => void, isCallActive: () => 
       try {
         await persist();
       } catch {
-        Object.assign(state, previous);
+        state.channel = previous.channel;
+        state.latestVersion = previous.latestVersion;
+        state.status = previous.status;
         state.error = 'preferences';
         changingChannel = false;
         throw new Error('Unable to save update channel');

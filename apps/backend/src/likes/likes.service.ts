@@ -41,7 +41,7 @@ export class LikesService {
   ) {}
 
   async likePost(postId: string, userId: string): Promise<Like> {
-    const post = await this.postsRepository.getPostById(postId);
+    const post = await this.postsRepository.getPostById(postId, userId);
     if (!post) {
       throw new NotFoundException('Post not found');
     }

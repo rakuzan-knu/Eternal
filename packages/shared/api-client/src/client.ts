@@ -124,6 +124,27 @@ export function createApiClient(options: ApiClientOptions): AxiosInstance {
         }
       }
 
+      const reqUrl = config.url ?? '';
+      const isAbsoluteOrProtoRel = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(reqUrl);
+      if (isAbsoluteOrProtoRel) {
+        try {
+          const targetOrigin = new URL(reqUrl, options.baseURL).origin;
+          const allowedOrigins = [
+            new URL(options.baseURL).origin,
+            ...Object.values(options.serviceOrigins ?? {})
+              .filter(Boolean)
+              .map((o) => new URL(o as string).origin),
+          ];
+          if (!allowedOrigins.includes(targetOrigin)) {
+            config.withCredentials = false;
+            return config;
+          }
+        } catch {
+          config.withCredentials = false;
+          return config;
+        }
+      }
+
       if (token) {
         config.headers.set('Authorization', `Bearer ${token}`);
       }
@@ -155,14 +176,23 @@ export function createApiClient(options: ApiClientOptions): AxiosInstance {
       }
 
       // 2. Handle 401 Unauthorized with token refresh mutex
+      const reqPath = originalRequest?.url ?? '';
+      const isAuthEndpoint = reqPath.includes('/auth/refresh') || reqPath.includes('/auth/login');
       if (
         error?.response?.status === 401 &&
         originalRequest &&
         !originalRequest._retry &&
+        !isAuthEndpoint &&
         options.getRefreshToken
       ) {
         originalRequest._retry = true;
         try {
+          const currentToken = await options.getToken?.();
+          const sentAuth = originalRequest.headers.get('Authorization');
+          if (currentToken && sentAuth && sentAuth !== `Bearer ${currentToken}`) {
+            originalRequest.headers.set('Authorization', `Bearer ${currentToken}`);
+            return client(originalRequest);
+          }
           if (!refreshPromise) {
             refreshPromise = requestTokenRefresh().finally(() => {
               refreshPromise = null;

@@ -28,8 +28,11 @@ export class CommentsMediaService {
     @Optional() @Inject(POSTS_S3_CLIENT) private readonly s3: S3Client | null,
     private readonly configService: ConfigService,
   ) {
-    this.bucket = this.configService.get<string>('MINIO_BUCKET', 'comments');
+    this.bucket =
+      this.configService.get<string>('R2_BUCKET') ??
+      this.configService.get<string>('MINIO_BUCKET', 'comments');
     this.publicUrl =
+      this.configService.get<string>('R2_PUBLIC_URL') ??
       this.configService.get<string>('MINIO_PUBLIC_URL') ??
       this.configService.get<string>('S3_PUBLIC_URL') ??
       'http://localhost:9000';

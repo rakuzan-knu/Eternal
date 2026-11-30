@@ -159,11 +159,10 @@ export class ReelsController {
   @ApiResponse({ status: 200, description: 'Comments retrieved' })
   getComments(
     @Param('id') id: string,
-    @Query('limit') limit?: number,
-    @Query('after') after?: string,
+    @Query(new ZodValidationPipe(getReelsQuerySchema)) query: GetReelsQueryDto,
     @CurrentUser() user?: RequestUser,
   ) {
-    return this.reelsService.getComments(id, limit ? Number(limit) : 20, after, user?.id);
+    return this.reelsService.getComments(id, query.limit ?? 20, query.after, user?.id);
   }
 
   @Post(':id/comments')

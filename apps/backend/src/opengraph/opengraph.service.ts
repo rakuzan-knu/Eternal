@@ -992,7 +992,9 @@ export class OpenGraphService {
 
     if (image && !image.startsWith('http://') && !image.startsWith('https://')) {
       try {
-        image = new URL(image, currentParsed.href).href;
+        const resolved = new URL(image, currentParsed.href);
+        image =
+          resolved.protocol === 'http:' || resolved.protocol === 'https:' ? resolved.href : null;
       } catch {
         image = null;
       }
@@ -1006,7 +1008,11 @@ export class OpenGraphService {
 
     if (favicon && !favicon.startsWith('http://') && !favicon.startsWith('https://')) {
       try {
-        favicon = new URL(favicon, currentParsed.href).href;
+        const resolved = new URL(favicon, currentParsed.href);
+        favicon =
+          resolved.protocol === 'http:' || resolved.protocol === 'https:'
+            ? resolved.href
+            : `${currentParsed.origin}/favicon.ico`;
       } catch {
         favicon = `${currentParsed.origin}/favicon.ico`;
       }

@@ -131,12 +131,13 @@ const getCorsOrigin = () => {
   const envOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
     : [];
+  const vercelProjectPattern =
+    /^https:\/\/(?:eternalnet|eternal-mobile-web|(?:eternal|eternalnet|eternal-mobile-web)-[a-z0-9-]+-rakuzan)\.vercel\.app$/;
   return (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
     if (
       !origin ||
       envOrigins.includes(origin) ||
-      origin.startsWith('http://localhost:') ||
-      origin.endsWith('.vercel.app') ||
+      vercelProjectPattern.test(origin) ||
       process.env.NODE_ENV !== 'production'
     ) {
       callback(null, true);
@@ -320,6 +321,8 @@ export class MessengerGateway
 
           const userId = payload.sub;
           (client as AuthenticatedSocket).userId = userId;
+          if (!client.data) (client as unknown as { data: Record<string, unknown> }).data = {};
+          (client.data as Record<string, unknown>).userId = userId;
           TraceContext.setUserId(userId);
 
           // Join user room for cross-instance Pub/Sub broadcasting via Redis Adapter
@@ -963,7 +966,7 @@ export class MessengerGateway
       await this.convsService.assertMember(payload.conversationId, userId);
 
       // Broadcast delivery receipt to conversation participants except receiver
-      this.server.to(`conversation:${payload.conversationId}`).emit(WS_EVENTS.MESSAGE_DELIVERED, {
+      this.server.to(payload.conversationId).emit(WS_EVENTS.MESSAGE_DELIVERED, {
         conversationId: payload.conversationId,
         messageId: payload.messageId,
         deliveredToUserId: userId,
@@ -2004,16 +2007,20 @@ export class MessengerGateway
   private initRxCandidateBackpressure(): void {
     this.candidateSub = this.candidateSubject$
       .pipe(
-        groupBy((item) => `${item.callId}_${item.targetUserId || 'broadcast'}`),
-        mergeMap((group$) =>
-          group$.pipe(
-            bufferTime(100),
-            filter((batch) => batch.length > 0),
-          ),
-        ),
+        bufferTime(100),
+        filter((batch) => batch.length > 0),
       )
       .subscribe((batch) => {
-        void this.flushCandidateBatch(batch);
+        const grouped = new Map<string, typeof batch>();
+        for (const item of batch) {
+          const key = `${item.callId}_${item.targetUserId || 'broadcast'}`;
+          const list = grouped.get(key);
+          if (list) list.push(item);
+          else grouped.set(key, [item]);
+        }
+        for (const groupBatch of grouped.values()) {
+          void this.flushCandidateBatch(groupBatch);
+        }
       });
   }
 
@@ -2545,8 +2552,10 @@ export class MessengerGateway
   @OnEvent('story.deleted')
   handleStoryDeleted(payload: { storyId: string; authorId: string }) {
     if (payload?.storyId) {
-      this.server.emit('story:deleted', payload);
       this.server.to(`story:${payload.storyId}`).emit('story:deleted', payload);
+      if (payload.authorId) {
+        this.server.to(`user:${payload.authorId}`).emit('story:deleted', payload);
+      }
     }
   }
 

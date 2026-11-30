@@ -133,6 +133,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
           this.fallbackLru.set(key, result);
           return result;
         }
+        this.fallbackLru.delete(key);
+        return null;
       }
     } catch (e) {
       this.handleRedisFailure(e, `get(${key})`);
@@ -322,26 +324,32 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * Singleflight loader with promise coalescing and TTL jitter to prevent stampedes.
    */
   async getOrSet<T>(key: string, ttlSeconds: number, loader: () => Promise<T>): Promise<T> {
+    let redisChecked = false;
     try {
       if (this.isRedisReady()) {
         const cached = await this.client.get(key);
+        redisChecked = true;
         if (cached) {
           const parsed = safeJsonParse<T>(cached);
           if (parsed !== null) {
             this.fallbackLru.set(key, cached, ttlSeconds);
             return parsed;
           }
+        } else {
+          this.fallbackLru.delete(key);
         }
       }
     } catch (e) {
       this.handleRedisFailure(e, `getOrSet.read(${key})`);
     }
 
-    // Check in-memory LRU fallback
-    const fallbackRaw = this.fallbackLru.get(key);
-    if (fallbackRaw) {
-      const parsed = safeJsonParse<T>(fallbackRaw);
-      if (parsed !== null) return parsed;
+    // Check in-memory LRU fallback only when Redis was not healthy/checked
+    if (!redisChecked) {
+      const fallbackRaw = this.fallbackLru.get(key);
+      if (fallbackRaw) {
+        const parsed = safeJsonParse<T>(fallbackRaw);
+        if (parsed !== null) return parsed;
+      }
     }
 
     // Coalesce concurrent in-flight requests for the same key to prevent cache stampede / memory spikes
@@ -437,20 +445,32 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       }
     }
 
-    // Cache miss: compute and save with metadata
-    return this.getOrSet(key, ttlSeconds, async () => {
-      const start = process.hrtime.bigint();
-      const value = await loader();
-      const computeDuration = Number(process.hrtime.bigint() - start) / 1_000_000;
-      const payload: CachePayload<T> = {
-        value,
-        ttl: ttlSeconds,
-        savedAt: Date.now(),
-        deltaMs: computeDuration,
-      };
-      await this.set(key, JSON.stringify(payload), ttlSeconds);
-      return value;
-    });
+    // Cache miss: compute and save with metadata directly (singleflight via inFlightLoads)
+    const inFlight = this.inFlightLoads.get(key) as Promise<T> | undefined;
+    if (inFlight) {
+      return inFlight;
+    }
+
+    const loadPromise = (async () => {
+      try {
+        const start = process.hrtime.bigint();
+        const value = await loader();
+        const computeDuration = Number(process.hrtime.bigint() - start) / 1_000_000;
+        const payload: CachePayload<T> = {
+          value,
+          ttl: ttlSeconds,
+          savedAt: Date.now(),
+          deltaMs: computeDuration,
+        };
+        await this.set(key, JSON.stringify(payload), ttlSeconds);
+        return value;
+      } finally {
+        this.inFlightLoads.delete(key);
+      }
+    })();
+
+    this.inFlightLoads.set(key, loadPromise);
+    return loadPromise;
   }
 
   async zadd(

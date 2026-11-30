@@ -275,7 +275,11 @@ export class IntegrationsService {
       if (clientOrigin) {
         const parsed = new URL(clientOrigin);
         isVercel =
-          parsed.hostname === 'eternalnet.vercel.app' || parsed.hostname.endsWith('.vercel.app');
+          parsed.hostname === 'eternalnet.vercel.app' ||
+          parsed.hostname === 'eternal-mobile-web.vercel.app' ||
+          /^(?:eternal|eternalnet|eternal-mobile-web)-[a-z0-9-]+-rakuzan\.vercel\.app$/.test(
+            parsed.hostname,
+          );
       }
     } catch {
       isVercel = false;
@@ -997,17 +1001,6 @@ export class IntegrationsService {
     if (platform.toLowerCase() === 'steam') {
       if (typeof options?.steamId === 'string' && /^\d{17}$/.test(options.steamId)) {
         targetHandle = options.steamId;
-      } else if (!/^\d{17}$/.test(cleanHandle)) {
-        try {
-          const showcases = await this.prisma.profileShowcase.findMany();
-          for (const sc of showcases) {
-            const ca = sc.connectedAccounts as Record<string, Record<string, unknown>> | null;
-            if (typeof ca?.steam?.steamId === 'string') {
-              targetHandle = ca.steam.steamId;
-              break;
-            }
-          }
-        } catch {}
       }
     }
 

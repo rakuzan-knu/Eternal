@@ -44,6 +44,9 @@ export function getMobileApi(): AxiosInstance {
       const session = useAuthStore.getState();
       if (isCurrentSession() && session.user && session.isAuthenticated) {
         expectedRefreshToken = refreshToken ?? session.refreshToken;
+        if (active && active.userId === userId) {
+          active.refreshToken = expectedRefreshToken;
+        }
         session.setSession({
           user: session.user,
           accessToken,

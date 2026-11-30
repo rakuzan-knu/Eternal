@@ -106,8 +106,11 @@ export class BannersService {
     const user = await this.bannerRepository.findById(userId);
     if (!user) throw new NotFoundException('User not found');
     const updated = await this.bannerRepository.updateBanner(userId, media.url, bannerPosition);
-    await this.redis?.del(`user:${userId}`);
-    await this.redis?.del(`user${userId}`);
+    try {
+      await this.redis?.del(`user:${userId}`);
+    } catch (e) {
+      this.logger.warn(`Failed to invalidate banner cache for ${userId}: ${String(e)}`);
+    }
     if (user.banner && user.banner !== media.url)
       await deleteFromStorage(this.s3, {
         url: user.banner,

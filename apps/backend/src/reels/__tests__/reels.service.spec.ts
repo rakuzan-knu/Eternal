@@ -229,6 +229,12 @@ describe('ReelsService', () => {
     const upload = jest
       .spyOn(imageProcessor, 'uploadToStorageWithFallback')
       .mockResolvedValue(sampleReel.videoUrl);
+    const validator = await import('../../common/media/media-upload-validator.js');
+    vi.spyOn(validator, 'validateUploadedMedia').mockResolvedValueOnce({
+      kind: 'video',
+      ext: 'mp4',
+      mime: 'video/mp4',
+    });
     const buffer = Buffer.from('video-source');
     const file: Express.Multer.File = {
       fieldname: 'video',

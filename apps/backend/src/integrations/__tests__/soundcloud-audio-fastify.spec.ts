@@ -74,12 +74,16 @@ describe('SoundCloud audio transport with NestFastify', () => {
     });
 
     expect(getStreamUrl).toHaveBeenCalledWith('123');
-    expect(upstreamFetch).toHaveBeenCalledWith(streamUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-        Range: 'bytes=0-3',
-      },
-    });
+    expect(upstreamFetch).toHaveBeenCalledWith(
+      streamUrl,
+      expect.objectContaining({
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+          Range: 'bytes=0-3',
+        },
+        redirect: 'manual',
+      }),
+    );
     expect(response.statusCode).toBe(206);
     expect(response.rawPayload).toEqual(bytes);
     expect(response.headers['content-type']).toBe('audio/mpeg');

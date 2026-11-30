@@ -14,6 +14,7 @@ export class SitemapService {
   async generateProfilesSitemap(): Promise<string> {
     try {
       const users = await this.prisma.user.findMany({
+        where: { isPrivate: false },
         select: {
           username: true,
           updatedAt: true,
@@ -24,11 +25,19 @@ export class SitemapService {
         },
       });
 
+      const escXml = (s: string) =>
+        s
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+
       const urlsXml = users
         .map((u) => {
           const lastMod = u.updatedAt ? u.updatedAt.toISOString().split('T')[0] : '2026-09-01';
           return `  <url>
-    <loc>${this.BASE_URL}/@${u.username}</loc>
+    <loc>${this.BASE_URL}/@${escXml(u.username)}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -57,6 +66,7 @@ ${urlsXml}
   async generatePostsSitemap(): Promise<string> {
     try {
       const posts = await this.prisma.post.findMany({
+        where: { author: { isPrivate: false } },
         select: {
           id: true,
           updatedAt: true,

@@ -70,6 +70,9 @@ export const SAS_EMOJI_TABLE: readonly string[] = [
  * from a cryptographic hash/fingerprint for out-of-band MitM verification.
  */
 export function deriveSasEmojis(hashBytes: Uint8Array, count = 4): string[] {
+  if (!hashBytes || hashBytes.length === 0) {
+    throw new Error('deriveSasEmojis requires non-empty hashBytes');
+  }
   const emojis: string[] = [];
   const tableLength = SAS_EMOJI_TABLE.length;
 

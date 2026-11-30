@@ -48,6 +48,8 @@ import type {
 import {
   Permission,
   DEFAULT_ADMIN_PERMISSIONS,
+  DEFAULT_MEMBER_PERMISSIONS,
+  DEFAULT_OWNER_PERMISSIONS,
   adminPermissionsToMask,
   maskToAdminPermissions,
   getEffectivePermissions,
@@ -390,7 +392,7 @@ export class ConversationsService implements OnModuleDestroy {
     if (!conv) throw new NotFoundException('Conversation not found');
     if (conv.type !== 'GROUP') throw new BadRequestException('Not a group conversation');
 
-    await this.assertMember(conversationId, userId);
+    await this.assertGroupAdmin(conversationId, userId);
 
     await this.assertStandaloneGroupMutation(conversationId);
     await this.convsRepo.updateGroup(conversationId, dto);
@@ -449,7 +451,7 @@ export class ConversationsService implements OnModuleDestroy {
       if (!conv) throw new NotFoundException('Conversation not found');
       if (conv.type !== 'GROUP') throw new BadRequestException('Not a group');
 
-      await this.assertMember(conversationId, userId);
+      await this.assertGroupAdmin(conversationId, userId);
 
       const inviter = conv.participants.find((p) => p.userId === userId);
       if (!inviter) throw new ForbiddenException('You are not a member of this conversation');
@@ -665,11 +667,11 @@ export class ConversationsService implements OnModuleDestroy {
     await this.prisma.$transaction([
       this.prisma.conversationParticipant.update({
         where: { conversationId_userId: { conversationId, userId } },
-        data: { role: 'MEMBER' },
+        data: { role: 'MEMBER', permissions: DEFAULT_MEMBER_PERMISSIONS },
       }),
       this.prisma.conversationParticipant.update({
         where: { conversationId_userId: { conversationId, userId: dto.newOwnerId } },
-        data: { role: 'OWNER' },
+        data: { role: 'OWNER', permissions: DEFAULT_OWNER_PERMISSIONS },
       }),
     ]);
   }
@@ -691,10 +693,16 @@ export class ConversationsService implements OnModuleDestroy {
     const target = conv.participants.find((p) => p.userId === targetUserId);
     if (!target) throw new NotFoundException('User not in group');
 
-    await this.convsRepo.updateParticipant(conversationId, targetUserId, { role: 'ADMIN' });
+    await this.convsRepo.updateParticipant(conversationId, targetUserId, {
+      role: 'ADMIN',
+      permissions: DEFAULT_ADMIN_PERMISSIONS,
+    });
   }
 
   async demoteMember(conversationId: string, adminId: string, targetUserId: string): Promise<void> {
+    if (targetUserId === adminId) {
+      throw new BadRequestException('Owner cannot demote themselves');
+    }
     const conv = await this.convsRepo.findOneForUser(conversationId, adminId);
     if (!conv) throw new NotFoundException('Conversation not found');
     const admin = conv.participants.find((p) => p.userId === adminId);
@@ -702,7 +710,10 @@ export class ConversationsService implements OnModuleDestroy {
       throw new ForbiddenException('Only owner can demote admins');
     }
     await this.assertStandaloneGroupMutation(conversationId);
-    await this.convsRepo.updateParticipant(conversationId, targetUserId, { role: 'MEMBER' });
+    await this.convsRepo.updateParticipant(conversationId, targetUserId, {
+      role: 'MEMBER',
+      permissions: DEFAULT_MEMBER_PERMISSIONS,
+    });
   }
 
   async setNickname(conversationId: string, userId: string, dto: SetNicknameDto): Promise<void> {
@@ -1052,7 +1063,7 @@ export class ConversationsService implements OnModuleDestroy {
     if (!conv) throw new NotFoundException('Conversation not found');
     if (conv.type !== 'GROUP') throw new BadRequestException('Not a group conversation');
 
-    await this.assertMember(conversationId, userId);
+    await this.assertGroupAdmin(conversationId, userId);
 
     await this.assertStandaloneGroupMutation(conversationId);
 

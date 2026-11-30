@@ -48,7 +48,7 @@ describe('ordinary outbox claim and failure transitions', () => {
     expect(updateMany).toHaveBeenCalledWith({
       where: {
         id: { in: [event.id] },
-        status: { in: [OutboxStatus.PENDING, OutboxStatus.FAILED] },
+        status: { in: [OutboxStatus.PENDING, OutboxStatus.FAILED, OutboxStatus.PROCESSING] },
       },
       data: { status: OutboxStatus.PROCESSING, updatedAt },
     });

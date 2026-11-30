@@ -136,8 +136,9 @@ export function parseUuidInto(out: Uint8Array, outOffset: number, uuid: string):
   let hi = -1;
   for (let i = 0; i < CANONICAL_UUID_CHARS; i++) {
     if (i === 8 || i === 13 || i === 18 || i === 23) continue;
-    const nibble = HEX_NIBBLE[uuid.charCodeAt(i)];
-    if (nibble < 0) {
+    const code = uuid.charCodeAt(i);
+    const nibble = code < 256 ? HEX_NIBBLE[code] : -1;
+    if (nibble === undefined || nibble < 0) {
       throw new MsgCodecError('INVALID_UUID', `bad hex char at index ${i}`);
     }
     if (hi < 0) {

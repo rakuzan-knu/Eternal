@@ -376,8 +376,26 @@ export class SoundCloudService {
         return null;
       }
 
-      const streamUrlRes = await fetch(`${selected.url}?client_id=${clientId}`, {
+      let transcodingUrl: URL;
+      try {
+        transcodingUrl = new URL(selected.url);
+      } catch {
+        return null;
+      }
+      if (
+        transcodingUrl.protocol !== 'https:' ||
+        transcodingUrl.hostname !== 'api-v2.soundcloud.com'
+      ) {
+        this.logger.warn(
+          `Blocked untrusted SoundCloud transcoding host: ${transcodingUrl.hostname}`,
+        );
+        return null;
+      }
+      transcodingUrl.searchParams.set('client_id', clientId);
+
+      const streamUrlRes = await fetch(transcodingUrl.toString(), {
         headers: { 'User-Agent': this.USER_AGENT },
+        signal: AbortSignal.timeout(8000),
       });
 
       if (!streamUrlRes.ok) {

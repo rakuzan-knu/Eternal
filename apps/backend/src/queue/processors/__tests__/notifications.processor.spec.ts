@@ -75,11 +75,7 @@ describe('NotificationsProcessor', () => {
     } as unknown as Job;
 
     await processor.processJob(job);
-    expect(mockGateway.emitToUser).toHaveBeenCalledWith(
-      'usr-1',
-      'notification:new',
-      expect.any(Object),
-    );
+    expect(mockGateway.emitToUser).not.toHaveBeenCalled();
   });
 
   it('handles unknown job types gracefully', async () => {

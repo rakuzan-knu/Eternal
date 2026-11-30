@@ -24,13 +24,17 @@ export function createSocketClient(config: SocketClientConfig): Socket {
     reconnectionDelay: 1000,
     reconnectionDelayMax: 5000,
     auth: async (cb) => {
-      let token: string | null | undefined = null;
-      if (typeof config.token === 'function') {
-        token = await config.token();
-      } else {
-        token = config.token;
+      try {
+        let token: string | null | undefined = null;
+        if (typeof config.token === 'function') {
+          token = await config.token();
+        } else {
+          token = config.token;
+        }
+        cb({ token: token || undefined });
+      } catch {
+        cb({ token: undefined });
       }
-      cb({ token: token || undefined });
     },
   });
 
@@ -48,6 +52,7 @@ export function getSharedSocket(config?: SocketClientConfig): Socket {
 
 export function disconnectSharedSocket(): void {
   if (socketInstance) {
+    socketInstance.removeAllListeners();
     socketInstance.disconnect();
     socketInstance = null;
   }

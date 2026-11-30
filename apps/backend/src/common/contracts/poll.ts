@@ -5,7 +5,11 @@ export const createPollSchema = z.object({
   title: z.string().min(1).max(255),
   description: z.string().max(1000).optional(),
   isMultiple: z.boolean().optional(),
-  expiresAt: z.string().max(64).optional(),
+  expiresAt: z
+    .string()
+    .max(64)
+    .refine((val) => !Number.isNaN(Date.parse(val)), 'Invalid expiresAt date')
+    .optional(),
   options: z.array(z.string().min(1).max(255)).min(2).max(10),
 });
 export type CreatePollDto = z.infer<typeof createPollSchema>;

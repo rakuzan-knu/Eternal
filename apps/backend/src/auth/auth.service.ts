@@ -192,20 +192,20 @@ export class AuthService {
   async refresh(refreshToken: string): Promise<{ accessToken: string }> {
     const payload = await this.verifyRefreshToken(refreshToken);
 
+    const isRevoked = await this.tokenRevocationService.isTokenRevoked(
+      payload.jti,
+      payload.sub,
+      (payload as { iat?: number }).iat,
+    );
     const redisKey = this.buildRefreshKey(payload.sub, payload.jti);
+    if (isRevoked) {
+      await this.redisService.del(redisKey).catch(() => {});
+      throw new UnauthorizedException('Refresh token is revoked');
+    }
+
     const exists = await this.redisService.exists(redisKey);
-    if (!exists) {
-      if (this.redisService.isDegraded?.()) {
-        const isRevoked = await this.tokenRevocationService.isTokenRevoked(
-          payload.jti,
-          payload.sub,
-        );
-        if (isRevoked) {
-          throw new UnauthorizedException('Refresh token is revoked');
-        }
-      } else {
-        throw new UnauthorizedException('Refresh token is invalid or expired');
-      }
+    if (!exists && !this.redisService.isDegraded?.()) {
+      throw new UnauthorizedException('Refresh token is invalid or expired');
     }
 
     const user = await this.usersService.findById(payload.sub);
@@ -228,8 +228,17 @@ export class AuthService {
 
     const redisKey = this.buildRefreshKey(payload.sub, payload.jti);
     await this.redisService.del(redisKey);
-    await this.tokenRevocationService.revokeJti(payload.jti);
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.tokenRevocationService.revokeJti(payload.jti, refreshTtlSec);
     await this.sessionsService.deleteByJti(payload.jti);
+  }
+
+  async logoutBySessionJti(userId: string, sessionJti: string): Promise<void> {
+    if (!sessionJti) return;
+    await this.redisService.del(this.buildRefreshKey(userId, sessionJti));
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.tokenRevocationService.revokeJti(sessionJti, refreshTtlSec);
+    await this.sessionsService.deleteByJti(sessionJti);
   }
 
   async changePassword(userId: string, dto: ChangePasswordDto, keepJti?: string): Promise<void> {
@@ -245,6 +254,7 @@ export class AuthService {
     if (keepJti) {
       await this.revokeOtherSessions(userId, keepJti);
     } else {
+      await this.revokeOtherSessions(userId, '');
       await this.tokenRevocationService.revokeAllUserTokens(userId);
     }
   }
@@ -277,7 +287,12 @@ export class AuthService {
     const { token: refreshToken, jti } = await this.signRefreshToken(userId);
     const accessToken = await this.signAccessToken(userId, email, username, jti);
 
-    await this.sessionsService.create(userId, jti, meta);
+    const replacedJti = await this.sessionsService.create(userId, jti, meta);
+    if (replacedJti) {
+      await this.redisService.del(this.buildRefreshKey(userId, replacedJti)).catch(() => {});
+      const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+      await this.tokenRevocationService.revokeJti(replacedJti, refreshTtlSec).catch(() => {});
+    }
 
     return { accessToken, refreshToken };
   }

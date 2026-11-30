@@ -25,7 +25,8 @@ export class CorrelationIdMiddleware implements NestMiddleware {
       req.headers['traceparent'];
 
     const rawId = Array.isArray(headerVal) ? headerVal[0] : headerVal;
-    const traceId = (rawId && typeof rawId === 'string' ? rawId : undefined) || randomUUID();
+    const isValidTrace = typeof rawId === 'string' && /^[A-Za-z0-9._-]{1,128}$/.test(rawId);
+    const traceId = isValidTrace ? rawId : randomUUID();
 
     req.traceId = traceId;
     req.correlationId = traceId;

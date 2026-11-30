@@ -90,7 +90,7 @@ export class PostsRepository implements IPostRepository {
           ...(viewerId
             ? {
                 followers: {
-                  where: { followerId: viewerId },
+                  where: { followerId: viewerId, status: FollowStatus.ACCEPTED },
                   select: { id: true },
                   take: 1,
                 },
@@ -194,7 +194,7 @@ export class PostsRepository implements IPostRepository {
     if (!entries || entries.length === 0) return;
     await this.prisma.$transaction(
       entries.map(({ postId, count }) =>
-        this.prisma.post.update({
+        this.prisma.post.updateMany({
           where: { id: postId },
           data: {
             sharesCount: { increment: count },
@@ -236,6 +236,23 @@ export class PostsRepository implements IPostRepository {
     return this.mapPost(created, authorId);
   }
 
+  private visibleAuthorWhere(viewerId?: string): Prisma.UserWhereInput {
+    if (!viewerId) {
+      return { isPrivate: false };
+    }
+    return {
+      OR: [
+        { isPrivate: false },
+        { id: viewerId },
+        {
+          followers: {
+            some: { followerId: viewerId, status: FollowStatus.ACCEPTED },
+          },
+        },
+      ],
+    };
+  }
+
   async getAllPosts(
     limit: number,
     after?: string,
@@ -245,7 +262,11 @@ export class PostsRepository implements IPostRepository {
     const boundary = postFeedBoundary(after);
 
     const posts = await this.prisma.post.findMany({
-      where: { ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}), ...boundary },
+      where: {
+        ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
+        author: this.visibleAuthorWhere(viewerId),
+        ...boundary,
+      },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),
@@ -259,8 +280,8 @@ export class PostsRepository implements IPostRepository {
   async getPostById(id: string, viewerId?: string): Promise<PostWithRelations | null> {
     const blockedIds = viewerId ? await this.getBlockedUserIds(viewerId) : [];
 
-    const post = await this.prisma.post.findUnique({
-      where: { id },
+    const post = await this.prisma.post.findFirst({
+      where: { id, author: this.visibleAuthorWhere(viewerId) },
       include: this.postInclude(viewerId),
     });
 
@@ -283,7 +304,7 @@ export class PostsRepository implements IPostRepository {
 
     const boundary = postFeedBoundary(after);
     const posts = await this.prisma.post.findMany({
-      where: { authorId: userId, ...boundary },
+      where: { authorId: userId, author: this.visibleAuthorWhere(viewerId), ...boundary },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),
@@ -307,7 +328,12 @@ export class PostsRepository implements IPostRepository {
 
     const boundary = postFeedBoundary(after);
     const reposts = await this.prisma.repost.findMany({
-      where: { userId, ...boundary },
+      where: {
+        userId,
+        user: this.visibleAuthorWhere(viewerId),
+        post: { author: this.visibleAuthorWhere(viewerId) },
+        ...boundary,
+      },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),

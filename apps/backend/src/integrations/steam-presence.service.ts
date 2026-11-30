@@ -114,6 +114,10 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
             imageUrl: app.capsule_image || app.header_image || '/icons/brands/steam.png',
             headerUrl: app.header_image || null,
           };
+          if (this.gameAssetCache.size >= 1000) {
+            const firstKey = this.gameAssetCache.keys().next().value;
+            if (firstKey !== undefined) this.gameAssetCache.delete(firstKey);
+          }
           this.gameAssetCache.set(gameId, assets);
           return assets;
         }
@@ -212,7 +216,10 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
         chunks.push(steamUsers.slice(i, i + 100));
       }
 
-      const apiKey = process.env.STEAM_API_KEY || '18B0A1F74A0040B2757301E4164776C7';
+      const apiKey = process.env.STEAM_API_KEY;
+      if (!apiKey) {
+        return;
+      }
 
       // 5. Process each batch
       for (const chunk of chunks) {

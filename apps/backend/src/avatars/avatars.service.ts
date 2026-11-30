@@ -98,8 +98,11 @@ export class AvatarsService {
     const user = await this.avatarRepository.findById(userId);
     if (!user) throw new NotFoundException('User not found');
     const updated = await this.avatarRepository.updateAvatar(userId, media.url);
-    await this.redis?.del(`user:${userId}`);
-    await this.redis?.del(`user${userId}`);
+    try {
+      await this.redis?.del(`user:${userId}`);
+    } catch (e) {
+      this.logger.warn(`Failed to invalidate avatar cache for ${userId}: ${String(e)}`);
+    }
     if (user.avatar && user.avatar !== media.url)
       await deleteFromStorage(this.s3, {
         url: user.avatar,

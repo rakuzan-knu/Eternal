@@ -128,6 +128,8 @@ describe('IdempotencyInterceptor', () => {
     mockRedisClient.get.mockResolvedValueOnce(JSON.stringify(inProgressRecord));
 
     const context = createMockContext('POST', { [HEADER_IDEMPOTENCY_KEY]: 'key-123' });
+    const req = context.switchToHttp().getRequest<{ user?: { id: string } }>();
+    req.user = { id: 'usr-1' };
     const handler: CallHandler = {
       handle: () => of({ success: true }),
     };

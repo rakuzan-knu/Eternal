@@ -26,6 +26,22 @@ export class RedisBloomFilterService implements OnModuleInit, OnModuleDestroy {
     if (!item) return;
     const offsets = this.getBitOffsets(item);
 
+    if (this.isRedisActive()) {
+      try {
+        const pipeline = this.client.pipeline();
+
+        for (const offset of offsets) {
+          pipeline.setbit(filterKey, offset, 1);
+        }
+        pipeline.expire(filterKey, ttlSeconds);
+
+        await pipeline.exec();
+        return;
+      } catch {
+        // Fall through to localFallback on Redis failure
+      }
+    }
+
     let localSet = this.localFallback.get(filterKey);
     if (!localSet) {
       localSet = new Set<number>();
@@ -33,24 +49,6 @@ export class RedisBloomFilterService implements OnModuleInit, OnModuleDestroy {
     }
     for (const offset of offsets) {
       localSet.add(offset);
-    }
-
-    if (!this.isRedisActive()) return;
-
-    try {
-      const pipeline = this.client.pipeline();
-
-      for (const offset of offsets) {
-        pipeline.setbit(filterKey, offset, 1);
-      }
-
-      if (ttlSeconds > 0) {
-        pipeline.expire(filterKey, Math.max(1, Math.floor(ttlSeconds)));
-      }
-
-      await pipeline.exec();
-    } catch (err) {
-      this.logger.warn(`RedisBloomFilter add failed for ${filterKey}: ${(err as Error).message}`);
     }
   }
 

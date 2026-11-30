@@ -1,10 +1,13 @@
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import sharp from 'sharp';
 import { inspectMedia } from './media-metadata';
 
+const SAMPLE_REEL_PATH = path.resolve(__dirname, '../../../../web/public/videos/sample-reel.mp4');
+
 describe('bounded container metadata', () => {
   it('reads the real MP4 fixture without reading its video payload', async () => {
-    const bytes = await readFile('../web/public/videos/sample-reel.mp4');
+    const bytes = await readFile(SAMPLE_REEL_PATH);
     let readBytes = 0;
     const result = await inspectMedia('video/mp4', bytes.length, async (start, end) => {
       readBytes += end - start + 1;
@@ -17,7 +20,7 @@ describe('bounded container metadata', () => {
     expect(readBytes).toBeLessThan(256 * 1024 + 512);
   });
   it('rejects a container over the Reel duration limit and accepts the longer non-Reel policy', async () => {
-    const bytes = await readFile('../web/public/videos/sample-reel.mp4');
+    const bytes = await readFile(SAMPLE_REEL_PATH);
     const mvhd = bytes.indexOf(Buffer.from('mvhd'));
     expect(mvhd).toBeGreaterThan(0);
     expect(bytes[mvhd + 4]).toBe(0);
