@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.15.2](https://github.com/rakuzan-knu/Eternal/compare/v1.15.1...v1.15.2) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* **security:** remediate auth, CORS, privacy, XSS, races and infra ([30e654e](https://github.com/rakuzan-knu/Eternal/commit/30e654e119167de0d65ce4a1a2d6eff8380ac266))
+
+### 🔧 Tooling & Dependencies
+
+* **ci:** update pinned GitHub Actions ([#152](https://github.com/rakuzan-knu/Eternal/issues/152)) ([150fe35](https://github.com/rakuzan-knu/Eternal/commit/150fe355049756ed97715f08c85be8fef9ebcde2))
+* **deps:** update verified development dependencies ([#163](https://github.com/rakuzan-knu/Eternal/issues/163)) ([9a80e7a](https://github.com/rakuzan-knu/Eternal/commit/9a80e7ac29f263f32f40d1766c8d2e97e3835e73))
+* **deps:** update verified production dependencies ([#164](https://github.com/rakuzan-knu/Eternal/issues/164)) ([2bbf654](https://github.com/rakuzan-knu/Eternal/commit/2bbf65414ce7f51f01d9324676460056a204aadc))
+
+### 📝 Documentation
+
+* remove private detail from public release guides ([#167](https://github.com/rakuzan-knu/Eternal/issues/167)) ([e1fbe21](https://github.com/rakuzan-knu/Eternal/commit/e1fbe21c0d9f2b80b52f7e71fe1ca4e8c08939f0))
+
 ## [1.15.1](https://github.com/rakuzan-knu/Eternal/compare/v1.15.0...v1.15.1) (2026-11-22)
 
 ### 🐛 Bug Fixes
