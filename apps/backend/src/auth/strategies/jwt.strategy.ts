@@ -13,10 +13,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly usersService: UsersService,
     private readonly tokenRevocationService: TokenRevocationService,
   ) {
+    const publicKey = configService.get<string>('JWT_ACCESS_PUBLIC_KEY');
+    const secret = configService.get<string>('JWT_ACCESS_SECRET');
+
+    // Backward‑compatible: prefer public key (ES256) if set, otherwise fall back to secret (HS256).
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>('JWT_ACCESS_SECRET') as string,
+      secretOrKey: publicKey ?? secret ?? '',
+      ...(publicKey ? { verifyOptions: { algorithms: ['ES256'] } } : {}),
     });
   }
 
@@ -39,6 +44,12 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     const user = await this.usersService.findById(payload.sub);
     if (!user) {
       throw new UnauthorizedException('User no longer exists');
+    }
+    if (user.isBanned) {
+      throw new UnauthorizedException({
+        errorCode: 'ACCOUNT_BANNED',
+        message: 'Account is banned',
+      });
     }
 
     const requestUser: RequestUser = {

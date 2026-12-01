@@ -1,158 +1,151 @@
-// Service Worker for Browser Web Push, Voice & Video Call Signaling, and Notifications
+/*
+  Service Worker for Eternal PWA
+  Provides offline caching for app shell and API responses
+  Uses Workbox-style caching strategy
+*/
 
-const callChannel =
-  typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('eternal_calls') : null;
+const CACHE_NAME = 'eternal-pwa-v1';
+const OFFLINE_URL = '/offline';
 
-self.addEventListener('install', () => {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
+
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll([
+        '/',
+        '/index.html',
+        '/manifest.json',
+        '/favicon.svg',
+        // Core app shell
+        '/assets/*',
+        // API routes that should be available offline
+        '/api/*',
+      ]);
+    }),
+  );
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cache) => {
+          if (cache !== CACHE_NAME) {
+            return caches.delete(cache);
+          }
+        }),
+      );
+    }),
+  );
+  self.clients.claim();
 });
 
-self.addEventListener('push', (event) => {
-  let data = {
-    title: 'Eternal Notification',
-    body: 'You have a new notification',
-    icon: '/favicon.ico',
-    data: { url: '/notifications' },
-  };
+// Fetch event - network-first for API, cache-first for assets
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
 
-  if (event.data) {
-    try {
-      data = event.data.json();
-    } catch {
-      data.body = event.data.text();
-    }
+  // Skip non-GET requests
+  if (event.request.method !== 'GET') {
+    return;
   }
 
-  // Handle Incoming Call Push
-  if (data.type === 'INCOMING_CALL' || data.callId) {
-    const isVideo = data.callType === 'VIDEO' || data.callType === 'video';
-    const callerName =
-      data.callerName || data.caller?.displayName || data.caller?.username || 'Someone';
-
-    if (callChannel) {
-      callChannel.postMessage({
-        type: 'CALL_INCOMING_PUSH',
-        callId: data.callId,
-        callerId: data.callerId,
-        callerName,
-        callType: isVideo ? 'video' : 'audio',
-      });
-    }
-
-    // Pre-warm ICE servers in background before React UI mounts
-    const prewarmIcePromise = fetch('/calls/ice-servers', { credentials: 'include' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((iceConfig) => {
-        if (iceConfig && callChannel) {
-          callChannel.postMessage({
-            type: 'PREWARMED_ICE_SERVERS',
-            callId: data.callId,
-            iceServers: iceConfig.iceServers,
+  // API routes - network first, fallback to offline
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          // Cache successful API responses
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, copy);
+            });
+          }
+          return response;
+        })
+        .catch(() => {
+          // Fallback to offline page for API calls
+          if (url.pathname === '/api/') {
+            return caches.match(OFFLINE_URL);
+          }
+          return new Response(JSON.stringify({ error: 'Offline' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' },
           });
-        }
-      })
-      .catch(() => {});
-
-    event.waitUntil(
-      Promise.all([
-        prewarmIcePromise,
-        self.registration.showNotification(
-          data.title || `Incoming ${isVideo ? 'Video' : 'Voice'} Call`,
-          {
-            body: data.body || `${callerName} is calling you...`,
-            icon: data.icon || data.caller?.avatar || '/favicon.ico',
-            badge: '/favicon.ico',
-            tag: `incoming-call-${data.callId}`,
-            vibrate: [500, 200, 500, 200, 600],
-            requireInteraction: true,
-            renotify: true,
-            data: {
-              url: data.conversationId
-                ? `/chat?conv=${data.conversationId}&callId=${data.callId}`
-                : '/chat',
-              callId: data.callId,
-              type: 'INCOMING_CALL',
-            },
-            actions: [
-              { action: 'accept', title: '📞 Accept' },
-              { action: 'decline', title: '✕ Decline' },
-            ],
-          },
-        ),
-      ]),
+        }),
     );
     return;
   }
 
-  // Standard notification push
-  event.waitUntil(
-    self.registration.showNotification(data.title, {
-      body: data.body,
-      icon: data.icon || '/favicon.ico',
-      badge: '/favicon.ico',
-      data: data.data || { url: '/notifications' },
-      tag: data.tag || 'eternal-notification',
-      renotify: true,
+  // App shell and HTML - cache first for fast loading
+  if (url.pathname.endsWith('.html') || url.pathname === '/') {
+    event.respondWith(
+      caches.match(event.request).then((cachedResponse) => {
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        return fetch(event.request).then((response) => {
+          // Don't cache non-200 responses or non-GET
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
+          }
+          const responseToCache = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+          return response;
+        });
+      }),
+    );
+    return;
+  }
+
+  // Images and assets - cache first
+  if (url.pathname.match(/\.(png|jpg|jpeg|svg|webp|gif|css|js|json)$/)) {
+    event.respondWith(
+      caches.match(event.request).then((cachedResponse) => {
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        return fetch(event.request).then((response) => {
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
+          }
+          const responseToCache = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+          return response;
+        });
+      }),
+    );
+    return;
+  }
+
+  // Fallback to offline for everything else
+  event.respondWith(
+    caches.match(event.request).then((cachedResponse) => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return fetch(event.request).catch(() => {
+        // Return offline page for navigation requests
+        if (
+          event.request.mode === 'navigate' ||
+          (event.request.method === 'GET' && !url.pathname.startsWith('/api'))
+        ) {
+          return caches.match(OFFLINE_URL);
+        }
+        return new Response('Offline', { status: 503 });
+      });
     }),
   );
 });
 
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const notifData = event.notification.data || {};
-  const action = event.action;
-  const targetUrl = notifData.url || '/chat';
-
-  // Handle Call Action Buttons
-  if (notifData.type === 'INCOMING_CALL' || notifData.callId) {
-    if (action === 'decline') {
-      if (callChannel) {
-        callChannel.postMessage({
-          type: 'CALL_DECLINED_FROM_PUSH',
-          callId: notifData.callId,
-        });
-      }
-      // Attempt background decline REST call
-      if (notifData.callId) {
-        event.waitUntil(
-          fetch(`/calls/${notifData.callId}/decline`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ reason: 'DECLINED' }),
-          }).catch(() => {}),
-        );
-      }
-      return;
-    }
-
-    if (action === 'accept') {
-      if (callChannel) {
-        callChannel.postMessage({
-          type: 'CALL_ACCEPTED_FROM_PUSH',
-          callId: notifData.callId,
-        });
-      }
-    }
+// Listen for sync events to queue actions when back online
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'queue-actions') {
+    event.waitUntil(/* queue actions to execute when online */);
   }
-
-  // Open or focus target window
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-      for (const client of clientList) {
-        if (client.url.includes(self.location.origin) && 'focus' in client) {
-          if ('navigate' in client && targetUrl) {
-            client.navigate(targetUrl);
-          }
-          return client.focus();
-        }
-      }
-      if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
-      }
-    }),
-  );
 });

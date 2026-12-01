@@ -148,6 +148,14 @@ export class UsersService {
     await this.redis.del(this.userKey(id));
   }
 
+  async invalidateUserCache(id: string): Promise<void> {
+    try {
+      await this.redis.del(this.userKey(id));
+    } catch (e) {
+      this.logger.warn(`Failed to invalidate user cache for ${id}: ${String(e)}`);
+    }
+  }
+
   async touchLastSeen(id: string, when: Date = new Date()): Promise<void> {
     if (this.lastSeenCoalescer) {
       this.lastSeenCoalescer.touchLastSeen(id, when);
@@ -409,12 +417,18 @@ export class UsersService {
     const candidates =
       providerIds != null
         ? await this.usersRepository.searchCandidates(
+            term,
             blockedIds,
             [...RESERVED_USERNAMES],
             60,
             providerIds,
           )
-        : await this.usersRepository.searchCandidates(blockedIds, [...RESERVED_USERNAMES], 60);
+        : await this.usersRepository.searchCandidates(
+            term,
+            blockedIds,
+            [...RESERVED_USERNAMES],
+            60,
+          );
 
     const scored = candidates
       .map((u) => {
@@ -479,6 +493,7 @@ export class UsersService {
     }
 
     const candidates = await this.usersRepository.searchCandidates(
+      undefined,
       blockedIds,
       [...RESERVED_USERNAMES],
       60,
@@ -845,6 +860,7 @@ export class UsersService {
     const blockedIds = viewerId ? await this.usersRepository.getBlockedIds(viewerId) : [];
 
     const users = await this.usersRepository.searchCandidates(
+      undefined,
       blockedIds,
       [...RESERVED_USERNAMES],
       limit,

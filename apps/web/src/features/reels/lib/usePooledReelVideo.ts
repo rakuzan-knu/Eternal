@@ -25,7 +25,7 @@ export function usePooledReelVideo({
   volume,
   playbackRate,
   onPlayed,
-}: PlayerOptions) {
+}: PlayerOptions & { levels?: string[]; setLevel?: (level: number | null) => void }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const leaseRef = useRef<ReelVideoLease | null>(null);
@@ -223,5 +223,7 @@ export function usePooledReelVideo({
     pause,
     retry,
     seek,
+    levels: lease?.getLevels ? lease.getLevels() : ['Auto'],
+    setLevel: lease?.setLevel ? (level: number | null) => lease.setLevel(level) : undefined,
   };
 }

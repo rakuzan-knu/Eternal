@@ -74,35 +74,40 @@ graph TB
 The repository avoids arbitrary `packages/` or `libs/` overhead (see [ADR 002](../adr/002-zero-packages-folder-and-path-aliases.md)) by sharing contracts and schemas directly through TypeScript path mappings and Vite aliases:
 
 ```text
-social-network/
-├── backend/                       # NestJS 11 + Fastify + Prisma 5
-│   ├── prisma/                    # PostgreSQL Schema & Migrations
-│   │   ├── schema.prisma          # Single source of truth for DB models
-│   │   └── migrations/            # Version-controlled SQL migrations
-│   └── src/
-│       ├── common/
-│       │   ├── contracts/         # Zod schemas & shared TypeScript types (@common/contracts)
-│       │   ├── prisma/            # PrismaService and repository base (@common/prisma)
-│       │   ├── guards/            # JwtAuthGuard, RolesGuard, WsJwtGuard
-│       │   └── pipes/             # ZodValidationPipe
-│       └── [domain-modules]/      # auth, users, posts, messenger, stories, poll, etc.
+eternal/
+├── apps/
+│   ├── backend/                   # NestJS 11 + Fastify + Prisma 5
+│   │   ├── prisma/                # PostgreSQL Schema & Migrations
+│   │   │   ├── schema.prisma      # Single source of truth for DB models
+│   │   │   └── migrations/        # Version-controlled SQL migrations
+│   │   └── src/
+│   │       ├── common/
+│   │       │   ├── contracts/     # Zod schemas & shared TypeScript types (@common/contracts)
+│   │       │   ├── prisma/        # PrismaService and repository base (@common/prisma)
+│   │       │   ├── guards/        # JwtAuthGuard, RolesGuard, WsJwtGuard
+│   │       │   └── pipes/         # ZodValidationPipe
+│   │       └── [domain-modules]/  # auth, users, posts, messenger, stories, poll, etc.
+│   │
+│   ├── web/                       # React 19 + Vite 8 + Tailwind CSS 4 (Feature-Sliced Design)
+│   │   └── src/
+│   │       ├── app/               # App providers, router setup, global styles
+│   │       ├── pages/             # Route-level views (Feed, Chat, Profile, etc.)
+│   │       ├── widgets/           # Composition widgets (Navbar, PostCard, Sidebar)
+│   │       ├── features/          # User interactions (like-post, send-message, edit-profile)
+│   │       ├── entities/          # Domain entities (user, post, conversation, notification)
+│   │       └── shared/            # UI kit, API clients, helpers, hooks
+│   │
+│   ├── mobile/                    # Expo 52 + React Native 0.76 client (see docs/mobile/)
+│   └── desktop/                   # Electron 45 desktop client (see docs/desktop/)
 │
-├── frontend/                      # React 19 + Vite 8 + Tailwind CSS 4
-│   └── src/
-│       ├── app/                   # App providers, router setup, global styles
-│       ├── pages/                 # Route-level views (Feed, Chat, Profile, etc.)
-│       ├── widgets/               # Composition widgets (Navbar, PostCard, Sidebar)
-│       ├── features/              # User interactions (like-post, send-message, edit-profile)
-│       ├── entities/              # Domain entities (user, post, conversation, notification)
-│       └── shared/                # UI kit, API clients, helpers, hooks
-│
+├── packages/shared/               # Workspace packages: contracts, api-client, socket,
+│                                  # stores, crypto, content, ui-primitives, utils
 ├── docs/                          # Comprehensive system documentation (this repository)
 ├── infrastructure/                # Infrastructure-as-Code & Observability
 │   ├── terraform/                 # Terraform modules & cloud provider setup
 │   ├── kubernetes/                # Kubernetes manifests (base, policies, overlays)
 │   └── monitoring/                # Prometheus, Grafana, Loki & Tempo configurations
 ├── scripts/                       # Categorized CI/CD, DB, bench, deploy & secret scripts
-├── nx.json                        # Nx workspace task pipeline configuration
 ├── package.json                   # Root package definition & scripts
 └── pnpm-workspace.yaml            # Monorepo member definitions
 ```

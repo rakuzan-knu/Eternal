@@ -27,6 +27,7 @@ import { MessengerGateway } from '../messenger/gateway/messenger.gateway';
 import { WS_EVENTS } from '../messenger/events/ws-events';
 import { toUserProfileDto } from './followers.mapper';
 import type { LiveActivityStatusDto, UserProfileDto } from '@common/contracts';
+import { EventsService } from '../events/events.service';
 
 @Injectable()
 export class FollowersService {
@@ -41,6 +42,8 @@ export class FollowersService {
     private readonly gateway?: MessengerGateway,
     @Optional()
     private readonly eventEmitter?: EventEmitter2,
+    @Optional()
+    private readonly eventsService?: EventsService,
   ) {}
 
   async getFollowers(
@@ -168,6 +171,16 @@ export class FollowersService {
       );
       await this.invalidateFollowCaches(followerId, followingId);
 
+      // Record analytics event (fire-and-forget, optional, no cycle)
+      if (this.eventsService) {
+        void this.eventsService.recordEvent({
+          userId: followerId,
+          type: 'FOLLOW',
+          targetUserId: followingId,
+          metadata: { surface: 'follow_user' },
+        });
+      }
+
       // Emit asynchronous notification event to the followed user
       if (followerId !== followingId) {
         if (this.eventEmitter) {
@@ -223,6 +236,16 @@ export class FollowersService {
     try {
       await this.followersRepository.unfollowUser(followerId, followingId);
       await this.invalidateFollowCaches(followerId, followingId);
+
+      // Record analytics event (fire-and-forget, optional, no cycle)
+      if (this.eventsService) {
+        void this.eventsService.recordEvent({
+          userId: followerId,
+          type: 'UNFOLLOW',
+          targetUserId: followingId,
+          metadata: { surface: 'unfollow_user' },
+        });
+      }
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2025') {
         throw new NotFoundException('Follow relation not found');

@@ -55,7 +55,7 @@ export class HealthController {
   }
 
   @SkipThrottle()
-  @Get(['health/live', 'api/health/live'])
+  @Get(['health/live', 'health/liveness', 'api/health/live', 'api/health/liveness'])
   @ApiOperation({ summary: 'Liveness probe (process is responsive)' })
   @ApiResponse({ status: 200, description: 'Service process is live', type: PingResponseDto })
   getLiveness(): PingResponseDto {

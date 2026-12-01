@@ -10,11 +10,12 @@ describe('Public search hydration boundary', () => {
     }).compile();
     await module
       .get(UsersRepository)
-      .searchCandidates(['blocked'], ['admin'], 60, ['blocked', 'public']);
+      .searchCandidates(undefined, ['blocked'], ['admin'], 60, ['blocked', 'public']);
     expect(findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
           AND: [
+            { isBanned: false },
             { id: { notIn: ['blocked'] } },
             { username: { notIn: ['admin'] } },
             { id: { in: ['blocked', 'public'] } },
@@ -24,7 +25,9 @@ describe('Public search hydration boundary', () => {
       }),
     );
     findMany.mockClear();
-    await expect(module.get(UsersRepository).searchCandidates([], [], 60, [])).resolves.toEqual([]);
+    await expect(
+      module.get(UsersRepository).searchCandidates(undefined, [], [], 60, []),
+    ).resolves.toEqual([]);
     expect(findMany).not.toHaveBeenCalled();
   });
 });

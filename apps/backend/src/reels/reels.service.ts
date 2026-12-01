@@ -100,24 +100,6 @@ export class ReelsService {
     };
   }
 
-  private mapCommentToDto(comment: ReelCommentWithUser): ReelCommentResponseDto {
-    return {
-      id: comment.id,
-      reelId: comment.reelId,
-      userId: comment.userId,
-      content: comment.content,
-      createdAt: comment.createdAt.toISOString(),
-      user: {
-        id: comment.user.id,
-        username: comment.user.username,
-        displayName: comment.user.displayName,
-        avatar: comment.user.avatar,
-        activeDecoration: comment.user.activeDecoration ?? null,
-        isVerified: comment.user.isVerified,
-      },
-    };
-  }
-
   private async invalidateFeedCache(): Promise<void> {
     try {
       await this.redis.delByPattern(`${ReelsService.FEED_CACHE_PREFIX}*`);
@@ -242,6 +224,13 @@ export class ReelsService {
           this.logger.warn(`Thumbnail optimization failed: ${String(thumbErr)}`);
         }
       }
+    } else if (dto.uploadId) {
+      // Direct upload: the source file is already in storage; pass the key so
+      // the transcode worker can read it from MinIO/R2 without copying bytes.
+      const directUpload = await this.directUploads.resolve(authorId, dto.uploadId, 'reel');
+      sourceStorageKey = directUpload?.url
+        ?.replace(/^.*\/uploads\//, 'reels/')
+        .replace(/\.[^./\\]+$/, '.mp4');
     }
 
     if (!videoUrl) {
@@ -399,6 +388,24 @@ export class ReelsService {
       throw e;
     }
     return { success: true };
+  }
+
+  private mapCommentToDto(comment: ReelCommentWithUser): ReelCommentResponseDto {
+    return {
+      id: comment.id,
+      reelId: comment.reelId,
+      userId: comment.userId,
+      content: comment.content,
+      createdAt: comment.createdAt.toISOString(),
+      user: {
+        id: comment.user.id,
+        username: comment.user.username,
+        displayName: comment.user.displayName,
+        avatar: comment.user.avatar,
+        activeDecoration: comment.user.activeDecoration ?? null,
+        isVerified: comment.user.isVerified,
+      },
+    };
   }
 
   async reportReel(

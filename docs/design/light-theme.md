@@ -1,6 +1,6 @@
 # Light application appearance: implementation specification
 
-Status: **draft palette and rollout contract**, separate from existing light chat presets. The global Light menu remains unavailable until a complete application-theme implementation passes the criteria below. Native scaffold colors and a white Storybook background do not establish application parity.
+Status: **draft palette and rollout contract**, separate from existing light chat presets. The global Light menu remains unavailable until a complete application-theme implementation passes the criteria below. The mobile client's current default colors and a white Storybook background do not establish application parity.
 
 ## Proposed semantic palette
 
@@ -33,7 +33,7 @@ Audit shell/sidebar, feed/post/comment, profile/showcase/settings, search/notifi
 
 ## Rollout and compatibility
 
-The repository has web `useThemeStore` (`eternal-theme`) and shared UI theme state used by the native scaffold. Choose one authoritative appearance state and migration behavior before connecting the selector. Preserve stored values and decide explicitly how system preference, user override, initial paint, logout and multiple windows interact. Do not change persisted chat-theme or story IDs as part of application appearance.
+The repository has web `useThemeStore` (`eternal-theme`) and shared UI theme state used by the native clients. Choose one authoritative appearance state and migration behavior before connecting the selector. Preserve stored values and decide explicitly how system preference, user override, initial paint, logout and multiple windows interact. Do not change persisted chat-theme or story IDs as part of application appearance.
 
 Implement one vertical slice (shell + shared controls + feed) with reviewed dark/light stories and snapshots, then cover remaining surfaces. Enable the Light selector only after the complete audit passes. A system-following option should react to OS changes only while the user has selected system behavior.
 

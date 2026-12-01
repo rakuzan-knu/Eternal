@@ -6,7 +6,7 @@ Welcome to the technical documentation repository for the **Social Network** pla
 
 ## 🗺️ Unified Documentation Sitemap
 
-For the existing web visual language and future mobile/desktop reuse, see the
+For the existing web visual language and its mobile/desktop reuse, see the
 [Eternal design reference](design/README.md): colors, fonts, geometry, components, screen layouts,
 custom themes, motion, accessibility and a reproducible source inventory.
 
@@ -22,6 +22,15 @@ docs/
 │   ├── platforms.md           # Web/mobile/desktop adaptation & acceptance checks
 │   ├── generate-inventory.mjs # Reproducible design-source extraction
 │   └── web-design-inventory.json # Exact values, expressions, sources & assets
+│
+├── 📱 mobile/                 # Expo / React Native client
+│   └── README.md              # Client status, structure, scripts & release pipeline
+│
+├── 🖥️ desktop/                # Electron desktop client (see also apps/desktop/README.md)
+│   ├── DESKTOP_PLAN.md        # Implementation plan & phase tracking
+│   ├── PHASE_*.md             # Phase-by-phase implementation records
+│   ├── ADMIN_GUIDE.md         # Enterprise policies & admin configuration
+│   └── PUBLICATION_BLOCKERS.md # Store publication status & blockers
 │
 ├── 🏛️ architecture/           # Core System & Software Architecture
 │   ├── README.md              # Monorepo topology, C4 model, tech stack & domain boundaries

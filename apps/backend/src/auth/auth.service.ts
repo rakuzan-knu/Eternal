@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Inject,
   Injectable,
   NotFoundException,
@@ -160,6 +161,13 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
+    if (user.isBanned) {
+      throw new ForbiddenException({
+        errorCode: 'ACCOUNT_BANNED',
+        message: 'Account is banned',
+      });
+    }
+
     const tokens = await this.issueTokenPair(user.id, user.email, user.username, meta);
 
     return {
@@ -211,6 +219,12 @@ export class AuthService {
     const user = await this.usersService.findById(payload.sub);
     if (!user) {
       throw new UnauthorizedException('User no longer exists');
+    }
+    if (user.isBanned) {
+      throw new UnauthorizedException({
+        errorCode: 'ACCOUNT_BANNED',
+        message: 'Account is banned',
+      });
     }
 
     const accessToken = await this.signAccessToken(user.id, user.email, user.username, payload.jti);
@@ -306,8 +320,13 @@ export class AuthService {
     // Shape-stable payload: always exactly {type, sub, email, username, jti}
     // — V8 JIT compiles all call sites to the same monomorphic machine-code path
     const payload = makeJwtAccessPayload(userId, email, username, jti);
+    // Use the private key (ES256) if explicitly provided; otherwise fall back to the
+    // shared secret (HS256) for backward compatibility with existing tokens.
+    const privateKey = process.env.JWT_ACCESS_PRIVATE_KEY;
     return this.jwtService.signAsync(payload, {
-      secret: this.getRequiredEnv('JWT_ACCESS_SECRET'),
+      ...(privateKey
+        ? { privateKey, algorithm: 'ES256' }
+        : { secret: this.getRequiredEnv('JWT_ACCESS_SECRET') }),
       expiresIn: this.getRequiredEnv('JWT_ACCESS_TTL') as StringValue,
     });
   }

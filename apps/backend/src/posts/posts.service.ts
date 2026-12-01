@@ -33,6 +33,7 @@ import { extractHashtags, extractMentions } from '../common/utils/safe-regex.uti
 import { TextPipelineService } from '../common/text-pipeline/text-pipeline.service';
 
 import { FeedScoringService } from './feed-scoring.service';
+import { EventsService } from '../events/events.service';
 
 @Injectable()
 export class PostsService {
@@ -61,6 +62,8 @@ export class PostsService {
     private readonly textPipeline?: TextPipelineService,
     @Optional()
     private readonly feedScoringService?: FeedScoringService,
+    @Optional()
+    private readonly eventsService?: EventsService,
   ) {}
 
   private extractMentions(text: string): string[] {
@@ -73,6 +76,10 @@ export class PostsService {
 
   private getPostKey(id: string): string {
     return `${PostsService.CACHE_POST_PREFIX}${id}`;
+  }
+
+  async invalidatePostCache(postId: string): Promise<void> {
+    await this.invalidateFeedAndPost(postId);
   }
 
   private async invalidateFeedAndPost(postId?: string): Promise<void> {
@@ -325,8 +332,17 @@ export class PostsService {
     viewerId?: string,
     mediaOnly?: boolean,
   ): Promise<Paginated<PostResponseDto>> {
-    const posts = await this.postsRepository.searchPosts(query, limit, after, viewerId, mediaOnly);
-    return paginate(posts, limit, PostResponseDto.fromPrisma);
+    const { posts, nextCursor } = await this.postsRepository.searchPosts(
+      query,
+      limit,
+      after,
+      viewerId,
+      mediaOnly,
+    );
+    return {
+      data: posts.map((post) => PostResponseDto.fromPrisma(post)),
+      meta: { nextCursor, hasNextPage: nextCursor !== null },
+    };
   }
 
   async getExplorePosts(
@@ -416,6 +432,17 @@ export class PostsService {
 
     await this.postsRepository.repost(postId, userId);
     await this.invalidateFeedAndPost(postId);
+
+    // Record analytics event (fire-and-forget, optional, no cycle)
+    if (this.eventsService) {
+      void this.eventsService.recordEvent({
+        userId,
+        type: 'REPOST',
+        targetPostId: postId,
+        targetUserId: post.authorId,
+        metadata: { surface: 'post_repost' },
+      });
+    }
 
     // Emit asynchronous notification event to post author
     if (post.authorId !== userId) {

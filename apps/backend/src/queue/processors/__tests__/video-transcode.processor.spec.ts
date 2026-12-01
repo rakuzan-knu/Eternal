@@ -29,6 +29,8 @@ vi.mock('@common/prisma', () => ({ PrismaService: class {} }));
 vi.mock('child_process', () => ({ spawn: spawnMock }));
 vi.mock('fs/promises', () => ({
   mkdtemp: vi.fn().mockResolvedValue('/tmp/hls-test'),
+  mkdir: vi.fn().mockResolvedValue(undefined),
+  readdir: vi.fn().mockResolvedValue([]),
   writeFile: vi.fn().mockResolvedValue(undefined),
   readFile: vi.fn().mockResolvedValue(Buffer.from('thumbnail')),
   rm: vi.fn().mockResolvedValue(undefined),

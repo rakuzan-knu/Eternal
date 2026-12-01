@@ -11,6 +11,7 @@ Read this before adding or changing a backend module, API route, queue processor
 | reels (Workspace 3) | reels | Video transcode worker |
 | music (Workspace 4) | integrations, spotify, auth/spotify | No queue workers; music catalogue/library HTTP |
 | all | Legacy monolith; use only for local development or a staged migration | Legacy ownership of every task |
+| API gateway (own Render workspace, not a backend role) | Edge only: `/api/v1/*` routing, token verification, rate limiting | None |
 
 Health and metrics exist on every service. Jam uses the messenger WebSocket, including from Music Hub. API requests and their responses must go directly to the owning service, or through Vercel's matching rewrite. Do not put a core proxy in front of the other APIs: that would consume core bandwidth again.
 
@@ -18,13 +19,22 @@ Both Fastify bootstrap paths accept trailing slashes. Preserve this compatibilit
 
 GitHub OAuth belongs to core, including `/integrations/github/callback`. This exception must precede general `/integrations` routing. Clients start GitHub connections with authenticated POST `/auth/github/oauth/start` on Core. First-party popup launch sets the callback cookie on its owning origin. Provider callback URLs must be registered in the provider dashboard; never copy localhost callbacks into production.
 
+## API gateway
+
+`infrastructure/gateway` is an optional fifth deployment that fronts all four roles with nginx. It is not core and must not be deployed into the core service or the core workspace. Its contract lives in [GATEWAY.md](GATEWAY.md). It is unrelated to the Socket.IO presence gateway in point 6 below.
+
+- It only terminates the edge: path routing, access-token verification, coarse rate limiting and `X-User-Id` annotation. It owns no domain logic, no database and no refresh secret.
+- `X-User-Id` is never an authorization decision. Every service still verifies the JWT, loads the user and checks revocation. Do not add a guard that trusts gateway headers until signing moves to an asymmetric algorithm.
+- The namespace map duplicates `packages/shared/api-client/src/service-routing.ts`. Change both together and run `scripts/deploy/smoke-gateway.cjs`; it asserts the `X-Service-Role` header each namespace must return.
+- Direct role origins remain supported. Clients select the gateway only through `VITE_*` / `EXPO_PUBLIC_*` origins, so each namespace can be rolled back independently.
+
 ## Add a feature
 
 1. Ordinary features belong to core. The global ServiceRoleGuard defaults unmarked controllers to core, so a new decorations/family/nameplates controller cannot accidentally serve requests from all deployments.
 2. In its Nest module, use `controllers: roleControllers('core', [DecorationsController])`. For channels/bots use `roleControllers('messenger', [ChannelsController, BotsController])` and place routes below `/messenger/channels` and `/messenger/bots`. For Reels use `/reels/...`; for Music Hub use `/integrations/...`.
 3. Shared providers may still be instantiated on other roles because existing DI imports are interconnected. **Controller ownership does not isolate lifecycle side effects.** Before creating timers, CDC listeners, workers or executing a cron handler, check `runsBackground(owner)` from `apps/backend/src/config/service-role.ts`. A non-owner must remain passive and shutdown must tolerate that state.
-4. Add new namespace exceptions only in `packages/shared/api-client/src/service-routing.ts`, with route regression tests. Its fallback is core. Update `vercel.json` rewrites if a new namespace is introduced. Do not hardcode feature origins in components or services.
-5. Keep auth/refresh on core. JWT access and refresh secrets must remain identical across the four deployments, while access and refresh secrets differ from one another. Service routing does not replace authorization, validation, tenant/privacy checks or transaction boundaries.
+4. Add new namespace exceptions only in `packages/shared/api-client/src/service-routing.ts`, with route regression tests. Its fallback is core. Update `vercel.json` rewrites if a new namespace is introduced, and the matching location in `infrastructure/gateway/nginx/templates/default.conf.template` when the gateway is enabled. Do not hardcode feature origins in components or services.
+5. Keep auth/refresh on core. JWT access signing uses ES256 with a core‑held private key; verification uses a shared public key (`JWT_ACCESS_PUBLIC_KEY`) deployed to all five services (core, messenger, reels, music, gateway). The gateway never sees the private key and never holds a shared secret. `JWT_ACCESS_SECRET` (HS256) is retained only as a fallback for existing tokens during rollout; it must not be exposed on the gateway. Access and refresh secrets differ from one another. Service routing does not replace authorization, validation, tenant/privacy checks or transaction boundaries.
 6. Gateway instances outside messenger are emitters only; they reject incoming clients. Semantic presence updates use Socket.IO serverSideEmit to messenger, where audience/privacy is resolved. Do not broadcast a presence event from a non-owner's local onlineUsers map, or disconnect remote sockets during shutdown.
 7. Preserve queue job IDs, retries, outbox transaction integrity and client cache updates. Do not enable the same periodic task on every role.
 

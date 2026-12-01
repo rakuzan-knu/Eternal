@@ -110,6 +110,36 @@ services:
       "
     logging: *default-logging
 
+  gateway:
+    build:
+      context: ./infrastructure/gateway
+    profiles: ['gateway']
+    restart: unless-stopped
+    ports:
+      - '8080:10000'
+    environment:
+      PORT: '10000'
+      UPSTREAM_SCHEME: 'http'
+      CORE_HOST: host.docker.internal
+      CORE_PORT: '3000'
+      MESSENGER_HOST: host.docker.internal
+      MESSENGER_PORT: '3000'
+      REELS_HOST: host.docker.internal
+      REELS_PORT: '3000'
+      MUSIC_HOST: host.docker.internal
+      MUSIC_PORT: '3000'
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required for the gateway profile}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    networks:
+      - public
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 128M
+
 volumes:
   postgres_dev_data:
     driver: local

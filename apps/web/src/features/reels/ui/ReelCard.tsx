@@ -116,6 +116,8 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
     pause: pauseVideo,
     retry: retryVideo,
     seek: seekVideo,
+    levels,
+    setLevel,
   } = usePooledReelVideo({
     pool: videoPool,
     reelId: reel.id,
@@ -169,31 +171,22 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
     return () => ro.disconnect();
   }, [reel.caption, isTranslated, isCaptionExpanded]);
 
-  // Actual video quality styling (Requirement 5)
-  const videoQualityStyle = useMemo<React.CSSProperties>(() => {
-    switch (quality) {
-      case '360p':
-        return {
-          filter: 'blur(1.6px) contrast(0.96)',
-          imageRendering: 'pixelated',
-        };
-      case '480p':
-        return {
-          filter: 'blur(0.85px) contrast(0.98)',
-        };
-      case '720p':
-        return {
-          filter: 'blur(0.3px)',
-        };
-      case '1080p':
-      case 'Auto':
-      default:
-        return {
-          filter: 'none',
-          imageRendering: 'auto',
-        };
-    }
-  }, [quality]);
+  // Handle quality level selection for HLS playback
+  const handleSelectQuality = useCallback(
+    (q: string) => {
+      showToast(`🎬 Video quality: ${q}`);
+      const levelMap: Record<string, number> = {
+        Auto: -1,
+        '1080p': 0,
+        '720p': 1,
+        '480p': 2,
+        '360p': 3,
+      };
+      const level = levelMap[q] ?? -1;
+      setLevel?.(level);
+    },
+    [setLevel],
+  );
 
   const handleTogglePlay = useCallback(() => {
     if (!isPlaying) {
@@ -526,12 +519,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
         )}
 
         {/* The pool moves one of three physical video nodes into this host. */}
-        <div
-          ref={hostRef}
-          data-reel-video-host={reel.id}
-          style={videoQualityStyle}
-          className="absolute inset-0 z-0"
-        />
+        <div ref={hostRef} data-reel-video-host={reel.id} className="absolute inset-0 z-0" />
 
         {/* Playback Error Recovery State */}
         {hasPlaybackError && (
@@ -695,10 +683,9 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
               showToast(`⚡ Speed: ${rate}x`);
             }}
             quality={quality}
-            availableQualities={['Auto', '1080p', '720p', '480p', '360p']}
+            availableQualities={levels ?? ['Auto']}
             onSelectQuality={(q) => {
-              setQuality(q);
-              showToast(`🎬 Video quality: ${q}`);
+              handleSelectQuality(q);
             }}
             onTogglePictureInPicture={async () => {
               if (videoRef.current) {
