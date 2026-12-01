@@ -472,9 +472,31 @@ export class NotificationsService {
     dto: UpdateNotificationSettingsDto,
   ): Promise<NotificationSettingsDto> {
     const prismaUpdateData: Prisma.UserNotificationSettingsUpdateInput = {};
-    for (const [key, value] of Object.entries(dto)) {
-      if (value !== undefined && key !== 'dndUntil') {
-        (prismaUpdateData as Record<string, unknown>)[key] = value;
+    const allowedKeys = [
+      'enableNotifications',
+      'allowSound',
+      'volume',
+      'showName',
+      'showText',
+      'showReplies',
+      'showLikes',
+      'showReposts',
+      'showFollows',
+      'showMentions',
+      'showMessages',
+      'quietHoursEnabled',
+      'quietHoursStart',
+      'quietHoursEnd',
+    ] as const;
+    for (const key of allowedKeys) {
+      const value = dto[key as keyof UpdateNotificationSettingsDto];
+      if (value !== undefined) {
+        Object.defineProperty(prismaUpdateData, key, {
+          value,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       }
     }
     if (dto.dndUntil !== undefined) {

@@ -956,7 +956,7 @@ export class IntegrationsService {
       function broadcast() {
         if (window.opener) {
           try {
-            window.opener.postMessage({ type: 'INTEGRATION_AUTH_SUCCESS', platform: ${JSON.stringify(p)} }, '*');
+            window.opener.postMessage({ type: 'INTEGRATION_AUTH_SUCCESS', platform: ${JSON.stringify(p).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')} }, '*');
           } catch(e) {}
         }
       }
