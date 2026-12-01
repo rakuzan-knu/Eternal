@@ -502,6 +502,9 @@ export class NotificationsService {
     if (dto.dndUntil !== undefined) {
       prismaUpdateData.dndUntil = dto.dndUntil ? new Date(dto.dndUntil) : null;
     }
+    if (dto.mutedActorIds !== undefined) {
+      prismaUpdateData.mutedActorIds = dto.mutedActorIds;
+    }
 
     const updated = await this.repo.upsertSettings(userId, prismaUpdateData);
     const result: NotificationSettingsDto = {

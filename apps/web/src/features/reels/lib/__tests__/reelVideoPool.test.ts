@@ -85,7 +85,7 @@ describe('ReelVideoPool', () => {
       ],
       { cwd: resolve(__dirname, '../../../../..'), encoding: 'utf8' },
     );
-    const compiled = new Function(`${code}; return CompiledReelPool;`)() as {
+    const compiled = new Function('Hls', `${code}; return CompiledReelPool;`)(class {}) as {
       ReelVideoPool: typeof ReelVideoPool;
     };
     const pool = new compiled.ReelVideoPool();

@@ -5,6 +5,7 @@ import { PrismaService } from '@common/prisma';
 import { ShowcaseService } from '../../showcase/showcase.service';
 import { IntegrationsController } from '../integrations.controller';
 import { IntegrationsService } from '../integrations.service';
+import { IntegrationsMusicRepository } from '../integrations-music.repository';
 import { SpotifyService } from '../spotify.service';
 import { SoundCloudService } from '../soundcloud.service';
 
@@ -27,7 +28,13 @@ describe('SoundCloud audio transport with NestFastify', () => {
     const module = await Test.createTestingModule({
       controllers: [IntegrationsController],
       providers: [
-        ...[PrismaService, ShowcaseService, IntegrationsService, SpotifyService].map((provide) => ({
+        ...[
+          PrismaService,
+          ShowcaseService,
+          IntegrationsService,
+          SpotifyService,
+          IntegrationsMusicRepository,
+        ].map((provide) => ({
           provide,
           useValue: {},
         })),

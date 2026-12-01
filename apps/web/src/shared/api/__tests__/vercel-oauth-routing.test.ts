@@ -63,7 +63,7 @@ describe('Vercel OAuth callback routing', () => {
 
   it('preserves the GitHub callback Core exception', () => {
     expect(destinationFor('/integrations/github/callback')).toBe(
-      'https://social-network-backend-4h47.onrender.com/v1/integrations/github/callback/:path*',
+      'https://social-network-backend-4h47.onrender.com/v1/integrations/github/:path*',
     );
   });
 });

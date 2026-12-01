@@ -8,6 +8,7 @@ import { AuthGuard } from '../auth/guards/jwt-auth.guard';
 import { ShowcaseService } from '../showcase/showcase.service';
 import { IntegrationsController } from './integrations.controller';
 import { IntegrationsService } from './integrations.service';
+import { IntegrationsMusicRepository } from './integrations-music.repository';
 import { SpotifyService } from './spotify.service';
 import { SoundCloudService } from './soundcloud.service';
 
@@ -28,6 +29,7 @@ beforeEach(async () => {
     controllers: [IntegrationsController],
     providers: [
       { provide: PrismaService, useValue: { userPlaylist: { findUnique } } },
+      IntegrationsMusicRepository,
       ...[IntegrationsService, ShowcaseService, SpotifyService, SoundCloudService].map(
         (provide) => ({ provide, useValue: {} }),
       ),

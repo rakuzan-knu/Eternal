@@ -40,7 +40,7 @@ jobs:
             file: ./apps/web/Dockerfile
           - service: gateway
             context: ./infrastructure/gateway
-            file: ./Dockerfile
+            file: ./infrastructure/gateway/Dockerfile
       max-parallel: 2
     
     steps:

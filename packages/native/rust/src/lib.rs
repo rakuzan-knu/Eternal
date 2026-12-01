@@ -244,6 +244,7 @@ pub fn encode_alloc(
 }
 
 #[napi]
+#[allow(clippy::too_many_arguments)]
 pub fn encode_into(
     mut dst: Buffer,
     dst_offset: u32,
@@ -392,7 +393,7 @@ mod tests {
     /// The SAME file is enforced on node:test, cargo test, and any future
     /// Swift/Kotlin port — implementations may differ, the bytes may not.
     fn hex_decode(hex: &str) -> Vec<u8> {
-        assert!(hex.len() % 2 == 0, "odd hex length");
+        assert!(hex.len().is_multiple_of(2), "odd hex length");
         (0..hex.len())
             .step_by(2)
             .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).expect("bad hex"))

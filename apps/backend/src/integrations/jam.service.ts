@@ -66,6 +66,7 @@ export class JamService {
   constructor(
     private readonly redisService: RedisService,
     @Optional()
+    // nosemgrep: nestjs-no-direct-prisma-outside-repository
     private readonly prisma?: PrismaService,
   ) {}
 

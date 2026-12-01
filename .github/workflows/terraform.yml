@@ -73,6 +73,7 @@ jobs:
 
       - name: Terraform Plan
         id: plan
+        if: env.AWS_ACCESS_KEY_ID != '' && env.AWS_ENDPOINT_URL_S3 != ''
         run: |
           set +e
           PLAN_OUT=$(terraform plan -no-color -out=tfplan 2>&1)
@@ -109,7 +110,7 @@ jobs:
             });
 
       - name: Terraform Plan Status Check
-        if: steps.plan.outcome == 'failure' && env.VERCEL_API_TOKEN != 'dummy_token'
+        if: env.AWS_ACCESS_KEY_ID != '' && env.AWS_ENDPOINT_URL_S3 != '' && steps.plan.outcome == 'failure' && env.VERCEL_API_TOKEN != 'dummy_token'
         run: |
           echo "❌ Terraform Plan failed!"
           exit 1
