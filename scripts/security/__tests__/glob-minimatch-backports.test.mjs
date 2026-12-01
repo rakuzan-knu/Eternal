@@ -54,7 +54,7 @@ const minimatches = [
 ];
 const globs = [
   ...(await entries(expoRequire, 'glob', '10.5.0')),
-  ...(await entries(nestRequire, 'glob', '13.0.6')),
+  ...(await entries(nestRequire, 'glob', '13.0.7')),
 ];
 
 function boundedCompilation(kind, entry, format) {

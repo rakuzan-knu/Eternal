@@ -241,12 +241,24 @@ export function parseEnvelope(body: string): ParsedEnvelope {
     }
     const clean: Record<string, WrappedContentKey> = {};
     for (const name of names) {
-      if (!isNonEmptyString(name, 128)) throw new Error('Malformed E2EE v3 payload: bad key id');
+      if (
+        !isNonEmptyString(name, 128) ||
+        name === '__proto__' ||
+        name === 'constructor' ||
+        name === 'prototype'
+      ) {
+        throw new Error('Malformed E2EE v3 payload: bad key id');
+      }
       const entry = keys[name] as Record<string, unknown>;
       if (!entry || !isB64Bytes(entry.iv, 12) || !isB64Field(entry.k)) {
         throw new Error('Malformed E2EE v3 payload: bad wrap');
       }
-      clean[name] = { iv: entry.iv, k: entry.k };
+      Object.defineProperty(clean, name, {
+        value: { iv: entry.iv, k: entry.k },
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      });
     }
     return { v: 3, iv, ct, from: payload.from, keys: clean, aad: parseAad(payload.aad) };
   }

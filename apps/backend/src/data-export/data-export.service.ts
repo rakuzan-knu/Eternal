@@ -65,14 +65,30 @@ export class DataExportService {
       request.section === 'settings'
     ) {
       if (request.cursor) throw new BadRequestException('This section has no continuation cursor');
-      const item = await this.repository[request.section](userId);
+      const item =
+        request.section === 'account'
+          ? await this.repository.account(userId)
+          : request.section === 'profile'
+            ? await this.repository.profile(userId)
+            : await this.repository.settings(userId);
       if (!item) throw new UnauthorizedException('User no longer exists');
       const page = { ...base, items: [item] };
       this.assertByteBudget(page);
       return page;
     }
     const position = this.cursors.decode(request.cursor, userId, service, request.section, now);
-    const records = await this.repository[request.section](userId, position, request.limit + 1);
+    let records: ExportRecord[];
+    switch (request.section) {
+      case 'posts':
+        records = await this.repository.posts(userId, position, request.limit + 1);
+        break;
+      case 'comments':
+        records = await this.repository.comments(userId, position, request.limit + 1);
+        break;
+      case 'messages':
+        records = await this.repository.messages(userId, position, request.limit + 1);
+        break;
+    }
     const selected: ExportRecord[] = [];
     for (const record of records.slice(0, request.limit)) {
       selected.push(record);
