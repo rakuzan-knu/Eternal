@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.1](https://github.com/rakuzan-knu/Eternal/compare/v1.16.0...v1.16.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **security:** bump tar to >=8.0.0 ([9faae11](https://github.com/rakuzan-knu/Eternal/commit/9faae11971bbc4fd191c0d0c04f91da91b7b8e0e))
+* **security:** patch dependabot vulnerabilities and code scanning alerts ([f5b51a0](https://github.com/rakuzan-knu/Eternal/commit/f5b51a0f7f40f34d3e5d0665181dc5fde6cf2c11))
+* **security:** patch terser and e2ee prototype pollution ([ebff6fe](https://github.com/rakuzan-knu/Eternal/commit/ebff6fe1b46dd82f12982c8a70cd01f28443c492))
+
+### 🔧 Tooling & Dependencies
+
+* **deps:** bump the dev-dependencies group across 1 directory with 11 updates ([#173](https://github.com/rakuzan-knu/Eternal/issues/173)) ([1460376](https://github.com/rakuzan-knu/Eternal/commit/1460376b95fb92139ad6d5fd02f2f71a1332550b))
+* **infra:** bump the github-actions group across 1 directory with 10 updates ([#172](https://github.com/rakuzan-knu/Eternal/issues/172)) ([7384f79](https://github.com/rakuzan-knu/Eternal/commit/7384f79a838b14758ff759451e2aafdc10985109))
+
 ## [1.16.0](https://github.com/rakuzan-knu/Eternal/compare/v1.15.3...v1.16.0) (2026-12-01)
 
 ### ✨ Features
