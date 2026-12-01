@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.0](https://github.com/rakuzan-knu/Eternal/compare/v1.15.3...v1.16.0) (2026-12-01)
+
+### ✨ Features
+
+* search, moderation, events, reels HLS/pool, gateway and docs updates ([4ddfd60](https://github.com/rakuzan-knu/Eternal/commit/4ddfd60e0beca8680a6383a2e5def34c9a5c69f1))
+
 ## [1.15.3](https://github.com/rakuzan-knu/Eternal/compare/v1.15.2...v1.15.3) (2026-12-01)
 
 ### 🐛 Bug Fixes
