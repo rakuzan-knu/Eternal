@@ -1,4 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
+import { ProfileFramesRepository } from '../profile-frames.repository';
 import { ProfileFramesService } from '../profile-frames.service';
 import type { PrismaService } from '../../common/prisma/prisma.service';
 import type { RedisService } from '../../redis/redis.service';
@@ -10,7 +11,7 @@ describe('ProfileFrame ownership', () => {
     $transaction: vi.fn(async (callback: (value: typeof tx) => unknown) => callback(tx)),
   };
   const service = new ProfileFramesService(
-    prisma as unknown as PrismaService,
+    new ProfileFramesRepository(prisma as unknown as PrismaService),
     redis as unknown as RedisService,
   );
   beforeEach(() => {

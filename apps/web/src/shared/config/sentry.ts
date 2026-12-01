@@ -1,9 +1,9 @@
 import * as Sentry from '@sentry/react';
 
-// Suppress bearer invitations and registration requests, including Axios payloads.
+// Suppress bearer invitations, registration requests, and sensitive auth credentials.
 export function containsInvitationCredential(value: unknown): boolean {
   try {
-    return /\/(?:messenger\/communities\/invites|invite)\/|\/auth\/register(?:[/?#"\s]|$)/i.test(
+    return /\/(?:messenger\/communities\/invites|invite)\/|\/auth\/register(?:[/?#"\s]|$)|(?:authorization|cookie|token=|password)/i.test(
       JSON.stringify(value) ?? '',
     );
   } catch {
@@ -42,6 +42,7 @@ export function syncSentryConsent(analyticsAllowed: boolean): void {
     const client = Sentry.init({
       dsn,
       environment: import.meta.env.MODE,
+      sendDefaultPii: false,
       integrations: [Sentry.browserTracingIntegration()],
       tracePropagationTargets: [],
       beforeBreadcrumb: (breadcrumb) =>
@@ -60,7 +61,7 @@ export function syncSentryConsent(analyticsAllowed: boolean): void {
           : event,
       tracesSampleRate: import.meta.env.PROD ? 0.2 : 0,
       replaysSessionSampleRate: 0,
-      replaysOnErrorSampleRate: 0.5,
+      replaysOnErrorSampleRate: 0,
       ignoreErrors: [
         'Network Error',
         'Request failed with status code 401',

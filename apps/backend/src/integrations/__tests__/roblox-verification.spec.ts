@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PrismaService } from '@common/prisma';
 import { RedisService } from '../../redis/redis.service';
 import { IntegrationsService } from '../integrations.service';
+import { IntegrationsShowcaseRepository } from '../integrations-showcase.repository';
 
 describe('Roblox ownership verification', () => {
   const userId = 'initiating-user';
@@ -58,6 +59,7 @@ describe('Roblox ownership verification', () => {
     const module = await Test.createTestingModule({
       providers: [
         IntegrationsService,
+        IntegrationsShowcaseRepository,
         { provide: PrismaService, useValue: { profileShowcase: { findUnique, upsert } } },
         { provide: RedisService, useValue: redis },
       ],

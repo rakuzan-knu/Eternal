@@ -11,6 +11,7 @@ Desktop.ini
 # Logs
 logs
 *.log
+.audit-*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -281,6 +282,7 @@ heapdumps/
 # compiled .node prebuilds and two devs build it locally, so locked deps give
 # reproducible binaries. (Upstream "don't commit for libs" advice only applies
 # to crates.io libraries with downstream consumers — we have none.)
+/target/
 packages/native/rust/target/
 packages/text-pipeline/rust/target/
 packages/blinded-crypto/rust/target/

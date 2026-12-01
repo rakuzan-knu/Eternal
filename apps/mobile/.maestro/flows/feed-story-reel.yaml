@@ -1,0 +1,29 @@
+appId: com.eternalsocial.app
+tags:
+  - feed
+  - stories
+  - reels
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible:
+        id: 'login-identity-input'
+    file: ../subflows/login.yaml
+
+- assertVisible:
+    id: 'mobile-feed'
+- scroll
+
+# Navigate to Reels tab/screen
+- openLink: eternal://reels
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-reels'
+    timeout: 15000
+- swipe:
+    direction: UP
+    duration: 400
+- assertVisible:
+    id: 'mobile-reels'

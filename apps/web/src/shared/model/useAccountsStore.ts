@@ -50,16 +50,8 @@ export const useAccountsStore = create<AccountsState>()(
         // Tear down the previous session BEFORE activating the next one:
         // reset clears the query cache + socket while the old auth is still
         // set, so no fetch/socket churn happens under the new identity.
-        if (account.accessToken) {
-          localStorage.setItem('accessToken', account.accessToken);
-        } else {
-          localStorage.removeItem('accessToken');
-        }
-        if (account.refreshToken) {
-          localStorage.setItem('refreshToken', account.refreshToken);
-        } else {
-          localStorage.removeItem('refreshToken');
-        }
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
         resetSessionStores();
         set({ activeAccountId: id });
         useAuthStore.getState().setAuth(account.id);

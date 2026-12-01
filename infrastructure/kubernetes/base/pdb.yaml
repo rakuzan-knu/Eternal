@@ -1,16 +1,71 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: backend-pdb
+  name: backend-core-pdb
   labels:
-    app.kubernetes.io/name: social-network-backend
-    Service: social-network-backend
+    app.kubernetes.io/name: social-network-backend-core
+    service-role: core
     Environment: Prod
 spec:
   minAvailable: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: social-network-backend
+      app.kubernetes.io/name: social-network-backend-core
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: backend-messenger-pdb
+  labels:
+    app.kubernetes.io/name: social-network-backend-messenger
+    service-role: messenger
+    Environment: Prod
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-backend-messenger
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: backend-reels-pdb
+  labels:
+    app.kubernetes.io/name: social-network-backend-reels
+    service-role: reels
+    Environment: Prod
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-backend-reels
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: backend-music-pdb
+  labels:
+    app.kubernetes.io/name: social-network-backend-music
+    service-role: music
+    Environment: Prod
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-backend-music
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway-pdb
+  labels:
+    app.kubernetes.io/name: social-network-gateway
+    Environment: Prod
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-gateway
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -18,7 +73,6 @@ metadata:
   name: frontend-pdb
   labels:
     app.kubernetes.io/name: social-network-frontend
-    Service: social-network-frontend
     Environment: Prod
 spec:
   minAvailable: 1

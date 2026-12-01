@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-required_vars="CORE_HOST CORE_PORT MESSENGER_HOST MESSENGER_PORT REELS_HOST REELS_PORT MUSIC_HOST MUSIC_PORT JWT_ACCESS_SECRET"
+required_vars="CORE_HOST CORE_PORT MESSENGER_HOST MESSENGER_PORT REELS_HOST REELS_PORT MUSIC_HOST MUSIC_PORT"
 
 for name in $required_vars; do
   eval "value=\${$name:-}"
@@ -10,6 +10,11 @@ for name in $required_vars; do
     exit 1
   fi
 done
+
+if [ -z "${JWT_ACCESS_PUBLIC_KEY:-}" ] && [ -z "${JWT_ACCESS_SECRET:-}" ]; then
+  echo "gateway: missing required environment variable: JWT_ACCESS_PUBLIC_KEY or JWT_ACCESS_SECRET" >&2
+  exit 1
+fi
 
 : "${PORT:=10000}"
 : "${UPSTREAM_SCHEME:=https}"

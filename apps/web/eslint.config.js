@@ -90,13 +90,29 @@ export default defineConfig([
           ],
         },
       ],
+      'boundaries/entry-point': [
+        'error',
+        {
+          default: 'disallow',
+          rules: [
+            {
+              target: ['pages', 'widgets', 'features', 'entities'],
+              allow: 'index.{ts,tsx}',
+            },
+            {
+              target: ['app', 'shared'],
+              allow: '**/*',
+            },
+          ],
+        },
+      ],
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/purity': 'off',
       'react-hooks/refs': 'off',
       'react-hooks/preserve-manual-memoization': 'off',
       'react-hooks/immutability': 'off',
       'react-hooks/exhaustive-deps': 'warn',
-      'react-hooks/rules-of-hooks': 'warn',
+      'react-hooks/rules-of-hooks': 'error',
       'no-empty': ['warn', { allowEmptyCatch: true }],
       'prefer-const': 'warn',
       '@typescript-eslint/no-unsafe-function-type': 'warn',

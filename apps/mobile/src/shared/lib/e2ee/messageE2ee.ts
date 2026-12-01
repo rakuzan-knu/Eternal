@@ -7,7 +7,12 @@ import {
   type ParsedEnvelope,
 } from '@social-network/shared-crypto';
 import { getMobileApi } from '@/shared/api/client';
-import { deviceProtocol, getDeviceId, initDeviceIdentity } from './deviceCrypto';
+import {
+  clearDeviceIdentity,
+  deviceProtocol,
+  getDeviceId,
+  initDeviceIdentity,
+} from './deviceCrypto';
 import {
   checkInboundFreshness,
   clearReplayScopesForDevice,
@@ -29,6 +34,16 @@ export class E2eePinChangedError extends Error {
   ) {
     super('This contact’s security key changed. Sending is blocked until the new key is accepted.');
     this.name = 'E2eePinChangedError';
+  }
+}
+
+/** Thrown when peer E2EE keys cannot be fetched due to network/server error (fail-closed). */
+export class E2eeKeyFetchError extends Error {
+  constructor(readonly userId: string) {
+    super(
+      'Unable to verify recipient encryption keys due to a network error. Message was not sent.',
+    );
+    this.name = 'E2eeKeyFetchError';
   }
 }
 
@@ -109,24 +124,40 @@ function sanitizeDevice(raw: unknown): PeerDevice | null {
   };
 }
 
+const isNotFoundError = (error: unknown): boolean => {
+  if (!error || typeof error !== 'object') return false;
+  const status = (error as { response?: { status?: number } }).response?.status;
+  return status === 404;
+};
+
 async function fetchDeviceRecords(userId: string): Promise<PeerDevice[] | null> {
   const api = getMobileApi();
   const id = encodeURIComponent(userId);
+  let data: { keys?: unknown };
   try {
-    let data: { keys?: unknown };
-    try {
-      data = (await api.get<{ keys?: unknown }>(`/e2ee/keys/${id}/devices?purpose=message`)).data;
-    } catch {
-      data = (await api.get<{ keys?: unknown }>(`/e2ee/devices/${id}?purpose=message`)).data;
+    data = (await api.get<{ keys?: unknown }>(`/e2ee/keys/${id}/devices?purpose=message`)).data;
+  } catch (err) {
+    if (isNotFoundError(err)) {
+      try {
+        data = (await api.get<{ keys?: unknown }>(`/e2ee/devices/${id}?purpose=message`)).data;
+      } catch (err2) {
+        if (isNotFoundError(err2)) return null;
+        throw new E2eeKeyFetchError(userId);
+      }
+    } else {
+      try {
+        data = (await api.get<{ keys?: unknown }>(`/e2ee/devices/${id}?purpose=message`)).data;
+      } catch (err2) {
+        if (isNotFoundError(err2)) return null;
+        throw new E2eeKeyFetchError(userId);
+      }
     }
-    if (!data || !Array.isArray(data.keys)) return null;
-    return data.keys.flatMap((key) => {
-      const clean = sanitizeDevice(key);
-      return clean ? [clean] : [];
-    });
-  } catch {
-    return null;
   }
+  if (!data || !Array.isArray(data.keys)) return null;
+  return data.keys.flatMap((key) => {
+    const clean = sanitizeDevice(key);
+    return clean ? [clean] : [];
+  });
 }
 
 async function fetchLegacyDevice(userId: string): Promise<PeerDevice | null> {
@@ -142,8 +173,9 @@ async function fetchLegacyDevice(userId: string): Promise<PeerDevice | null> {
       publicKey: data.publicKey,
       e2eeVersion: 1,
     });
-  } catch {
-    return null;
+  } catch (err) {
+    if (isNotFoundError(err)) return null;
+    throw new E2eeKeyFetchError(userId);
   }
 }
 
@@ -262,8 +294,8 @@ export async function encryptMessageForPeer(
     )[0] as PeerDevice;
     return single(best);
   } catch (error) {
-    if (error instanceof E2eePinChangedError) throw error;
-    return null;
+    if (error instanceof E2eePinChangedError || error instanceof E2eeKeyFetchError) throw error;
+    throw error instanceof Error ? error : new E2eeKeyFetchError(peerUserId);
   }
 }
 
@@ -409,6 +441,12 @@ export async function decryptMessageForDisplay(
       return { status: 'locked', text: LOCKED_LABEL };
     return { status: 'error', text: LOCKED_LABEL };
   }
+}
+
+export async function resetMessageE2ee(userId?: string | null): Promise<void> {
+  deviceCache.clear();
+  registered = false;
+  await clearDeviceIdentity(userId);
 }
 
 export function __resetMessageE2eeForTests() {

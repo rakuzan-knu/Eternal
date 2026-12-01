@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Readable } from 'node:stream';
 import { ConversationsService } from '../conversations.service';
+import { ConversationsPrismaRepository } from '../conversations-prisma.repository';
 import type { IConversationsRepository } from '../../interfaces/conversations-repository.interface';
 import type { IMessagesRepository } from '../../interfaces/messages-repository.interface';
 import type { UsersService } from '../../../users/users.service';
@@ -237,7 +238,7 @@ describe('ConversationsService', () => {
       mockMessagesRepo as unknown as IMessagesRepository,
       mockUsersService as unknown as UsersService,
       mockMapper as unknown as MessengerMapper,
-      mockPrisma as unknown as PrismaService,
+      new ConversationsPrismaRepository(mockPrisma as unknown as PrismaService),
       mockConfigService as unknown as ConfigService,
       mockRedis as unknown as RedisService,
       mockGateway as unknown as MessengerGateway,

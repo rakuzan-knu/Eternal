@@ -10,7 +10,7 @@ import * as os from 'os';
 import { Readable } from 'node:stream';
 import { QUEUE_VIDEO_TRANSCODE, VideoJobType } from '../queue.constants';
 import { generateBlurHash } from '../../common/media/image-processor';
-import { PrismaService } from '@common/prisma';
+import { VideoTranscodeRepository } from './video-transcode.repository';
 import { REELS_S3_CLIENT } from '../../reels/s3-provider';
 import { runsBackground } from '../../config/service-role';
 import { MEDIA_POLICY } from '../../common/media/media-policy';
@@ -50,7 +50,7 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
 
   constructor(
     private readonly configService: ConfigService,
-    private readonly prisma: PrismaService,
+    private readonly repo: VideoTranscodeRepository,
     @Inject(REELS_S3_CLIENT) private readonly s3: S3Client,
   ) {}
 
@@ -120,7 +120,7 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
 
     // Persist processed HLS & BlurHash metadata in database
     if (data.reelId) {
-      await this.prisma.reel.update({
+      await this.repo.reel.update({
         where: { id: data.reelId },
         data: {
           ...(output.masterPlaylistUrl ? { hlsUrl: output.masterPlaylistUrl } : {}),
@@ -129,7 +129,7 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
         },
       });
     } else if (data.mediaId) {
-      await this.prisma.postMedia.update({
+      await this.repo.postMedia.update({
         where: { id: data.mediaId },
         data: {
           ...(output.masterPlaylistUrl ? { hlsUrl: output.masterPlaylistUrl } : {}),

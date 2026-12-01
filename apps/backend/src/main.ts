@@ -47,6 +47,7 @@ async function bootstrap() {
 
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, fastifyAdapter, {
     bufferLogs: true,
+    rawBody: true,
   });
   app.useLogger(app.get(PinoLogger));
 
@@ -89,10 +90,31 @@ async function bootstrap() {
     root: uploadDir,
     prefix: '/uploads/',
     decorateReply: false,
-    setHeaders: (res) => {
+    setHeaders: (res, filePath) => {
       res.header('Cross-Origin-Resource-Policy', 'cross-origin');
       res.header('Access-Control-Allow-Origin', '*');
       res.header('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+      res.header('X-Content-Type-Options', 'nosniff');
+      res.header('Content-Security-Policy', "default-src 'none'; sandbox");
+      const ext = path.extname(filePath || '').toLowerCase();
+      const safeMediaExts = new Set([
+        '.jpg',
+        '.jpeg',
+        '.png',
+        '.gif',
+        '.webp',
+        '.avif',
+        '.mp4',
+        '.webm',
+        '.mov',
+        '.mp3',
+        '.ogg',
+        '.wav',
+        '.m4a',
+      ]);
+      if (!safeMediaExts.has(ext)) {
+        res.header('Content-Disposition', 'attachment');
+      }
     },
   });
 
@@ -165,7 +187,6 @@ async function bootstrap() {
     SwaggerModule.setup('api/docs', app, document);
   }
 
-  app.enableShutdownHooks();
   setupGracefulShutdown(app, redisIoAdapter);
 
   const port = process.env.PORT ?? 3000;
@@ -263,6 +284,7 @@ export default async function handler(req: Request, res: Response): Promise<void
     });
     const app = await NestFactory.create<NestFastifyApplication>(AppModule, fastifyAdapter, {
       bufferLogs: true,
+      rawBody: true,
     });
     app.useLogger(app.get(PinoLogger));
     await app.register(fastifyHelmet, { contentSecurityPolicy: false });
@@ -283,6 +305,32 @@ export default async function handler(req: Request, res: Response): Promise<void
       root: uploadDir,
       prefix: '/uploads/',
       decorateReply: false,
+      setHeaders: (res, filePath) => {
+        res.header('Cross-Origin-Resource-Policy', 'cross-origin');
+        res.header('Access-Control-Allow-Origin', '*');
+        res.header('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+        res.header('X-Content-Type-Options', 'nosniff');
+        res.header('Content-Security-Policy', "default-src 'none'; sandbox");
+        const ext = path.extname(filePath || '').toLowerCase();
+        const safeMediaExts = new Set([
+          '.jpg',
+          '.jpeg',
+          '.png',
+          '.gif',
+          '.webp',
+          '.avif',
+          '.mp4',
+          '.webm',
+          '.mov',
+          '.mp3',
+          '.ogg',
+          '.wav',
+          '.m4a',
+        ]);
+        if (!safeMediaExts.has(ext)) {
+          res.header('Content-Disposition', 'attachment');
+        }
+      },
     });
     setupApiVersioning(app);
     app.useGlobalPipes(
@@ -294,10 +342,11 @@ export default async function handler(req: Request, res: Response): Promise<void
       }),
     );
     app.enableCors({
-      origin:
+      origin: includeServiceCorsOrigin(
         process.env.CORS_ORIGIN !== undefined
-          ? includeServiceCorsOrigin(process.env.CORS_ORIGIN.split(',').map((o) => o.trim()))
-          : '*',
+          ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
+          : ['http://localhost:5173', 'http://localhost:3000'],
+      ),
       methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
       credentials: true,
     });

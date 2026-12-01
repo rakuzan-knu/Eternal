@@ -1,5 +1,5 @@
 import { DataLoaderService } from '../dataloader.service';
-import type { PrismaService } from '@common/prisma';
+import type { DataLoaderRepository } from '../dataloader.repository';
 
 describe('DataLoaderService', () => {
   let service: DataLoaderService;
@@ -89,7 +89,7 @@ describe('DataLoaderService', () => {
     mockPrisma.like.findMany = jest.fn().mockResolvedValue([{ userId: 'u1', postId: 'p1' }]);
     mockPrisma.repost.findMany = jest.fn().mockResolvedValue([]);
 
-    service = new DataLoaderService(mockPrisma as unknown as PrismaService);
+    service = new DataLoaderService(mockPrisma as unknown as DataLoaderRepository);
   });
 
   it('createUserLoader batches user requests by IDs', async () => {

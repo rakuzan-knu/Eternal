@@ -1,0 +1,19 @@
+appId: com.eternalsocial.app
+---
+- extendedWaitUntil:
+    visible:
+      id: 'login-identity-input'
+    timeout: 15000
+- tapOn:
+    id: 'login-identity-input'
+- inputText: ${MAESTRO_TEST_EMAIL}
+- tapOn:
+    id: 'login-password-input'
+- inputText: ${MAESTRO_TEST_PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: 'login-submit-button'
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-feed'
+    timeout: 20000

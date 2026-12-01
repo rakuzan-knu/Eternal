@@ -31,7 +31,7 @@ import { IntegrationsService } from './integrations.service';
 import { ShowcaseService } from '../showcase/showcase.service';
 import { SpotifyService } from './spotify.service';
 import { SoundCloudService } from './soundcloud.service';
-import { PrismaService } from '@common/prisma';
+import { IntegrationsMusicRepository } from './integrations-music.repository';
 import { isSupportedPlatform, assignPlatformData } from './platform.utils';
 import { SteamAuthStartDto, SteamAuthLaunchDto } from './dto/steam-auth.dto';
 import { STEAM_AUTH_COOKIE } from './steam-auth.service';
@@ -89,7 +89,7 @@ export class IntegrationsController {
     private readonly showcaseService: ShowcaseService,
     private readonly spotifyService: SpotifyService,
     private readonly soundCloudService: SoundCloudService,
-    private readonly prisma: PrismaService,
+    private readonly musicRepo: IntegrationsMusicRepository,
   ) {}
 
   @UseGuards(AuthGuard)
@@ -491,7 +491,7 @@ export class IntegrationsController {
   @UseGuards(AuthGuard)
   @Get('music/liked-tracks')
   async getLikedTracks(@CurrentUser() user: RequestUser) {
-    const tracks = await this.prisma.userLikedTrack.findMany({
+    const tracks = await this.musicRepo.userLikedTrack.findMany({
       where: { userId: user.id },
       orderBy: { addedAt: 'desc' },
     });
@@ -539,7 +539,7 @@ export class IntegrationsController {
 
     const addedAtDate = t.addedAt ? new Date(t.addedAt) : new Date();
 
-    const record = await this.prisma.userLikedTrack.upsert({
+    const record = await this.musicRepo.userLikedTrack.upsert({
       where: {
         userId_trackId: {
           userId: user.id,
@@ -596,7 +596,7 @@ export class IntegrationsController {
   @UseGuards(AuthGuard)
   @Delete('music/liked-tracks/:trackId')
   async removeLikedTrack(@CurrentUser() user: RequestUser, @Param('trackId') trackId: string) {
-    await this.prisma.userLikedTrack.deleteMany({
+    await this.musicRepo.userLikedTrack.deleteMany({
       where: {
         userId: user.id,
         trackId,
@@ -615,7 +615,7 @@ export class IntegrationsController {
       for (const t of body.tracks) {
         if (!t?.id || !t?.title) continue;
         const addedAtDate = t.addedAt ? new Date(t.addedAt) : new Date();
-        await this.prisma.userLikedTrack.upsert({
+        await this.musicRepo.userLikedTrack.upsert({
           where: {
             userId_trackId: {
               userId: user.id,
@@ -641,7 +641,7 @@ export class IntegrationsController {
       }
     }
 
-    const all = await this.prisma.userLikedTrack.findMany({
+    const all = await this.musicRepo.userLikedTrack.findMany({
       where: { userId: user.id },
       orderBy: { addedAt: 'desc' },
     });
@@ -669,7 +669,7 @@ export class IntegrationsController {
   @UseGuards(AuthGuard)
   @Get('music/folders')
   async getMusicFolders(@CurrentUser() user: RequestUser) {
-    const folders = await this.prisma.userMusicFolder.findMany({
+    const folders = await this.musicRepo.userMusicFolder.findMany({
       where: { userId: user.id },
       include: {
         playlists: {
@@ -692,12 +692,12 @@ export class IntegrationsController {
     @CurrentUser() user: RequestUser,
     @Body() body: { id?: string; name?: string },
   ) {
-    const count = await this.prisma.userMusicFolder.count({
+    const count = await this.musicRepo.userMusicFolder.count({
       where: { userId: user.id },
     });
     const name = body?.name?.trim() || (count === 0 ? 'New Folder' : `New Folder #${count + 1}`);
 
-    const folder = await this.prisma.userMusicFolder.create({
+    const folder = await this.musicRepo.userMusicFolder.create({
       data: {
         ...(body?.id && typeof body.id === 'string' && body.id.trim()
           ? { id: body.id.trim() }
@@ -722,12 +722,12 @@ export class IntegrationsController {
     @Param('id') id: string,
     @Body() body: { name: string },
   ) {
-    const folder = await this.prisma.userMusicFolder.findFirst({
+    const folder = await this.musicRepo.userMusicFolder.findFirst({
       where: { id, userId: user.id },
     });
     if (!folder) throw new NotFoundException('Folder not found');
 
-    const updated = await this.prisma.userMusicFolder.update({
+    const updated = await this.musicRepo.userMusicFolder.update({
       where: { id },
       data: { name: body.name?.trim() || folder.name },
       include: {
@@ -748,7 +748,7 @@ export class IntegrationsController {
   @UseGuards(AuthGuard)
   @Delete('music/folders/:id')
   async deleteMusicFolder(@CurrentUser() user: RequestUser, @Param('id') id: string) {
-    const folder = await this.prisma.userMusicFolder.findFirst({
+    const folder = await this.musicRepo.userMusicFolder.findFirst({
       where: {
         userId: user.id,
         OR: [{ id }, { name: id }],
@@ -758,7 +758,7 @@ export class IntegrationsController {
       return { success: true, message: 'Folder not found or already deleted' };
     }
 
-    await this.prisma.userMusicFolder.delete({
+    await this.musicRepo.userMusicFolder.delete({
       where: { id: folder.id },
     });
 
@@ -802,7 +802,7 @@ export class IntegrationsController {
   @UseGuards(AuthGuard)
   @Get('music/playlists')
   async getUserPlaylists(@CurrentUser() user: RequestUser) {
-    const playlists = await this.prisma.userPlaylist.findMany({
+    const playlists = await this.musicRepo.userPlaylist.findMany({
       where: { userId: user.id },
       include: {
         user: {
@@ -825,7 +825,7 @@ export class IntegrationsController {
   @UseGuards(OptionalAuthGuard)
   @Get('music/playlists/:id')
   async getPlaylistById(@Param('id') id: string, @CurrentUser() user?: RequestUser) {
-    const playlist = await this.prisma.userPlaylist.findUnique({
+    const playlist = await this.musicRepo.userPlaylist.findUnique({
       where: { id },
       include: {
         user: {
@@ -860,19 +860,19 @@ export class IntegrationsController {
       isPublic?: boolean;
     },
   ) {
-    const count = await this.prisma.userPlaylist.count({
+    const count = await this.musicRepo.userPlaylist.count({
       where: { userId: user.id },
     });
     const title = body?.title?.trim() || `My Playlist #${count + 1}`;
     let folderId: string | null = null;
     if (body?.folderId && typeof body.folderId === 'string' && body.folderId.trim() !== '') {
-      const folder = await this.prisma.userMusicFolder.findFirst({
+      const folder = await this.musicRepo.userMusicFolder.findFirst({
         where: { id: body.folderId.trim(), userId: user.id },
       });
       if (folder) folderId = folder.id;
     }
 
-    const playlist = await this.prisma.userPlaylist.create({
+    const playlist = await this.musicRepo.userPlaylist.create({
       data: {
         ...(body?.id && typeof body.id === 'string' && body.id.trim()
           ? { id: body.id.trim() }
@@ -914,7 +914,7 @@ export class IntegrationsController {
       isPublic?: boolean;
     },
   ) {
-    const playlist = await this.prisma.userPlaylist.findFirst({
+    const playlist = await this.musicRepo.userPlaylist.findFirst({
       where: { id, userId: user.id },
     });
     if (!playlist) throw new NotFoundException('Playlist not found');
@@ -922,7 +922,7 @@ export class IntegrationsController {
     let targetFolderId: string | null | undefined = undefined;
     if (body.folderId !== undefined) {
       if (body.folderId && typeof body.folderId === 'string' && body.folderId.trim() !== '') {
-        const folder = await this.prisma.userMusicFolder.findFirst({
+        const folder = await this.musicRepo.userMusicFolder.findFirst({
           where: { id: body.folderId.trim(), userId: user.id },
         });
         targetFolderId = folder ? folder.id : null;
@@ -931,7 +931,7 @@ export class IntegrationsController {
       }
     }
 
-    const updated = await this.prisma.userPlaylist.update({
+    const updated = await this.musicRepo.userPlaylist.update({
       where: { id },
       data: {
         ...(body.title !== undefined ? { title: body.title.trim() } : {}),
@@ -961,7 +961,7 @@ export class IntegrationsController {
   @UseGuards(AuthGuard)
   @Delete('music/playlists/:id')
   async deleteUserPlaylist(@CurrentUser() user: RequestUser, @Param('id') id: string) {
-    const playlist = await this.prisma.userPlaylist.findFirst({
+    const playlist = await this.musicRepo.userPlaylist.findFirst({
       where: {
         userId: user.id,
         OR: [{ id }, { title: id }],
@@ -971,7 +971,7 @@ export class IntegrationsController {
       return { success: true, message: 'Playlist not found or already deleted' };
     }
 
-    await this.prisma.userPlaylist.delete({
+    await this.musicRepo.userPlaylist.delete({
       where: { id: playlist.id },
     });
 
@@ -985,7 +985,7 @@ export class IntegrationsController {
     @Param('id') id: string,
     @Body() body: { track: SyncLikedTrackItem },
   ) {
-    const playlist = await this.prisma.userPlaylist.findFirst({
+    const playlist = await this.musicRepo.userPlaylist.findFirst({
       where: { id, userId: user.id },
     });
     if (!playlist) throw new NotFoundException('Playlist not found');
@@ -995,14 +995,14 @@ export class IntegrationsController {
       throw new BadRequestException('Track id and title are required');
     }
 
-    const maxPos = await this.prisma.userPlaylistTrack.findFirst({
+    const maxPos = await this.musicRepo.userPlaylistTrack.findFirst({
       where: { playlistId: id },
       orderBy: { position: 'desc' },
       select: { position: true },
     });
     const nextPos = (maxPos?.position ?? -1) + 1;
 
-    await this.prisma.userPlaylistTrack.upsert({
+    await this.musicRepo.userPlaylistTrack.upsert({
       where: {
         playlistId_trackId: {
           playlistId: id,
@@ -1047,12 +1047,12 @@ export class IntegrationsController {
     @Param('id') id: string,
     @Param('trackId') trackId: string,
   ) {
-    const playlist = await this.prisma.userPlaylist.findFirst({
+    const playlist = await this.musicRepo.userPlaylist.findFirst({
       where: { id, userId: user.id },
     });
     if (!playlist) throw new NotFoundException('Playlist not found');
 
-    await this.prisma.userPlaylistTrack.deleteMany({
+    await this.musicRepo.userPlaylistTrack.deleteMany({
       where: {
         playlistId: id,
         trackId,

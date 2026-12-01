@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { NotificationType, type Prisma } from '@prisma/client';
-import { PrismaService } from '@common/prisma';
+import { PushDispatchRepository } from './push-dispatch.repository';
 import { RedisService } from '../../redis/redis.service';
 import { ExpoPushClient, type ExpoPushMessage } from './expo-push.client';
 import { messagePushCopy, notificationPushCopy, type PushPrivacy } from './push-copy';
@@ -106,7 +106,7 @@ export class PushDispatchService {
   private readonly logger = new Logger(PushDispatchService.name);
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly repo: PushDispatchRepository,
     private readonly devices: PushDevicesService,
     private readonly client: ExpoPushClient,
     @Optional() private readonly redis?: RedisService,
@@ -122,7 +122,7 @@ export class PushDispatchService {
     const settings = (await this.settings([input.userId])).get(input.userId) ?? DEFAULTS;
     if (quiet(settings, actorId) || !allowsCategory(settings, type)) return;
     const actor = actorId
-      ? await this.prisma.user.findUnique({
+      ? await this.repo.user.findUnique({
           where: { id: actorId },
           select: { displayName: true, username: true },
         })
@@ -156,7 +156,7 @@ export class PushDispatchService {
   async message(input: MessagePushInput): Promise<void> {
     if (!this.client.enabled() || !input.messageId) return;
     if (!(await this.claim(`push:message:${input.messageId}`))) return;
-    const message = await this.prisma.message.findUnique({
+    const message = await this.repo.message.findUnique({
       where: { id: input.messageId },
       select: {
         body: true,
@@ -186,7 +186,7 @@ export class PushDispatchService {
     if (!recipients.length) return;
     const communityId = conversation.communityChannel?.communityId ?? null;
     const memberships = communityId
-      ? await this.prisma.communityMember.findMany({
+      ? await this.repo.communityMember.findMany({
           where: { communityId, userId: { in: recipients.map((item) => item.userId) } },
           select: { userId: true, notificationMode: true, notificationMutedUntil: true },
         })
@@ -268,7 +268,7 @@ export class PushDispatchService {
   }
 
   private async settings(userIds: string[]): Promise<Map<string, RecipientSettings>> {
-    const rows = await this.prisma.userNotificationSettings.findMany({
+    const rows = await this.repo.userNotificationSettings.findMany({
       where: { userId: { in: userIds } },
     } satisfies Prisma.UserNotificationSettingsFindManyArgs);
     return new Map(

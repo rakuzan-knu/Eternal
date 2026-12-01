@@ -1,4 +1,5 @@
 import { BadRequestException, Inject, Injectable, OnModuleDestroy } from '@nestjs/common';
+import { runsBackground } from '../config/service-role';
 import { ConfigService } from '@nestjs/config';
 import type { S3Client } from '@aws-sdk/client-s3';
 import { MediaType } from '@prisma/client';
@@ -134,12 +135,16 @@ export class PostsMediaService implements OnModuleDestroy {
   private readonly MAX_CONCURRENT_SESSIONS = 100;
   private readonly MAX_TOTAL_CHUNKS = 4; // 4 * 5 MiB = 20 MiB max video assembly
 
-  private readonly chunkCleanup = setInterval(() => this.cleanupAbandonedChunks(), 60000).unref();
+  private readonly chunkCleanup = runsBackground('core')
+    ? setInterval(() => this.cleanupAbandonedChunks(), 60000).unref()
+    : undefined;
   private assemblyBytes = 0;
   private readonly MAX_BUFFERED_BYTES = 256 * 1024 * 1024;
 
   onModuleDestroy(): void {
-    clearInterval(this.chunkCleanup);
+    if (this.chunkCleanup) {
+      clearInterval(this.chunkCleanup);
+    }
     this.chunkStore.clear();
   }
 

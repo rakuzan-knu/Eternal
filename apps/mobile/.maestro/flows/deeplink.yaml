@@ -1,0 +1,29 @@
+appId: com.eternalsocial.app
+tags:
+  - deeplink
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible:
+        id: 'login-identity-input'
+    file: ../subflows/login.yaml
+
+- openLink: eternal://feed
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-feed'
+    timeout: 10000
+
+- openLink: eternal://reels
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-reels'
+    timeout: 10000
+
+- openLink: eternal://chats
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-chat-thread'
+    timeout: 10000

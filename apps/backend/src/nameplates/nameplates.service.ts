@@ -1,30 +1,20 @@
 import { ForbiddenException, Injectable, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaService } from '../common/prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { NameplatesRepository } from './nameplates.repository';
 
 @Injectable()
 export class NameplatesService {
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly nameplatesRepo: NameplatesRepository,
     private readonly redis: RedisService,
     @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
   catalog() {
-    return this.prisma.nameplate.findMany({ orderBy: [{ priceCents: 'asc' }, { slug: 'asc' }] });
+    return this.nameplatesRepo.findAllCatalog();
   }
   async inventory(userId: string) {
-    const [user, items] = await this.prisma.$transaction([
-      this.prisma.user.findUniqueOrThrow({
-        where: { id: userId },
-        select: { activeNameplateId: true },
-      }),
-      this.prisma.userNameplate.findMany({
-        where: { userId },
-        include: { nameplate: true },
-        orderBy: { purchasedAt: 'desc' },
-      }),
-    ]);
+    const [user, items] = await this.nameplatesRepo.getInventory(userId);
     return {
       activeNameplateId: user.activeNameplateId,
       items: items.map(({ nameplate, purchasedAt }) => ({
@@ -34,7 +24,7 @@ export class NameplatesService {
     };
   }
   async equip(userId: string, nameplateId: string | null) {
-    await this.prisma.$transaction(async (tx) => {
+    await this.nameplatesRepo.runTransaction(async (tx) => {
       if (nameplateId !== null) {
         const owned = await tx.userNameplate.findUnique({
           where: { userId_nameplateId: { userId, nameplateId } },

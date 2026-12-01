@@ -67,7 +67,7 @@ describe('GithubController', () => {
     mockGithubService.verifySignature.mockReturnValueOnce(true);
 
     const body = { action: 'closed' };
-    const res = await controller.handleWebhook('sha256=abc', body);
+    const res = await controller.handleWebhook('sha256=abc', body, undefined);
 
     expect(mockGithubService.verifySignature).toHaveBeenCalled();
     expect(mockGithubService.handleWebhookPayload).toHaveBeenCalledWith(body);
@@ -77,7 +77,7 @@ describe('GithubController', () => {
   it('handleWebhook throws UnauthorizedException on invalid HMAC signature', async () => {
     mockGithubService.verifySignature.mockReturnValueOnce(false);
 
-    await expect(controller.handleWebhook('sha256=invalid', {})).rejects.toThrow(
+    await expect(controller.handleWebhook('sha256=invalid', {}, undefined)).rejects.toThrow(
       UnauthorizedException,
     );
   });

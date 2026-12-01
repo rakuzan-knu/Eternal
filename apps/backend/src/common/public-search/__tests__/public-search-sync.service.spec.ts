@@ -1,7 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { vi } from 'vitest';
-import { PrismaService } from '../../prisma';
+import { PublicSearchSyncRepository } from '../public-search-sync.repository';
 import { PublicSearchService } from '../public-search.service';
 import { PublicSearchSyncService } from '../public-search-sync.service';
 
@@ -22,7 +22,7 @@ describe('Public identity reconciliation ownership', () => {
           provide: ConfigService,
           useValue: new ConfigService({ PUBLIC_SEARCH_PROVIDER: provider }),
         },
-        { provide: PrismaService, useValue: {} },
+        { provide: PublicSearchSyncRepository, useValue: {} },
         { provide: PublicSearchService, useValue: {} },
       ],
     }).compile();

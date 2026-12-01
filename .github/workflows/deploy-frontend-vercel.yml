@@ -16,7 +16,7 @@ on:
 
 concurrency:
   group: deploy-frontend-vercel-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -47,7 +47,7 @@ jobs:
       - name: Build Frontend
         run: pnpm --filter frontend build
         env:
-          VITE_API_URL: ${{ secrets.VITE_API_URL || 'https://social-network-backend-4h47.onrender.com' }}
+          VITE_API_URL: ${{ secrets.VITE_API_URL || 'https://api.eternal.social' }}
 
       - name: Deploy to Vercel (Staged Preview)
         id: vercel_stage
@@ -57,7 +57,7 @@ jobs:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-version: 'latest'
+          vercel-version: '39.2.0'
           working-directory: ./
 
       - name: Run Synthetic Smoke Test on Staged Deployment
@@ -69,14 +69,11 @@ jobs:
           echo "🧪 Running synthetic smoke test against preview deployment: ${VERCEL_PREVIEW_URL}"
           node scripts/deploy/smoke-test-frontend.js
 
-      - name: Promote Deployment to Production Apex
+      - name: Promote Staged Preview to Production
         if: env.VERCEL_TOKEN != ''
-        uses: amondnet/vercel-action@de09aeac2ace6599ec9b11ef87558759a496bac4 # v25.0.0
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
-          vercel-version: 'latest'
-          working-directory: ./
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npx vercel@39.2.0 promote "${{ steps.vercel_stage.outputs.preview-url }}" --token="${{ secrets.VERCEL_TOKEN }}" --yes
 

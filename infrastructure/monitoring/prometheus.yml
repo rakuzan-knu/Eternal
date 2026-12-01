@@ -6,12 +6,35 @@ global:
     environment: 'production'
 
 scrape_configs:
-  - job_name: 'backend'
+  - job_name: 'backend-roles'
     static_configs:
-      - targets: ['backend:3000']
+      - targets:
+          - 'backend-core:7860'
+          - 'backend-messenger:7860'
+          - 'backend-reels:7860'
+          - 'backend-music:7860'
     scrape_interval: 10s
     scrape_timeout: 5s
     metrics_path: '/metrics'
+
+  - job_name: 'gateway'
+    static_configs:
+      - targets: ['gateway:8080']
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    metrics_path: '/metrics'
+
+  - job_name: 'otel-collector'
+    static_configs:
+      - targets: ['otel-collector:8889']
+    scrape_interval: 15s
+    scrape_timeout: 5s
+
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+    scrape_interval: 15s
+    scrape_timeout: 10s
 
   - job_name: 'postgres'
     static_configs:

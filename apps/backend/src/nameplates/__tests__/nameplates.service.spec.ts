@@ -1,4 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
+import { NameplatesRepository } from '../nameplates.repository';
 import { NameplatesService } from '../nameplates.service';
 import type { PrismaService } from '../../common/prisma/prisma.service';
 import type { RedisService } from '../../redis/redis.service';
@@ -10,7 +11,7 @@ describe('Nameplate ownership', () => {
     $transaction: vi.fn(async (callback: (value: typeof tx) => unknown) => callback(tx)),
   };
   const service = new NameplatesService(
-    prisma as unknown as PrismaService,
+    new NameplatesRepository(prisma as unknown as PrismaService),
     redis as unknown as RedisService,
   );
   beforeEach(() => {

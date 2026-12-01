@@ -1,32 +1,20 @@
 import { ForbiddenException, Injectable, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaService } from '../common/prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { ProfileFramesRepository } from './profile-frames.repository';
 
 @Injectable()
 export class ProfileFramesService {
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly profileFramesRepo: ProfileFramesRepository,
     private readonly redis: RedisService,
     @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
   catalog() {
-    return this.prisma.profileFrame.findMany({
-      orderBy: [{ priceCents: 'asc' }, { slug: 'asc' }],
-    });
+    return this.profileFramesRepo.findAllCatalog();
   }
   async inventory(userId: string) {
-    const [user, items] = await this.prisma.$transaction([
-      this.prisma.user.findUniqueOrThrow({
-        where: { id: userId },
-        select: { activeProfileFrameId: true },
-      }),
-      this.prisma.userProfileFrame.findMany({
-        where: { userId },
-        include: { profileFrame: true },
-        orderBy: { purchasedAt: 'desc' },
-      }),
-    ]);
+    const [user, items] = await this.profileFramesRepo.getInventory(userId);
     return {
       activeProfileFrameId: user.activeProfileFrameId,
       items: items.map(({ profileFrame, purchasedAt }) => ({
@@ -36,7 +24,7 @@ export class ProfileFramesService {
     };
   }
   async equip(userId: string, profileFrameId: string | null) {
-    await this.prisma.$transaction(async (tx) => {
+    await this.profileFramesRepo.runTransaction(async (tx) => {
       if (profileFrameId !== null) {
         const owned = await tx.userProfileFrame.findUnique({
           where: { userId_profileFrameId: { userId, profileFrameId } },

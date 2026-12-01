@@ -148,7 +148,7 @@ function countedFs(controller, reason) {
 }
 
 for (const { label, entry, api } of globs) {
-  describe(`glob ${entry.includes('10.5.0') ? '10.5.0' : '13.0.6'} ${label}`, () => {
+  describe(`glob ${entry.includes('10.5.0') ? '10.5.0' : '13.0.7'} ${label}`, () => {
     it(
       'bounds the actual bundled or external minimatch implementation',
       { timeout: 25_000 },

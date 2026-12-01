@@ -53,6 +53,10 @@ const config: Configuration = {
           : 'nsis',
     ],
     icon: 'build/icon.ico',
+    signtoolOptions: {
+      publisherName: ['Eternal'],
+    },
+    verifyUpdateCodeSignature: true,
   },
   appx: {
     applicationId: 'Eternal',
@@ -136,7 +140,9 @@ const config: Configuration = {
     ],
     icon: 'build/icon.icns',
     category: 'public.app-category.social-networking',
-    ...(!process.env.CSC_LINK ? { identity: '-' } : {}),
+    ...(!process.env.CSC_LINK && !process.env.CI && process.env.NODE_ENV !== 'production'
+      ? { identity: '-' }
+      : {}),
     hardenedRuntime: true,
     entitlements: 'build/entitlements.mac.plist',
     entitlementsInherit: 'build/entitlements.mac.plist',

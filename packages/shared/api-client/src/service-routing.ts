@@ -20,7 +20,7 @@ export function getApiService(url: string): ApiService {
       .replace(/^\/+/, '')
       .replace(/^(?:api\/)?v1(?:\/|$)/, '')
       .replace(/^api(?:\/|$)/, '');
-  if (/^\/integrations\/github\/callback(\/|$)/.test(path)) return 'core';
+  if (/^\/integrations\/github(\/|$)/.test(path)) return 'core';
   if (
     /^\/(conversations|calls|crypto\/prekeys|e2ee|messenger|soundboard|watch-together)(\/|$)/.test(
       path,

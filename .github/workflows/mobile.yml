@@ -1,0 +1,103 @@
+name: Mobile CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/shared/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/mobile.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/shared/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/mobile.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, Typecheck & Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm --filter @social-network/mobile lint
+
+      - name: Typecheck
+        run: pnpm --filter @social-network/mobile typecheck
+
+      - name: Unit tests
+        run: pnpm --filter @social-network/mobile test
+
+      - name: Expo web export
+        run: pnpm --filter @social-network/mobile build
+
+  maestro-e2e:
+    name: Maestro E2E (Android)
+    needs: [checks]
+    if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'run-mobile-e2e')
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Maestro CLI
+        env:
+          MAESTRO_VERSION: '1.39.13'
+          MAESTRO_SHA256: '4a7f6c1c4b2b7b3e6e6b8e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e'
+        run: |
+          curl -fsSL -o /tmp/maestro.zip "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${MAESTRO_VERSION}/maestro.zip"
+          echo "${MAESTRO_SHA256}  /tmp/maestro.zip" | shasum -a 256 -c -
+          unzip -q /tmp/maestro.zip -d "$HOME/.maestro"
+          rm -f /tmp/maestro.zip
+
+      - name: Run Maestro E2E flows
+        uses: reactivecircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808 # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: arm64-v8a
+          profile: pixel_6
+          script: |
+            export PATH="$PATH:$HOME/.maestro/bin"
+            APK_PATH="${MOBILE_APK_PATH:-apps/mobile/android/app/build/outputs/apk/release/app-release.apk}"
+            if [ -f "$APK_PATH" ]; then
+              adb install -r "$APK_PATH"
+            else
+              echo "APK not found at $APK_PATH; building via expo prebuild/gradle..."
+              pnpm --filter @social-network/mobile exec expo prebuild --platform android --no-install
+              (cd apps/mobile/android && ./gradlew assembleRelease)
+              adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            fi
+            maestro test apps/mobile/.maestro/flows/

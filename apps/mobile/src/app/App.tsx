@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { View, Text, AppState, BackHandler, Platform, StyleSheet } from 'react-native';
+import * as Sentry from '@sentry/react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -24,6 +25,11 @@ import { inviteTokenFromInput } from '@/pages/communities';
 import { getMobileApi } from '@/shared/api/client';
 import { isNetworkOnline } from '@/shared/lib/network';
 import { languageReady, tr, useLanguage } from '@/shared/lib/i18n';
+import { OutboxSyncEngine } from '@/shared/lib/outbox';
+import { setDeviceCryptoUserId } from '@/shared/lib/e2ee/deviceCrypto';
+import { resetMessageE2ee } from '@/shared/lib/e2ee/messageE2ee';
+
+export const outboxEngine = new OutboxSyncEngine();
 
 // 6. Hold native splash screen until storage rehydration completes
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -150,7 +156,15 @@ function AppContent() {
     async function prepare() {
       try {
         // Wait for Zustand persist & SecureStore to rehydrate tokens
-        await Promise.all([new Promise((resolve) => setTimeout(resolve, 200)), languageReady()]);
+        const waitForHydration = useAuthStore.persist.hasHydrated()
+          ? Promise.resolve()
+          : new Promise<void>((resolve) => {
+              const unsub = useAuthStore.persist.onFinishHydration(() => {
+                unsub();
+                resolve();
+              });
+            });
+        await Promise.all([waitForHydration, languageReady()]);
       } catch {
         // Fail-safe
       } finally {
@@ -196,9 +210,11 @@ function AppContent() {
     };
 
     // Cold launch URL
-    Linking.getInitialURL().then((url) => {
-      if (url) handleUrl({ url });
-    });
+    Linking.getInitialURL()
+      .then((url) => {
+        if (url) handleUrl({ url });
+      })
+      .catch(() => {});
 
     // Foreground URL listener
     const sub = Linking.addEventListener('url', handleUrl);
@@ -358,9 +374,24 @@ function SessionQueries() {
 
 export function App() {
   const userId = useAuthStore((state) => state.user?.id);
+  const prevUserIdRef = React.useRef<string | undefined>(undefined);
+
   React.useEffect(() => {
     void loadDiagnosticsPreference();
+    return outboxEngine.start();
   }, []);
+
+  React.useEffect(() => {
+    const prev = prevUserIdRef.current;
+    prevUserIdRef.current = userId;
+    setDeviceCryptoUserId(userId ?? null);
+    void outboxEngine.setUserId(userId ?? null);
+    if (prev && !userId) {
+      void resetMessageE2ee(prev);
+      void outboxEngine.clear();
+    }
+  }, [userId]);
+
   return (
     <SafeAreaProvider>
       <SessionQueries key={userId || 'signed-out'} />
@@ -368,7 +399,7 @@ export function App() {
   );
 }
 
-export default App;
+export default Sentry.wrap(App);
 
 const styles = StyleSheet.create({
   safeArea: {

@@ -91,9 +91,10 @@ export function MusicHubScreen({ active, onBack }: { active: boolean; onBack: ()
     if (target !== page) navigation.current.push(page);
     setPage(target);
   }
+  const setVisited = music.setVisited;
   React.useEffect(() => {
-    if (active) music.setVisited(true);
-  }, [active, music.setVisited]);
+    if (active) setVisited(true);
+  }, [active, setVisited]);
   React.useEffect(() => {
     const timer = setTimeout(() => setDebounced(query.trim()), 300);
     return () => clearTimeout(timer);
@@ -120,6 +121,8 @@ export function MusicHubScreen({ active, onBack }: { active: boolean; onBack: ()
       setFolder(null);
     }
   }
+  const backRef = React.useRef(back);
+  backRef.current = back;
   React.useEffect(() => {
     if (!active) return;
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -132,13 +135,13 @@ export function MusicHubScreen({ active, onBack }: { active: boolean; onBack: ()
         return true;
       }
       if (page !== 'Home') {
-        back();
+        backRef.current();
         return true;
       }
       return false;
     });
     return () => listener.remove();
-  }, [active, page, action, menu, folder, libraryFilter, librarySearch]);
+  }, [active, page, action, menu]);
   const seed = genre === 'For you' ? music.preferences.history[0]?.artist || 'Top hits' : genre;
   const home = useQuery({
     queryKey: ['mobile', music.userId, 'music', 'home', seed],

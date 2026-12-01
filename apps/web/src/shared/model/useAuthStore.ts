@@ -23,6 +23,13 @@ export const useAuthStore = create<AuthState>()(
         };
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
+        if (
+          typeof navigator !== 'undefined' &&
+          'serviceWorker' in navigator &&
+          navigator.serviceWorker.controller
+        ) {
+          navigator.serviceWorker.controller.postMessage({ type: 'LOGOUT' });
+        }
         set({ userId: null, isAuthenticated: false });
         resetSessionStores();
         notifyAuthChange('LOGOUT', owner);

@@ -1,34 +1,22 @@
 import { ForbiddenException, Injectable, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaService } from '../common/prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { DecorationsRepository } from './decorations.repository';
 
 @Injectable()
 export class DecorationsService {
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly decorationsRepo: DecorationsRepository,
     private readonly redis: RedisService,
     @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   catalog() {
-    return this.prisma.avatarDecoration.findMany({
-      orderBy: [{ priceCents: 'asc' }, { slug: 'asc' }],
-    });
+    return this.decorationsRepo.findAllCatalog();
   }
 
   async inventory(userId: string) {
-    const [user, items] = await this.prisma.$transaction([
-      this.prisma.user.findUniqueOrThrow({
-        where: { id: userId },
-        select: { activeDecorationId: true },
-      }),
-      this.prisma.userDecoration.findMany({
-        where: { userId },
-        include: { decoration: true },
-        orderBy: { purchasedAt: 'desc' },
-      }),
-    ]);
+    const [user, items] = await this.decorationsRepo.getInventory(userId);
     return {
       activeDecorationId: user.activeDecorationId,
       items: items.map(({ decoration, purchasedAt }) => ({
@@ -46,7 +34,7 @@ export class DecorationsService {
   }
 
   async equip(userId: string, decorationId: string | null) {
-    await this.prisma.$transaction(async (tx) => {
+    await this.decorationsRepo.runTransaction(async (tx) => {
       if (decorationId !== null) {
         const owned = await tx.userDecoration.findUnique({
           where: { userId_decorationId: { userId, decorationId } },

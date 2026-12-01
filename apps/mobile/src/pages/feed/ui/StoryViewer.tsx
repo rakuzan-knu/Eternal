@@ -75,7 +75,7 @@ function StoryContent({
   const viewRef = React.useRef(view.mutate);
   React.useEffect(() => {
     if (isOnline && !own && !story.hasViewed) viewRef.current();
-  }, [story.id, isOnline, own]);
+  }, [story.id, story.hasViewed, isOnline, own]);
   const react = useMutation({
     onMutate: () => client.cancelQueries({ queryKey: key, exact: true }),
     mutationFn: (emoji: string) =>

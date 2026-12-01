@@ -201,7 +201,7 @@ export const loadCareersDesign: Loader = (lang, c) => {
 };
 
 const LOADERS: Record<ContentPageId, Loader> = {
-  company: (lang, c) => ({
+  company: (lang, _c) => ({
     ...companyTitle[lang],
     blocks: [{ kind: 'links', items: companyLinks[lang] }],
   }),

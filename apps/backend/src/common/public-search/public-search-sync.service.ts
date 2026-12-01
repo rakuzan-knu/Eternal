@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cron } from '@nestjs/schedule';
-import { PrismaService } from '../prisma';
+import { PublicSearchSyncRepository } from './public-search-sync.repository';
 import { PublicSearchService } from './public-search.service';
 import { PUBLIC_SEARCH_USER_SYNC } from './public-search.events';
 import { runsBackground } from '../../config/service-role';
@@ -12,7 +12,7 @@ export class PublicSearchSyncService {
   private running = false;
   constructor(
     private readonly config: ConfigService,
-    private readonly prisma: PrismaService,
+    private readonly repo: PublicSearchSyncRepository,
     private readonly provider: PublicSearchService,
   ) {}
 
@@ -37,19 +37,10 @@ export class PublicSearchSyncService {
   }
 
   async processOne(): Promise<boolean> {
-    const event = await this.prisma.outboxEvent.findFirst({
-      where: {
-        eventType: PUBLIC_SEARCH_USER_SYNC,
-        OR: [
-          { status: 'PENDING' },
-          { status: 'FAILED', updatedAt: { lt: new Date(Date.now() - 15 * 60_000) } },
-        ],
-      },
-      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-    });
+    const event = await this.repo.findNextEvent(PUBLIC_SEARCH_USER_SYNC);
     if (!event) return false;
     try {
-      return await this.prisma.$transaction(
+      return await this.repo.transaction(
         async (tx) => {
           await tx.$executeRaw`SET LOCAL idle_in_transaction_session_timeout = '50s'`;
           // Same order as User writes: row, identity advisory lock, then outbox row.
@@ -74,14 +65,11 @@ export class PublicSearchSyncService {
         { timeout: 45_000 },
       );
     } catch (error) {
-      await this.prisma.outboxEvent.updateMany({
-        where: { id: event.id, updatedAt: event.updatedAt },
-        data: {
-          status: 'FAILED',
-          retryCount: { increment: 1 },
-          lastError: 'Public identity sync unavailable',
-        },
-      });
+      await this.repo.markEventFailed(
+        event.id,
+        event.updatedAt,
+        'Public identity sync unavailable',
+      );
       throw error;
     }
   }

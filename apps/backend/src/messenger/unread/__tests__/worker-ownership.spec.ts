@@ -4,6 +4,7 @@ import { PrismaService } from '@common/prisma';
 import { UnreadReconciliationWorker } from '../unread-reconciliation.worker';
 import { UnreadProjectionService } from '../unread-projection.service';
 import { SoundboardService } from '../../soundboard/soundboard.service';
+import { SoundboardRepository } from '../../soundboard/soundboard.repository';
 import { ConversationsService } from '../../conversations/conversations.service';
 
 afterEach(() => {
@@ -24,6 +25,7 @@ describe('new Messenger lifecycle ownership', () => {
         providers: [
           UnreadReconciliationWorker,
           SoundboardService,
+          { provide: SoundboardRepository, useValue: { executeRawUnsafe: execute } },
           { provide: UnreadProjectionService, useValue: {} },
           { provide: PrismaService, useValue: { $executeRawUnsafe: execute } },
           { provide: ConversationsService, useValue: {} },

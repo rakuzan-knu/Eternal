@@ -21,7 +21,7 @@ import { isR2Endpoint } from '../../common/storage/storage-url.util';
 import { safeJsonParse } from '../../common/utils/json.util';
 import { UsersService } from '../../users/users.service';
 import { VisibilityResolver } from '../../users/privacy/visibility.resolver';
-import { PrismaService } from '@common/prisma';
+import { ConversationsPrismaRepository } from './conversations-prisma.repository';
 import { RedisService } from '../../redis/redis.service';
 import { MessengerGateway } from '../gateway/messenger.gateway';
 import { CONVERSATIONS_REPOSITORY } from '../interfaces/conversations-repository.interface';
@@ -87,7 +87,7 @@ export class ConversationsService implements OnModuleDestroy {
     @Inject(forwardRef(() => UsersService))
     private readonly usersService: UsersService,
     private readonly mapper: MessengerMapper,
-    private readonly prisma: PrismaService,
+    private readonly conversationsPrismaRepo: ConversationsPrismaRepository,
     private readonly configService: ConfigService,
     private readonly redis: RedisService,
     @Optional()
@@ -133,7 +133,7 @@ export class ConversationsService implements OnModuleDestroy {
   /** One scalar query for the global badge; no conversation/message DTO hydration. */
   async getUnreadCount(userId: string): Promise<{ count: number }> {
     if (this.unreadProjection) return this.unreadProjection.getUnreadCount(userId);
-    const rows = await this.prisma.$queryRaw<Array<{ count: bigint }>>(Prisma.sql`
+    const rows = await this.conversationsPrismaRepo.$queryRaw<Array<{ count: bigint }>>(Prisma.sql`
       SELECT COUNT(*) AS count
       FROM "ConversationParticipant" p
       JOIN "Message" m ON m."conversationId" = p."conversationId"
@@ -196,7 +196,7 @@ export class ConversationsService implements OnModuleDestroy {
     query: ConversationPageQuery,
   ): Promise<ConversationPage> {
     if (query.folderId) {
-      const folder = await this.prisma.chatFolder.findFirst({
+      const folder = await this.conversationsPrismaRepo.chatFolder.findFirst({
         where: { id: query.folderId, userId },
       });
       if (!folder) throw new NotFoundException('Folder not found');
@@ -224,7 +224,8 @@ export class ConversationsService implements OnModuleDestroy {
       ...(boundary ? { before: { id: boundary.id, createdAt: new Date(boundary.before) } } : {}),
     });
     const unreadCounts = await (
-      this.unreadProjection ?? new UnreadProjectionService(this.prisma)
+      this.unreadProjection ??
+      new UnreadProjectionService(this.conversationsPrismaRepo as unknown as any)
     ).getConversationCounts(
       userId,
       page.rows.map(({ conversation }) => conversation.id),
@@ -241,7 +242,7 @@ export class ConversationsService implements OnModuleDestroy {
       ),
     ];
     const blockRows = peerIds.length
-      ? await this.prisma.userBlock.findMany({
+      ? await this.conversationsPrismaRepo.userBlock.findMany({
           where: {
             OR: [
               { blockerId: userId, blockedId: { in: peerIds } },
@@ -311,7 +312,7 @@ export class ConversationsService implements OnModuleDestroy {
     const other = await this.usersService.findById(dto.participantId);
     if (!other) throw new NotFoundException('User not found');
 
-    const block = await this.prisma.userBlock.findFirst({
+    const block = await this.conversationsPrismaRepo.userBlock.findFirst({
       where: {
         OR: [
           { blockerId: userId, blockedId: dto.participantId },
@@ -329,7 +330,7 @@ export class ConversationsService implements OnModuleDestroy {
     const existing = await this.convsRepo.findDirectBetween(userId, dto.participantId);
     if (existing) {
       // Re-activate any participants who might have left the conversation
-      await this.prisma.conversationParticipant.updateMany({
+      await this.conversationsPrismaRepo.conversationParticipant.updateMany({
         where: {
           conversationId: existing.id,
           userId: { in: [userId, dto.participantId] },
@@ -351,14 +352,14 @@ export class ConversationsService implements OnModuleDestroy {
     const uniqueMemberIds = Array.from(new Set(dto.memberIds)).filter((id) => id !== userId);
 
     if (uniqueMemberIds.length > 0) {
-      const existingUsersCount = await this.prisma.user.count({
+      const existingUsersCount = await this.conversationsPrismaRepo.user.count({
         where: { id: { in: uniqueMemberIds } },
       });
       if (existingUsersCount !== uniqueMemberIds.length) {
         throw new NotFoundException('One or more users not found');
       }
 
-      const block = await this.prisma.userBlock.findFirst({
+      const block = await this.conversationsPrismaRepo.userBlock.findFirst({
         where: {
           OR: [
             { blockerId: { in: uniqueMemberIds }, blockedId: userId },
@@ -400,10 +401,10 @@ export class ConversationsService implements OnModuleDestroy {
     const participantIds = await this.convsRepo.findParticipantIds(conversationId);
 
     if (dto.name && dto.name !== conv.name) {
-      const user = await this.prisma.user.findUnique({ where: { id: userId } });
+      const user = await this.conversationsPrismaRepo.user.findUnique({ where: { id: userId } });
       const userName = user?.displayName || user?.username || 'User';
       const sysMsg = await withUnreadWriteLock(
-        this.prisma,
+        this.conversationsPrismaRepo as unknown as any,
         { conversationIds: [conversationId] },
         (tx) =>
           tx.message.create({
@@ -476,14 +477,14 @@ export class ConversationsService implements OnModuleDestroy {
       // Re-adding an active participant would reset joinedAt and hide their earlier history.
       if (newMemberIds.length === 0) return this.getConversation(conversationId, userId);
 
-      const existingUsersCount = await this.prisma.user.count({
+      const existingUsersCount = await this.conversationsPrismaRepo.user.count({
         where: { id: { in: newMemberIds } },
       });
       if (existingUsersCount !== newMemberIds.length) {
         throw new NotFoundException('One or more users not found');
       }
 
-      const block = await this.prisma.userBlock.findFirst({
+      const block = await this.conversationsPrismaRepo.userBlock.findFirst({
         where: {
           OR: [
             { blockerId: { in: newMemberIds }, blockedId: userId },
@@ -612,10 +613,10 @@ export class ConversationsService implements OnModuleDestroy {
 
     await this.convsRepo.removeParticipant(conversationId, userId);
 
-    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    const user = await this.conversationsPrismaRepo.user.findUnique({ where: { id: userId } });
     const userName = user?.displayName || user?.username || 'User';
     const sysMsg = await withUnreadWriteLock(
-      this.prisma,
+      this.conversationsPrismaRepo as unknown as any,
       { conversationIds: [conversationId] },
       (tx) =>
         tx.message.create({
@@ -664,12 +665,12 @@ export class ConversationsService implements OnModuleDestroy {
     const newOwner = conv.participants.find((p) => p.userId === dto.newOwnerId);
     if (!newOwner) throw new NotFoundException('New owner not in conversation');
 
-    await this.prisma.$transaction([
-      this.prisma.conversationParticipant.update({
+    await this.conversationsPrismaRepo.$transaction([
+      this.conversationsPrismaRepo.conversationParticipant.update({
         where: { conversationId_userId: { conversationId, userId } },
         data: { role: 'MEMBER', permissions: DEFAULT_MEMBER_PERMISSIONS },
       }),
-      this.prisma.conversationParticipant.update({
+      this.conversationsPrismaRepo.conversationParticipant.update({
         where: { conversationId_userId: { conversationId, userId: dto.newOwnerId } },
         data: { role: 'OWNER', permissions: DEFAULT_OWNER_PERMISSIONS },
       }),
@@ -782,7 +783,7 @@ export class ConversationsService implements OnModuleDestroy {
 
   async blockUser(blockerId: string, blockedId: string): Promise<void> {
     if (blockerId === blockedId) throw new BadRequestException('Cannot block yourself');
-    await this.prisma.userBlock.upsert({
+    await this.conversationsPrismaRepo.userBlock.upsert({
       where: { blockerId_blockedId: { blockerId, blockedId } },
       update: {},
       create: { blockerId, blockedId },
@@ -790,7 +791,7 @@ export class ConversationsService implements OnModuleDestroy {
   }
 
   async unblockUser(blockerId: string, blockedId: string): Promise<void> {
-    await this.prisma.userBlock.deleteMany({
+    await this.conversationsPrismaRepo.userBlock.deleteMany({
       where: { blockerId, blockedId },
     });
   }
@@ -802,7 +803,7 @@ export class ConversationsService implements OnModuleDestroy {
   async getBlockRelationships(
     userId: string,
   ): Promise<{ blockedByMe: Set<string>; blockingMe: Set<string> }> {
-    const rows = await this.prisma.userBlock.findMany({
+    const rows = await this.conversationsPrismaRepo.userBlock.findMany({
       where: { OR: [{ blockerId: userId }, { blockedId: userId }] },
       select: { blockerId: true, blockedId: true },
     });
@@ -822,7 +823,7 @@ export class ConversationsService implements OnModuleDestroy {
 
   async reportUser(reporterId: string, reportedId: string, dto: ReportDto): Promise<void> {
     if (reporterId === reportedId) throw new BadRequestException('Cannot report yourself');
-    await this.prisma.report.create({
+    await this.conversationsPrismaRepo.report.create({
       data: {
         reporterId,
         reportedId,
@@ -853,7 +854,7 @@ export class ConversationsService implements OnModuleDestroy {
   }
 
   private async assertNotBlocked(userId: string, otherUserId: string): Promise<void> {
-    const block = await this.prisma.userBlock.findFirst({
+    const block = await this.conversationsPrismaRepo.userBlock.findFirst({
       where: {
         OR: [
           { blockerId: userId, blockedId: otherUserId },
@@ -885,7 +886,7 @@ export class ConversationsService implements OnModuleDestroy {
   }
 
   async touchUpdatedAt(conversationId: string): Promise<void> {
-    await this.prisma.conversation.update({
+    await this.conversationsPrismaRepo.conversation.update({
       where: { id: conversationId },
       data: { updatedAt: new Date() },
     });
@@ -909,10 +910,13 @@ export class ConversationsService implements OnModuleDestroy {
         }
       }
       await this.assertStandaloneGroupMutation(conversationId);
-      await withUnreadWriteLock(this.prisma, { conversationIds: [conversationId] }, (tx) =>
-        tx.conversation.delete({
-          where: { id: conversationId },
-        }),
+      await withUnreadWriteLock(
+        this.conversationsPrismaRepo as unknown as any,
+        { conversationIds: [conversationId] },
+        (tx) =>
+          tx.conversation.delete({
+            where: { id: conversationId },
+          }),
       );
       this.gateway?.emitConversationDeleted(conversationId, participantIds);
     } else {
@@ -932,26 +936,29 @@ export class ConversationsService implements OnModuleDestroy {
       await this.convsRepo.updateParticipant(conversationId, userId, {
         leftAt: new Date(),
       });
-      const messages = await this.prisma.message.findMany({
+      const messages = await this.conversationsPrismaRepo.message.findMany({
         where: { conversationId },
         select: { id: true },
       });
       if (messages.length > 0) {
-        await withUnreadWriteLock(this.prisma, { conversationIds: [conversationId] }, (tx) =>
-          tx.messageDeletion.createMany({
-            data: messages.map((m) => ({ messageId: m.id, userId })),
-            skipDuplicates: true,
-          }),
+        await withUnreadWriteLock(
+          this.conversationsPrismaRepo as unknown as any,
+          { conversationIds: [conversationId] },
+          (tx) =>
+            tx.messageDeletion.createMany({
+              data: messages.map((m) => ({ messageId: m.id, userId })),
+              skipDuplicates: true,
+            }),
         );
       }
 
       this.gateway?.emitConversationDeleted(conversationId, [userId]);
 
       if (conv.type === 'GROUP') {
-        const user = await this.prisma.user.findUnique({ where: { id: userId } });
+        const user = await this.conversationsPrismaRepo.user.findUnique({ where: { id: userId } });
         const userName = user?.displayName || user?.username || 'User';
         const sysMsg = await withUnreadWriteLock(
-          this.prisma,
+          this.conversationsPrismaRepo as unknown as any,
           { conversationIds: [conversationId] },
           (tx) =>
             tx.message.create({
@@ -997,29 +1004,35 @@ export class ConversationsService implements OnModuleDestroy {
         }
       }
       await this.assertStandaloneGroupMutation(conversationId);
-      await withUnreadWriteLock(this.prisma, { conversationIds: [conversationId] }, (tx) =>
-        tx.message.updateMany({
-          where: { conversationId },
-          data: {
-            body: null,
-            messageType: 'DELETED',
-            deletedAt: new Date(),
-            deletedForAll: true,
-          },
-        }),
+      await withUnreadWriteLock(
+        this.conversationsPrismaRepo as unknown as any,
+        { conversationIds: [conversationId] },
+        (tx) =>
+          tx.message.updateMany({
+            where: { conversationId },
+            data: {
+              body: null,
+              messageType: 'DELETED',
+              deletedAt: new Date(),
+              deletedForAll: true,
+            },
+          }),
       );
       this.gateway?.emitMessagesCleared(conversationId, participantIds);
     } else {
-      const messages = await this.prisma.message.findMany({
+      const messages = await this.conversationsPrismaRepo.message.findMany({
         where: { conversationId },
         select: { id: true },
       });
       if (messages.length > 0) {
-        await withUnreadWriteLock(this.prisma, { conversationIds: [conversationId] }, (tx) =>
-          tx.messageDeletion.createMany({
-            data: messages.map((m) => ({ messageId: m.id, userId })),
-            skipDuplicates: true,
-          }),
+        await withUnreadWriteLock(
+          this.conversationsPrismaRepo as unknown as any,
+          { conversationIds: [conversationId] },
+          (tx) =>
+            tx.messageDeletion.createMany({
+              data: messages.map((m) => ({ messageId: m.id, userId })),
+              skipDuplicates: true,
+            }),
         );
       }
       this.gateway?.emitMessagesCleared(conversationId, [userId]);
@@ -1092,16 +1105,16 @@ export class ConversationsService implements OnModuleDestroy {
       publicUrl,
     });
 
-    await this.prisma.conversation.update({
+    await this.conversationsPrismaRepo.conversation.update({
       where: { id: conversationId },
       data: { avatar: avatarUrl, updatedAt: new Date() },
     });
 
-    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    const user = await this.conversationsPrismaRepo.user.findUnique({ where: { id: userId } });
     const userName = user?.displayName || user?.username || 'User';
 
     const sysMsg = await withUnreadWriteLock(
-      this.prisma,
+      this.conversationsPrismaRepo as unknown as any,
       { conversationIds: [conversationId] },
       (tx) =>
         tx.message.create({
@@ -1149,8 +1162,8 @@ export class ConversationsService implements OnModuleDestroy {
     }
 
     const [recipientPrivacy, isFollower] = await Promise.all([
-      this.prisma.userPrivacy.findUnique({ where: { userId: recipient.userId } }),
-      this.prisma.follow.findFirst({
+      this.conversationsPrismaRepo.userPrivacy.findUnique({ where: { userId: recipient.userId } }),
+      this.conversationsPrismaRepo.follow.findFirst({
         where: { followerId: userId, followingId: recipient.userId },
       }),
     ]);
@@ -1164,7 +1177,7 @@ export class ConversationsService implements OnModuleDestroy {
     }
 
     const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-    const existingPending = await this.prisma.message.findFirst({
+    const existingPending = await this.conversationsPrismaRepo.message.findFirst({
       where: {
         conversationId,
         messageType: 'THEME_PROPOSAL',
@@ -1179,7 +1192,7 @@ export class ConversationsService implements OnModuleDestroy {
       );
     }
 
-    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    const user = await this.conversationsPrismaRepo.user.findUnique({ where: { id: userId } });
     const proposalData: ThemeProposalData = {
       proposedTheme: theme,
       status: 'PENDING',
@@ -1190,7 +1203,7 @@ export class ConversationsService implements OnModuleDestroy {
     };
 
     const message = await withUnreadWriteLock(
-      this.prisma,
+      this.conversationsPrismaRepo as unknown as any,
       { conversationIds: [conversationId] },
       (tx) =>
         tx.message.create({
@@ -1233,7 +1246,7 @@ export class ConversationsService implements OnModuleDestroy {
     const conv = await this.convsRepo.findOneForUser(conversationId, userId);
     if (!conv) throw new NotFoundException('Conversation not found');
 
-    const msg = await this.prisma.message.findUnique({
+    const msg = await this.conversationsPrismaRepo.message.findUnique({
       where: { id: messageId },
       omit: messageBodyOmit,
       include: messageInclude,
@@ -1274,7 +1287,7 @@ export class ConversationsService implements OnModuleDestroy {
       proposalData.respondedByUserId = userId;
     }
 
-    const updatedMsg = await this.prisma.message.update({
+    const updatedMsg = await this.conversationsPrismaRepo.message.update({
       where: { id: messageId },
       data: {
         body: JSON.stringify(proposalData),

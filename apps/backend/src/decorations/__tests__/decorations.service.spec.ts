@@ -1,4 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
+import { DecorationsRepository } from '../decorations.repository';
 import { DecorationsService } from '../decorations.service';
 import type { PrismaService } from '../../common/prisma/prisma.service';
 import type { RedisService } from '../../redis/redis.service';
@@ -14,7 +15,7 @@ describe('Decoration ownership boundary', () => {
     $transaction: vi.fn(async (callback: (value: typeof tx) => unknown) => callback(tx)),
   };
   const service = new DecorationsService(
-    prisma as unknown as PrismaService,
+    new DecorationsRepository(prisma as unknown as PrismaService),
     redis as unknown as RedisService,
   );
   beforeEach(() => {

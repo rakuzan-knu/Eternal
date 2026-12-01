@@ -14,6 +14,10 @@ export const envSchema = z
     DATABASE_URL: z.string().min(1),
     REDIS_URL: z.string().min(1),
     JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET must be at least 32 characters long'),
+    JWT_ACCESS_PRIVATE_KEY: z.string().min(1).optional(),
+    JWT_ACCESS_PUBLIC_KEY: z.string().min(1).optional(),
+    JWT_ACCESS_PUBLIC_KEY_PREVIOUS: z.string().min(1).optional(),
+    CALL_STEP_UP_SECRET: z.string().min(32).optional(),
     JWT_ACCESS_TTL: z.string().min(1),
     JWT_REFRESH_SECRET: z
       .string()

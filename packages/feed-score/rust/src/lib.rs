@@ -385,7 +385,8 @@ pub fn top_vocabulary(counts: &[(String, f64)], dim: usize) -> Vec<String> {
     if dim == 0 {
         return Vec::new();
     }
-    let mut totals: Vec<(String, f64)> = Vec::new();
+    let mut map: std::collections::HashMap<String, f64> =
+        std::collections::HashMap::with_capacity(counts.len());
     for (tag, count) in counts {
         if !count.is_finite() || *count <= 0.0 {
             continue;
@@ -394,11 +395,9 @@ pub fn top_vocabulary(counts: &[(String, f64)], dim: usize) -> Vec<String> {
         if key.is_empty() {
             continue;
         }
-        match totals.iter_mut().find(|(t, _)| *t == key) {
-            Some(entry) => entry.1 += count,
-            None => totals.push((key, *count)),
-        }
+        *map.entry(key).or_insert(0.0) += *count;
     }
+    let mut totals: Vec<(String, f64)> = map.into_iter().collect();
     totals.sort_by(|a, b| {
         b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.0.cmp(&b.0))
     });

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { SitemapRepository } from './sitemap.repository';
 
 @Injectable()
 export class SitemapService {
@@ -9,21 +9,11 @@ export class SitemapService {
       ? process.env.BASE_URL
       : 'https://eternalnet.vercel.app';
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly sitemapRepo: SitemapRepository) {}
 
   async generateProfilesSitemap(): Promise<string> {
     try {
-      const users = await this.prisma.user.findMany({
-        where: { isPrivate: false },
-        select: {
-          username: true,
-          updatedAt: true,
-        },
-        take: 50000,
-        orderBy: {
-          updatedAt: 'desc',
-        },
-      });
+      const users = await this.sitemapRepo.findPublicUsers();
 
       const escXml = (s: string) =>
         s
@@ -65,17 +55,7 @@ ${urlsXml}
 
   async generatePostsSitemap(): Promise<string> {
     try {
-      const posts = await this.prisma.post.findMany({
-        where: { author: { isPrivate: false } },
-        select: {
-          id: true,
-          updatedAt: true,
-        },
-        take: 50000,
-        orderBy: {
-          updatedAt: 'desc',
-        },
-      });
+      const posts = await this.sitemapRepo.findPublicPosts();
 
       const urlsXml = posts
         .map((p) => {

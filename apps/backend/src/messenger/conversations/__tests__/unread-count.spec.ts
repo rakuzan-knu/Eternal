@@ -12,7 +12,7 @@ describe('lightweight unread badge', () => {
   it('returns an aggregate without loading conversation graphs', async () => {
     const query = vi.fn().mockResolvedValue([{ count: 7n }]);
     const service = Object.create(ConversationsService.prototype) as ConversationsService;
-    Object.assign(service, { prisma: { $queryRaw: query } });
+    Object.assign(service, { conversationsPrismaRepo: { $queryRaw: query } });
     expect(typeof service.getUnreadCount).toBe('function');
     expect(await service.getUnreadCount('user-with-unread')).toEqual({ count: 7 });
     const sql = query.mock.calls[0][0];

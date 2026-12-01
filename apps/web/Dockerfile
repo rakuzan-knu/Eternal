@@ -1,5 +1,5 @@
 # Stage 1: Builder
-FROM node:24-alpine AS builder
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS builder
 
 RUN apk update && apk upgrade --no-cache \
     && apk add --no-cache libc6-compat
@@ -39,7 +39,7 @@ RUN --mount=type=cache,target=/app/apps/web/node_modules/.vite \
     pnpm --filter frontend build
 
 # Stage 2: Production (Nginx)
-FROM nginx:alpine-slim AS production
+FROM nginx:alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc AS production
 
 RUN apk update && apk upgrade --no-cache \
     && (apk del --no-cache tiff libtiff libtiffxx 2>/dev/null || true) \

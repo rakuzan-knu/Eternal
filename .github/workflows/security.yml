@@ -36,35 +36,35 @@ jobs:
 
       - name: Check for critical vulnerabilities
         run: |
-          CRITICAL=$(cat audit-report.json | node -e "
-            const fs=require('fs');
-            try {
-              const d=fs.readFileSync(0,'utf8');
-              const r=JSON.parse(d);
-              const meta = r.metadata?.vulnerabilities || {};
-              if (meta.critical !== undefined) {
-                console.log(meta.critical);
-              } else {
-                const adv = r.advisories || {};
-                console.log(Object.values(adv).filter(v=>v.severity==='critical').length);
-              }
-            } catch(e) { console.log(0); }
-          " || echo "0")
-
-          HIGH=$(cat audit-report.json | node -e "
-            const fs=require('fs');
-            try {
-              const d=fs.readFileSync(0,'utf8');
-              const r=JSON.parse(d);
-              const meta = r.metadata?.vulnerabilities || {};
-              if (meta.high !== undefined) {
-                console.log(meta.high);
-              } else {
-                const adv = r.advisories || {};
-                console.log(Object.values(adv).filter(v=>v.severity==='high').length);
-              }
-            } catch(e) { console.log(0); }
-          " || echo "0")
+          set -euo pipefail
+          COUNTS=$(node -e "
+            const fs = require('fs');
+            const raw = fs.readFileSync('audit-report.json', 'utf8');
+            if (!raw.trim()) {
+              console.error('audit-report.json is empty');
+              process.exit(1);
+            }
+            const r = JSON.parse(raw);
+            if (r.error) {
+              console.error('pnpm audit returned error:', r.error);
+              process.exit(1);
+            }
+            const meta = r.metadata?.vulnerabilities;
+            let critical, high;
+            if (meta && meta.critical !== undefined && meta.high !== undefined) {
+              critical = meta.critical;
+              high = meta.high;
+            } else if (r.advisories) {
+              const adv = Object.values(r.advisories);
+              critical = adv.filter(v => v.severity === 'critical').length;
+              high = adv.filter(v => v.severity === 'high').length;
+            } else {
+              console.error('Unexpected audit-report.json structure');
+              process.exit(1);
+            }
+            console.log(critical + ' ' + high);
+          ")
+          read -r CRITICAL HIGH <<< "$COUNTS"
 
           echo "### 🛡️ Security Audit Summary" >> $GITHUB_STEP_SUMMARY
           echo "| Severity | Found | Status |" >> $GITHUB_STEP_SUMMARY
@@ -111,16 +111,23 @@ jobs:
 
       - name: Install Trivy CLI
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          set -euo pipefail
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
+          sudo install -m 0755 "$RUNNER_TEMP/trivy" /usr/local/bin/trivy
 
       - name: Run Trivy Filesystem Scan
         id: trivy_fs_step
         run: |
           trivy fs . --severity CRITICAL,HIGH --ignore-unfixed --format sarif -o trivy-fs.sarif --exit-code 0
-
+          trivy fs . --severity CRITICAL --ignore-unfixed --exit-code 1
 
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        if: always() && steps.trivy_fs_step.outcome == 'success'
+        if: always() && hashFiles('trivy-fs.sarif') != ''
         with:
           sarif_file: trivy-fs.sarif
           category: trivy-filesystem
@@ -188,5 +195,28 @@ jobs:
 
       - name: Run K8s Policy-as-Code verification script
         run: node scripts/ci/verify-k8s-policies.cjs
+
+  semgrep:
+    name: Semgrep — Custom SAST Rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    container:
+      image: semgrep/semgrep:1.114.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run Semgrep with custom rules
+        run: |
+          semgrep scan --config .semgrep/rules.yml --sarif --output semgrep.sarif --error
+
+      - name: Upload Semgrep SARIF
+        if: always() && hashFiles('semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
 
 

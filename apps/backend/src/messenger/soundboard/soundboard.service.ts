@@ -5,8 +5,8 @@ import {
   NotFoundException,
   ForbiddenException,
 } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
 import { ConversationsService } from '../conversations/conversations.service';
+import { SoundboardRepository } from './soundboard.repository';
 import type { CreateSoundboardDto, SoundboardItemDto } from './soundboard.types';
 import { randomUUID } from 'node:crypto';
 import { ownsRole } from '../../config/service-role';
@@ -21,7 +21,7 @@ export class SoundboardService implements OnModuleInit {
   private readonly memoryChatSounds = new Map<string, SoundboardItemDto[]>();
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly soundboardRepository: SoundboardRepository,
     private readonly convsService: ConversationsService,
   ) {}
 
@@ -32,7 +32,7 @@ export class SoundboardService implements OnModuleInit {
 
   private async ensureTableSchema(): Promise<void> {
     try {
-      await this.prisma.$executeRawUnsafe(`
+      await this.soundboardRepository.executeRawUnsafe(`
         CREATE TABLE IF NOT EXISTS soundboard_sounds (
           id TEXT PRIMARY KEY,
           name TEXT NOT NULL,
@@ -48,11 +48,11 @@ export class SoundboardService implements OnModuleInit {
         );
       `);
 
-      await this.prisma.$executeRawUnsafe(`
+      await this.soundboardRepository.executeRawUnsafe(`
         CREATE INDEX IF NOT EXISTS idx_soundboard_user_id ON soundboard_sounds(user_id);
       `);
 
-      await this.prisma.$executeRawUnsafe(`
+      await this.soundboardRepository.executeRawUnsafe(`
         CREATE INDEX IF NOT EXISTS idx_soundboard_conv_id ON soundboard_sounds(conversation_id);
       `);
 
@@ -73,7 +73,7 @@ export class SoundboardService implements OnModuleInit {
   async getMySounds(userId: string): Promise<SoundboardItemDto[]> {
     if (this.isTableInitialized) {
       try {
-        const rows = await this.prisma.$queryRawUnsafe<any[]>(
+        const rows = await this.soundboardRepository.queryRawUnsafe<any[]>(
           `SELECT id, name, emoji, scope, user_id as "userId", duration_ms as "durationMs", audio_data as "audioData", audio_url as "audioUrl", author_name as "authorName", EXTRACT(EPOCH FROM created_at)*1000 as "createdAt"
            FROM soundboard_sounds
            WHERE user_id = $1 AND scope = 'my'
@@ -123,7 +123,7 @@ export class SoundboardService implements OnModuleInit {
 
     if (this.isTableInitialized) {
       try {
-        await this.prisma.$executeRawUnsafe(
+        await this.soundboardRepository.executeRawUnsafe(
           `INSERT INTO soundboard_sounds (id, name, emoji, scope, user_id, duration_ms, audio_data, audio_url, author_name, created_at)
            VALUES ($1, $2, $3, 'my', $4, $5, $6, $7, $8, NOW());`,
           item.id,
@@ -151,7 +151,7 @@ export class SoundboardService implements OnModuleInit {
   async deleteMySound(userId: string, id: string): Promise<{ success: boolean }> {
     if (this.isTableInitialized) {
       try {
-        await this.prisma.$executeRawUnsafe(
+        await this.soundboardRepository.executeRawUnsafe(
           `DELETE FROM soundboard_sounds WHERE id = $1 AND user_id = $2;`,
           id,
           userId,
@@ -180,7 +180,7 @@ export class SoundboardService implements OnModuleInit {
 
     if (this.isTableInitialized) {
       try {
-        const rows = await this.prisma.$queryRawUnsafe<any[]>(
+        const rows = await this.soundboardRepository.queryRawUnsafe<any[]>(
           `SELECT id, name, emoji, scope, conversation_id as "conversationId", user_id as "userId", duration_ms as "durationMs", audio_data as "audioData", audio_url as "audioUrl", author_name as "authorName", EXTRACT(EPOCH FROM created_at)*1000 as "createdAt"
            FROM soundboard_sounds
            WHERE conversation_id = $1 AND scope = 'chat'
@@ -235,7 +235,7 @@ export class SoundboardService implements OnModuleInit {
 
     if (this.isTableInitialized) {
       try {
-        await this.prisma.$executeRawUnsafe(
+        await this.soundboardRepository.executeRawUnsafe(
           `INSERT INTO soundboard_sounds (id, name, emoji, scope, conversation_id, user_id, duration_ms, audio_data, audio_url, author_name, created_at)
            VALUES ($1, $2, $3, 'chat', $4, $5, $6, $7, $8, $9, NOW());`,
           item.id,
@@ -268,7 +268,7 @@ export class SoundboardService implements OnModuleInit {
 
     if (this.isTableInitialized) {
       try {
-        await this.prisma.$executeRawUnsafe(
+        await this.soundboardRepository.executeRawUnsafe(
           `DELETE FROM soundboard_sounds WHERE id = $1 AND conversation_id = $2;`,
           id,
           conversationId,

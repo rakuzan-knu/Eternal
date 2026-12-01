@@ -14,11 +14,11 @@ function getRedisClient() {
     return require('ioredis');
   } catch {
     try {
-      const backendPath = path.resolve(__dirname, '../../backend/node_modules/ioredis');
+      const backendPath = path.resolve(__dirname, '../../apps/backend/node_modules/ioredis');
       return require(backendPath);
     } catch {
       const resolved = require.resolve('ioredis', {
-        paths: [path.resolve(__dirname, '../../backend'), process.cwd()],
+        paths: [path.resolve(__dirname, '../../apps/backend'), process.cwd()],
       });
       return require(resolved);
     }

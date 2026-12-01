@@ -121,8 +121,13 @@ function applyCsp(session: Session, csp: string): void {
       details.webContentsId === mainWindow?.webContents.id &&
       new URL(details.url).origin === origin
     ) {
+      const headers = Object.fromEntries(
+        Object.entries(details.responseHeaders ?? {}).filter(
+          ([key]) => key.toLowerCase() !== 'content-security-policy',
+        ),
+      );
       callback({
-        responseHeaders: { ...details.responseHeaders, 'Content-Security-Policy': [csp] },
+        responseHeaders: { ...headers, 'Content-Security-Policy': [csp] },
       });
     } else callback({});
   });
@@ -195,12 +200,7 @@ async function bootstrap(): Promise<void> {
       createProtocolHandler(session, root, createContentSecurityPolicy(html)),
     );
   } else {
-    const response = await session.fetch(`${APP_ORIGIN}/`, {
-      signal: AbortSignal.timeout(30000),
-      cache: 'no-store',
-    });
-    if (!response.ok) throw new Error('Hosted renderer unavailable');
-    applyCsp(session, createContentSecurityPolicy(await response.text()));
+    applyCsp(session, createContentSecurityPolicy(''));
   }
   registerIpc(
     () => mainWindow?.webContents,

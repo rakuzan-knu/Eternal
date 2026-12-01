@@ -181,7 +181,7 @@ export function RegistrationFields({ onNavigateLogin, onSuccess }: RegisterScree
   const minor = band === 'AGE_13' || band === 'AGE_14_17';
   React.useEffect(() => setGuardianApproval(false), [band]);
   const passwordValue = useWatch({ control, name: 'password' }) || '';
-  const strengthInfo = calculatePasswordStrength(passwordValue);
+  const _strengthInfo = calculatePasswordStrength(passwordValue);
 
   // Live Debounced Username Check
   const usernameValue = useWatch({ control, name: 'username' }) || '';
@@ -837,7 +837,10 @@ export function RegistrationFields({ onNavigateLogin, onSuccess }: RegisterScree
                     onPress={() => {
                       void Linking.openURL('https://eternalnet.vercel.app/terms');
                     }}
-                    {...({ hitSlop: { top: 8, bottom: 8, left: 8, right: 8 } } as any)}
+                    {...({ hitSlop: { top: 8, bottom: 8, left: 8, right: 8 } } as Record<
+                      string,
+                      unknown
+                    >)}
                   >
                     {tr('Terms')}
                   </Text>
@@ -849,7 +852,10 @@ export function RegistrationFields({ onNavigateLogin, onSuccess }: RegisterScree
                     onPress={() => {
                       void Linking.openURL('https://eternalnet.vercel.app/privacy');
                     }}
-                    {...({ hitSlop: { top: 8, bottom: 8, left: 8, right: 8 } } as any)}
+                    {...({ hitSlop: { top: 8, bottom: 8, left: 8, right: 8 } } as Record<
+                      string,
+                      unknown
+                    >)}
                   >
                     {tr('Privacy Policy')}
                   </Text>

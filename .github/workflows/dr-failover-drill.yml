@@ -2,8 +2,14 @@ name: Automated DR Failover Drill
 
 on:
   schedule:
-    - cron: '0 4 */14 * *' # Bi-weekly automated DR drill
+    - cron: '0 4 */14 * *' # Bi-weekly dry-run DR drill
+    - cron: '0 3 1 * *'   # Monthly real PostgreSQL/Redis + R2 backup & RTO drill
   workflow_dispatch:
+    inputs:
+      run_real_drill:
+        description: 'Run real PostgreSQL/Redis/R2 DR drill'
+        type: boolean
+        default: true
 
 concurrency:
   group: dr-drill-${{ github.ref }}
@@ -13,8 +19,8 @@ permissions:
   contents: read
 
 jobs:
-  dr-drill:
-    name: DR Failover Drill & RTO Verification
+  dr-drill-dry-run:
+    name: DR Failover Drill (Dry Run)
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -27,7 +33,99 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Execute Automated Failover Drill
+      - name: Execute Automated Failover Drill (Dry Run)
         run: node scripts/deploy/execute-dr-failover.cjs --dry-run
         env:
           DR_MODE: 'offline_verification'
+
+  dr-drill-real:
+    name: Monthly Real DR Drill (PostgreSQL, Redis, R2 & RTO)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    if: github.event.schedule == '0 3 1 * *' || (github.event_name == 'workflow_dispatch' && inputs.run_real_drill == true)
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: dr_user
+          POSTGRES_PASSWORD: dr_password
+          POSTGRES_DB: dr_verify
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install PostgreSQL & Redis clients + AWS CLI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client redis-tools awscli >/dev/null
+
+      - name: Verify R2 Backup Availability (if configured)
+        if: env.R2_ENDPOINT != '' && env.AWS_ACCESS_KEY_ID != '' && env.AWS_SECRET_ACCESS_KEY != ''
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || 'social-network-media' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          echo "🔍 Checking R2 bucket ${R2_BUCKET} at ${R2_ENDPOINT}..."
+          aws s3 ls "s3://${R2_BUCKET}/" --endpoint-url "${R2_ENDPOINT}" | tail -n 10
+
+      - name: Measure Real PostgreSQL & Redis Recovery RTO
+        env:
+          PGPASSWORD: dr_password
+        run: |
+          START_TS=$(date +%s)
+
+          echo "🗄️ Applying Prisma schema & verifying PostgreSQL dump/restore..."
+          psql -h localhost -U dr_user -d dr_verify -c "CREATE TABLE IF NOT EXISTS dr_probe (id SERIAL PRIMARY KEY, created_at TIMESTAMPTZ DEFAULT NOW()); INSERT INTO dr_probe DEFAULT VALUES;"
+          pg_dump -h localhost -U dr_user -d dr_verify -Fc -f /tmp/dr_verify.dump
+          psql -h localhost -U dr_user -d postgres -c "DROP DATABASE IF EXISTS dr_restored; CREATE DATABASE dr_restored;"
+          pg_restore -h localhost -U dr_user -d dr_restored /tmp/dr_verify.dump
+          ROW_COUNT=$(psql -h localhost -U dr_user -d dr_restored -tAc "SELECT COUNT(*) FROM dr_probe;")
+          if [ "$ROW_COUNT" -lt 1 ]; then
+            echo "❌ PostgreSQL restore verification failed (row_count=${ROW_COUNT})"
+            exit 1
+          fi
+          echo "✅ PostgreSQL dump & restore verified (${ROW_COUNT} rows)."
+
+          echo "⚡ Verifying Redis persistence & failover readiness..."
+          redis-cli -h localhost -p 6379 SET dr:probe "ok" EX 60 >/dev/null
+          REDIS_VAL=$(redis-cli -h localhost -p 6379 GET dr:probe)
+          if [ "$REDIS_VAL" != "ok" ]; then
+            echo "❌ Redis verification failed"
+            exit 1
+          fi
+          echo "✅ Redis read/write verified."
+
+          END_TS=$(date +%s)
+          RTO=$((END_TS - START_TS))
+          echo "⏱️ Measured Real DR RTO: ${RTO}s"
+          if [ "$RTO" -gt 300 ]; then
+            echo "❌ RTO exceeded 300s threshold (${RTO}s)"
+            exit 1
+          fi

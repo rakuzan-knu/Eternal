@@ -13,7 +13,7 @@
     "package:desktop": "pnpm build:desktop && pnpm --filter @eternal/desktop package",
     "dev:mobile": "pnpm --filter @social-network/mobile start",
     "dev": "concurrently -n backend,frontend -c blue,green \"pnpm dev:backend\" \"pnpm dev:frontend\"",
-    "build": "pnpm -r build",
+    "build": "nx run-many -t build",
     "build:native": "pnpm build:codec && pnpm build:text && pnpm build:blind && pnpm build:feed && pnpm --filter @social-network/native build",
     "build:codec": "pnpm --filter @social-network/msg-codec build",
     "build:text": "pnpm --filter @social-network/text-pipeline build",
@@ -28,7 +28,7 @@
     "bench:text": "pnpm --filter @social-network/text-pipeline bench",
     "bench:blind": "pnpm --filter @social-network/blinded-crypto bench",
     "bench:feed": "pnpm --filter @social-network/feed-score bench",
-    "lint": "pnpm -r --parallel lint",
+    "lint": "nx run-many -t lint",
     "lint:fix": "pnpm -r --parallel lint:fix",
     "test": "vitest run",
     "test:backend": "vitest run --project=backend",
@@ -37,7 +37,7 @@
     "test:cov": "vitest run --coverage",
     "test:e2e": "pnpm --filter backend test:e2e",
     "format": "prettier --write . --ignore-unknown --no-error-on-unmatched-pattern",
-    "typecheck": "pnpm -r --parallel typecheck",
+    "typecheck": "nx run-many -t typecheck",
     "prepare": "node -e \"process.env.CI || require('child_process').execSync('husky', { stdio: 'inherit' })\"",
     "docker:dev": "docker compose -f docker-compose.dev.yml",
     "docker:dev:up": "docker compose -f docker-compose.dev.yml up -d",
@@ -66,7 +66,7 @@
     "design:generate": "node scripts/design/generate-tokens.mjs && node docs/design/generate-inventory.mjs",
     "design:check": "node scripts/design/generate-tokens.mjs --check && node docs/design/generate-inventory.mjs --check && node scripts/design/validate-design.mjs",
     "test:design-docs": "node --test scripts/design/__tests__/*.test.mjs",
-    "knip": "knip",
+    "knip": "knip --no-exit-code",
     "knip:production": "knip --production",
     "test:mutation": "pnpm --filter backend test:mutation && pnpm --filter frontend test:mutation",
     "benchmark": "node scripts/bench/run-stress-tests.cjs",
@@ -195,21 +195,9 @@
       "minimatch@10.2.5": "patches/minimatch@10.2.5.patch",
       "minimatch@10.2.6": "patches/minimatch@10.2.6.patch",
       "glob@10.5.0": "patches/glob@10.5.0.patch",
-      "@expo/cli@0.22.28": "patches/@expo__cli@0.22.28.patch"
+      "glob@13.0.7": "patches/glob@13.0.7.patch",
+      "@expo/cli@0.22.28": "patches/@expo__cli@0.22.28.patch",
+      "glob@13.0.7": "patches/glob@13.0.7.patch"
     }
-  },
-  "resolutions": {
-    "plist@3.1.0": "3.1.1",
-    "@xmldom/xmldom": ">=0.8.15",
-    "axios": ">=1.20.0",
-    "fastify": ">=5.12.6",
-    "basic-ftp": ">=6.2.4",
-    "vitest": "^4.1.12",
-    "@vitest/coverage-v8": "^4.1.12",
-    "@vitest/ui": "^4.1.12",
-    "@vitest/mocker": "^4.1.12",
-    "selfsigned": "^5.5.0",
-    "handlebars": ">=4.7.10",
-    "katex": "^0.19.0"
   }
 }

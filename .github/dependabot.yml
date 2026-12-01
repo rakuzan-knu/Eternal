@@ -61,6 +61,7 @@ updates:
     directories:
       - "/apps/backend"
       - "/apps/web"
+      - "/infrastructure/gateway"
     schedule:
       interval: weekly
       day: monday
@@ -70,4 +71,35 @@ updates:
       prefix: "chore(infra)"
     labels:
       - infra
+      - automated
+
+  - package-ecosystem: terraform
+    directory: /infrastructure/terraform
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(infra)"
+    labels:
+      - infra
+      - automated
+
+  - package-ecosystem: cargo
+    directories:
+      - "/packages/native/rust"
+      - "/packages/text-pipeline/rust"
+      - "/packages/blinded-crypto/rust"
+      - "/packages/feed-score/rust"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - deps
+      - rust
       - automated

@@ -97,6 +97,18 @@ import type { MiddlewareConsumer, NestModule } from '@nestjs/common';
         return {
           pinoHttp: {
             level: isTest ? 'silent' : configuredLogLevel || defaultLogLevel,
+            redact: {
+              paths: [
+                '*.password',
+                '*.token',
+                '*.refreshToken',
+                '*.accessToken',
+                'req.headers.authorization',
+                'req.headers.cookie',
+                'res.headers["set-cookie"]',
+              ],
+              censor: '[REDACTED]',
+            },
             ...(isProduction
               ? {}
               : {
@@ -309,15 +321,6 @@ import type { MiddlewareConsumer, NestModule } from '@nestjs/common';
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
-    },
-    {
-      provide: APP_PIPE,
-      useValue: new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-        transformOptions: { enableImplicitConversion: true },
-      }),
     },
     {
       provide: APP_INTERCEPTOR,

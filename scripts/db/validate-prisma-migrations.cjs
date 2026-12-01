@@ -8,7 +8,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const MIGRATIONS_DIR = path.join(__dirname, '..', '..', 'backend', 'prisma', 'migrations');
+const MIGRATIONS_DIR = path.join(__dirname, '..', '..', 'apps', 'backend', 'prisma', 'migrations');
+
+// Historical migrations applied before this linter's path was fixed; kept untouched to preserve Prisma checksums.
+const LEGACY_ALLOWLIST = new Set(['20260815193011_add_allow_nearby_recommendations']);
 
 const DANGEROUS_PATTERNS = [
   { pattern: /\bDROP\s+COLUMN\b/i, name: 'DROP COLUMN (Violates Expand phase)' },
@@ -24,7 +27,7 @@ function lintMigrations() {
   console.log('🔍 Validating Prisma SQL migrations for Expand/Contract safety...');
 
   if (!fs.existsSync(MIGRATIONS_DIR)) {
-    console.log('ℹ️ No migrations directory found at backend/prisma/migrations. Skipping.');
+    console.log('ℹ️ No migrations directory found at apps/backend/prisma/migrations. Skipping.');
     process.exit(0);
   }
 
@@ -38,6 +41,11 @@ function lintMigrations() {
   for (const folder of migrationFolders) {
     const sqlPath = path.join(MIGRATIONS_DIR, folder, 'migration.sql');
     if (!fs.existsSync(sqlPath)) continue;
+
+    if (LEGACY_ALLOWLIST.has(folder)) {
+      console.log(`  ✓ Skipping legacy migration: ${folder} (Allowlisted to preserve checksum)`);
+      continue;
+    }
 
     const sqlContent = fs.readFileSync(sqlPath, 'utf8');
 

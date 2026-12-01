@@ -88,6 +88,71 @@ groups:
           summary: 'Redis memory usage is high'
           description: 'Redis memory usage is {{ $value | humanizePercentage }}'
 
+      - alert: RedisHighConnections
+        expr: |
+          redis_connected_clients > 25
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Redis connected clients approaching ceiling (30)'
+          description: 'Redis has {{ $value }} connected clients (ceiling: 30)'
+
+  - name: slo_and_gateway_alerts
+    interval: 30s
+    rules:
+      - alert: SloErrorBudgetFastBurn
+        expr: |
+          (
+            sum(rate(http_requests_errors_total[1h])) / sum(rate(http_requests_total[1h])) > (14.4 * 0.001)
+          )
+          and
+          (
+            sum(rate(http_requests_errors_total[5m])) / sum(rate(http_requests_total[5m])) > (14.4 * 0.001)
+          )
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'SLO error budget fast burn (14.4x)'
+          description: 'Error budget is burning at >14.4x over 1h and 5m windows'
+
+      - alert: SloErrorBudgetSlowBurn
+        expr: |
+          (
+            sum(rate(http_requests_errors_total[6h])) / sum(rate(http_requests_total[6h])) > (6 * 0.001)
+          )
+          and
+          (
+            sum(rate(http_requests_errors_total[30m])) / sum(rate(http_requests_total[30m])) > (6 * 0.001)
+          )
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'SLO error budget slow burn (6x)'
+          description: 'Error budget is burning at >6x over 6h and 30m windows'
+
+      - alert: Gateway5xxSpike
+        expr: |
+          sum(rate(http_requests_total{job="gateway",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="gateway"}[5m])) > 0.02
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Gateway 5xx spike detected'
+          description: 'Gateway 5xx rate is {{ $value | humanizePercentage }}'
+
+      - alert: Gateway429Spike
+        expr: |
+          sum(rate(http_requests_total{job="gateway",status="429"}[5m])) > 10
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Gateway 429 rate-limit spike'
+          description: 'Gateway is returning {{ $value }} req/s of 429 Too Many Requests'
+
   - name: uptime_alerts
     interval: 60s
     rules:

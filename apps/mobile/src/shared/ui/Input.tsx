@@ -81,7 +81,7 @@ export const Input = React.forwardRef<TextInput, InputProps>(
           onTouchEnd={handleContainerPress}
           {...(Platform.OS === 'web'
             ? {
-                onClick: (e: any) => {
+                onClick: (e: { target: unknown }) => {
                   if (props.editable !== false && e.target !== innerRef.current) {
                     innerRef.current?.focus();
                   }
@@ -99,7 +99,7 @@ export const Input = React.forwardRef<TextInput, InputProps>(
             accessibilityHint={accessibilityHint || hint}
             accessibilityState={{ disabled: props.editable === false }}
             aria-invalid={hasError}
-            {...({ accessibilityInvalid: hasError } as any)}
+            {...({ accessibilityInvalid: hasError } as Record<string, unknown>)}
             style={[styles.input, inputStyle]}
             onFocus={(e) => {
               setIsFocused(true);
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     borderColor: '#262626',
     borderRadius: 12,
     paddingHorizontal: 14,
-    ...(Platform.OS === 'web' ? ({ cursor: 'text' } as any) : {}),
+    ...(Platform.OS === 'web' ? ({ cursor: 'text' } as Record<string, unknown>) : {}),
   },
   focusedContainer: {
     borderColor: 'rgba(168, 85, 247, 0.7)',
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
           outlineStyle: 'none',
           outlineWidth: 0,
           borderWidth: 0,
-        } as any)
+        } as Record<string, unknown>)
       : {}),
   },
   errorRow: {

@@ -1,4 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
+import { ProfileEffectsRepository } from '../profile-effects.repository';
 import { ProfileEffectsService } from '../profile-effects.service';
 import type { PrismaService } from '../../common/prisma/prisma.service';
 import type { RedisService } from '../../redis/redis.service';
@@ -10,7 +11,7 @@ describe('ProfileEffect ownership', () => {
     $transaction: vi.fn(async (callback: (value: typeof tx) => unknown) => callback(tx)),
   };
   const service = new ProfileEffectsService(
-    prisma as unknown as PrismaService,
+    new ProfileEffectsRepository(prisma as unknown as PrismaService),
     redis as unknown as RedisService,
   );
   beforeEach(() => {

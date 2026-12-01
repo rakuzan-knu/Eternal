@@ -1,0 +1,78 @@
+rules:
+  - id: nestjs-no-direct-prisma-outside-repository
+    patterns:
+      - pattern-either:
+          - pattern: 'private readonly $PROP: PrismaService'
+          - pattern: 'private $PROP: PrismaService'
+          - pattern: 'this.prisma.$METHOD(...)'
+    paths:
+      include:
+        - 'apps/backend/src/**/*.ts'
+      exclude:
+        - '**/*.repository.ts'
+        - '**/*.repo.ts'
+        - '**/*.spec.ts'
+        - '**/*.test.ts'
+        - '**/prisma/**'
+    message: >
+      Direct PrismaService usage is forbidden outside Repository classes.
+      Follow Controller -> Service -> Repository -> PrismaService layering.
+    languages: [typescript]
+    severity: WARNING
+
+  - id: react-no-dangerously-set-inner-html
+    pattern: dangerouslySetInnerHTML
+    paths:
+      include:
+        - 'apps/web/src/**/*.{ts,tsx,js,jsx}'
+        - 'packages/**/*.{ts,tsx,js,jsx}'
+    message: >
+      dangerouslySetInnerHTML is forbidden to prevent XSS. Use safe React rendering or a sanitized markdown/DOMPurify wrapper.
+    languages: [typescript, javascript]
+    severity: ERROR
+
+  - id: nestjs-cron-worker-requires-runs-background-check
+    patterns:
+      - pattern: |
+          @$DECORATOR(...)
+          $METHOD(...) { ... }
+      - metavariable-regex:
+          metavariable: $DECORATOR
+          regex: ^(Cron|Interval|Timeout|Process|OnQueueActive)$
+      - pattern-not: |
+          @$DECORATOR(...)
+          $METHOD(...) {
+            ...
+            runsBackground
+            ...
+          }
+    paths:
+      include:
+        - 'apps/backend/src/**/*.ts'
+      exclude:
+        - '**/*.spec.ts'
+        - '**/*.test.ts'
+    message: >
+      Cron/worker handlers must check runsBackground (service ownership) before executing background work.
+    languages: [typescript]
+    severity: WARNING
+
+  - id: nestjs-admin-or-internal-controller-requires-service-role-guard
+    patterns:
+      - pattern: |
+          @Controller($PATH)
+          class $CLASS { ... }
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: ^['"](internal|admin|system)
+      - pattern-not: |
+          @UseGuards(...)
+          @Controller($PATH)
+          class $CLASS { ... }
+    paths:
+      include:
+        - 'apps/backend/src/**/*.controller.ts'
+    message: >
+      Internal/admin controllers should be protected with @UseGuards(...) (e.g., RolesGuard / AdminGuard).
+    languages: [typescript]
+    severity: WARNING

@@ -20,6 +20,7 @@ import { SearchIndexingProcessor } from '../processors/search-indexing.processor
 import { MessagesProcessor } from '../processors/messages.processor';
 import { NotificationsProcessor } from '../processors/notifications.processor';
 import { VideoTranscodeProcessor } from '../processors/video-transcode.processor';
+import { VideoTranscodeRepository } from '../processors/video-transcode.repository';
 
 const workers = [
   MediaPreviewProcessor,
@@ -69,6 +70,7 @@ describe('Background process ownership with shared providers', () => {
         OutboxPublisherService,
         { provide: ConfigService, useValue: config },
         { provide: PrismaService, useValue: { user: { findMany: userFindMany } } },
+        { provide: VideoTranscodeRepository, useValue: {} },
         { provide: RedisService, useValue: { acquireLock, getClient } },
         { provide: MessengerGateway, useValue: { getOnlineUserIds } },
         { provide: EventEmitter2, useValue: { emit: vi.fn() } },

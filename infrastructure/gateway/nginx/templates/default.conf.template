@@ -108,7 +108,7 @@ server {
         include snippets/proxy-common.conf;
     }
 
-    location ~ ^/api/v1/(conversations|calls|crypto|e2ee|messenger|soundboard|watch-together)(/|$) {
+    location ~ ^/api/v1/(conversations|calls|crypto/prekeys|e2ee|messenger|soundboard|watch-together)(/|$) {
         set $upstream_host ${MESSENGER_HOST};
         rewrite ^/api/v1(/.*)$ /v1$1 break;
         proxy_pass ${UPSTREAM_SCHEME}://eternal_messenger;

@@ -1,6 +1,5 @@
 import { NotificationsProcessor } from '../notifications.processor';
 import type { ConfigService } from '@nestjs/config';
-import type { PrismaService } from '@common/prisma';
 import type { MessengerGateway } from '../../../messenger/gateway/messenger.gateway';
 import type { Job } from 'bullmq';
 import { NotificationJobType } from '../../queue.constants';
@@ -36,21 +35,18 @@ jest.mock('ioredis', () => {
 describe('NotificationsProcessor', () => {
   let processor: NotificationsProcessor;
   let mockConfigService: { get: jest.Mock };
-  let mockPrisma: PrismaService;
   let mockGateway: { emitToUser: jest.Mock };
 
   beforeEach(() => {
     mockConfigService = {
       get: jest.fn().mockReturnValue('redis://localhost:6379'),
     };
-    mockPrisma = {} as PrismaService;
     mockGateway = {
       emitToUser: jest.fn(),
     };
 
     processor = new NotificationsProcessor(
       mockConfigService as unknown as ConfigService,
-      mockPrisma,
       mockGateway as unknown as MessengerGateway,
     );
   });

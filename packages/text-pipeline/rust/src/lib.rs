@@ -39,18 +39,27 @@ fn is_mention_boundary(c: char) -> bool {
 
 struct Cursor<'a> {
     chars: Vec<(usize, char)>,
+    u16_offsets: Vec<usize>,
     input: &'a str,
 }
 
 impl<'a> Cursor<'a> {
     fn new(input: &'a str) -> Self {
-        Self { chars: input.char_indices().collect(), input }
+        let chars: Vec<(usize, char)> = input.char_indices().collect();
+        let mut u16_offsets = Vec::with_capacity(chars.len() + 1);
+        let mut acc = 0usize;
+        for (_, c) in &chars {
+            u16_offsets.push(acc);
+            acc += c.len_utf16();
+        }
+        u16_offsets.push(acc);
+        Self { chars, u16_offsets, input }
     }
     fn len(&self) -> usize {
         self.chars.len()
     }
     fn u16_offset_of(&self, idx: usize) -> usize {
-        self.chars[..idx.min(self.chars.len())].iter().map(|(_, c)| c.len_utf16()).sum()
+        self.u16_offsets[idx.min(self.chars.len())]
     }
     fn slice(&self, from: usize, to: usize) -> &'a str {
         let start = self.chars.get(from).map(|(b, _)| *b).unwrap_or(self.input.len());
@@ -224,7 +233,7 @@ pub fn find_links(input: &str) -> Vec<Link> {
         let mut is_www = false;
         if let Some(end) = scheme_end(input, byte) {
             // char index of body start
-            body_from = Some(cur.chars.iter().position(|(b, _)| *b >= end).unwrap_or(cur.len()));
+            body_from = Some(i + cur.chars[i..].partition_point(|(b, _)| *b < end));
         } else if www_at(input, byte) {
             body_from = Some(i);
             is_www = true;
@@ -674,37 +683,41 @@ pub fn process_text(input: String, options_json: String) -> napi::Result<String>
 /// UTF-16 units — identical for BMP; search terms are ASCII/short by product
 /// limits, documented parity scope).
 pub fn levenshtein(a: &str, b: &str, max_dist: usize, max_len: usize) -> usize {
+    let max_len = max_len.min(1024);
     let a: String = a.chars().take(max_len).collect();
     let b: String = b.chars().take(max_len).collect();
     let ac: Vec<char> = a.chars().collect();
     let bc: Vec<char> = b.chars().collect();
     let (n, m) = (ac.len(), bc.len());
+    let inf = max_dist.saturating_add(1);
     if n.abs_diff(m) > max_dist {
-        return max_dist + 1;
+        return inf;
     }
     if n == 0 {
-        return m.min(max_dist + 1);
+        return m.min(inf);
     }
     if m == 0 {
-        return n.min(max_dist + 1);
+        return n.min(inf);
     }
     // Shorter string drives the row width.
     let (s1, s2) = if n <= m { (ac, bc) } else { (bc, ac) };
     let (len1, len2) = (s1.len(), s2.len());
-    let inf = max_dist + 1;
     let mut prev: Vec<usize> = (0..=len1).collect();
     let mut curr = vec![0usize; len1 + 1];
     for i in 1..=len2 {
         curr[0] = i;
         let mut row_min = curr[0];
         let from = (i.saturating_sub(max_dist)).max(1);
-        let to = (i + max_dist).min(len1);
+        let to = (i.saturating_add(max_dist)).min(len1);
         for j in 1..from {
             curr[j] = inf;
         }
         for j in from..=to {
             let cost = if s1[j - 1] == s2[i - 1] { 0 } else { 1 };
-            let v = (curr[j - 1] + 1).min(prev[j] + 1).min(prev[j - 1] + cost);
+            let v = curr[j - 1]
+                .saturating_add(1)
+                .min(prev[j].saturating_add(1))
+                .min(prev[j - 1].saturating_add(cost));
             curr[j] = v;
             if v < row_min {
                 row_min = v;
@@ -728,15 +741,13 @@ pub fn trigram_profile(text: &str) -> Vec<(String, usize)> {
     }
     let padded = format!("  {} ", text.to_lowercase());
     let chars: Vec<char> = padded.chars().collect();
-    let mut counts: Vec<(String, usize)> = Vec::new();
+    let mut counts: std::collections::HashMap<String, usize> =
+        std::collections::HashMap::with_capacity(chars.len());
     for i in 0..chars.len().saturating_sub(2) {
         let tri: String = chars[i..i + 3].iter().collect();
-        match counts.iter_mut().find(|(t, _)| *t == tri) {
-            Some(entry) => entry.1 += 1,
-            None => counts.push((tri, 1)),
-        }
+        *counts.entry(tri).or_insert(0) += 1;
     }
-    counts
+    counts.into_iter().collect()
 }
 
 /// Dice coefficient over two profiles (0..1).
@@ -744,16 +755,21 @@ pub fn trigram_dice(a: &[(String, usize)], b: &[(String, usize)]) -> f64 {
     if a.is_empty() || b.is_empty() {
         return 0.0;
     }
-    let mut bmap: Vec<(String, usize)> = b.to_vec();
-    let b_total: usize = b.iter().map(|(_, c)| c).sum();
+    let mut bmap: std::collections::HashMap<&str, usize> =
+        std::collections::HashMap::with_capacity(b.len());
+    let mut b_total = 0usize;
+    for (tri, count) in b {
+        *bmap.entry(tri.as_str()).or_insert(0) += *count;
+        b_total += *count;
+    }
     let mut a_total = 0usize;
     let mut inter = 0usize;
     for (tri, count) in a {
-        a_total += count;
-        if let Some(entry) = bmap.iter_mut().find(|(t, _)| t == tri) {
-            let take = (*count).min(entry.1);
+        a_total += *count;
+        if let Some(entry) = bmap.get_mut(tri.as_str()) {
+            let take = (*count).min(*entry);
             inter += take;
-            entry.1 -= take;
+            *entry -= take;
         }
     }
     let denom = a_total + b_total;
@@ -802,10 +818,24 @@ pub fn levenshtein_distance(a: String, b: String, max_dist: u32) -> u32 {
 /// rankFuzzy over a JSON string array. Returns JSON [{value,dist,trigram}].
 #[napi]
 pub fn rank_fuzzy_search(term: String, candidates_json: String, max_dist: u32, limit: u32) -> napi::Result<String> {
+    const MAX_FUZZY_TERM_LEN: usize = 256;
+    const MAX_FUZZY_JSON_BYTES: usize = 512 * 1024;
+    const MAX_FUZZY_CANDIDATES: usize = 5000;
+    if term.chars().count() > MAX_FUZZY_TERM_LEN {
+        return Err(napi::Error::new(napi::Status::InvalidArg, "term exceeds max length"));
+    }
+    if candidates_json.len() > MAX_FUZZY_JSON_BYTES {
+        return Err(napi::Error::new(napi::Status::InvalidArg, "candidates_json exceeds max size"));
+    }
     let doc: Value = serde_json::from_str(&candidates_json)
         .map_err(|e| napi::Error::new(napi::Status::InvalidArg, format!("bad candidates_json: {e}")))?;
     let arr = doc.as_array().ok_or_else(|| napi::Error::new(napi::Status::InvalidArg, "candidates must be an array"))?;
-    let cands: Vec<String> = arr.iter().filter_map(|x| x.as_str()).map(|s| s.to_string()).collect();
+    let cands: Vec<String> = arr
+        .iter()
+        .take(MAX_FUZZY_CANDIDATES)
+        .filter_map(|x| x.as_str())
+        .map(|s| s.to_string())
+        .collect();
     let out: Vec<Value> = rank_fuzzy(&term, &cands, max_dist as usize, limit as usize, 64)
         .iter()
         .map(|m| json!({"value": m.value.as_str(), "dist": m.dist as u32, "trigram": m.trigram}))

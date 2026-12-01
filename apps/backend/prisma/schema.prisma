@@ -205,6 +205,8 @@ model FamilySafeguard {
   updatedAt DateTime @updatedAt
   child User @relation("FamilySafeguardChild", fields: [childId], references: [id], onDelete: Cascade)
   updatedByParent User? @relation("FamilySafeguardParent", fields: [updatedByParentId], references: [id], onDelete: SetNull)
+
+  @@index([updatedByParentId])
 }
 
 model FamilySettings {
@@ -265,7 +267,7 @@ model Post {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 
-  author     User        @relation(fields: [authorId], references: [id])
+  author     User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId   String
   media      PostMedia[]
   likes      Like[]
@@ -348,9 +350,9 @@ model Follow {
   id          String       @id @default(cuid())
   createdAt   DateTime     @default(now())
   status      FollowStatus @default(ACCEPTED)
-  follower    User         @relation("follower", fields: [followerId], references: [id])
+  follower    User         @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
   followerId  String
-  following   User         @relation("following", fields: [followingId], references: [id])
+  following   User         @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
   followingId String
 
   @@unique([followerId, followingId])
@@ -392,6 +394,7 @@ model Comment {
   @@index([parentId, createdAt])
   @@index([rootParentId, createdAt])
   @@index([userId])
+  @@index([replyToUserId])
 }
 
 model CommentLike {
@@ -500,6 +503,7 @@ model CommunityChannel {
   community Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   @@index([communityId, position, id])
+  @@index([categoryId])
   @@map("community_channels")
 }
 
@@ -528,6 +532,7 @@ model CommunityInvite {
   community Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
   creator User @relation(fields: [creatorId], references: [id], onDelete: Cascade)
   @@index([communityId, createdAt, id])
+  @@index([creatorId])
   @@map("community_invites")
 }
 
@@ -593,6 +598,7 @@ model ConversationActivityVersion {
   @@index([userId, activityAt(sort: Desc), conversationId(sort: Desc)], map: "conv_activity_user_order_idx")
   @@index([userId, conversationId, validTo], map: "conv_activity_user_dialog_validity_idx")
   @@index([conversationId, validTo], map: "conv_activity_dialog_validity_idx")
+  @@index([conversationId])
   @@index([userId, archived, activityAt(sort: Desc), conversationId(sort: Desc)], map: "conv_activity_user_archive_order_idx")
   @@index([userId, conversationType, activityAt(sort: Desc), conversationId(sort: Desc)], map: "conv_activity_user_type_order_idx")
 }
@@ -631,9 +637,9 @@ model Message {
 
   conversation  Conversation        @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   sender        User                @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
-  replyTo       Message?            @relation("Replies", fields: [replyToId], references: [id])
+  replyTo       Message?            @relation("Replies", fields: [replyToId], references: [id], onDelete: SetNull)
   replies       Message[]           @relation("Replies")
-  forwardedFrom Message?            @relation("Forwards", fields: [forwardedFromId], references: [id])
+  forwardedFrom Message?            @relation("Forwards", fields: [forwardedFromId], references: [id], onDelete: SetNull)
   forwards      Message[]           @relation("Forwards")
   attachments   MessageAttachment[]
   reactions     MessageReaction[]
@@ -645,6 +651,8 @@ model Message {
   @@index([conversationId, createdAt, clientSeq])
   @@index([conversationId, deletedForAll, createdAt, id])
   @@index([senderId])
+  @@index([replyToId])
+  @@index([forwardedFromId])
   @@index([createdAt])
 }
 
@@ -707,6 +715,7 @@ model MessageReaction {
   /// One reaction type per user per message
   @@unique([messageId, userId, emoji])
   @@index([messageId])
+  @@index([userId])
 }
 
 model PinnedMessage {
@@ -721,6 +730,7 @@ model PinnedMessage {
 
   @@unique([conversationId, messageId])
   @@index([conversationId])
+  @@index([messageId])
 }
 
 model MessageDeletion {
@@ -732,6 +742,7 @@ model MessageDeletion {
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([messageId, userId])
+  @@index([userId])
 }
 
 model UserBlock {
@@ -767,6 +778,7 @@ model Report {
   post     Post? @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   @@index([reportedId])
+  @@index([reporterId])
   @@index([postId])
   @@index([status])
   @@index([status, createdAt])
@@ -877,6 +889,7 @@ model PrivacyException {
 
   @@id([ownerId, dimension, targetId])
   @@index([ownerId, dimension])
+  @@index([targetId])
 }
 
 model Session {
@@ -911,6 +924,7 @@ model PushDevice {
   session Session? @relation(fields: [sessionJti], references: [jti], onDelete: Cascade)
 
   @@index([userId])
+  @@index([sessionJti])
   @@map("push_devices")
 }
 
@@ -963,6 +977,8 @@ model Vote {
 
   @@unique([pollId, userId], name: "unique_user_vote_per_poll")
   @@index([pollId, userId])
+  @@index([optionId])
+  @@index([userId])
   @@map("votes")
 }
 
@@ -979,6 +995,7 @@ model UserAlias {
 
   @@unique([ownerId, targetId])
   @@index([ownerId])
+  @@index([targetId])
   @@map("user_aliases")
 }
 
@@ -1006,6 +1023,9 @@ model Notification {
   @@index([userId, type])
   @@index([userId, isRead, createdAt])
   @@index([userId, type, postId])
+  @@index([actorId])
+  @@index([postId])
+  @@index([commentId])
   @@map("notifications")
 }
 
@@ -1203,6 +1223,7 @@ model StoryPollVote {
 
   @@unique([storyId, userId])
   @@index([storyId])
+  @@index([userId])
   @@map("story_poll_votes")
 }
 
@@ -1469,6 +1490,7 @@ model ReelComment {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([reelId, createdAt(sort: Asc)])
+  @@index([userId])
   @@map("reel_comments")
 }
 

@@ -160,10 +160,11 @@ fn check_payload_range(
     offset: usize,
     length: usize,
 ) -> Result<(), CodecError> {
-    if offset > payload_len_bytes || length > MAX_PAYLOAD || offset + length > payload_len_bytes {
-        if length > MAX_PAYLOAD {
-            return Err(CodecError::PayloadTooLarge);
-        }
+    if length > MAX_PAYLOAD {
+        return Err(CodecError::PayloadTooLarge);
+    }
+    let end = offset.checked_add(length).ok_or(CodecError::PayloadMismatch)?;
+    if end > payload_len_bytes {
         return Err(CodecError::PayloadMismatch);
     }
     Ok(())
@@ -265,9 +266,14 @@ pub fn encode_into(
     }
     let mut raw_id = [0u8; 16];
     parse_uuid(&call_id, &mut raw_id).map_err(napi_err)?;
-    write_header(&mut dst[off..off + HEADER_SIZE], t, seq, ts, &raw_id, pl as u32);
+    let pl_u32 = u32::try_from(pl).map_err(|_| napi_err(CodecError::PayloadTooLarge))?;
+    let end_u32 = off
+        .checked_add(total)
+        .and_then(|v| u32::try_from(v).ok())
+        .ok_or_else(|| napi_err(CodecError::BufferTooSmall))?;
+    write_header(&mut dst[off..off + HEADER_SIZE], t, seq, ts, &raw_id, pl_u32);
     dst[off + HEADER_SIZE..off + total].copy_from_slice(&payload[po..po + pl]);
-    Ok((off + total) as u32)
+    Ok(end_u32)
 }
 
 fn decode_header_inner(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], u32), CodecError> {

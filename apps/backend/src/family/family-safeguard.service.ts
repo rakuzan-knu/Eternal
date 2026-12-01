@@ -1,5 +1,5 @@
 import { Injectable, ForbiddenException } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { FamilyRepository } from './family.repository';
 import { ChildSafeguards } from './family.types';
 import { hasActiveFamily, lockFamilyUsers } from './family.persistence';
 
@@ -35,26 +35,26 @@ type SafeguardPatch = Partial<
 >;
 @Injectable()
 export class FamilySafeguardService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly familyRepo: FamilyRepository) {}
 
   async getOwnData(userId: string) {
     const [links, totalLinks, invites, settings, safeguards, screenUsage, pairAttempts] =
       await Promise.all([
-        this.prisma.familyLink.findMany({
+        this.familyRepo.familyLink.findMany({
           where: { OR: [{ parentId: userId }, { childId: userId }] },
           orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
           take: 101,
         }),
-        this.prisma.familyLink.count({
+        this.familyRepo.familyLink.count({
           where: { OR: [{ parentId: userId }, { childId: userId }] },
         }),
-        this.prisma.familyInvite.findMany({
+        this.familyRepo.familyInvite.findMany({
           where: { childId: userId },
           select: { expiresAt: true, consumedAt: true },
           orderBy: { expiresAt: 'desc' },
           take: 101,
         }),
-        this.prisma.familySettings.findUnique({
+        this.familyRepo.familySettings.findUnique({
           where: { userId },
           select: {
             weeklyDigest: true,
@@ -64,13 +64,13 @@ export class FamilySafeguardService {
             pinEnabled: true,
           },
         }),
-        this.prisma.familySafeguard.findUnique({ where: { childId: userId } }),
-        this.prisma.familyScreenUsage.findMany({
+        this.familyRepo.familySafeguard.findUnique({ where: { childId: userId } }),
+        this.familyRepo.familyScreenUsage.findMany({
           where: { userId },
           orderBy: { utcDate: 'desc' },
           take: 101,
         }),
-        this.prisma.familyPairAttempts.findUnique({
+        this.familyRepo.familyPairAttempts.findUnique({
           where: { userId },
           select: { attempts: true, windowStart: true },
         }),
@@ -100,15 +100,15 @@ export class FamilySafeguardService {
   }
 
   async getSafeguards(childId: string) {
-    if (!(await hasActiveFamily(this.prisma, childId))) return null;
-    const safeguards = await this.prisma.familySafeguard.findUnique({ where: { childId } });
+    if (!(await this.familyRepo.hasActiveFamily(childId))) return null;
+    const safeguards = await this.familyRepo.familySafeguard.findUnique({ where: { childId } });
     return safeguards
       ? { ...safeguards, profileLockedByParent: safeguards.profileSettingsLocked }
       : null;
   }
 
   async updateSafeguards(childId: string, parentId: string, partial: SafeguardPatch) {
-    return this.prisma.$transaction(async (tx) => {
+    return this.familyRepo.$transaction(async (tx) => {
       await lockFamilyUsers(tx, [childId, parentId]);
       if (!(await hasActiveFamily(tx, childId, parentId)))
         throw new ForbiddenException('You do not have permission to change these safeguards.');
@@ -127,10 +127,10 @@ export class FamilySafeguardService {
       utcDate = now.slice(0, 10),
       minute = now.slice(0, 16);
     const where = { userId_utcDate: { userId, utcDate } };
-    const fast = await this.prisma.familyScreenUsage.findUnique({ where });
+    const fast = await this.familyRepo.familyScreenUsage.findUnique({ where });
     if (fast?.lastMinute === minute) return fast.minutes;
 
-    return this.prisma.$transaction(async (tx) => {
+    return this.familyRepo.$transaction(async (tx) => {
       await lockFamilyUsers(tx, [userId]);
       if (!(await hasActiveFamily(tx, userId))) return 0;
       const current = await tx.familyScreenUsage.findUnique({ where });
@@ -163,7 +163,7 @@ export class FamilySafeguardService {
       return { isBlocked: true, reason: 'CURFEW_HOURS', curfewEnd: safeguards.curfewEnd };
     if (safeguards.dailyLimitMinutes > 0) {
       const now = new Date().toISOString();
-      const usage = await this.prisma.familyScreenUsage.findUnique({
+      const usage = await this.familyRepo.familyScreenUsage.findUnique({
         where: {
           userId_utcDate: { userId: childId, utcDate: now.slice(0, 10) },
         },
@@ -208,10 +208,10 @@ export class FamilySafeguardService {
     if (!sender?.restrictedDirectMessages && !recipient?.restrictedDirectMessages) return;
     if (isMutualFriend === undefined) {
       const [forward, backward] = await Promise.all([
-        this.prisma.follow.count({
+        this.familyRepo.follow.count({
           where: { followerId: senderId, followingId: recipientId, status: 'ACCEPTED' },
         }),
-        this.prisma.follow.count({
+        this.familyRepo.follow.count({
           where: { followerId: recipientId, followingId: senderId, status: 'ACCEPTED' },
         }),
       ]);

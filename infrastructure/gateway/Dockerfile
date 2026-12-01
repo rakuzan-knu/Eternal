@@ -1,4 +1,4 @@
-FROM alpine:3.22
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 
 RUN apk add --no-cache ca-certificates gettext nginx nginx-mod-http-js \
     && mkdir -p \
@@ -16,7 +16,7 @@ RUN apk add --no-cache ca-certificates gettext nginx nginx-mod-http-js \
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/templates/ /etc/nginx/templates/
 COPY nginx/snippets/ /etc/nginx/snippets/
-COPY nginx/njs/ /etc/nginx/njs/
+COPY nginx/njs/jwt.js /etc/nginx/njs/jwt.js
 COPY docker-entrypoint.sh /usr/local/bin/gateway-entrypoint
 
 RUN chmod +x /usr/local/bin/gateway-entrypoint

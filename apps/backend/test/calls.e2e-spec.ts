@@ -495,13 +495,55 @@ describe('Voice & Video Calls Signaling (e2e)', () => {
     expect(challengeBody.action).toBe('RECORD_CALL');
     expect(challengeBody.callId).toBe(fakeCallId);
 
-    // 2. Verify biometric assertion
+    // 2. Register a WebAuthn ECDSA P-256 credential and sign the assertion
+    const crypto = await import('node:crypto');
+    const { CallsStepUpService } = (await import(
+      // @ts-expect-error -- dynamic import of backend source in e2e test
+      '../src/messenger/calls/calls-step-up.service'
+    )) as {
+      CallsStepUpService: new (...args: never[]) => {
+        registerCredential(
+          userId: string,
+          cred: { id: string; publicKey: string; counter: number },
+        ): Promise<void>;
+      };
+    };
+    const stepUpService = app.get(CallsStepUpService);
+    const { publicKey, privateKey } = crypto.generateKeyPairSync('ec', {
+      namedCurve: 'prime256v1',
+    });
+    const jwk = publicKey.export({ format: 'jwk' }) as { x: string; y: string };
+    const xBytes = Buffer.from(jwk.x, 'base64url');
+    const yBytes = Buffer.from(jwk.y, 'base64url');
+    // Minimal CBOR map for COSE EC2 P-256 key: {1: 2, 3: -7, -1: 1, -2: x, -3: y}
+    const coseKey = Buffer.concat([
+      Buffer.from([0xa5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20]),
+      xBytes,
+      Buffer.from([0x22, 0x58, 0x20]),
+      yBytes,
+    ]);
+    const credId = 'credential-test-id-123';
+    await stepUpService.registerCredential(alice.id, {
+      id: credId,
+      publicKey: coseKey.toString('base64url'),
+      counter: 0,
+    });
+
     const clientDataJsonStr = JSON.stringify({
       type: 'webauthn.get',
       challenge: challengeBody.challenge,
       origin: 'http://localhost:5173',
     });
-    const clientDataBase64 = Buffer.from(clientDataJsonStr, 'utf-8').toString('base64url');
+    const clientDataBuffer = Buffer.from(clientDataJsonStr, 'utf-8');
+    const clientDataBase64 = clientDataBuffer.toString('base64url');
+
+    const rpIdHash = crypto.createHash('sha256').update(challengeBody.rpId).digest();
+    const flags = Buffer.from([0x05]); // UP (0x01) + UV (0x04)
+    const signCount = Buffer.from([0x00, 0x00, 0x00, 0x01]);
+    const authData = Buffer.concat([rpIdHash, flags, signCount]);
+
+    const clientDataHash = crypto.createHash('sha256').update(clientDataBuffer).digest();
+    const signature = crypto.sign('sha256', Buffer.concat([authData, clientDataHash]), privateKey);
 
     const verifyRes = await request(app.getHttpServer())
       .post('/calls/step-up/verify')
@@ -511,12 +553,12 @@ describe('Voice & Video Calls Signaling (e2e)', () => {
         action: 'RECORD_CALL',
         challenge: challengeBody.challenge,
         assertionResponse: {
-          id: 'credential-test-id-123',
-          rawId: Buffer.from('credential-test-id-123').toString('base64url'),
+          id: credId,
+          rawId: Buffer.from(credId).toString('base64url'),
           response: {
             clientDataJSON: clientDataBase64,
-            authenticatorData: Buffer.from('auth-data').toString('base64url'),
-            signature: Buffer.from('sig').toString('base64url'),
+            authenticatorData: authData.toString('base64url'),
+            signature: signature.toString('base64url'),
           },
           type: 'public-key',
         },

@@ -39,10 +39,20 @@ if command -v graphify >/dev/null 2>&1; then
     
     graphify . --code-only >/dev/null 2>&1 || true
     graphify cluster-only . >/dev/null 2>&1 || true
-    git add graphify-out/GRAPH_REPORT.md 2>/dev/null || true
     
     log_success "Code graph updated"
   fi
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  log_info "Scanning staged changes for secrets (gitleaks)..."
+  gitleaks protect --staged --config .gitleaks.toml --redact=100 || {
+    log_error "Gitleaks detected potential secrets in staged changes!"
+    exit 1
+  }
+  log_success "No secrets detected"
+else
+  log_gray "gitleaks not found locally; skipping pre-commit secret scan (install gitleaks for shift-left protection)"
 fi
 
 log_info "Running lint-staged..."

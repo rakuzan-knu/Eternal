@@ -15,7 +15,7 @@ import { AttachmentType, MessageType, PrivacyDimension, type Prisma } from '@pri
 import { VisibilityResolver } from '../../users/privacy/visibility.resolver';
 import { S3Client } from '@aws-sdk/client-s3';
 import { uid } from 'uid';
-import { PrismaService } from '@common/prisma';
+import { MessagesPrismaRepository } from './messages-prisma.repository';
 import { SnowflakeService } from '../../common/id/snowflake.service';
 import { uploadToStorageWithFallback } from '../../common/media/image-processor';
 import { isR2Endpoint } from '../../common/storage/storage-url.util';
@@ -76,7 +76,7 @@ export class MessagesService implements OnModuleDestroy {
     @Inject(MESSAGES_REPOSITORY)
     private readonly messagesRepo: IMessagesRepository,
     private readonly mapper: MessengerMapper,
-    private readonly prisma: PrismaService,
+    private readonly messagesPrismaRepo: MessagesPrismaRepository,
     private readonly configService: ConfigService,
     @Optional()
     private readonly snowflake?: SnowflakeService,
@@ -384,7 +384,7 @@ export class MessagesService implements OnModuleDestroy {
     const recipientIds = participantIds.filter((id) => id !== senderId);
 
     const { mappedMessage } = await withUnreadWriteLock(
-      this.prisma,
+      this.messagesPrismaRepo as unknown as any,
       {
         conversationIds: [conversationId],
         requireWritableChannel: true,
@@ -687,7 +687,7 @@ export class MessagesService implements OnModuleDestroy {
         (participant.role === 'OWNER' || (pFlags & Permission.CAN_DELETE) !== 0);
       const isDirectChat = conv.type === 'DIRECT';
 
-      const messages = await this.prisma.message.findMany({
+      const messages = await this.messagesPrismaRepo.message.findMany({
         where: {
           id: { in: messageIds },
           conversationId,
@@ -703,7 +703,7 @@ export class MessagesService implements OnModuleDestroy {
       }
 
       await withUnreadWriteLock(
-        this.prisma,
+        this.messagesPrismaRepo as unknown as any,
         { conversationIds: [conversationId], actorId: userId },
         async (tx) => {
           await tx.message.updateMany({
@@ -724,7 +724,7 @@ export class MessagesService implements OnModuleDestroy {
       );
     } else {
       await withUnreadWriteLock(
-        this.prisma,
+        this.messagesPrismaRepo as unknown as any,
         { conversationIds: [conversationId], actorId: userId },
         async (tx) => {
           await tx.messageDeletion.createMany({
@@ -804,7 +804,7 @@ export class MessagesService implements OnModuleDestroy {
       throw new BadRequestException('Cannot batch forward more than 50 messages at once');
     }
 
-    const messages = await this.prisma.message.findMany({
+    const messages = await this.messagesPrismaRepo.message.findMany({
       where: {
         id: { in: messageIds },
         conversationId,
@@ -957,7 +957,7 @@ export class MessagesService implements OnModuleDestroy {
     let targetSenderId: string | null = null;
 
     if (messageId) {
-      const message = await this.prisma.message.findUnique({
+      const message = await this.messagesPrismaRepo.message.findUnique({
         where: { id: messageId },
         select: { senderId: true, conversationId: true },
       });
@@ -966,7 +966,7 @@ export class MessagesService implements OnModuleDestroy {
       }
       targetSenderId = message.senderId;
     } else {
-      const lastMessage = await this.prisma.message.findFirst({
+      const lastMessage = await this.messagesPrismaRepo.message.findFirst({
         where: { conversationId },
         orderBy: { createdAt: 'desc' },
         select: { senderId: true },
@@ -1023,7 +1023,7 @@ export class MessagesService implements OnModuleDestroy {
   }
 
   private async getHiddenUserIds(userId: string): Promise<string[]> {
-    const rows = await this.prisma.userBlock.findMany({
+    const rows = await this.messagesPrismaRepo.userBlock.findMany({
       where: { OR: [{ blockerId: userId }, { blockedId: userId }] },
       select: { blockerId: true, blockedId: true },
     });
@@ -1038,7 +1038,7 @@ export class MessagesService implements OnModuleDestroy {
     conversationId: string,
     senderId: string,
   ): Promise<void> {
-    const conversation = await this.prisma.conversation.findUnique({
+    const conversation = await this.messagesPrismaRepo.conversation.findUnique({
       where: { id: conversationId },
       select: {
         type: true,
@@ -1053,7 +1053,7 @@ export class MessagesService implements OnModuleDestroy {
 
     await this.family.assertCanDirectMessage(senderId, otherId);
 
-    const block = await this.prisma.userBlock.findFirst({
+    const block = await this.messagesPrismaRepo.userBlock.findFirst({
       where: {
         OR: [
           { blockerId: senderId, blockedId: otherId },
