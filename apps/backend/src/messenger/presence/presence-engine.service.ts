@@ -91,7 +91,9 @@ export class PresenceEngineService implements OnModuleInit, OnModuleDestroy {
     }
 
     this.batchBroadcastTimer = setInterval(() => {
-      this.flushPresenceBatch();
+      void this.flushPresenceBatch().catch((err) => {
+        this.logger.warn(`Presence batch flush failed: ${String(err)}`);
+      });
     }, PresenceEngineService.BATCH_BROADCAST_INTERVAL_MS);
 
     if (typeof this.batchBroadcastTimer.unref === 'function') {

@@ -8,7 +8,10 @@ export const createPollSchema = z.object({
   expiresAt: z
     .string()
     .max(64)
-    .refine((val) => !Number.isNaN(Date.parse(val)), 'Invalid expiresAt date')
+    .refine(
+      (val) => !Number.isNaN(Date.parse(val)) && Date.parse(val) > Date.now(),
+      'expiresAt must be a valid future date',
+    )
     .optional(),
   options: z.array(z.string().min(1).max(255)).min(2).max(10),
 });

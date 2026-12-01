@@ -224,6 +224,12 @@ export class MessengerGateway
     s.on('eternal:showcase-presence', this.handleClusterShowcasePresence);
     if (this.presenceEngine && s) {
       this.presenceEngine.setServer(s);
+      this.presenceEngine.setVisibilityFilter(async (subjectUserIds, viewerUserId) => {
+        const ctx = await this.visibility.loadContext(subjectUserIds, viewerUserId);
+        return subjectUserIds.filter((userId) =>
+          this.visibility.resolve(PrivacyDimension.LAST_SEEN, userId, ctx),
+        );
+      });
     }
     this.logger.log(`Messenger WebSocket Gateway initialised.`);
   }
