@@ -1,4 +1,4 @@
-import type Hls from 'hls.js';
+import Hls from 'hls.js';
 
 export interface ReelVideoLease {
   id: number;
@@ -8,6 +8,8 @@ export interface ReelVideoLease {
   play: () => Promise<boolean>;
   pause: () => void;
   release: () => void;
+  setLevel: (level: number | null) => void;
+  getLevels: () => string[];
 }
 
 class VideoSlot {
@@ -15,6 +17,7 @@ class VideoSlot {
   wantsPlay = false;
   hls: Hls | null = null;
   release: (() => void) | null = null;
+  levels: string[] = [];
 
   constructor(readonly video: HTMLVideoElement) {}
 
@@ -92,6 +95,40 @@ export class ReelVideoPool {
       video.load();
     };
 
+    const setupLevels = (hls: Hls) => {
+      // Extract available levels from the manifest on ready
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        const levelCount = hls.levels ? hls.levels.length : 0;
+        const levelLabels: string[] = [];
+        for (let i = 0; i < levelCount; i++) {
+          const level = hls.levels[i];
+          // level.bitrate is in bits/s; create readable label
+          const mb = Math.round(level.bitrate / 1000000);
+          levelLabels.push(`${mb}p`);
+        }
+        ownedSlot.levels = levelLabels.length > 0 ? levelLabels : ['Auto'];
+      });
+    };
+
+    const setLevel = (levelIndex: number | null) => {
+      if (!isCurrent()) return;
+      if (levelIndex === null) {
+        // Auto quality
+        if (ownedSlot.hls) {
+          ownedSlot.hls.currentLevel = -1;
+        }
+      } else if (ownedSlot.hls && ownedSlot.hls.levels && ownedSlot.hls.levels[levelIndex]) {
+        ownedSlot.hls.currentLevel = levelIndex;
+      }
+    };
+
+    const getLevels = () => {
+      if (ownedSlot.hls && ownedSlot.hls.levels) {
+        return ownedSlot.hls.levels.map((l: any) => `${Math.round(l.bandwidth / 1000000)}p`);
+      }
+      return ['Auto'];
+    };
+
     const lease: ReelVideoLease = {
       id: ++this.nextLease,
       video,
@@ -119,6 +156,8 @@ export class ReelVideoPool {
                   backBufferLength: 0,
                 });
                 ownedSlot.hls = hls;
+                ownedSlot.levels = [];
+                setupLevels(hls);
                 hls.on(HlsRuntime.Events.ERROR, (_event, data) => {
                   if (!data.fatal || !sourceIsCurrent()) return;
                   const resume = ownedSlot.wantsPlay;
@@ -164,6 +203,8 @@ export class ReelVideoPool {
         playVersion += 1;
         video.pause();
       },
+      setLevel,
+      getLevels,
       release: () => {
         if (!isCurrent()) return;
         sourceVersion += 1;

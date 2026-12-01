@@ -1,4 +1,5 @@
 import type { Response } from 'express';
+import { PATH_METADATA } from '@nestjs/common/constants';
 import { HttpStatus } from '@nestjs/common';
 import type { HealthCheckService } from '@nestjs/terminus';
 import { HealthController } from '../health.controller';
@@ -91,6 +92,16 @@ describe('HealthController', () => {
   it('getLiveness and ping return liveness probe', () => {
     expect(controller.getLiveness()).toEqual(expect.objectContaining({ status: 'ok' }));
     expect(controller.ping()).toEqual(expect.objectContaining({ status: 'ok' }));
+  });
+
+  it('exposes the gateway liveness aliases next to the legacy probe paths', () => {
+    const paths = Reflect.getMetadata(
+      PATH_METADATA,
+      HealthController.prototype.getLiveness,
+    ) as string[];
+
+    expect(paths).toEqual(expect.arrayContaining(['health/live', 'health/liveness']));
+    expect(paths).toEqual(expect.arrayContaining(['api/health/live', 'api/health/liveness']));
   });
 
   it('debugSentry throws error intentionally for Sentry testing', () => {

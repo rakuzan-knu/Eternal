@@ -1,0 +1,146 @@
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+map $http_x_forwarded_proto $gateway_forwarded_proto {
+    default $http_x_forwarded_proto;
+    ''      $scheme;
+}
+
+upstream eternal_core {
+    server ${CORE_HOST}:${CORE_PORT} max_fails=0;
+    keepalive 8;
+}
+
+upstream eternal_messenger {
+    server ${MESSENGER_HOST}:${MESSENGER_PORT} max_fails=0;
+    keepalive 8;
+}
+
+upstream eternal_reels {
+    server ${REELS_HOST}:${REELS_PORT} max_fails=0;
+    keepalive 8;
+}
+
+upstream eternal_music {
+    server ${MUSIC_HOST}:${MUSIC_PORT} max_fails=0;
+    keepalive 8;
+}
+
+server {
+    listen ${PORT} default_server;
+    server_name _;
+
+    client_max_body_size 10m;
+    client_body_buffer_size 128k;
+
+    limit_req_status 429;
+    limit_conn_status 429;
+    limit_req_log_level warn;
+
+    # Historical unversioned clients. New clients always use /api/v1.
+    rewrite ^/v1(/.*)$ /api/v1$1 last;
+
+    location = /healthz {
+        access_log off;
+        return 200 '{"status":"ok","service":"gateway"}';
+    }
+
+    location = /health/liveness {
+        access_log off;
+        return 200 '{"status":"ok","service":"gateway","role":"gateway"}';
+    }
+
+    # Gateway readiness reports its own state only. Per-role readiness stays on
+    # each role's /health/ready so a failing dependency is never masked here.
+    location = /health/ready {
+        access_log off;
+        return 200 '{"status":"ok","service":"gateway","upstreams":["core","messenger","reels","music"]}';
+    }
+
+    location = /_gateway_auth {
+        internal;
+        js_content jwt.requireAccess;
+    }
+
+    # Upstream errors are not intercepted (proxy_intercept_errors is off), so
+    # these handlers only cover responses nginx generates itself.
+    error_page 401 = @gateway_unauthorized;
+    error_page 502 504 = @gateway_unavailable;
+
+    location @gateway_unauthorized {
+        default_type application/json;
+        return 401 '{"statusCode":401,"message":"Invalid or expired access token","error":"Unauthorized"}';
+    }
+
+    location @gateway_unavailable {
+        default_type application/json;
+        return 502 '{"statusCode":502,"message":"Upstream service unavailable","error":"Bad Gateway"}';
+    }
+
+    # GitHub OAuth belongs to core and must precede general /integrations routing.
+    location ~ ^/api/v1/integrations/github(/|$) {
+        set $upstream_host ${CORE_HOST};
+        rewrite ^/api/v1(/.*)$ /v1$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_core;
+        include snippets/proxy-common.conf;
+    }
+
+    location ~ ^/api/v1/(integrations|spotify)(/|$) {
+        set $upstream_host ${MUSIC_HOST};
+        rewrite ^/api/v1(/.*)$ /v1$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_music;
+        include snippets/proxy-common.conf;
+    }
+
+    location ~ ^/api/v1/auth/spotify(/|$) {
+        set $upstream_host ${MUSIC_HOST};
+        rewrite ^/api/v1(/.*)$ /v1$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_music;
+        include snippets/proxy-common.conf;
+    }
+
+    location ~ ^/api/v1/reels(/|$) {
+        set $upstream_host ${REELS_HOST};
+        rewrite ^/api/v1(/.*)$ /v1$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_reels;
+        include snippets/proxy-common.conf;
+    }
+
+    location ~ ^/api/v1/(conversations|calls|crypto|e2ee|messenger|soundboard|watch-together)(/|$) {
+        set $upstream_host ${MESSENGER_HOST};
+        rewrite ^/api/v1(/.*)$ /v1$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_messenger;
+        include snippets/proxy-common.conf;
+    }
+
+    location ~ ^/api/v1/core(/|$) {
+        set $upstream_host ${CORE_HOST};
+        rewrite ^/api/v1/core(?:/(.*))?$ /v1/$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_core;
+        include snippets/proxy-common.conf;
+    }
+
+    location /api/v1/ {
+        set $upstream_host ${CORE_HOST};
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_core/v1/;
+        include snippets/proxy-common.conf;
+    }
+
+    location /uploads/ {
+        set $upstream_host ${CORE_HOST};
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_core;
+        include snippets/proxy-common.conf;
+    }
+
+    location /socket.io/ {
+        set $upstream_host ${MESSENGER_HOST};
+        proxy_pass ${UPSTREAM_SCHEME}://eternal_messenger;
+        include snippets/proxy-websocket.conf;
+    }
+
+    location / {
+        return 404 '{"statusCode":404,"message":"Not Found","error":"Not Found"}';
+    }
+}

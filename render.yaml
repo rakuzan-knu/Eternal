@@ -45,6 +45,11 @@ services:
         sync: false
       - key: JWT_ACCESS_SECRET
         sync: false
+      - key: JWT_ACCESS_PUBLIC_KEY
+        value: |
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...
+          -----END PUBLIC KEY-----
       - key: JWT_ACCESS_TTL
         value: '15m'
       - key: JWT_REFRESH_SECRET

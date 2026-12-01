@@ -2,7 +2,7 @@
 
 # 🌐 Eternal Social Network
 
-A team-built social network with feeds, profiles and messaging. React and TypeScript frontend; NestJS backend in a pnpm workspace.
+A team-built social network with feeds, profiles and messaging. React and TypeScript frontend; NestJS backend in a pnpm workspace, with an Expo mobile client and an Electron desktop client.
 
 Backend contributors and AI agents: read [service ownership and deployment rules](docs/SERVICE_OWNERSHIP.md) before adding modules, background tasks, WebSocket events or client API routes.
 
@@ -60,12 +60,14 @@ The project began with three developers. Contributions include responsive interf
 ## 📁 Project Structure
 
 ```text
-social-network/
+eternal/
 ├── .agents/                 # AI Agent rules & workspace custom guidelines
 ├── .github/                 # CI/CD Workflows, PR templates & CODEOWNERS
 ├── .husky/                  # Git hooks (commit-msg, pre-commit, pre-push)
 ├── apps/backend/            # NestJS API application & Prisma schema
 ├── apps/web/                # React + Vite application (Feature-Sliced Design)
+├── apps/mobile/             # Expo / React Native client (see docs/mobile/)
+├── apps/desktop/            # Electron desktop client (see docs/desktop/)
 ├── docs/                    # Technical documentation, architecture & runbooks
 ├── scripts/                 # CI/CD, deploy, db, bench, secrets & utility scripts
 ├── .dockerignore            # Docker build exclusion rules

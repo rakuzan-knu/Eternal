@@ -41,7 +41,7 @@ export interface IPostRepository {
     after?: string,
     viewerId?: string,
     mediaOnly?: boolean,
-  ): Promise<PostWithRelations[]>;
+  ): Promise<{ posts: PostWithRelations[]; nextCursor: string | null }>;
   editPost(id: string, data: Prisma.PostUpdateInput): Promise<PostWithRelations>;
   deletePost(id: string): Promise<Post>;
   savePost(postId: string, userId: string): Promise<void>;

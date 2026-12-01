@@ -35,6 +35,7 @@ export interface IUsersRepository {
   hasBadge(userId: string, badgeId: string): Promise<boolean>;
   getUserBadges(userId: string): Promise<string[]>;
   searchCandidates(
+    term: string | undefined,
     blockedIds: string[],
     reservedUsernames: string[],
     takeLimit: number,

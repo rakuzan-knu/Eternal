@@ -186,7 +186,10 @@ describe('PostsRepository', () => {
 
       expect(mockPrisma.savedPost.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { userId: 'usr-viewer', post: { authorId: { notIn: ['usr-blocked'] } } },
+          where: {
+            userId: 'usr-viewer',
+            post: { author: { isBanned: false }, authorId: { notIn: ['usr-blocked'] } },
+          },
           cursor: { postId_userId: { postId: 'post-cursor', userId: 'usr-viewer' } },
           take: 11,
           skip: 1,
@@ -227,8 +230,11 @@ describe('PostsRepository', () => {
       const hashtag = await repository.getPostsByHashtag('#news', 10);
       expect(hashtag.posts).toHaveLength(1);
 
+      (mockPrisma as unknown as { $queryRaw: ReturnType<typeof vi.fn> }).$queryRaw = vi
+        .fn()
+        .mockResolvedValueOnce([{ id: 'post-100' }]);
       const search = await repository.searchPosts('test', 10);
-      expect(search).toHaveLength(1);
+      expect(search.posts).toHaveLength(1);
     });
   });
 

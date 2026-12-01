@@ -73,6 +73,9 @@ model User {
   bannerPosition   Int              @default(50)
   isPrivate        Boolean          @default(false)
   isVerified       Boolean          @default(false) @map("is_verified")
+  isBanned         Boolean          @default(false) @map("is_banned")
+  bannedAt         DateTime?        @map("banned_at")
+  bannedReason     String?          @map("banned_reason")
   flags            Int              @default(0)
   primaryBadge     String?          @map("primary_badge")
   githubId         String?          @unique @map("github_id")
@@ -753,6 +756,9 @@ model Report {
   category   ReportCategory
   details    String?
   status     ReportStatus   @default(PENDING)
+  reviewedById   String?    @map("reviewed_by_id")
+  reviewedAt     DateTime?  @map("reviewed_at")
+  resolutionNote String?    @map("resolution_note")
   createdAt  DateTime       @default(now())
   updatedAt  DateTime       @updatedAt
 
@@ -763,6 +769,7 @@ model Report {
   @@index([reportedId])
   @@index([postId])
   @@index([status])
+  @@index([status, createdAt])
 }
 
 enum ReportCategory {
@@ -781,6 +788,29 @@ enum ReportStatus {
   REVIEWED
   DISMISSED
   ACTION_TAKEN
+}
+
+model ModerationAction {
+  id           String               @id @default(uuid())
+  moderatorId  String
+  targetUserId String?
+  targetPostId String?
+  reportId     String?
+  actionType   ModerationActionType
+  reason       String?
+  createdAt    DateTime             @default(now())
+
+  @@index([moderatorId, createdAt])
+  @@index([targetUserId, createdAt])
+  @@index([targetPostId, createdAt])
+  @@index([actionType, createdAt])
+}
+
+enum ModerationActionType {
+  REPORT_DISMISSED
+  BAN
+  UNBAN
+  CONTENT_DELETED
 }
 
 enum Visibility {
@@ -1690,4 +1720,34 @@ model UserProfileFrame {
   @@id([userId,profileFrameId])
   @@index([profileFrameId])
   @@map("user_profile_frames")
+}
+
+/// Append-only viewer-action log powering analytics and feed affinity.
+/// Deliberately decoupled from User/Post relations (see ModerationAction precedent):
+/// the log must survive account/post deletion and never cascade.
+enum UserEventType {
+  LIKE
+  UNLIKE
+  VIEW
+  FOLLOW
+  UNFOLLOW
+  REPOST
+  UNREPOST
+  SHARE
+}
+
+model UserEvent {
+  id           String        @id @default(cuid())
+  userId       String
+  type         UserEventType
+  targetUserId String?
+  targetPostId String?
+  /// Free-form context: source surface, experiment variant, dwell time, etc.
+  metadata     Json?
+  createdAt    DateTime      @default(now())
+
+  @@index([userId, createdAt, id])
+  @@index([type, createdAt, id])
+  @@index([targetPostId, createdAt, id])
+  @@index([targetUserId, createdAt, id])
 }

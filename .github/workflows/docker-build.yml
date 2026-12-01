@@ -7,6 +7,7 @@ on:
     paths:
       - 'apps/backend/**'
       - 'apps/web/**'
+      - 'infrastructure/gateway/**'
       - 'packages/**'
       - 'docker-compose*.yml'
       - '.github/workflows/docker-build.yml'
@@ -37,11 +38,34 @@ jobs:
           - service: frontend
             context: .
             file: ./apps/web/Dockerfile
+          - service: gateway
+            context: ./infrastructure/gateway
+            file: ./Dockerfile
       max-parallel: 2
     
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup JWT private key for ES256
+        if: matrix.service == 'backend'
+          && github.event_name != 'pull_request'
+        run: |
+          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
+            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - falling back to HS256 shared secret."
+          else
+            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set - ES256 asymetric signing active."
+          fi
+
+      - name: Setup JWT private key for gateway
+        if: matrix.service == 'gateway'
+          && github.event_name != 'pull_request'
+        run: |
+          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
+            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - gateway uses HMAC fallback."
+          else
+            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set."
+          fi
 
       - name: Normalize image name to lowercase
         run: echo "IMAGE_NAME=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
@@ -121,6 +145,94 @@ jobs:
             "${image}"
 
 
+  gateway-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup JWT private key for ES256
+        if: matrix.service == 'backend'
+          && github.event_name != 'pull_request'
+        run: |
+          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
+            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - falling back to HS256 shared secret."
+          else
+            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set - ES256 asymetric signing active."
+          fi
+
+      - name: Setup JWT private key for gateway
+        if: matrix.service == 'gateway'
+          && github.event_name != 'pull_request'
+        run: |
+          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
+            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - gateway uses HMAC fallback."
+          else
+            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set."
+          fi
+
+      - name: Build gateway image
+        run: docker build -t eternal-gateway:ci ./infrastructure/gateway
+
+      - name: Start gateway against placeholder upstreams
+        run: |
+          docker run -d --name gateway -p 8080:10000 \
+            -e PORT=10000 \
+            -e UPSTREAM_SCHEME=https \
+            -e CORE_HOST=example.com -e CORE_PORT=443 \
+            -e MESSENGER_HOST=example.com -e MESSENGER_PORT=443 \
+            -e REELS_HOST=example.com -e REELS_PORT=443 \
+            -e MUSIC_HOST=example.com -e MUSIC_PORT=443 \
+            -e JWT_ACCESS_SECRET=ci-smoke-secret \
+            eternal-gateway:ci
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/healthz > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          docker logs gateway
+          exit 1
+
+      - name: Verify health and the JWT boundary
+        run: |
+          curl -fsS http://localhost:8080/health/liveness
+          curl -fsS http://localhost:8080/health/ready
+          invalid=$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer not.a.token' http://localhost:8080/api/v1/users/me)
+          test "$invalid" = "401" || { echo "invalid token returned $invalid"; exit 1; }
+          anonymous=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/v1/users/me)
+          test "$anonymous" != "401" || { echo "anonymous request was rejected at the gateway"; exit 1; }
+          spoofed=$(curl -s -o /dev/null -w '%{http_code}' -H 'X-User-Id: attacker' http://localhost:8080/api/v1/users/me)
+          test "$spoofed" != "200" || { echo "X-User-Id was trusted without a token"; exit 1; }
+
+      - name: Verify rate limiting
+        run: |
+          node -e '
+            const run = async () => {
+              let limited = 0;
+              for (let batch = 0; batch < 20; batch += 1) {
+                const statuses = await Promise.all(
+                  Array.from({ length: 20 }, () =>
+                    fetch("http://localhost:8080/api/v1/ping").then((r) => r.status).catch(() => 0),
+                  ),
+                );
+                limited += statuses.filter((status) => status === 429).length;
+              }
+              if (limited === 0) {
+                console.error("400 rapid requests never returned 429");
+                process.exit(1);
+              }
+              console.log(`429 responses: ${limited}`);
+            };
+            run();
+          '
+
+      - name: Dump gateway logs
+        if: failure()
+        run: docker logs gateway || true
+
   security-scan:
     needs: build
     runs-on: ubuntu-latest
@@ -132,7 +244,7 @@ jobs:
 
     strategy:
       matrix:
-        image: [backend, frontend]
+        image: [backend, frontend, gateway]
 
     steps:
       - name: Normalize image name to lowercase

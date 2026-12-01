@@ -21,6 +21,7 @@ import {
 } from '../notifications/events/notification.events';
 import { CrdtRegistryService } from '../common/crdt/crdt-registry.service';
 import { makeUserBasic, makeSocialNotification } from '../common/v8/shape-stable';
+import { EventsService } from '../events/events.service';
 
 @Injectable()
 export class LikesService {
@@ -38,6 +39,8 @@ export class LikesService {
     private readonly eventEmitter?: EventEmitter2,
     @Optional()
     private readonly crdtRegistry?: CrdtRegistryService,
+    @Optional()
+    private readonly eventsService?: EventsService,
   ) {}
 
   async likePost(postId: string, userId: string): Promise<Like> {
@@ -47,6 +50,17 @@ export class LikesService {
     }
     try {
       const like = await this.likesRepository.createLike(postId, userId);
+
+      // Record analytics event (fire-and-forget, optional, no cycle)
+      if (this.eventsService) {
+        void this.eventsService.recordEvent({
+          userId,
+          type: 'LIKE',
+          targetPostId: postId,
+          targetUserId: post.authorId,
+          metadata: { surface: 'post_like' },
+        });
+      }
 
       // Increment PN-Counter in memory (O(1), zero DB lock)
       // Flushed to Redis asynchronously by the background flush loop
