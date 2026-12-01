@@ -124,11 +124,18 @@ export function isTrustedMessageOrigin(origin?: string | null): boolean {
   try {
     const parsed = new URL(origin);
     const host = parsed.hostname.toLowerCase();
+    if (!import.meta.env.PROD && (host === 'localhost' || host === '127.0.0.1')) {
+      return true;
+    }
+    if (parsed.protocol !== 'https:') return false;
     return (
-      host === 'localhost' ||
-      host === '127.0.0.1' ||
       host === 'eternalnet.vercel.app' ||
-      host.endsWith('.vercel.app')
+      host === 'eternal-mobile-web.vercel.app' ||
+      host === 'social-network-backend-4h47.onrender.com' ||
+      host === 'eternal-messenger.onrender.com' ||
+      host === 'eternal-reels.onrender.com' ||
+      host === 'eternal-music-hub.onrender.com' ||
+      /^(?:eternal|eternalnet|eternal-mobile-web)-[a-z0-9-]+-rakuzan\.vercel\.app$/.test(host)
     );
   } catch {
     return false;

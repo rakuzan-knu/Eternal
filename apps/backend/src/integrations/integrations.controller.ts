@@ -355,7 +355,26 @@ export class IntegrationsController {
         headers['Range'] = req.headers.range;
       }
 
-      const audioResponse = await fetch(result.streamUrl, { headers });
+      let currentUrl = result.streamUrl;
+      let audioResponse: globalThis.Response | null = null;
+      for (let hop = 0; hop < 3; hop++) {
+        this.validateSoundCloudAudioUrl(currentUrl);
+        audioResponse = await fetch(currentUrl, {
+          headers,
+          redirect: 'manual',
+          signal: AbortSignal.timeout(15000),
+        });
+        if (audioResponse.status >= 300 && audioResponse.status < 400) {
+          const location = audioResponse.headers.get('location');
+          if (!location) break;
+          currentUrl = new URL(location, currentUrl).toString();
+          continue;
+        }
+        break;
+      }
+      if (!audioResponse) {
+        return res.status(502).send({ error: 'Upstream stream unavailable' });
+      }
       res.status(audioResponse.status);
 
       for (const [key, val] of audioResponse.headers.entries()) {
@@ -1196,11 +1215,37 @@ export class IntegrationsController {
 
     const showcase = await this.showcaseService.getShowcase(user.username, user.id);
     const existingConnected = (showcase?.connectedAccounts as Record<string, any>) || {};
-    const data =
-      platform.trim().toLowerCase() === 'steam'
-        ? steamAccountPreferences(existingConnected.steam, body.details || {})
-        : body.details ||
-          (await this.integrationsService.getPlatformData(platform, body.handle, body.options));
+    const normalizedPlatform = platform.trim().toLowerCase();
+    let data: Record<string, unknown>;
+    if (normalizedPlatform === 'steam') {
+      data = steamAccountPreferences(existingConnected.steam, body.details || {}) as Record<
+        string,
+        unknown
+      >;
+    } else if (body.details) {
+      const existingPlatform = (existingConnected[normalizedPlatform] as Record<string, any>) || {};
+      const safePrefs: Record<string, unknown> = {};
+      const allowedPrefKeys = [
+        'displayOnProfile',
+        'showActivity',
+        'showStats',
+        'showTopTracks',
+        'showGames',
+        'showRepos',
+        'showBadges',
+        'showFriends',
+        'showPlaylists',
+        'showLibrary',
+      ];
+      for (const k of allowedPrefKeys) {
+        if (typeof body.details[k] === 'boolean') {
+          safePrefs[k] = body.details[k];
+        }
+      }
+      data = { ...existingPlatform, ...safePrefs };
+    } else {
+      data = await this.integrationsService.getPlatformData(platform, body.handle, body.options);
+    }
 
     const updatedConnected = assignPlatformData(existingConnected, platform, data);
 

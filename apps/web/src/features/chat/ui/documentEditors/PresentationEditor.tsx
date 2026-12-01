@@ -1,5 +1,11 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import DOMPurify from 'dompurify';
 import { downloadBlob } from '@/shared/lib/blobResources';
+
+const SLIDE_HTML_PURIFY_CONFIG = {
+  ALLOWED_TAGS: ['b', 'strong', 'i', 'em', 'u', 'span', 'br'],
+  ALLOWED_ATTR: ['style'],
+};
 import {
   Plus,
   Trash2,
@@ -318,8 +324,9 @@ function SlideEditableText({
 
   useEffect(() => {
     if (ref.current && document.activeElement !== ref.current) {
-      if (ref.current.innerHTML !== (value || '')) {
-        ref.current.innerHTML = value || '';
+      const sanitized = DOMPurify.sanitize(value || '', SLIDE_HTML_PURIFY_CONFIG);
+      if (ref.current.innerHTML !== sanitized) {
+        ref.current.innerHTML = sanitized;
       }
     }
   }, [value]);
@@ -2567,7 +2574,11 @@ export default function PresentationEditor({
                       {s.isBulleted && (
                         <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0 mt-2" />
                       )}
-                      <div dangerouslySetInnerHTML={{ __html: p }} />
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: DOMPurify.sanitize(p, SLIDE_HTML_PURIFY_CONFIG),
+                        }}
+                      />
                     </div>
                   ))}
                 </div>

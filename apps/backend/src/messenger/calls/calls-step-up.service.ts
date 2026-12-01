@@ -146,26 +146,25 @@ export class CallsStepUpService {
       throw new BadRequestException('Step-up scope mismatch');
     }
 
-    // Validate presence of clientDataJSON
     const clientDataJSON = dto.assertionResponse?.response?.clientDataJSON;
-    if (clientDataJSON) {
-      try {
-        const decoded = Buffer.from(clientDataJSON, 'base64url').toString('utf-8');
-        const parsed = JSON.parse(decoded) as { challenge?: string };
-        if (parsed.challenge && parsed.challenge !== dto.challenge) {
-          throw new UnauthorizedException('Assertion challenge mismatch');
-        }
-      } catch (err) {
-        if (err instanceof UnauthorizedException) throw err;
-        // Non-fatal parse warning
-        this.logger.warn(`Could not verify clientDataJSON: ${String(err)}`);
+    const authenticatorData = dto.assertionResponse?.response?.authenticatorData;
+    const signature = dto.assertionResponse?.response?.signature;
+    if (!clientDataJSON || !authenticatorData || !signature) {
+      throw new UnauthorizedException('Missing WebAuthn assertion payload');
+    }
+    try {
+      const decoded = Buffer.from(clientDataJSON, 'base64url').toString('utf-8');
+      const parsed = JSON.parse(decoded) as { type?: string; challenge?: string; origin?: string };
+      if (parsed.type !== 'webauthn.get' || parsed.challenge !== dto.challenge) {
+        throw new UnauthorizedException('Assertion challenge mismatch');
       }
+    } catch (err) {
+      if (err instanceof UnauthorizedException) throw err;
+      throw new UnauthorizedException('Invalid WebAuthn clientDataJSON');
     }
 
     // Issue cryptographically signed scoped token with 5-minute validity
-    const secret =
-      this.configService.get<string>('JWT_ACCESS_SECRET') ||
-      'default-step-up-secret-key-32-chars-long-fallback';
+    const secret = this.getStepUpSecret();
     const expiresInSec = 300;
     const scopedToken = this.jwtService.sign(
       {
@@ -196,19 +195,32 @@ export class CallsStepUpService {
   /**
    * Validates a previously issued scoped token
    */
-  verifyScopedToken(token: string, requiredAction: StepUpAction, callId: string): boolean {
+  verifyScopedToken(
+    token: string,
+    requiredAction: StepUpAction,
+    callId: string,
+    expectedUserId?: string,
+  ): boolean {
     try {
-      const secret =
-        this.configService.get<string>('JWT_ACCESS_SECRET') ||
-        'default-step-up-secret-key-32-chars-long-fallback';
+      const secret = this.getStepUpSecret();
       const payload = this.jwtService.verify<Record<string, unknown>>(token, { secret });
       return (
         payload['purpose'] === 'CALL_STEP_UP_OPERATION' &&
         payload['callId'] === callId &&
-        payload['action'] === requiredAction
+        payload['action'] === requiredAction &&
+        (!expectedUserId || payload['sub'] === expectedUserId)
       );
     } catch {
       return false;
     }
+  }
+
+  private getStepUpSecret(): string {
+    const secret = this.configService.get<string>('JWT_ACCESS_SECRET');
+    if (secret) return secret;
+    if (process.env.NODE_ENV === 'test') {
+      return 'test-step-up-secret-key-32-chars-long';
+    }
+    throw new Error('JWT_ACCESS_SECRET is not configured');
   }
 }

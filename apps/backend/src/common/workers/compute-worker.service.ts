@@ -342,9 +342,10 @@ export class ComputeWorkerService implements OnModuleInit, OnModuleDestroy {
 
   private replaceWorker(oldManaged: ManagedWorker, index: number): void {
     const idx = this.workers.indexOf(oldManaged);
-    if (idx !== -1) {
-      this.workers.splice(idx, 1);
+    if (idx === -1) {
+      return;
     }
+    this.workers.splice(idx, 1);
     try {
       void oldManaged.worker.terminate();
     } catch {

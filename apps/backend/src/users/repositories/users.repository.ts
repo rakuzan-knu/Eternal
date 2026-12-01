@@ -231,6 +231,7 @@ export class UsersRepository implements IUsersRepository {
   }
 
   async searchCandidates(
+    term: string | undefined,
     blockedIds: string[],
     reservedUsernames: string[],
     takeLimit: number,
@@ -240,12 +241,24 @@ export class UsersRepository implements IUsersRepository {
     return this.prisma.user.findMany({
       where: {
         AND: [
+          { isBanned: false },
+          ...(candidateIds || !term
+            ? []
+            : [
+                {
+                  OR: [
+                    { username: { contains: term, mode: 'insensitive' as const } },
+                    { displayName: { contains: term, mode: 'insensitive' as const } },
+                  ],
+                },
+              ]),
           blockedIds.length > 0 ? { id: { notIn: blockedIds } } : {},
           { username: { notIn: reservedUsernames } },
           ...(candidateIds ? [{ id: { in: candidateIds } }] : []),
         ],
       },
       take: takeLimit,
+      orderBy: [{ username: 'asc' }],
       include: {
         activeDecoration: true,
         activeNameplate: true,
@@ -423,7 +436,7 @@ export class UsersRepository implements IUsersRepository {
   async getRecentPublicPostsContent(takeLimit: number) {
     return this.prisma.post.findMany({
       where: {
-        author: { isPrivate: false },
+        author: { isPrivate: false, isBanned: false },
       },
       select: { content: true },
       take: takeLimit,
@@ -444,7 +457,7 @@ export class UsersRepository implements IUsersRepository {
     const posts = await this.prisma.post.findMany({
       where: {
         authorId: { in: authorIds },
-        author: { isPrivate: false },
+        author: { isPrivate: false, isBanned: false },
       },
       select: { authorId: true, content: true, createdAt: true },
       orderBy: { createdAt: 'desc' },

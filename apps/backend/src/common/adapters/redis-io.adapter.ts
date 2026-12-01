@@ -26,7 +26,8 @@ export class RedisIoAdapter extends IoAdapter {
       this.pubClient = new Redis(redisUrl, {
         maxRetriesPerRequest: null,
         connectTimeout: 3000,
-        retryStrategy: (times) => (times > 5 ? null : Math.min(times * 200, 2000)),
+        retryStrategy: (times) =>
+          process.env.NODE_ENV === 'test' && times > 5 ? null : Math.min(times * 200, 10_000),
       });
 
       this.subClient = this.pubClient.duplicate();

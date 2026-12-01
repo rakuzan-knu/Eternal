@@ -68,20 +68,28 @@ export function pickDisplaySource(
   picker.webContents.on('will-attach-webview', (event) => event.preventDefault());
   let sources: DesktopCapturerSource[] = [];
   let loading = false;
+  const parentContents = parent.webContents;
   return new Promise((resolveSelection) => {
     let settled = false;
     const finish = (selection: DisplaySelection | null) => {
       if (settled) return;
       settled = true;
       clearTimeout(timeout);
-      ipcMain.removeHandler(pickerChannels.load);
-      ipcMain.removeHandler(pickerChannels.choose);
-      parent.webContents.removeListener('did-start-navigation', navigated);
-      parent.webContents.removeListener('render-process-gone', cancel);
-      parent.removeListener('closed', cancel);
-      resolveSelection(selection);
-      if (!picker.isDestroyed()) picker.close();
-      if (!parent.isDestroyed()) parent.focus();
+      try {
+        ipcMain.removeHandler(pickerChannels.load);
+        ipcMain.removeHandler(pickerChannels.choose);
+        if (!parentContents.isDestroyed()) {
+          parentContents.removeListener('did-start-navigation', navigated);
+          parentContents.removeListener('render-process-gone', cancel);
+        }
+        if (!parent.isDestroyed()) {
+          parent.removeListener('closed', cancel);
+        }
+      } finally {
+        resolveSelection(selection);
+        if (!picker.isDestroyed()) picker.close();
+        if (!parent.isDestroyed()) parent.focus();
+      }
     };
     const cancel = () => finish(null);
     const navigated = (

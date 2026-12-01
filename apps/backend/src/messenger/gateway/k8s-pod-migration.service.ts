@@ -227,7 +227,7 @@ export class K8sPodMigrationService implements OnModuleDestroy, BeforeApplicatio
       };
 
       try {
-        server.emit(WS_EVENTS.RECONNECT_MIGRATE, payload);
+        (server.local ?? server).emit(WS_EVENTS.RECONNECT_MIGRATE, payload);
       } catch {
         // Socket.IO server closing
       }

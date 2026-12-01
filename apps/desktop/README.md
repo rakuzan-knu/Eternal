@@ -1,19 +1,26 @@
-# 🖥️ Desktop Application (Coming Soon)
+# 🖥️ Desktop Application
 
-Поточна реалізація Electron: [план](../../docs/desktop/DESKTOP_PLAN.md),
+Реалізація на **Electron 45 + electron-vite + electron-builder**: [план](../../docs/desktop/DESKTOP_PLAN.md),
 [пакування](../../docs/desktop/PHASE_6.md),
 [адміністрування й політики](../../docs/desktop/ADMIN_GUIDE.md),
 [CI та релізи](../../docs/desktop/PHASE_8.md),
 [магазини та умови публікації](../../docs/desktop/PHASE_9.md).
-Нижче збережено історичну оцінку runtime до затвердження плану.
 
-## 📌 Status: Under Evaluation
+## 📌 Status: Implemented
 
-The desktop client application is currently in the architectural evaluation stage. The team is evaluating two modern desktop application runtimes:
+The desktop client is implemented and packaged for release:
 
----
+- **Renderer:** the web client built in desktop mode (`pnpm --filter frontend build:desktop`, `dist-desktop`) loaded inside a hardened `BrowserWindow` (`contextIsolation`, `sandbox`, strict CSP, Electron fuses).
+- **Main process:** auto-updater (`electron-updater`), tray, native notifications, deep links and the `eternal://` protocol, global shortcuts/PTT, idle detection, display share, auto-launch, admin policies, OAuth, structured logging and Sentry telemetry.
+- **Packaging:** NSIS, MSI, APPX, MSIX, DMG, ZIP, AppImage, DEB, RPM, Flatpak and Snap via `scripts/package.ts`.
+- **CI/CD:** `.github/workflows/desktop.yml`, `desktop-stores.yml`, `desktop-store-checks.yml` and release asset publishing in `release.yml`.
+- **Tests:** Vitest unit tests plus Playwright end-to-end coverage (`pnpm --filter @eternal/desktop e2e`).
 
-## ⚖️ Technical Trade-off Evaluation: Electron vs. Tauri 2.0
+Native desktop verification (physical machines, store review) continues per [PUBLICATION_BLOCKERS](../../docs/desktop/PUBLICATION_BLOCKERS.md).
+
+## ⚖️ Historical Trade-off Evaluation: Electron vs. Tauri 2.0
+
+Kept as the historical record of the runtime decision (Electron was selected):
 
 | Evaluation Metric | Electron 34 + Vite | Tauri 2.0 (Rust + Webview2) | Recommendation & Notes |
 | :--- | :--- | :--- | :--- |
@@ -26,13 +33,13 @@ The desktop client application is currently in the architectural evaluation stag
 
 ---
 
-## 🚀 Shared Architecture Ready
+## 🚀 Shared Architecture
 
-Whichever runtime is selected, the desktop application will consume the unified shared packages:
+The desktop client consumes the unified shared packages:
 
-- `@shared/contracts` — Zod schemas & API contracts
-- `@shared/api-client` — TanStack Query & HTTP client
-- `@shared/stores` — Global Zustand state (Auth, UI, Media, E2EE, Voice)
-- `@shared/socket` — Real-time Socket.IO & WebRTC mesh signaling
-- `@shared/crypto` — Pure WebCrypto E2EE with native credential storage
-- `@shared/ui-primitives` — Headless UI components
+- `@social-network/shared-contracts` — Zod schemas & API contracts
+- `@social-network/shared-api-client` — TanStack Query & HTTP client
+- `@social-network/shared-stores` — Global Zustand state (Auth, UI, Media, E2EE, Voice)
+- `@social-network/shared-socket` — Real-time Socket.IO & WebRTC mesh signaling
+- `@social-network/shared-crypto` — Pure WebCrypto E2EE with native credential storage
+- `@social-network/shared-ui-primitives` — Design tokens, interfaces and helpers

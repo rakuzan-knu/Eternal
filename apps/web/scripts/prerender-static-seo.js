@@ -274,6 +274,44 @@ const STATIC_ROUTES = [
   },
 ];
 
+// Dynamic route data for prerender - uses placeholder data since we can't fetch real data without a running backend
+const DYNAMIC_ROUTES = [
+  // Profile routes: /@username
+  // We generate a set of representative usernames that might exist, using generic SEO data
+  ...Array.from({ length: 10 }, (_, i) => ({
+    path: `/@user${i + 1}`,
+    title: `User${i + 1} • Eternal Profile`,
+    description: `Check out User${i + 1} (@user${i + 1}) on Eternal. Follow to see their photos, videos and updates.`,
+    heading: `Profile User${i + 1}`,
+    bodyText: `Profile of User${i + 1} on Eternal social network.`,
+  })),
+  // Community routes: /communities/:id
+  ...Array.from({ length: 5 }, (_, i) => ({
+    path: `/communities/${i + 1}`,
+    title: `Community ${i + 1} • Eternal`,
+    description: `Discover Community ${i + 1} on Eternal. A community for discussion and connection.`,
+    heading: `Community ${i + 1}`,
+    bodyText: `Community ${i + 1} is a place for discussion and connection on Eternal.`,
+  })),
+  // Reels route: /reels
+  {
+    path: '/reels',
+    title: 'Reels • Eternal',
+    description: 'Watch short vertical videos and creative content from creators on Eternal.',
+    heading: 'Reels',
+    bodyText: 'Watch short vertical videos and creative content from creators on Eternal.',
+  },
+  // Posts route: (various post routes would go here)
+  // For now, adding a generic posts route
+  {
+    path: '/posts',
+    title: 'Posts • Eternal',
+    description: 'Read the latest posts and updates from the Eternal community.',
+    heading: 'Posts',
+    bodyText: 'Latest posts and updates from the Eternal community.',
+  },
+];
+
 export function prerenderStaticSeo() {
   if (!fs.existsSync(INDEX_HTML_PATH)) {
     console.warn(
@@ -284,7 +322,10 @@ export function prerenderStaticSeo() {
 
   const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf-8');
 
-  STATIC_ROUTES.forEach((route) => {
+  // Combine static and dynamic routes
+  const allRoutes = [...STATIC_ROUTES, ...DYNAMIC_ROUTES];
+
+  allRoutes.forEach((route) => {
     const targetDir = path.join(DIST_DIR, route.path.replace(/^\//, ''));
     fs.mkdirSync(targetDir, { recursive: true });
 
@@ -341,8 +382,60 @@ export function prerenderStaticSeo() {
   });
 
   console.log(
-    `[SEO Prerender] Successfully generated ${STATIC_ROUTES.length} static SEO HTML pages in dist/!`,
+    `[SEO Prerender] Successfully generated ${allRoutes.length} static SEO HTML pages in dist/ (${STATIC_ROUTES.length} static + ${DYNAMIC_ROUTES.length} dynamic)!`,
   );
+}
+
+// Generate offline fallback page if it doesn't exist
+if (!fs.existsSync(path.join(DIST_DIR, 'offline.html'))) {
+  const offlineHtml = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eternal - Offline</title>
+    <link rel="manifest" href="/manifest.json" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        line-height: 1.6;
+        color: #333;
+      }
+      .error {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .error-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 20px;
+        fill: #6c757d;
+      }
+      h1 { font-size: 24px; margin-bottom: 10px; }
+      p { color: #6c757d; margin-bottom: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="error">
+      <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="15" y1="9" x2="9" y2="15" />
+        <line x1="9" y1="9" x2="15" y2="15" />
+      </svg>
+      <h1>You are offline</h1>
+      <p>Please check your connection and try again.</p>
+      <p>This page was generated for offline fallback support.</p>
+    </div>
+  </body>
+</html>`;
+  fs.writeFileSync(path.join(DIST_DIR, 'offline.html'), offlineHtml, 'utf-8');
+  console.log('[SEO Prerender] Generated offline fallback page');
 }
 
 // Execute if run directly

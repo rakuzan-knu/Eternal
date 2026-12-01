@@ -30,6 +30,7 @@ const DEFAULT_PRIVACY: Omit<PrivacySettingsDto, 'isPrivate' | 'autoDeletePeriod'
   birthday: Visibility.NOBODY,
   bio: Visibility.EVERYBODY,
   groupInvites: Visibility.EVERYBODY,
+  themeProposals: Visibility.EVERYBODY,
 };
 
 const VISIBILITY_KEYS = [
@@ -43,6 +44,7 @@ const VISIBILITY_KEYS = [
   'birthday',
   'bio',
   'groupInvites',
+  'themeProposals',
 ] as const;
 
 @Injectable()
@@ -93,7 +95,7 @@ export class PrivacyService {
       userData,
     );
 
-    await this.redis.del(`user${userId}`);
+    await this.redis.del(`user:${userId}`);
     return this.toSettingsDto(privacy, user.isPrivate, user.autoDeletePeriod);
   }
 
@@ -112,7 +114,7 @@ export class PrivacyService {
   ): Promise<void> {
     await this.family.assertCanChangePrivacy(userId);
     await this.privacyRepo.upsertException(userId, dimension, targetId, mode);
-    await this.redis.del(`user${userId}`);
+    await this.redis.del(`user:${userId}`);
   }
 
   async removeException(
@@ -122,7 +124,7 @@ export class PrivacyService {
   ): Promise<void> {
     await this.family.assertCanChangePrivacy(userId);
     await this.privacyRepo.deleteException(userId, dimension, targetId);
-    await this.redis.del(`user${userId}`);
+    await this.redis.del(`user:${userId}`);
   }
 
   private toSettingsDto(

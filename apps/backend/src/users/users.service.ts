@@ -148,6 +148,14 @@ export class UsersService {
     await this.redis.del(this.userKey(id));
   }
 
+  async invalidateUserCache(id: string): Promise<void> {
+    try {
+      await this.redis.del(this.userKey(id));
+    } catch (e) {
+      this.logger.warn(`Failed to invalidate user cache for ${id}: ${String(e)}`);
+    }
+  }
+
   async touchLastSeen(id: string, when: Date = new Date()): Promise<void> {
     if (this.lastSeenCoalescer) {
       this.lastSeenCoalescer.touchLastSeen(id, when);
@@ -359,6 +367,7 @@ export class UsersService {
       if (existing) throw new ConflictException('Email is already taken');
     }
 
+    let usernameCooldownKey: string | null = null;
     if (dto.username && dto.username !== user.username) {
       const cleanUsername = dto.username.replace(/^@+/, '').trim();
       if ((RESERVED_USERNAMES as readonly string[]).includes(cleanUsername.toLowerCase())) {
@@ -371,7 +380,7 @@ export class UsersService {
       }
       const existing = await this.usersRepository.findByUsername(cleanUsername);
       if (existing) throw new ConflictException('Username is already taken');
-      await this.redis.set(cooldownKey, Date.now().toString(), 604800);
+      usernameCooldownKey = cooldownKey;
       dto.username = cleanUsername;
     }
 
@@ -385,6 +394,9 @@ export class UsersService {
     if (dto.bannerPosition !== undefined) data.bannerPosition = dto.bannerPosition;
 
     await this.usersRepository.updateUser(id, data);
+    if (usernameCooldownKey) {
+      await this.redis.set(usernameCooldownKey, Date.now().toString(), 604800).catch(() => {});
+    }
     try {
       await this.redis.del(this.userKey(id));
       await this.redis.del(`user:${id}`);
@@ -405,12 +417,18 @@ export class UsersService {
     const candidates =
       providerIds != null
         ? await this.usersRepository.searchCandidates(
+            term,
             blockedIds,
             [...RESERVED_USERNAMES],
             60,
             providerIds,
           )
-        : await this.usersRepository.searchCandidates(blockedIds, [...RESERVED_USERNAMES], 60);
+        : await this.usersRepository.searchCandidates(
+            term,
+            blockedIds,
+            [...RESERVED_USERNAMES],
+            60,
+          );
 
     const scored = candidates
       .map((u) => {
@@ -475,6 +493,7 @@ export class UsersService {
     }
 
     const candidates = await this.usersRepository.searchCandidates(
+      undefined,
       blockedIds,
       [...RESERVED_USERNAMES],
       60,
@@ -554,16 +573,11 @@ export class UsersService {
 
   private resolveRecommendationLocation(
     clientIp?: string | null,
-    headers?: Record<string, string | string[] | undefined>,
+    _headers?: Record<string, string | string[] | undefined>,
     explicitGeo?: { latitude: number; longitude: number } | null,
   ): { latitude: number; longitude: number; city: string | null } | null {
     if (explicitGeo) return { ...explicitGeo, city: null };
-    const rawIp =
-      (typeof headers?.['cf-connecting-ip'] === 'string' && headers['cf-connecting-ip']) ||
-      (typeof headers?.['x-forwarded-for'] === 'string' &&
-        headers['x-forwarded-for'].split(',')[0].trim()) ||
-      (typeof headers?.['x-real-ip'] === 'string' && headers['x-real-ip']) ||
-      clientIp;
+    const rawIp = clientIp;
 
     if (rawIp) {
       const location = geoip.lookup(rawIp);
@@ -846,6 +860,7 @@ export class UsersService {
     const blockedIds = viewerId ? await this.usersRepository.getBlockedIds(viewerId) : [];
 
     const users = await this.usersRepository.searchCandidates(
+      undefined,
       blockedIds,
       [...RESERVED_USERNAMES],
       limit,
@@ -994,14 +1009,14 @@ export class UsersService {
       base.followStatus = this.followStatusView(raw.id, ctx);
     }
 
-    if (raw.isPrivate && !isOwner && !isFollower) {
-      return { ...base, avatar: raw.avatar };
-    }
-
     if (isOwner || this.visibility.resolve(PrivacyDimension.AVATAR, raw.id, ctx)) {
       base.avatar = raw.avatar;
     } else {
       base.avatar = null;
+    }
+
+    if (raw.isPrivate && !isOwner && !isFollower) {
+      return base;
     }
 
     if (isOwner || this.visibility.resolve(PrivacyDimension.BANNER, raw.id, ctx)) {

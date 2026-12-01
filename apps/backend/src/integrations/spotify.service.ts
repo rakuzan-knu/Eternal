@@ -1300,7 +1300,7 @@ export class SpotifyService {
               </svg>
             </div>
             <h2>Spotify Connected!</h2>
-            <p>Logged in as <b style="color:#fff;">${username}</b>.<br>Your liked tracks and playlists are now synced.</p>
+            <p>Logged in as <b style="color:#fff;">${this.escapeHtml(username)}</b>.<br>Your liked tracks and playlists are now synced.</p>
             <button class="btn" onclick="window.close()">Close Window</button>
           </div>
           <script>
@@ -1310,7 +1310,7 @@ export class SpotifyService {
                   window.opener.postMessage({
                     type: 'INTEGRATION_AUTH_SUCCESS',
                     platform: 'spotify',
-                    username: ${JSON.stringify(username)}
+                    username: ${JSON.stringify(username).replace(/</g, '\\u003c')}
                   }, '*');
                 } catch (e) {}
               }

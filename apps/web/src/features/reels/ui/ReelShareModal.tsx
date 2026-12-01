@@ -122,7 +122,7 @@ export const ReelShareModal: React.FC<ReelShareModalProps> = ({
     const shareWindow = window.open(
       url,
       `_share_${platform}`,
-      'width=600,height=500,location=no,menubar=no',
+      'width=600,height=500,location=no,menubar=no,noopener,noreferrer',
     );
     if (!shareWindow) {
       triggerToast('Share window blocked. Allow popups and try again.');

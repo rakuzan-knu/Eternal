@@ -1,6 +1,6 @@
 # Platform validation log
 
-Prepared on 2026-10-04; updated on 2026-10-05. The available physical device reported by the user is **iPhone 11**. The user reported that the local prototype generally works, with a scroll-reset finding below; the test environment, exact OS/browser version and detailed physical-device checklist remain unreported. Mobile native UI is still a scaffold; desktop runtime is still under evaluation.
+Prepared on 2026-10-04; updated on 2026-10-05. The available physical device reported by the user is **iPhone 11**. The user reported that the local prototype generally works, with a scroll-reset finding below; the test environment, exact OS/browser version and detailed physical-device checklist remain unreported. Status note: the findings below date from this session; since then the mobile client has grown beyond a scaffold (see [docs/mobile](../mobile/README.md)) and desktop ships as an Electron application ([apps/desktop](../../apps/desktop/README.md)), but the physical-device checklist itself has not been re-run.
 
 ## Evidence levels
 

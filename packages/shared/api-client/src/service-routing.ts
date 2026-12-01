@@ -3,9 +3,20 @@ export type ServiceOrigins = Partial<Record<ApiService, string>>;
 
 // Everything outside these feature namespaces belongs to core, including future modules.
 export function getApiService(url: string): ApiService {
+  let rawPath = url.split(/[?#]/, 1)[0] ?? '';
+  if (!/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(rawPath)) {
+    try {
+      rawPath = new URL(
+        rawPath.startsWith('/') ? rawPath : `/${rawPath}`,
+        'https://eternal.invalid',
+      ).pathname.replace(/\/{2,}/g, '/');
+    } catch {
+      // keep rawPath
+    }
+  }
   const path =
     '/' +
-    (url.split(/[?#]/, 1)[0] ?? '')
+    rawPath
       .replace(/^\/+/, '')
       .replace(/^(?:api\/)?v1(?:\/|$)/, '')
       .replace(/^api(?:\/|$)/, '');

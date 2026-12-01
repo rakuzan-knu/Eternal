@@ -91,7 +91,9 @@ export class PresenceEngineService implements OnModuleInit, OnModuleDestroy {
     }
 
     this.batchBroadcastTimer = setInterval(() => {
-      this.flushPresenceBatch();
+      void this.flushPresenceBatch().catch((err) => {
+        this.logger.warn(`Presence batch flush failed: ${String(err)}`);
+      });
     }, PresenceEngineService.BATCH_BROADCAST_INTERVAL_MS);
 
     if (typeof this.batchBroadcastTimer.unref === 'function') {
@@ -246,7 +248,7 @@ export class PresenceEngineService implements OnModuleInit, OnModuleDestroy {
   /**
    * Broadcasts compressed batch updates of online/offline status changes every 2.5–3 seconds.
    */
-  flushPresenceBatch(): void {
+  async flushPresenceBatch(): Promise<void> {
     if (!runsBackground('messenger')) return;
     if (this.pendingTransitions.size === 0 || !this.server) return;
 
@@ -273,15 +275,36 @@ export class PresenceEngineService implements OnModuleInit, OnModuleDestroy {
     };
 
     try {
-      // 1. Broadcast compressed batch event
-      this.server.emit(WS_EVENTS.PRESENCE_BATCH, payload);
-
-      // 2. Backward compatibility: emit individual events in batch
-      for (const userId of onlineUserIds) {
-        this.server.emit(WS_EVENTS.USER_ONLINE, { userId });
-      }
-      for (const userId of offlineUserIds) {
-        this.server.emit(WS_EVENTS.USER_OFFLINE, { userId });
+      if (this.visibilityFilter) {
+        const filter = this.visibilityFilter;
+        const socketMap = this.server.sockets?.sockets;
+        if (!socketMap) return;
+        const connectedIds = Array.from(
+          new Set(
+            Array.from(socketMap.values())
+              .map((s) => (s.data as { userId?: string } | undefined)?.userId)
+              .filter((id): id is string => Boolean(id)),
+          ),
+        );
+        if (connectedIds.length === 0) return;
+        for (const viewerId of connectedIds) {
+          const visibleOnline =
+            onlineUserIds.length > 0 ? await filter(onlineUserIds, viewerId) : [];
+          const visibleOffline =
+            offlineUserIds.length > 0 ? await filter(offlineUserIds, viewerId) : [];
+          if (visibleOnline.length === 0 && visibleOffline.length === 0) continue;
+          this.server.to(`user:${viewerId}`).emit(WS_EVENTS.PRESENCE_BATCH, {
+            online: visibleOnline,
+            offline: visibleOffline,
+            timestamp: payload.timestamp,
+          });
+          for (const userId of visibleOnline) {
+            this.server.to(`user:${viewerId}`).emit(WS_EVENTS.USER_ONLINE, { userId });
+          }
+          for (const userId of visibleOffline) {
+            this.server.to(`user:${viewerId}`).emit(WS_EVENTS.USER_OFFLINE, { userId });
+          }
+        }
       }
     } catch (err) {
       this.logger.warn(`Failed to broadcast presence batch: ${String(err)}`);

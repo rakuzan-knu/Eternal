@@ -8,9 +8,10 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { createHash, randomUUID } from 'node:crypto';
 import type { Request, Response } from 'express';
-import { Observable, of, throwError } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { Observable, from, of, throwError } from 'rxjs';
+import { catchError, concatMap } from 'rxjs/operators';
 import { RedisService } from '../../redis/redis.service';
 import { safeJsonParse } from '../utils/json.util';
 import {
@@ -82,15 +83,30 @@ export class IdempotencyInterceptor implements NestInterceptor {
       throw new BadRequestException('Idempotency key exceeds maximum length of 256 characters.');
     }
 
-    const clientIdentifier =
-      req.user?.id ||
-      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
-      req.ip ||
-      'anonymous';
+    // Require authenticated user unless endpoint explicitly opted in via @Idempotent()
+    if (!req.user?.id && !decoratorOptions) {
+      return next.handle();
+    }
 
-    const redisKey = `${REDIS_IDEMPOTENCY_PREFIX}${clientIdentifier}:${idempotencyKey}`;
+    const clientIdentifier = req.user?.id || req.ip || 'anonymous';
+    const routePath =
+      (req as unknown as { routeOptions?: { url?: string } }).routeOptions?.url ||
+      req.path ||
+      (req.url || '').split('?')[0] ||
+      '/';
+    const bodyHash = createHash('sha256')
+      .update(req.body !== undefined ? JSON.stringify(req.body) : '')
+      .digest('hex')
+      .slice(0, 16);
+    const scopeHash = createHash('sha256')
+      .update(`${req.method}:${routePath}:${bodyHash}`)
+      .digest('hex')
+      .slice(0, 16);
+
+    const redisKey = `${REDIS_IDEMPOTENCY_PREFIX}${clientIdentifier}:${scopeHash}:${idempotencyKey}`;
     const ttlSeconds = decoratorOptions?.ttlSeconds ?? DEFAULT_IDEMPOTENCY_TTL_SECONDS;
     const redisClient = this.redisService.getClient();
+    const lockOwner = randomUUID();
 
     // 1. Check existing record in Redis
     try {
@@ -139,10 +155,12 @@ export class IdempotencyInterceptor implements NestInterceptor {
     }
 
     // 2. Set IN_PROGRESS lock atomically using NX
+    let lockAcquired = false;
     try {
-      const inProgressPayload: IdempotencyRecord = {
+      const inProgressPayload = {
         state: IDEMPOTENCY_STATE.IN_PROGRESS,
         timestamp: Date.now(),
+        lockOwner,
       };
       const acquired = await redisClient.set(
         redisKey,
@@ -157,6 +175,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
           `A request with idempotency key "${idempotencyKey}" is currently being processed.`,
         );
       }
+      lockAcquired = true;
     } catch (err) {
       if (err instanceof ConflictException) throw err;
       this.logger.warn(`Failed acquiring in-flight idempotency lock in Redis: ${String(err)}`);
@@ -164,24 +183,39 @@ export class IdempotencyInterceptor implements NestInterceptor {
 
     // 3. Execute request and cache the result
     return next.handle().pipe(
-      tap((responseBody) => {
-        void (async () => {
-          try {
-            const completedRecord: IdempotencyRecord = {
-              state: IDEMPOTENCY_STATE.COMPLETED,
-              statusCode: res.statusCode || 200,
-              body: responseBody,
-              timestamp: Date.now(),
-            };
-            await this.redisService.set(redisKey, JSON.stringify(completedRecord), ttlSeconds);
-          } catch (err) {
-            this.logger.warn(`Failed saving completed idempotency record to Redis: ${String(err)}`);
-          }
-        })();
-      }),
+      concatMap((responseBody) =>
+        from(
+          (async () => {
+            try {
+              const completedRecord: IdempotencyRecord = {
+                state: IDEMPOTENCY_STATE.COMPLETED,
+                statusCode: res.statusCode || 200,
+                body: responseBody,
+                timestamp: Date.now(),
+              };
+              await this.redisService.set(redisKey, JSON.stringify(completedRecord), ttlSeconds);
+            } catch (err) {
+              this.logger.warn(
+                `Failed saving completed idempotency record to Redis: ${String(err)}`,
+              );
+            }
+            return responseBody;
+          })(),
+        ),
+      ),
       catchError((error: unknown) => {
-        // If the execution failed with an error, delete in-flight lock to allow immediate retries
-        void this.redisService.del(redisKey).catch(() => {});
+        if (lockAcquired) {
+          const luaRelease = `
+            local val = redis.call('GET', KEYS[1])
+            if val and string.find(val, ARGV[1], 1, true) then
+              return redis.call('DEL', KEYS[1])
+            end
+            return 0
+          `;
+          void Promise.resolve(redisClient.eval(luaRelease, 1, redisKey, lockOwner)).catch(
+            () => {},
+          );
+        }
         return throwError(() => error);
       }),
     );

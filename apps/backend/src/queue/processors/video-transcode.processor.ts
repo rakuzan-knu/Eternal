@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { GetObjectCommand, type S3Client } from '@aws-sdk/client-s3';
+import { GetObjectCommand, PutObjectCommand, type S3Client } from '@aws-sdk/client-s3';
 import { ConfigService } from '@nestjs/config';
 import { Worker, type Job } from 'bullmq';
 import Redis from 'ioredis';
@@ -74,7 +74,8 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
       this.connection = new Redis(redisUrl, {
         maxRetriesPerRequest: null,
         connectTimeout: 4000,
-        retryStrategy: (times) => (times > 3 ? null : Math.min(times * 200, 2000)),
+        retryStrategy: (times) =>
+          process.env.NODE_ENV === 'test' && times > 3 ? null : Math.min(times * 200, 10_000),
       });
 
       this.worker = new Worker(
@@ -247,9 +248,8 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
     const inputPath = path.join(tempDir, 'input.mp4');
     await fs.writeFile(inputPath, sourceBuffer);
 
+    // ── 1. Thumbnail + blurhash (same as before) ──
     const thumbPath = path.join(tempDir, 'thumb.jpg');
-
-    // Extract first frame for thumbnail and blurhash
     await new Promise<void>((resolve) => {
       const proc = spawn(
         'ffmpeg',
@@ -281,7 +281,241 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
       // ignore
     }
 
-    // Clean up
+    // ── 2. HLS ladder: 720p + 360p ──
+    const hlsDir720 = path.join(tempDir, '720p');
+    const hlsDir360 = path.join(tempDir, '360p');
+    await fs.mkdir(hlsDir720, { recursive: true });
+    await fs.mkdir(hlsDir360, { recursive: true });
+
+    await new Promise<void>((resolve, reject) => {
+      const proc = spawn(
+        'ffmpeg',
+        [
+          '-y',
+          '-nostdin',
+          '-threads',
+          '1',
+          '-filter_threads',
+          '1',
+          '-i',
+          inputPath,
+          '-t',
+          String(Math.min(90, Math.max(10, sourceBuffer.length / 8 + 10))), // bounded duration
+          '-map',
+          '0:v:0',
+          '-map',
+          '0:a:0?',
+          '-sn',
+          '-dn',
+          '-vf',
+          'scale=720:1280:force_original_aspect_ratio=decrease:force_divisible_by=2',
+          '-c:v',
+          'libx264',
+          '-preset',
+          'veryfast',
+          '-profile:v',
+          'main',
+          '-pix_fmt',
+          'yuv420p',
+          '-b:v',
+          '2000k',
+          '-maxrate',
+          '2200k',
+          '-bufsize',
+          '4000k',
+          '-force_key_frames',
+          'expr:gte(t,n_forced*4)',
+          '-sc_threshold',
+          '0',
+          '-c:a',
+          'aac',
+          '-b:a',
+          '96k',
+          '-ac',
+          '2',
+          '-ar',
+          '48000',
+          '-f',
+          'hls',
+          '-hls_time',
+          '4',
+          '-hls_playlist_type',
+          'vod',
+          '-hls_list_size',
+          '0',
+          '-hls_segment_filename',
+          path.join(hlsDir720, 'segment_%03d.ts'),
+        ],
+        { timeout: 60_000 },
+      );
+      let out = '';
+      proc.stdout?.on('data', (d) => (out += d.toString()));
+      proc.stderr?.on('data', (d) => (out += d.toString()));
+      proc.on('close', (code) =>
+        code === 0 ? resolve() : reject(new Error(`ffmpeg 720p exit ${code}: ${out}`)),
+      );
+      proc.on('error', reject);
+    });
+
+    await new Promise<void>((resolve, reject) => {
+      const proc = spawn(
+        'ffmpeg',
+        [
+          '-y',
+          '-nostdin',
+          '-threads',
+          '1',
+          '-filter_threads',
+          '1',
+          '-i',
+          inputPath,
+          '-t',
+          String(Math.min(90, Math.max(10, sourceBuffer.length / 8 + 10))),
+          '-map',
+          '0:v:0',
+          '-map',
+          '0:a:0?',
+          '-sn',
+          '-dn',
+          '-vf',
+          'scale=360:640:force_original_aspect_ratio=decrease:force_divisible_by=2',
+          '-c:v',
+          'libx264',
+          '-preset',
+          'veryfast',
+          '-profile:v',
+          'main',
+          '-pix_fmt',
+          'yuv420p',
+          '-b:v',
+          '500k',
+          '-maxrate',
+          '600k',
+          '-bufsize',
+          '1000k',
+          '-force_key_frames',
+          'expr:gte(t,n_forced*4)',
+          '-sc_threshold',
+          '0',
+          '-c:a',
+          'aac',
+          '-b:a',
+          '96k',
+          '-ac',
+          '2',
+          '-ar',
+          '48000',
+          '-f',
+          'hls',
+          '-hls_time',
+          '4',
+          '-hls_playlist_type',
+          'vod',
+          '-hls_list_size',
+          '0',
+          '-hls_segment_filename',
+          path.join(hlsDir360, 'segment_%03d.ts'),
+        ],
+        { timeout: 60_000 },
+      );
+      let out = '';
+      proc.stdout?.on('data', (d) => (out += d.toString()));
+      proc.stderr?.on('data', (d) => (out += d.toString()));
+      proc.on('close', (code) =>
+        code === 0 ? resolve() : reject(new Error(`ffmpeg 360p exit ${code}: ${out}`)),
+      );
+      proc.on('error', reject);
+    });
+
+    // ── 3. Upload variants to R2/MinIO ──
+    const bucket =
+      this.configService.get<string>('R2_BUCKET') ??
+      this.configService.get<string>('MINIO_BUCKET', 'posts');
+
+    const upload = async (baseDir: string, baseUrlKey: string): Promise<string | null> => {
+      const files = await fs.readdir(baseDir);
+      const tsFiles = files.filter((f: string) => f.endsWith('.ts')).sort();
+      if (tsFiles.length === 0) return null;
+
+      const masterKey = `hls/${baseUrlKey}/master.m3u8`;
+      const masterParts = [
+        '#EXTM3U',
+        '#EXT-X-VERSION:3',
+        '#EXT-X-INDEPENDENT-SEGMENTS',
+        `#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=720x1280,NAME="720p"`,
+        `720p/index.m3u8`,
+        `#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=360x640,NAME="360p"`,
+        `360p/index.m3u8`,
+      ];
+      await this.s3.send(
+        new PutObjectCommand({
+          Bucket: bucket,
+          Key: masterKey,
+          Body: masterParts.join('\n'),
+          ContentType: 'application/vnd.apple.mpegurl',
+          CacheControl: 'public, max-age=300',
+        }),
+      );
+      // upload variant playlists + segments
+      for (const variantDir of [hlsDir720, hlsDir360]) {
+        const vKey = `hls/${baseUrlKey}/${path.basename(variantDir)}/index.m3u8`;
+        const vFiles = await fs.readdir(variantDir);
+        const segmentFiles = vFiles.filter((f: string) => f.endsWith('.ts')).sort();
+        const bandwidth = variantDir.endsWith('720p') ? 2400000 : 800000;
+        const resolution = variantDir.endsWith('720p') ? '720x1280' : '360x640';
+        const playlistParts = [
+          '#EXTM3U',
+          '#EXT-X-VERSION:3',
+          '#EXT-X-TARGETDURATION:4',
+          '#EXT-X-MEDIA-SEQUENCE:0',
+        ];
+        // generate EXTINF lines + segment refs
+        for (let i = 0; i < segmentFiles.length; i++) {
+          const tsFile = segmentFiles[i];
+          const duration = 4.0;
+          playlistParts.push(`#EXTINF:${duration},`);
+          playlistParts.push(tsFile);
+        }
+        playlistParts.push('#EXT-X-ENDLIST');
+        await this.s3.send(
+          new PutObjectCommand({
+            Bucket: bucket,
+            Key: vKey,
+            Body: playlistParts.join('\n'),
+            ContentType: 'application/vnd.apple.mpegurl',
+            CacheControl: 'public, max-age=300',
+          }),
+        );
+        // upload segments
+        for (const sf of segmentFiles) {
+          const sfKey = `hls/${baseUrlKey}/${path.basename(variantDir)}/${sf}`;
+          await this.s3.send(
+            new PutObjectCommand({
+              Bucket: bucket,
+              Key: sfKey,
+              Body: await fs.readFile(path.join(variantDir, sf)),
+              ContentType: 'video/mp2t',
+              CacheControl: 'public, max-age=31536000, immutable',
+            }),
+          );
+        }
+      }
+      // return public URL for the master
+      const publicBase =
+        this.configService.get<string>('R2_PUBLIC_URL') ??
+        this.configService.get<string>('MINIO_PUBLIC_URL') ??
+        '';
+      return publicBase
+        ? `${publicBase.replace(/\/$/, '')}/${masterKey}`
+        : `/${bucket}/${masterKey}`;
+    };
+
+    const masterUrl = await upload(
+      hlsDir720,
+      data.sourceStorageKey ?? 'reels-' + (data.reelId ?? data.mediaId ?? 'unknown'),
+    );
+
+    // Clean up temp dir
     try {
       await fs.rm(tempDir, { recursive: true, force: true });
     } catch {
@@ -289,8 +523,7 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
     }
 
     return {
-      // This worker only extracted a local frame; it did not publish HLS assets.
-      masterPlaylistUrl: null,
+      masterPlaylistUrl: masterUrl ?? null,
       ...(blurhash ? { blurhash } : {}),
     };
   }

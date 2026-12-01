@@ -336,7 +336,7 @@ export class CallsService {
     // 15 minutes TTL
     const expiryTimestamp = Math.floor(Date.now() / 1000) + 15 * 60;
     const username = `${expiryTimestamp}:${userId || 'ephemeral_peer'}`;
-    const credential = crypto.createHmac('sha256', turnSecret).update(username).digest('base64');
+    const credential = crypto.createHmac('sha1', turnSecret).update(username).digest('base64');
 
     return {
       urls: [
@@ -678,6 +678,11 @@ export class CallsService {
     userId: string,
     callId: string,
   ): Promise<WebTransportSessionResponse> {
+    const call = await this.callsRepo.findCallById(callId);
+    if (!call) {
+      throw new NotFoundException('Call not found');
+    }
+    this.assertCallMember(call, userId);
     const endpointUrl = process.env.WEBTRANSPORT_ENDPOINT_URL;
     if (!endpointUrl) {
       return {
@@ -689,7 +694,7 @@ export class CallsService {
       };
     }
 
-    const sessionTicket = `wt_${callId}_${userId}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    const sessionTicket = `wt_${crypto.randomBytes(24).toString('base64url')}`;
 
     try {
       await this.redisService.set(

@@ -1287,18 +1287,19 @@ export function StoryViewerModal() {
                           )}
 
                           {/* 5. Link Overlay */}
-                          {overlay.type === 'link' && (
-                            <a
-                              href={overlay.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black font-black text-xs shadow-2xl hover:scale-105 transition-transform"
-                            >
-                              <ExternalLink size={13} className="stroke-[2.5]" />
-                              <span>{overlay.title}</span>
-                            </a>
-                          )}
+                          {overlay.type === 'link' &&
+                            /^https?:\/\//i.test(overlay.url?.trim() || '') && (
+                              <a
+                                href={overlay.url.trim()}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black font-black text-xs shadow-2xl hover:scale-105 transition-transform"
+                              >
+                                <ExternalLink size={13} className="stroke-[2.5]" />
+                                <span>{overlay.title}</span>
+                              </a>
+                            )}
 
                           {/* 6. Mention Overlay */}
                           {overlay.type === 'mention' && (

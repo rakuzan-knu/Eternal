@@ -56,6 +56,16 @@ export const OAuthCallbackHandler: React.FC<{ platform?: string }> = ({
       setErrorMessage(error);
       return;
     }
+    if (!['twitch', 'youtube', 'spotify', 'github'].includes(effectivePlatform)) {
+      setStatus('error');
+      setErrorMessage('Unsupported OAuth platform.');
+      return;
+    }
+    if (!state || (savedSessionState?.state && savedSessionState.state !== state)) {
+      setStatus('error');
+      setErrorMessage('Invalid or expired OAuth state parameter.');
+      return;
+    }
 
     if (!code) {
       setStatus('error');

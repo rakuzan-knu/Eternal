@@ -97,7 +97,8 @@ describe('urlSecurity', () => {
       expect(isTrustedMessageOrigin('http://localhost:5173')).toBe(true);
       expect(isTrustedMessageOrigin('http://127.0.0.1:8080')).toBe(true);
       expect(isTrustedMessageOrigin('https://eternalnet.vercel.app')).toBe(true);
-      expect(isTrustedMessageOrigin('https://preview-deploy.vercel.app')).toBe(true);
+      expect(isTrustedMessageOrigin('https://eternalnet-preview-rakuzan.vercel.app')).toBe(true);
+      expect(isTrustedMessageOrigin('https://evil.vercel.app')).toBe(false);
     });
 
     it('returns false for untrusted or attacker domains', () => {

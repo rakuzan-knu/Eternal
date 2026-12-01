@@ -45,7 +45,7 @@ const surface = {
 
 The `web` group is explicitly browser-only: React Native must not consume `color-mix`, CSS OKLCH or CSS shadow strings directly. Convert colors into the target color space and compose alpha against the actual surface, with visual review. Native font scaling, line-height metrics and OS accessibility preferences still require native APIs; do not multiply values by screen pixel density. Desktop can consume CSS in a web shell or translate foundation values after its runtime is chosen.
 
-Current consumers include global body/fullscreen canvases; Button/GlassCard geometry and timing; Input geometry, border/focus/error recipes; Modal, DropdownMenu and Tooltip layers/timing; RadioGroup geometry/timing; theme-ripple timing; and the mobile scaffold's colors/spacing. Remaining feature styles intentionally retain their existing recipes. This is incremental foundation adoption, not a global replacement of every color/class.
+Current consumers include global body/fullscreen canvases; Button/GlassCard geometry and timing; Input geometry, border/focus/error recipes; Modal, DropdownMenu and Tooltip layers/timing; RadioGroup geometry/timing; theme-ripple timing; and the mobile client's colors/spacing. Remaining feature styles intentionally retain their existing recipes. This is incremental foundation adoption, not a global replacement of every color/class.
 
 ## Maintenance
 

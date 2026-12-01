@@ -1,4 +1,5 @@
 import { DirectUploadsService } from '../common/media/direct-uploads.service';
+import { validateUploadedMedia } from '../common/media/media-upload-validator';
 import {
   BadRequestException,
   ForbiddenException,
@@ -99,24 +100,6 @@ export class ReelsService {
     };
   }
 
-  private mapCommentToDto(comment: ReelCommentWithUser): ReelCommentResponseDto {
-    return {
-      id: comment.id,
-      reelId: comment.reelId,
-      userId: comment.userId,
-      content: comment.content,
-      createdAt: comment.createdAt.toISOString(),
-      user: {
-        id: comment.user.id,
-        username: comment.user.username,
-        displayName: comment.user.displayName,
-        avatar: comment.user.avatar,
-        activeDecoration: comment.user.activeDecoration ?? null,
-        isVerified: comment.user.isVerified,
-      },
-    };
-  }
-
   private async invalidateFeedCache(): Promise<void> {
     try {
       await this.redis.delByPattern(`${ReelsService.FEED_CACHE_PREFIX}*`);
@@ -197,8 +180,9 @@ export class ReelsService {
     let blurhash: string | null = null;
 
     if (file) {
-      if (!file.mimetype.startsWith('video/')) {
-        throw new BadRequestException('Uploaded file must be a video');
+      const detected = await validateUploadedMedia(file.buffer, 'story');
+      if (detected.kind !== 'video') {
+        throw new BadRequestException('Uploaded file must be a valid video');
       }
       const maxVideoSize = 20 * 1024 * 1024;
       if (file.buffer.length > maxVideoSize) {
@@ -206,8 +190,7 @@ export class ReelsService {
       }
 
       const fileId = uid(16);
-      const originalExt = file.originalname.split('.').pop() || 'mp4';
-      const ext = /^[a-z0-9]{1,16}$/i.test(originalExt) ? originalExt : 'mp4';
+      const ext = detected.ext || 'mp4';
       const key = `reels/${fileId}.${ext}`;
 
       // Enterprise FastStart Optimization: Move moov atom before mdat for instant progressive streaming
@@ -217,7 +200,7 @@ export class ReelsService {
         bucket: this.bucket,
         key,
         buffer: optimizedBuffer,
-        contentType: file.mimetype,
+        contentType: detected.mime || 'video/mp4',
         publicUrl: this.publicUrl,
         cacheControl: 'public, max-age=31536000, immutable',
       });
@@ -241,6 +224,13 @@ export class ReelsService {
           this.logger.warn(`Thumbnail optimization failed: ${String(thumbErr)}`);
         }
       }
+    } else if (dto.uploadId) {
+      // Direct upload: the source file is already in storage; pass the key so
+      // the transcode worker can read it from MinIO/R2 without copying bytes.
+      const directUpload = await this.directUploads.resolve(authorId, dto.uploadId, 'reel');
+      sourceStorageKey = directUpload?.url
+        ?.replace(/^.*\/uploads\//, 'reels/')
+        .replace(/\.[^./\\]+$/, '.mp4');
     }
 
     if (!videoUrl) {
@@ -398,6 +388,24 @@ export class ReelsService {
       throw e;
     }
     return { success: true };
+  }
+
+  private mapCommentToDto(comment: ReelCommentWithUser): ReelCommentResponseDto {
+    return {
+      id: comment.id,
+      reelId: comment.reelId,
+      userId: comment.userId,
+      content: comment.content,
+      createdAt: comment.createdAt.toISOString(),
+      user: {
+        id: comment.user.id,
+        username: comment.user.username,
+        displayName: comment.user.displayName,
+        avatar: comment.user.avatar,
+        activeDecoration: comment.user.activeDecoration ?? null,
+        isVerified: comment.user.isVerified,
+      },
+    };
   }
 
   async reportReel(

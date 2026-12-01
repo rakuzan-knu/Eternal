@@ -576,12 +576,14 @@ describe('ConversationsService', () => {
       await service.promoteMember('conv-group', 'usr-owner', 'usr-member');
       expect(mockConvsRepo.updateParticipant).toHaveBeenCalledWith('conv-group', 'usr-member', {
         role: 'ADMIN',
+        permissions: expect.any(Number),
       });
 
       mockConvsRepo.findOneForUser.mockResolvedValueOnce(sampleGroupConv);
       await service.demoteMember('conv-group', 'usr-owner', 'usr-admin');
       expect(mockConvsRepo.updateParticipant).toHaveBeenCalledWith('conv-group', 'usr-admin', {
         role: 'MEMBER',
+        permissions: expect.any(Number),
       });
     });
 

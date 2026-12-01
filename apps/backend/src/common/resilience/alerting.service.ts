@@ -228,6 +228,10 @@ export class AlertingService {
     if (now - lastSent < 5 * 60 * 1000) {
       return; // debounced
     }
+    if (this.deprecationAlertDebounce.size >= 500) {
+      const oldestKey = this.deprecationAlertDebounce.keys().next().value;
+      if (oldestKey !== undefined) this.deprecationAlertDebounce.delete(oldestKey);
+    }
     this.deprecationAlertDebounce.set(key, now);
 
     const alertTitle = `📱 [DEPRECATED API CALLED] ${payload.clientType.toUpperCase()} App v${payload.clientVersion || 'unknown'} -> ${payload.method} ${payload.route}`;

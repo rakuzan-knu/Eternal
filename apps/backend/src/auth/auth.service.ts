@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Inject,
   Injectable,
   NotFoundException,
@@ -160,6 +161,13 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
+    if (user.isBanned) {
+      throw new ForbiddenException({
+        errorCode: 'ACCOUNT_BANNED',
+        message: 'Account is banned',
+      });
+    }
+
     const tokens = await this.issueTokenPair(user.id, user.email, user.username, meta);
 
     return {
@@ -192,25 +200,31 @@ export class AuthService {
   async refresh(refreshToken: string): Promise<{ accessToken: string }> {
     const payload = await this.verifyRefreshToken(refreshToken);
 
+    const isRevoked = await this.tokenRevocationService.isTokenRevoked(
+      payload.jti,
+      payload.sub,
+      (payload as { iat?: number }).iat,
+    );
     const redisKey = this.buildRefreshKey(payload.sub, payload.jti);
+    if (isRevoked) {
+      await this.redisService.del(redisKey).catch(() => {});
+      throw new UnauthorizedException('Refresh token is revoked');
+    }
+
     const exists = await this.redisService.exists(redisKey);
-    if (!exists) {
-      if (this.redisService.isDegraded?.()) {
-        const isRevoked = await this.tokenRevocationService.isTokenRevoked(
-          payload.jti,
-          payload.sub,
-        );
-        if (isRevoked) {
-          throw new UnauthorizedException('Refresh token is revoked');
-        }
-      } else {
-        throw new UnauthorizedException('Refresh token is invalid or expired');
-      }
+    if (!exists && !this.redisService.isDegraded?.()) {
+      throw new UnauthorizedException('Refresh token is invalid or expired');
     }
 
     const user = await this.usersService.findById(payload.sub);
     if (!user) {
       throw new UnauthorizedException('User no longer exists');
+    }
+    if (user.isBanned) {
+      throw new UnauthorizedException({
+        errorCode: 'ACCOUNT_BANNED',
+        message: 'Account is banned',
+      });
     }
 
     const accessToken = await this.signAccessToken(user.id, user.email, user.username, payload.jti);
@@ -228,8 +242,17 @@ export class AuthService {
 
     const redisKey = this.buildRefreshKey(payload.sub, payload.jti);
     await this.redisService.del(redisKey);
-    await this.tokenRevocationService.revokeJti(payload.jti);
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.tokenRevocationService.revokeJti(payload.jti, refreshTtlSec);
     await this.sessionsService.deleteByJti(payload.jti);
+  }
+
+  async logoutBySessionJti(userId: string, sessionJti: string): Promise<void> {
+    if (!sessionJti) return;
+    await this.redisService.del(this.buildRefreshKey(userId, sessionJti));
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.tokenRevocationService.revokeJti(sessionJti, refreshTtlSec);
+    await this.sessionsService.deleteByJti(sessionJti);
   }
 
   async changePassword(userId: string, dto: ChangePasswordDto, keepJti?: string): Promise<void> {
@@ -245,6 +268,7 @@ export class AuthService {
     if (keepJti) {
       await this.revokeOtherSessions(userId, keepJti);
     } else {
+      await this.revokeOtherSessions(userId, '');
       await this.tokenRevocationService.revokeAllUserTokens(userId);
     }
   }
@@ -277,7 +301,12 @@ export class AuthService {
     const { token: refreshToken, jti } = await this.signRefreshToken(userId);
     const accessToken = await this.signAccessToken(userId, email, username, jti);
 
-    await this.sessionsService.create(userId, jti, meta);
+    const replacedJti = await this.sessionsService.create(userId, jti, meta);
+    if (replacedJti) {
+      await this.redisService.del(this.buildRefreshKey(userId, replacedJti)).catch(() => {});
+      const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+      await this.tokenRevocationService.revokeJti(replacedJti, refreshTtlSec).catch(() => {});
+    }
 
     return { accessToken, refreshToken };
   }
@@ -291,8 +320,13 @@ export class AuthService {
     // Shape-stable payload: always exactly {type, sub, email, username, jti}
     // — V8 JIT compiles all call sites to the same monomorphic machine-code path
     const payload = makeJwtAccessPayload(userId, email, username, jti);
+    // Use the private key (ES256) if explicitly provided; otherwise fall back to the
+    // shared secret (HS256) for backward compatibility with existing tokens.
+    const privateKey = process.env.JWT_ACCESS_PRIVATE_KEY;
     return this.jwtService.signAsync(payload, {
-      secret: this.getRequiredEnv('JWT_ACCESS_SECRET'),
+      ...(privateKey
+        ? { privateKey, algorithm: 'ES256' }
+        : { secret: this.getRequiredEnv('JWT_ACCESS_SECRET') }),
       expiresIn: this.getRequiredEnv('JWT_ACCESS_TTL') as StringValue,
     });
   }

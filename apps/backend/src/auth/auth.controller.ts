@@ -37,6 +37,7 @@ import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
+import { SkipIdempotency } from '../common/idempotency/idempotency.decorator';
 import type { RequestMeta } from '../sessions/sessions.service';
 import { AuthService } from './auth.service';
 import { CurrentUser } from './decorators/current-user.decorator';
@@ -63,6 +64,7 @@ function extractMeta(req: Request, ip: string, ua?: string): RequestMeta {
 
 @ApiTags('auth')
 @BypassCurfew()
+@SkipIdempotency()
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -142,9 +144,7 @@ export class AuthController {
     @Headers('user-agent') ua?: string,
     @Res({ passthrough: true }) res?: Response,
   ): Promise<AuthResponse> {
-    if (dto.turnstileToken) {
-      await this.turnstileService.verifyToken(dto.turnstileToken, req.ip ?? ip);
-    }
+    await this.turnstileService.verifyToken(dto.turnstileToken, req.ip ?? ip);
     const result = await this.authService.login(dto, extractMeta(req, ip, ua));
     setRefreshTokenCookie(res, req, result.refreshToken);
     return result;
@@ -244,6 +244,8 @@ export class AuthController {
     clearRefreshTokenCookie(res, req);
     if (token) {
       await this.authService.logout(user.id, token);
+    } else if (user.sessionJti) {
+      await this.authService.logoutBySessionJti(user.id, user.sessionJti);
     }
   }
 }

@@ -122,21 +122,30 @@ describe('PresenceEngineService', () => {
     },
   );
 
-  it('should batch broadcast presence transitions every 2.5-3 seconds', () => {
-    service.recordUserOnline('user-3', 'sock-3');
-    service.flushPresenceBatch(); // flush initial connection
+  it('should batch broadcast presence transitions every 2.5-3 seconds', async () => {
+    const mockRoomEmit = jest.fn();
+    (mockServer as unknown as { sockets: { sockets: Map<string, unknown> } }).sockets = {
+      sockets: new Map([['s1', { data: { userId: 'viewer-1' } }]]),
+    };
+    (mockServer as unknown as { to: jest.Mock }).to = jest
+      .fn()
+      .mockReturnValue({ emit: mockRoomEmit });
+    service.setVisibilityFilter(async (subjects) => subjects);
 
-    mockServer.emit.mockClear();
+    service.recordUserOnline('user-3', 'sock-3');
+    await service.flushPresenceBatch(); // flush initial connection
+
+    mockRoomEmit.mockClear();
 
     service.recordUserOnline('user-1', 'sock-1');
     service.recordUserOnline('user-2', 'sock-2');
     service.recordUserOffline('user-3', 'sock-3');
 
-    service.flushPresenceBatch();
+    await service.flushPresenceBatch();
 
     const anyOnline: unknown = expect.arrayContaining(['user-1', 'user-2']);
     const anyNumber: unknown = expect.any(Number);
-    expect(mockServer.emit).toHaveBeenCalledWith(
+    expect(mockRoomEmit).toHaveBeenCalledWith(
       WS_EVENTS.PRESENCE_BATCH,
       expect.objectContaining({
         online: anyOnline,

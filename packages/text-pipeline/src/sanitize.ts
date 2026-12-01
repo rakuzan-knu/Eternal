@@ -198,8 +198,9 @@ function parseTag(input: string, lt: number): ParsedTag | null {
 export function isSafeHttpUrl(url: string): boolean {
   if (url.length === 0 || url.length > MAX_URL_LEN) return false;
   const trimmed = url.trim();
-  const lower = asciiLower(trimmed.slice(0, 8));
-  if (lower !== 'http://' && lower !== 'https://') return false;
+  const isHttp = trimmed.length >= 7 && asciiLower(trimmed.slice(0, 7)) === 'http://';
+  const isHttps = trimmed.length >= 8 && asciiLower(trimmed.slice(0, 8)) === 'https://';
+  if (!isHttp && !isHttps) return false;
   for (let k = 0; k < trimmed.length; k++) {
     if (trimmed.charCodeAt(k) <= 32 || trimmed.charCodeAt(k) === 127) return false;
   }

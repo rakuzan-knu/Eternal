@@ -4,13 +4,18 @@ import { PrismaService } from '@common/prisma';
 import { SnowflakeService } from '../common/id/snowflake.service';
 import {
   FollowStatus,
+  Prisma,
   type Post,
   type PostMedia,
-  type Prisma,
   type ReportCategory,
 } from '@prisma/client';
 import type { PostWithRelations } from '@common/contracts';
 import { postFeedBoundary, withPostFeedBoundary } from './post-feed-cursor';
+import {
+  decodePostSearchCursor,
+  encodePostSearchCursor,
+  escapeLikePattern,
+} from './post-search-cursor';
 
 type PrismaPostQueryResult = {
   id: string;
@@ -90,7 +95,7 @@ export class PostsRepository implements IPostRepository {
           ...(viewerId
             ? {
                 followers: {
-                  where: { followerId: viewerId },
+                  where: { followerId: viewerId, status: FollowStatus.ACCEPTED },
                   select: { id: true },
                   take: 1,
                 },
@@ -194,7 +199,7 @@ export class PostsRepository implements IPostRepository {
     if (!entries || entries.length === 0) return;
     await this.prisma.$transaction(
       entries.map(({ postId, count }) =>
-        this.prisma.post.update({
+        this.prisma.post.updateMany({
           where: { id: postId },
           data: {
             sharesCount: { increment: count },
@@ -236,6 +241,24 @@ export class PostsRepository implements IPostRepository {
     return this.mapPost(created, authorId);
   }
 
+  private visibleAuthorWhere(viewerId?: string): Prisma.UserWhereInput {
+    if (!viewerId) {
+      return { isPrivate: false, isBanned: false };
+    }
+    return {
+      isBanned: false,
+      OR: [
+        { isPrivate: false },
+        { id: viewerId },
+        {
+          followers: {
+            some: { followerId: viewerId, status: FollowStatus.ACCEPTED },
+          },
+        },
+      ],
+    };
+  }
+
   async getAllPosts(
     limit: number,
     after?: string,
@@ -245,7 +268,11 @@ export class PostsRepository implements IPostRepository {
     const boundary = postFeedBoundary(after);
 
     const posts = await this.prisma.post.findMany({
-      where: { ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}), ...boundary },
+      where: {
+        ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
+        author: this.visibleAuthorWhere(viewerId),
+        ...boundary,
+      },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),
@@ -259,8 +286,8 @@ export class PostsRepository implements IPostRepository {
   async getPostById(id: string, viewerId?: string): Promise<PostWithRelations | null> {
     const blockedIds = viewerId ? await this.getBlockedUserIds(viewerId) : [];
 
-    const post = await this.prisma.post.findUnique({
-      where: { id },
+    const post = await this.prisma.post.findFirst({
+      where: { id, author: this.visibleAuthorWhere(viewerId) },
       include: this.postInclude(viewerId),
     });
 
@@ -283,7 +310,7 @@ export class PostsRepository implements IPostRepository {
 
     const boundary = postFeedBoundary(after);
     const posts = await this.prisma.post.findMany({
-      where: { authorId: userId, ...boundary },
+      where: { authorId: userId, author: this.visibleAuthorWhere(viewerId), ...boundary },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),
@@ -307,7 +334,12 @@ export class PostsRepository implements IPostRepository {
 
     const boundary = postFeedBoundary(after);
     const reposts = await this.prisma.repost.findMany({
-      where: { userId, ...boundary },
+      where: {
+        userId,
+        user: this.visibleAuthorWhere(viewerId),
+        post: { author: this.visibleAuthorWhere(viewerId) },
+        ...boundary,
+      },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),
@@ -337,7 +369,10 @@ export class PostsRepository implements IPostRepository {
       where: {
         userId,
         ...boundary,
-        ...(blockedIds.length > 0 ? { post: { authorId: { notIn: blockedIds } } } : {}),
+        post: {
+          author: { isBanned: false },
+          ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
+        },
       },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
@@ -360,28 +395,13 @@ export class PostsRepository implements IPostRepository {
   ): Promise<PostWithRelations[]> {
     const blockedIds = viewerId ? await this.getBlockedUserIds(viewerId) : [];
 
-    const andFilters: Prisma.PostWhereInput[] = [{ media: { some: {} } }];
+    const andFilters: Prisma.PostWhereInput[] = [
+      { media: { some: {} } },
+      { author: this.visibleAuthorWhere(viewerId) },
+    ];
 
     if (blockedIds.length > 0) {
       andFilters.push({ authorId: { notIn: blockedIds } });
-    }
-
-    if (viewerId) {
-      andFilters.push({
-        OR: [
-          { author: { isPrivate: false } },
-          { authorId: viewerId },
-          {
-            author: {
-              followers: {
-                some: { followerId: viewerId, status: FollowStatus.ACCEPTED },
-              },
-            },
-          },
-        ],
-      });
-    } else {
-      andFilters.push({ author: { isPrivate: false } });
     }
 
     const posts = await this.prisma.post.findMany({
@@ -394,26 +414,11 @@ export class PostsRepository implements IPostRepository {
     });
 
     if (posts.length === 0 && !after) {
-      const fallbackFilters: Prisma.PostWhereInput[] = [];
+      const fallbackFilters: Prisma.PostWhereInput[] = [
+        { author: this.visibleAuthorWhere(viewerId) },
+      ];
       if (blockedIds.length > 0) {
         fallbackFilters.push({ authorId: { notIn: blockedIds } });
-      }
-      if (viewerId) {
-        fallbackFilters.push({
-          OR: [
-            { author: { isPrivate: false } },
-            { authorId: viewerId },
-            {
-              author: {
-                followers: {
-                  some: { followerId: viewerId, status: FollowStatus.ACCEPTED },
-                },
-              },
-            },
-          ],
-        });
-      } else {
-        fallbackFilters.push({ author: { isPrivate: false } });
       }
 
       const fallbackPosts = await this.prisma.post.findMany({
@@ -440,28 +445,11 @@ export class PostsRepository implements IPostRepository {
 
     const andFilters: Prisma.PostWhereInput[] = [
       { content: { contains: `#${cleanTag}`, mode: 'insensitive' } },
+      { author: this.visibleAuthorWhere(viewerId) },
     ];
 
     if (blockedIds.length > 0) {
       andFilters.push({ authorId: { notIn: blockedIds } });
-    }
-
-    if (viewerId) {
-      andFilters.push({
-        OR: [
-          { author: { isPrivate: false } },
-          { authorId: viewerId },
-          {
-            author: {
-              followers: {
-                some: { followerId: viewerId, status: FollowStatus.ACCEPTED },
-              },
-            },
-          },
-        ],
-      });
-    } else {
-      andFilters.push({ author: { isPrivate: false } });
     }
 
     const whereClause: Prisma.PostWhereInput = { AND: andFilters };
@@ -490,52 +478,67 @@ export class PostsRepository implements IPostRepository {
     after?: string,
     viewerId?: string,
     mediaOnly?: boolean,
-  ): Promise<PostWithRelations[]> {
-    const term = (query || '').trim();
-    if (!term) return [];
+  ): Promise<{ posts: PostWithRelations[]; nextCursor: string | null }> {
+    const term = (query || '').trim().slice(0, 100);
+    if (!term) return { posts: [], nextCursor: null };
 
     const blockedIds = viewerId ? await this.getBlockedUserIds(viewerId) : [];
+    const pattern = `%${escapeLikePattern(term)}%`;
+    const poolSize = Math.min(Math.max(limit * 5, limit + 1), 250);
+    const collected: Array<{ post: PrismaPostQueryResult; index: number }> = [];
+    let offset = decodePostSearchCursor(after);
+    let exhausted = false;
 
-    const andFilters: Prisma.PostWhereInput[] = [
-      { content: { contains: term, mode: 'insensitive' } },
-    ];
+    for (let attempt = 0; attempt < 3 && collected.length < limit + 1 && !exhausted; attempt++) {
+      const rows = await this.prisma.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+        SELECT p."id"
+        FROM "Post" p
+        WHERE (
+            to_tsvector('simple'::regconfig, p."content") @@ websearch_to_tsquery('simple'::regconfig, ${term})
+            OR p."content" ILIKE ${pattern}
+          )
+          ${mediaOnly ? Prisma.sql`AND EXISTS (SELECT 1 FROM "PostMedia" pm WHERE pm."postId" = p."id")` : Prisma.empty}
+        ORDER BY (
+            ts_rank_cd(to_tsvector('simple'::regconfig, p."content"), websearch_to_tsquery('simple'::regconfig, ${term})) * 4
+            + similarity(p."content", ${term})
+          ) DESC,
+          p."createdAt" DESC,
+          p."id" DESC
+        LIMIT ${poolSize} OFFSET ${offset}
+      `);
+      if (rows.length === 0) {
+        exhausted = true;
+        break;
+      }
 
-    if (blockedIds.length > 0) {
-      andFilters.push({ authorId: { notIn: blockedIds } });
-    }
+      const pageStart = offset;
+      offset += rows.length;
+      if (rows.length < poolSize) exhausted = true;
 
-    if (mediaOnly) {
-      andFilters.push({ media: { some: {} } });
-    }
-
-    if (viewerId) {
-      andFilters.push({
-        OR: [
-          { author: { isPrivate: false } },
-          { authorId: viewerId },
-          {
-            author: {
-              followers: {
-                some: { followerId: viewerId, status: FollowStatus.ACCEPTED },
-              },
-            },
-          },
-        ],
+      const allowed = await this.prisma.post.findMany({
+        where: {
+          id: { in: rows.map((row) => row.id) },
+          author: this.visibleAuthorWhere(viewerId),
+          ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
+        },
+        include: this.postInclude(viewerId),
       });
-    } else {
-      andFilters.push({ author: { isPrivate: false } });
+      const byId = new Map(allowed.map((post) => [post.id, post]));
+      rows.forEach((row, index) => {
+        const post = byId.get(row.id);
+        if (post) collected.push({ post, index: pageStart + index });
+      });
     }
 
-    const posts = await this.prisma.post.findMany({
-      where: { AND: andFilters },
-      take: limit + 1,
-      skip: after ? 1 : 0,
-      ...(after ? { cursor: { id: after } } : {}),
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      include: this.postInclude(viewerId),
-    });
+    const page = collected.slice(0, limit);
+    const last = page[page.length - 1];
+    const hasMore = collected.length > limit || !exhausted;
+    const nextCursor = hasMore && last ? encodePostSearchCursor(last.index + 1) : null;
 
-    return posts.map((post) => this.mapPost(post, viewerId));
+    return {
+      posts: page.map((entry) => this.mapPost(entry.post, viewerId)),
+      nextCursor,
+    };
   }
 
   async editPost(id: string, data: Prisma.PostUpdateInput): Promise<PostWithRelations> {

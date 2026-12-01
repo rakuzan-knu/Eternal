@@ -48,7 +48,7 @@ export const showcaseMediaItemSchema = z.object({
     .nullable(),
   tags: showcaseTagListSchema,
   releaseYear: z.number().int().min(1900).max(2100).optional().nullable(),
-  position: z.number().int().min(0).optional().default(0),
+  position: z.number().int().min(0).optional(),
 });
 export type ShowcaseMediaItemDto = z.infer<typeof showcaseMediaItemSchema>;
 

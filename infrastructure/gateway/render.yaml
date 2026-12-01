@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=none
+# Deploy this blueprint from its own Render workspace. A Free workspace grants
+# 750 instance hours per month and one always-on service already consumes ~730,
+# so the gateway must not share a workspace with core, messenger, reels or music.
+services:
+  - type: web
+    name: eternal-gateway
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./infrastructure/gateway/Dockerfile
+    dockerContext: ./infrastructure/gateway
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: PORT
+        value: '10000'
+      - key: UPSTREAM_SCHEME
+        value: 'https'
+      - key: CORE_HOST
+        value: social-network-backend-4h47.onrender.com
+      - key: CORE_PORT
+        value: '443'
+      - key: MESSENGER_HOST
+        value: eternal-messenger.onrender.com
+      - key: MESSENGER_PORT
+        value: '443'
+      - key: REELS_HOST
+        value: eternal-reels.onrender.com
+      - key: REELS_PORT
+        value: '443'
+      - key: MUSIC_HOST
+        value: eternal-music-hub.onrender.com
+      - key: MUSIC_PORT
+        value: '443'
+      # Public key for ES256 verification (shared across all 5 services).
+      # The gateway uses this only for verification; it never signs with it.
+      - key: JWT_ACCESS_PUBLIC_KEY
+        value: |
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...
+          -----END PUBLIC KEY-----
+      # Verify-only: the gateway never receives JWT_REFRESH_SECRET.
+      - key: JWT_ACCESS_SECRET
+        sync: false
