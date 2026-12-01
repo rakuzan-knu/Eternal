@@ -239,7 +239,7 @@ export function parseEnvelope(body: string): ParsedEnvelope {
     if (names.length === 0 || names.length > 10) {
       throw new Error('Malformed E2EE v3 payload: keys out of range');
     }
-    const clean: Record<string, WrappedContentKey> = {};
+    const cleanEntries: Array<[string, WrappedContentKey]> = [];
     for (const name of names) {
       if (
         !isNonEmptyString(name, 128) ||
@@ -253,13 +253,9 @@ export function parseEnvelope(body: string): ParsedEnvelope {
       if (!entry || !isB64Bytes(entry.iv, 12) || !isB64Field(entry.k)) {
         throw new Error('Malformed E2EE v3 payload: bad wrap');
       }
-      Object.defineProperty(clean, name, {
-        value: { iv: entry.iv, k: entry.k },
-        enumerable: true,
-        configurable: true,
-        writable: true,
-      });
+      cleanEntries.push([name, { iv: entry.iv, k: entry.k }]);
     }
+    const clean = Object.fromEntries(cleanEntries) as Record<string, WrappedContentKey>;
     return { v: 3, iv, ct, from: payload.from, keys: clean, aad: parseAad(payload.aad) };
   }
   throw new Error('Malformed E2EE payload: unknown version');
