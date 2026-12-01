@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.15.3](https://github.com/rakuzan-knu/Eternal/compare/v1.15.2...v1.15.3) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **security:** wire presence visibility filter and harden poll, mobile CSP and docker prod ([2adead8](https://github.com/rakuzan-knu/Eternal/commit/2adead89fcbb6cb7500ca9e46a05d05a27586661))
+
 ## [1.15.2](https://github.com/rakuzan-knu/Eternal/compare/v1.15.1...v1.15.2) (2026-11-30)
 
 ### 🐛 Bug Fixes
