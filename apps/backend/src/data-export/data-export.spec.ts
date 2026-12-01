@@ -13,6 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../auth/auth.service';
 import { MessageBodyService } from '../common/cassandra/message-body.service';
 import { MessageBodyRepository } from '../common/cassandra/message-body.repository';
+import { MessageBodyOutboxRepository } from '../common/cassandra/message-body-outbox.repository';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { DataExportCursor } from './data-export.cursor';
 import { DataExportRepository, ownVisibleMessagesWhere } from './data-export.repository';
@@ -367,6 +368,7 @@ describe('data export archived message hydration', () => {
         MessageBodyService,
         { provide: PrismaService, useValue: prisma },
         { provide: MessageBodyRepository, useValue: { read } },
+        { provide: MessageBodyOutboxRepository, useValue: {} },
       ],
     }).compile();
     const repository = module.get(DataExportRepository);

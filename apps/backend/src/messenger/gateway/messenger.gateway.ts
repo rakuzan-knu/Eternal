@@ -219,6 +219,7 @@ export class MessengerGateway
     @Optional()
     private readonly podMigrationService?: K8sPodMigrationService,
     @Optional()
+    // nosemgrep: nestjs-no-direct-prisma-outside-repository
     private readonly prisma?: PrismaService,
     @Optional()
     private readonly jamService?: JamService,

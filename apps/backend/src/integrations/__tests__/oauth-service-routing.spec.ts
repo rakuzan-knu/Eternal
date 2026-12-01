@@ -15,6 +15,8 @@ import { GithubService } from '../../github/github.service';
 import { GITHUB_REPOSITORY } from '../../github/interfaces/github-repository.interface';
 import { IntegrationsController } from '../integrations.controller';
 import { IntegrationsService } from '../integrations.service';
+import { IntegrationsShowcaseRepository } from '../integrations-showcase.repository';
+import { IntegrationsMusicRepository } from '../integrations-music.repository';
 import { SpotifyService } from '../spotify.service';
 import { SpotifyCallbackController } from '../spotify-callback.controller';
 import { SoundCloudService } from '../soundcloud.service';
@@ -67,6 +69,8 @@ describe('OAuth service transport and ownership', () => {
       controllers: [IntegrationsController, SpotifyCallbackController, GithubController],
       providers: [
         IntegrationsService,
+        { provide: IntegrationsShowcaseRepository, useValue: {} },
+        { provide: IntegrationsMusicRepository, useValue: {} },
         SpotifyService,
         GithubService,
         JwtStrategy,

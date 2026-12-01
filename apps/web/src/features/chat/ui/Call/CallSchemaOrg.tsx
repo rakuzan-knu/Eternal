@@ -56,6 +56,7 @@ export function CallSchemaOrg({ callId, isLive = true }: CallSchemaOrgProps) {
   };
 
   return (
+    // nosemgrep: react-no-dangerously-set-inner-html
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
   );
 }

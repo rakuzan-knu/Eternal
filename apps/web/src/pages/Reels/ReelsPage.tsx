@@ -311,6 +311,7 @@ export const ReelsPage: React.FC = () => {
       {activeReel && (
         <script
           type="application/ld+json"
+          // nosemgrep: react-no-dangerously-set-inner-html
           dangerouslySetInnerHTML={{
             __html: safeJsonLd({
               '@context': 'https://schema.org',

@@ -176,7 +176,9 @@ describe('security boundaries', () => {
         assertCanDirectMessage: jest.fn().mockResolvedValue(undefined),
       },
       redisService: { get: cached },
-      prisma: { conversation: { findUnique: jest.fn().mockResolvedValue({ type: 'GROUP' }) } },
+      messagesPrismaRepo: {
+        conversation: { findUnique: jest.fn().mockResolvedValue({ type: 'GROUP' }) },
+      },
     });
     await expect(
       service.send('conv', 'alice', { text: 'hello', clientMessageId: 'replay' }),

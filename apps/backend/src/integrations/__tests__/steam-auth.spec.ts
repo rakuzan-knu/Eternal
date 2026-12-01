@@ -13,6 +13,8 @@ import { RedisService } from '../../redis/redis.service';
 import { ShowcaseService } from '../../showcase/showcase.service';
 import { IntegrationsController } from '../integrations.controller';
 import { IntegrationsService } from '../integrations.service';
+import { IntegrationsShowcaseRepository } from '../integrations-showcase.repository';
+import { IntegrationsMusicRepository } from '../integrations-music.repository';
 import { SpotifyService } from '../spotify.service';
 import { SoundCloudService } from '../soundcloud.service';
 import { SteamAuthService, STEAM_AUTH_COOKIE } from '../steam-auth.service';
@@ -59,6 +61,7 @@ describe('Steam OpenID account linking', () => {
       controllers: [IntegrationsController],
       providers: [
         IntegrationsService,
+        IntegrationsShowcaseRepository,
         SteamAuthService,
         JwtStrategy,
         { provide: ConfigService, useValue: { get: () => secret } },
@@ -71,10 +74,12 @@ describe('Steam OpenID account linking', () => {
         { provide: TokenRevocationService, useValue: { isTokenRevoked: async () => false } },
         { provide: PrismaService, useValue: { profileShowcase: { findUnique, upsert } } },
         { provide: RedisService, useValue: { getClient: () => rawRedis, del: vi.fn() } },
-        ...[ShowcaseService, SpotifyService, SoundCloudService].map((provide) => ({
-          provide,
-          useValue: {},
-        })),
+        ...[ShowcaseService, SpotifyService, SoundCloudService, IntegrationsMusicRepository].map(
+          (provide) => ({
+            provide,
+            useValue: {},
+          }),
+        ),
       ],
     }).compile();
     integrations = module.get(IntegrationsService);
@@ -90,7 +95,7 @@ describe('Steam OpenID account linking', () => {
   });
 
   afterEach(async () => {
-    await app.close();
+    await app?.close();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();

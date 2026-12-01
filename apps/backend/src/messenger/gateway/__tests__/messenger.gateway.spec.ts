@@ -15,6 +15,7 @@ import { WS_EVENTS } from '../../events/ws-events';
 describe('MessengerGateway', () => {
   let gateway: MessengerGateway;
   let mockJwtService: {
+    decode: jest.Mock;
     verifyAsync: jest.Mock;
   };
   let mockConfigService: {
@@ -60,6 +61,7 @@ describe('MessengerGateway', () => {
     getClient: jest.Mock;
   };
   let mockUsersService: {
+    findById: jest.Mock;
     getFollowers: jest.Mock;
     touchLastSeen: jest.Mock;
   };
@@ -100,6 +102,7 @@ describe('MessengerGateway', () => {
 
   beforeEach(() => {
     mockJwtService = {
+      decode: jest.fn().mockReturnValue({ header: { alg: 'HS256' } }),
       verifyAsync: jest.fn().mockResolvedValue({ sub: 'usr-1', type: 'access' }),
     };
 
@@ -161,6 +164,7 @@ describe('MessengerGateway', () => {
     };
 
     mockUsersService = {
+      findById: jest.fn().mockResolvedValue({ id: 'usr-1', isBanned: false }),
       getFollowers: jest.fn(),
       touchLastSeen: jest.fn().mockResolvedValue(undefined),
     };
@@ -332,6 +336,7 @@ describe('MessengerGateway', () => {
 
       expect(mockJwtService.verifyAsync).toHaveBeenCalledWith('valid-jwt-token', {
         secret: 'jwt-secret',
+        algorithms: ['HS256'],
       });
       expect(mockSocket.join).toHaveBeenCalledWith('user:usr-1');
       expect(mockRedisService.sadd).toHaveBeenCalledWith('user:sockets:usr-1', 'sock-1');
@@ -359,6 +364,7 @@ describe('MessengerGateway', () => {
       await gateway.handleConnection(authSocket as unknown as Socket);
       expect(mockJwtService.verifyAsync).toHaveBeenCalledWith('auth-token', {
         secret: 'jwt-secret',
+        algorithms: ['HS256'],
       });
     });
 

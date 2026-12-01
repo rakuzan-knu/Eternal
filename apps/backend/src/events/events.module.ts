@@ -3,11 +3,12 @@ import { EventsService } from './events.service';
 import { EventsRepository } from './events.repository';
 import { IEventsRepository } from './interfaces/events-repository.interface';
 import { PrismaModule } from '@common/prisma';
+import { RedisModule } from '../redis/redis.module';
 import { EventsController } from './events.controller';
 import { roleControllers } from '../config/service-role';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, RedisModule],
   providers: [
     EventsService,
     {

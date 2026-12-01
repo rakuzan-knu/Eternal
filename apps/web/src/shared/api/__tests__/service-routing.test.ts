@@ -113,7 +113,9 @@ describe('routing parity across all 4 layers', () => {
 
   function resolveNginxService(reqPath: string): ApiService | null {
     const apiPath = reqPath.startsWith('/api/v1') ? reqPath : `/api/v1${reqPath}`;
-    const locationBlocks = [...nginxConf.matchAll(/location\s+(?:~\s+)?(\S+)\s*\{([\s\S]*?)\}/g)];
+    const locationBlocks = [
+      ...nginxConf.matchAll(/^\s*location\s+(?:~\s+)?(\S+)\s*\{([\s\S]*?)^\s*\}/gm),
+    ];
     for (const [, pattern, body] of locationBlocks) {
       const isRegex = pattern.startsWith('^');
       const matched = isRegex ? new RegExp(pattern).test(apiPath) : apiPath.startsWith(pattern);

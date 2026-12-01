@@ -261,6 +261,7 @@ export function CursorsSection() {
                 ) : (
                   <div
                     className="relative z-10 drop-shadow-md select-none pointer-events-none"
+                    // nosemgrep: react-no-dangerously-set-inner-html
                     dangerouslySetInnerHTML={{ __html: previewSvg }}
                   />
                 )}

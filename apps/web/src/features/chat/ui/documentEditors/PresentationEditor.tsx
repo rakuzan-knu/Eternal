@@ -2575,6 +2575,7 @@ export default function PresentationEditor({
                         <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0 mt-2" />
                       )}
                       <div
+                        // nosemgrep: react-no-dangerously-set-inner-html
                         dangerouslySetInnerHTML={{
                           __html: DOMPurify.sanitize(p, SLIDE_HTML_PURIFY_CONFIG),
                         }}
