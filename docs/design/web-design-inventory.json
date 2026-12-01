@@ -9,7 +9,7 @@
     "Source lines are valid for this snapshot and can shift after edits."
   ],
   "tailwindDefaults": {
-    "version": "4.3.3",
+    "version": "4.3.5",
     "variables": {
       "--font-sans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,\n    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
       "--font-serif": "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif",

@@ -55,7 +55,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-query-persist-client": "5.108.4",
-    "@tanstack/react-virtual": "3.14.28",
+    "@tanstack/react-virtual": "3.14.13",
     "@types/jszip": "^3.4.1",
     "axios": "^1.21.1",
     "blurhash": "^2.0.5",
