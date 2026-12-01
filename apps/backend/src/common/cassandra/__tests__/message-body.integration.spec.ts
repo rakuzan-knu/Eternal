@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Client, policies, types } from 'cassandra-driver';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
+import { MessageBodyOutboxRepository } from '../message-body-outbox.repository';
 import { MessageBodyRepository } from '../message-body.repository';
 import { MessageBodyService } from '../message-body.service';
 import { OutboxRepository } from '../../outbox/repositories/outbox.repository';
@@ -60,7 +61,7 @@ describe.skipIf(process.env.MESSAGE_ARCHIVE_INTEGRATION !== 'true')(
         new Client({ ...options, keyspace: 'eternal_migration_check' }),
       );
       await bodies.initialize();
-      history = new MessageBodyService(prisma, bodies);
+      history = new MessageBodyService(new MessageBodyOutboxRepository(prisma), bodies);
       await prisma.$executeRaw`UPDATE public_search_control SET enabled = false WHERE id`;
       await prisma.outboxEvent.deleteMany({ where: { eventType: 'public_search.user.sync' } });
       await prisma.$executeRaw`UPDATE message_body_archive_config SET capture_enabled = true WHERE id`;

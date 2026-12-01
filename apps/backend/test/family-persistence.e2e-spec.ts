@@ -4,6 +4,7 @@ import { ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '@common/prisma';
 import { FamilyService } from '../src/family/family.service';
 import { FamilySafeguardService } from '../src/family/family-safeguard.service';
+import { FamilyRepository } from '../src/family/family.repository';
 
 const connection = process.env.FAMILY_TEST_DATABASE_URL;
 
@@ -56,10 +57,12 @@ describe.skipIf(!connection)('Family persistence on isolated PostgreSQL', () => 
     prisma = new PrismaService();
     otherPrisma = new PrismaService();
     await Promise.all([prisma.$connect(), otherPrisma.$connect()]);
-    safeguards = new FamilySafeguardService(prisma);
-    restartedSafeguards = new FamilySafeguardService(otherPrisma);
-    family = new FamilyService(prisma, safeguards);
-    restarted = new FamilyService(otherPrisma, restartedSafeguards);
+    const familyRepo = new FamilyRepository(prisma);
+    const otherFamilyRepo = new FamilyRepository(otherPrisma);
+    safeguards = new FamilySafeguardService(familyRepo);
+    restartedSafeguards = new FamilySafeguardService(otherFamilyRepo);
+    family = new FamilyService(familyRepo, safeguards);
+    restarted = new FamilyService(otherFamilyRepo, restartedSafeguards);
   });
   beforeEach(async () => {
     await prisma.follow.deleteMany({

@@ -18,6 +18,7 @@ import {
 import {
   Logger,
   UseFilters,
+  UseGuards,
   UseInterceptors,
   forwardRef,
   Inject,
@@ -39,10 +40,12 @@ import { ConversationsService } from '../conversations/conversations.service';
 import { K8sPodMigrationService } from './k8s-pod-migration.service';
 import { RedisService } from '../../redis/redis.service';
 import { UsersService } from '../../users/users.service';
+import { TokenRevocationService } from '../../auth/token-revocation.service';
 import { VisibilityResolver } from '../../users/privacy/visibility.resolver';
 import { PrivacyDimension, Prisma } from '@prisma/client';
 import { PrismaService } from '@common/prisma';
 import { WsValidationFilter } from '../filters/ws-validation.filter';
+import { WsRateLimitGuard } from './ws-rate-limit.guard';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import { safeJsonParse } from '../../common/utils/json.util';
 import { z } from 'zod';
@@ -149,6 +152,7 @@ const getCorsOrigin = () => {
 
 @UseFilters(WsValidationFilter)
 @UseInterceptors(WsTraceInterceptor, FamilyAccessInterceptor)
+@UseGuards(WsRateLimitGuard)
 @WebSocketGateway({
   namespace: '/messenger',
   cors: {
@@ -203,6 +207,8 @@ export class MessengerGateway
     private readonly metricsService?: MetricsService,
     @Optional()
     private readonly presenceEngine?: PresenceEngineService,
+    @Optional()
+    private readonly tokenRevocationService?: TokenRevocationService,
     @Optional()
     private readonly drainingService?: WsDrainingService,
     @Optional()
@@ -319,11 +325,22 @@ export class MessengerGateway
           const token = this.extractToken(client);
           if (!token) throw new WsException('Missing auth token');
 
-          const payload = await this.jwtService.verifyAsync<{ sub: string; type: string }>(token, {
-            secret: this.configService.get<string>('JWT_ACCESS_SECRET') || '',
-          });
+          const payload = await this.verifyWsAccessToken(token);
 
           if (payload.type !== 'access') throw new WsException('Invalid token type');
+
+          if (this.tokenRevocationService) {
+            const revoked = await this.tokenRevocationService.isTokenRevoked(
+              payload.jti,
+              payload.sub,
+              payload.iat,
+            );
+            if (revoked) throw new WsException('Token revoked');
+          }
+
+          const user = await this.usersService.findById(payload.sub);
+          if (!user) throw new WsException('User not found');
+          if (user.isBanned) throw new WsException('User is banned');
 
           const userId = payload.sub;
           (client as AuthenticatedSocket).userId = userId;
@@ -3021,6 +3038,52 @@ export class MessengerGateway
       },
       { includeActor: false },
     );
+  }
+
+  private async verifyWsAccessToken(
+    token: string,
+  ): Promise<{ sub: string; type: string; jti?: string; iat?: number }> {
+    const decoded = this.jwtService.decode<{
+      header?: { alg?: string };
+    } | null>(token, { complete: true });
+    const alg = decoded?.header?.alg;
+
+    if (alg === 'ES256') {
+      const publicKey = this.configService
+        .get<string>('JWT_ACCESS_PUBLIC_KEY')
+        ?.replace(/\\n/g, '\n');
+      const prevPublicKey = this.configService
+        .get<string>('JWT_ACCESS_PUBLIC_KEY_PREVIOUS')
+        ?.replace(/\\n/g, '\n');
+
+      if (publicKey) {
+        try {
+          return await this.jwtService.verifyAsync(token, {
+            publicKey,
+            algorithms: ['ES256'],
+          });
+        } catch (err) {
+          if (prevPublicKey) {
+            return await this.jwtService.verifyAsync(token, {
+              publicKey: prevPublicKey,
+              algorithms: ['ES256'],
+            });
+          }
+          throw err;
+        }
+      }
+    }
+
+    if (alg === 'HS256') {
+      const secret = this.configService.get<string>('JWT_ACCESS_SECRET');
+      if (!secret) throw new WsException('JWT_ACCESS_SECRET is not configured');
+      return await this.jwtService.verifyAsync(token, {
+        secret,
+        algorithms: ['HS256'],
+      });
+    }
+
+    throw new WsException('Unsupported token algorithm');
   }
 
   private extractToken(client: Socket): string | null {

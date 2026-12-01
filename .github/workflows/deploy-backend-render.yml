@@ -1,29 +1,42 @@
-name: Deploy Backend to Render (Deprecated / Manual Only)
+name: Deploy 4-Role Backend & Gateway to Render
 
 on:
   workflow_dispatch:
-
+    inputs:
+      skip_gateway:
+        description: 'Skip gateway deployment & smoke-gateway check'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-backend-render-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
-  RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-  RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
   RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+  RENDER_CORE_SERVICE_ID: ${{ secrets.RENDER_CORE_SERVICE_ID }}
+  RENDER_MESSENGER_SERVICE_ID: ${{ secrets.RENDER_MESSENGER_SERVICE_ID }}
+  RENDER_REELS_SERVICE_ID: ${{ secrets.RENDER_REELS_SERVICE_ID }}
+  RENDER_MUSIC_SERVICE_ID: ${{ secrets.RENDER_MUSIC_SERVICE_ID }}
+  RENDER_GATEWAY_SERVICE_ID: ${{ secrets.RENDER_GATEWAY_SERVICE_ID }}
+  CORE_ORIGIN: ${{ secrets.CORE_ORIGIN }}
+  MESSENGER_ORIGIN: ${{ secrets.MESSENGER_ORIGIN }}
+  REELS_ORIGIN: ${{ secrets.REELS_ORIGIN }}
+  MUSIC_ORIGIN: ${{ secrets.MUSIC_ORIGIN }}
+  GATEWAY_ORIGIN: ${{ secrets.GATEWAY_ORIGIN }}
   IMAGE_REF: ghcr.io/${{ github.repository }}-backend:main
 
 jobs:
   deploy:
-    name: Verify Signature & Deploy Backend to Render
+    name: Staged 4-Role Rollout & Smoke Verification
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     if: github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
       packages: read
       id-token: write
+
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,60 +58,141 @@ jobs:
           cosign verify \
             --certificate-oidc-issuer https://token.actions.githubusercontent.com \
             --certificate-identity-regexp "^https://github.com/${{ github.repository_owner }}/.*" \
-            "${IMAGE_REF_LOWER}" || {
-              echo "❌ Image verification failed! Refusing to deploy unsigned/untrusted image."
-              exit 1
-            }
-          echo "✅ Image signature verified successfully."
+            "${IMAGE_REF_LOWER}"
+          echo "✅ Image signature verified."
 
-      - name: Sync GitOps Secrets to Render
-        if: env.RENDER_SERVICE_ID != '' && env.RENDER_API_KEY != ''
+      - name: Check Redis Connection Budget (<= 30)
+        if: env.REDIS_URL != ''
         env:
-          CORS_ORIGIN: ${{ secrets.CORS_ORIGIN }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          DIRECT_URL: ${{ secrets.DIRECT_URL }}
           REDIS_URL: ${{ secrets.REDIS_URL }}
-          REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
-          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
-          JWT_ACCESS_TTL: ${{ secrets.JWT_ACCESS_TTL || '15m' }}
-          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
-          JWT_REFRESH_TTL: ${{ secrets.JWT_REFRESH_TTL || '7d' }}
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-          SENTRY_TRACES_SAMPLE_RATE: ${{ secrets.SENTRY_TRACES_SAMPLE_RATE || '1.0' }}
-          MINIO_ENDPOINT: ${{ secrets.MINIO_ENDPOINT }}
-          MINIO_ACCESS_KEY: ${{ secrets.MINIO_ACCESS_KEY }}
-          MINIO_SECRET_KEY: ${{ secrets.MINIO_SECRET_KEY }}
-          MINIO_BUCKET: ${{ secrets.MINIO_BUCKET || 'avatars' }}
-          MINIO_PUBLIC_URL: ${{ secrets.MINIO_PUBLIC_URL }}
         run: |
-          chmod +x scripts/secrets/sync-render-secrets.sh
-          ./scripts/secrets/sync-render-secrets.sh
+          sudo apt-get update -qq && sudo apt-get install -y -qq redis-tools >/dev/null
+          CLIENTS=$(redis-cli -u "$REDIS_URL" INFO clients | grep '^connected_clients:' | cut -d: -f2 | tr -d '\r')
+          echo "📊 Current Redis connected_clients: ${CLIENTS}"
+          if [ -z "$CLIENTS" ] || [ "$CLIENTS" -gt 30 ]; then
+            echo "❌ Redis connection budget exceeded (${CLIENTS} > 30). Aborting rollout."
+            exit 1
+          fi
+          echo "✅ Redis connection budget OK (${CLIENTS} <= 30)."
 
-      - name: Trigger Render Deployment
-        if: env.RENDER_DEPLOY_HOOK_URL != ''
+      - name: Record Previous Deploy IDs for Rollback
+        id: prev_deploys
+        if: env.RENDER_API_KEY != ''
         run: |
-          echo "🚀 Triggering deployment on Render..."
-          curl -s -X POST "$RENDER_DEPLOY_HOOK_URL"
+          get_live_deploy() {
+            local svc_id="$1"
+            if [ -z "$svc_id" ]; then echo ""; return; fi
+            curl -sf -H "Authorization: Bearer ${RENDER_API_KEY}" \
+              "https://api.render.com/v1/services/${svc_id}/deploys?limit=5" \
+              | jq -r '[.[] | select(.deploy.status == "live")][0].deploy.id // empty'
+          }
+          echo "core=$(get_live_deploy "$RENDER_CORE_SERVICE_ID")" >> "$GITHUB_OUTPUT"
+          echo "messenger=$(get_live_deploy "$RENDER_MESSENGER_SERVICE_ID")" >> "$GITHUB_OUTPUT"
+          echo "reels=$(get_live_deploy "$RENDER_REELS_SERVICE_ID")" >> "$GITHUB_OUTPUT"
+          echo "music=$(get_live_deploy "$RENDER_MUSIC_SERVICE_ID")" >> "$GITHUB_OUTPUT"
+          echo "gateway=$(get_live_deploy "$RENDER_GATEWAY_SERVICE_ID")" >> "$GITHUB_OUTPUT"
 
-      - name: Setup Node.js for Smoke Test
+      - name: Staged Rollout (Core -> Specialty Roles -> Core Background Restore -> Gateway)
+        if: env.RENDER_API_KEY != ''
+        run: |
+          trigger_and_wait() {
+            local name="$1"
+            local svc_id="$2"
+            if [ -z "$svc_id" ]; then
+              echo "⚠️ Skipping ${name}: service ID not configured."
+              return 0
+            fi
+            echo "🚀 Triggering deploy for ${name} (${svc_id})..."
+            local deploy_id
+            deploy_id=$(curl -sf -X POST "https://api.render.com/v1/services/${svc_id}/deploys" \
+              -H "Authorization: Bearer ${RENDER_API_KEY}" \
+              -H "Content-Type: application/json" \
+              -d '{"clearCache":"do_not_clear"}' | jq -r '.id')
+            echo "⏳ Waiting for ${name} deploy ${deploy_id}..."
+            for i in $(seq 1 40); do
+              local status
+              status=$(curl -sf -H "Authorization: Bearer ${RENDER_API_KEY}" \
+                "https://api.render.com/v1/services/${svc_id}/deploys/${deploy_id}" | jq -r '.status')
+              if [ "$status" = "live" ]; then
+                echo "✅ ${name} is live."
+                return 0
+              elif [ "$status" = "build_failed" ] || [ "$status" = "update_failed" ] || [ "$status" = "canceled" ]; then
+                echo "❌ ${name} deploy failed with status: ${status}"
+                return 1
+              fi
+              sleep 15
+            done
+            echo "❌ ${name} deploy timed out."
+            return 1
+          }
+
+          set_bg_enabled() {
+            local svc_id="$1"
+            local val="$2"
+            if [ -z "$svc_id" ]; then return 0; fi
+            curl -sf -X PUT "https://api.render.com/v1/services/${svc_id}/env-vars/BACKGROUND_ENABLED" \
+              -H "Authorization: Bearer ${RENDER_API_KEY}" \
+              -H "Content-Type: application/json" \
+              -d "{\"value\":\"${val}\"}" >/dev/null
+          }
+
+          # 1. Stage Core with BACKGROUND_ENABLED=false to stay within Redis connection budget
+          set_bg_enabled "$RENDER_CORE_SERVICE_ID" "false"
+          trigger_and_wait "core (staged)" "$RENDER_CORE_SERVICE_ID"
+
+          # 2. Deploy specialty roles
+          trigger_and_wait "messenger" "$RENDER_MESSENGER_SERVICE_ID"
+          trigger_and_wait "reels" "$RENDER_REELS_SERVICE_ID"
+          trigger_and_wait "music" "$RENDER_MUSIC_SERVICE_ID"
+
+          # 3. Restore Core BACKGROUND_ENABLED=true
+          set_bg_enabled "$RENDER_CORE_SERVICE_ID" "true"
+          trigger_and_wait "core (background restored)" "$RENDER_CORE_SERVICE_ID"
+
+          # 4. Deploy Gateway if enabled
+          if [ "${{ inputs.skip_gateway }}" != "true" ]; then
+            trigger_and_wait "gateway" "$RENDER_GATEWAY_SERVICE_ID"
+          fi
+
+      - name: Setup Node.js for Smoke Tests
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
 
-      - name: Run Canary Smoke Test against Backend
-        env:
-          BACKEND_URL: ${{ secrets.BACKEND_URL || 'https://social-network-backend-4h47.onrender.com' }}
-          SMOKE_MAX_ATTEMPTS: 12
-          SMOKE_DELAY_MS: 10000
+      - name: Run 4-Role Service Split Smoke Test
         run: |
-          echo "🧪 Running post-deploy canary smoke test..."
-          node scripts/deploy/smoke-test-backend.js
+          node scripts/deploy/smoke-service-split.cjs \
+            "${CORE_ORIGIN}" \
+            "${MESSENGER_ORIGIN}" \
+            "${REELS_ORIGIN}" \
+            "${MUSIC_ORIGIN}"
 
-      - name: Rollback Deployment on Failure
-        if: failure() && env.RENDER_SERVICE_ID != '' && env.RENDER_API_KEY != ''
+      - name: Run Gateway Smoke Test
+        if: inputs.skip_gateway != true && env.GATEWAY_ORIGIN != ''
+        run: node scripts/deploy/smoke-gateway.cjs "${GATEWAY_ORIGIN}"
+
+      - name: Auto-Rollback on Failure
+        if: failure() && env.RENDER_API_KEY != ''
         run: |
-          echo "🚨 Smoke test failed! Triggering rollback on Render..."
-          curl -s -X POST "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys" \
-            -H "Authorization: Bearer ${RENDER_API_KEY}" \
-            -H "Content-Type: application/json"
-
+          rollback_service() {
+            local name="$1"
+            local svc_id="$2"
+            local prev_id="$3"
+            if [ -z "$svc_id" ] || [ -z "$prev_id" ]; then return 0; fi
+            echo "🚨 Rolling back ${name} (${svc_id}) to deploy ${prev_id}..."
+            curl -sf -X POST "https://api.render.com/v1/services/${svc_id}/rollback" \
+              -H "Authorization: Bearer ${RENDER_API_KEY}" \
+              -H "Content-Type: application/json" \
+              -d "{\"deployId\":\"${prev_id}\"}"
+          }
+          if [ -n "$RENDER_CORE_SERVICE_ID" ]; then
+            curl -sf -X PUT "https://api.render.com/v1/services/${RENDER_CORE_SERVICE_ID}/env-vars/BACKGROUND_ENABLED" \
+              -H "Authorization: Bearer ${RENDER_API_KEY}" \
+              -H "Content-Type: application/json" \
+              -d '{"value":"true"}' >/dev/null
+          fi
+          rollback_service "gateway" "$RENDER_GATEWAY_SERVICE_ID" "${{ steps.prev_deploys.outputs.gateway }}"
+          rollback_service "music" "$RENDER_MUSIC_SERVICE_ID" "${{ steps.prev_deploys.outputs.music }}"
+          rollback_service "reels" "$RENDER_REELS_SERVICE_ID" "${{ steps.prev_deploys.outputs.reels }}"
+          rollback_service "messenger" "$RENDER_MESSENGER_SERVICE_ID" "${{ steps.prev_deploys.outputs.messenger }}"
+          rollback_service "core" "$RENDER_CORE_SERVICE_ID" "${{ steps.prev_deploys.outputs.core }}"

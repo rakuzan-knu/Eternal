@@ -10,7 +10,6 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Worker, type Job } from 'bullmq';
 import Redis from 'ioredis';
-import { PrismaService } from '@common/prisma';
 import { QUEUE_NOTIFICATIONS, NotificationJobType } from '../queue.constants';
 import { QueueService } from '../queue.service';
 import { MessengerGateway } from '../../messenger/gateway/messenger.gateway';
@@ -38,7 +37,6 @@ export class NotificationsProcessor implements OnModuleInit, OnModuleDestroy {
 
   constructor(
     private readonly configService: ConfigService,
-    private readonly prisma: PrismaService,
     @Inject(forwardRef(() => MessengerGateway))
     @Optional()
     private readonly gateway?: MessengerGateway,

@@ -19,7 +19,28 @@ patches:
         value: 1
     target:
       kind: Deployment
-      name: social-network-backend
+      name: social-network-backend-core
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+    target:
+      kind: Deployment
+      name: social-network-backend-messenger
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+    target:
+      kind: Deployment
+      name: social-network-backend-reels
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+    target:
+      kind: Deployment
+      name: social-network-backend-music
   - patch: |-
       - op: replace
         path: /spec/replicas

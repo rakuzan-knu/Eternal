@@ -211,6 +211,7 @@ export function useMusicJam(player: Player) {
         isPlaying: player.playing,
         timestamp: Date.now() + offset.current,
       });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally sync only on track/play/room/connection transitions, not every position tick
   }, [player.current?.id, player.playing, room?.roomId, connected]);
   function emit(event: string, payload: unknown) {
     if (!socket.current?.connected) {

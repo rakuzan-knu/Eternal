@@ -33,11 +33,11 @@ variable "app_name" {
 variable "github_repository" {
   type        = string
   description = "GitHub Repository (owner/repo)"
-  default     = "rakuzan-knu/social-network"
+  default     = "Eternal-Social/Eternal"
 }
 
 variable "api_url" {
   type        = string
   description = "Production Backend API URL"
-  default     = "https://social-network-backend-4h47.onrender.com/api"
+  default     = "https://api.eternal.social/api"
 }

@@ -238,9 +238,10 @@ function FeedScreenContent({
     [],
   );
   const canPlay = !createType && !feedHidden && !account && !storyOpen && !music.playing;
+  const setMusicPlaying = music.setPlaying;
   React.useEffect(() => {
-    if (createType || storyOpen || route?.kind === 'reels') music.setPlaying(false);
-  }, [createType, storyOpen, route?.kind, music.setPlaying]);
+    if (createType || storyOpen || route?.kind === 'reels') setMusicPlaying(false);
+  }, [createType, storyOpen, route?.kind, setMusicPlaying]);
 
   const pushRoute = React.useCallback(
     (next: FeedRoute) => {
@@ -338,7 +339,7 @@ function FeedScreenContent({
       return false;
     });
     return () => subscription.remove();
-  }, [page, mode, publishing, routes.length, popRoute]);
+  }, [page, mode, publishing, routes.length, popRoute, setMode, setPage]);
 
   async function refresh() {
     if (refreshing || !isOnline || query.isFetching) return;

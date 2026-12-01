@@ -38,13 +38,14 @@ interface EditorProps {
 }
 
 export function CreatePostSheet(props: EditorProps) {
+  const { onBusyChange: onBusyChangeProp } = props;
   const [busy, setBusy] = React.useState(false);
   const onBusyChange = React.useCallback(
     (pending: boolean) => {
       setBusy(pending);
-      props.onBusyChange?.(pending);
+      onBusyChangeProp?.(pending);
     },
-    [props.onBusyChange],
+    [onBusyChangeProp],
   );
   return (
     <Sheet

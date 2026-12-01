@@ -11,7 +11,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions: read-all
+env:
+  NX_SELF_HOSTED_REMOTE_CACHE_SERVER: ${{ vars.NX_REMOTE_CACHE_SERVER }}
+  NX_SELF_HOSTED_REMOTE_CACHE_ACCESS_TOKEN: ${{ secrets.NX_REMOTE_CACHE_TOKEN }}
 
 jobs:
   preflight:
@@ -68,7 +70,7 @@ jobs:
           MB=$(git merge-base "$BASE" HEAD)
           git diff --name-only "$MB" HEAD > /tmp/changed.txt
 
-          SHARED='^(pnpm-lock\.yaml|package\.json|nx\.json|tsconfig\.base\.json|\.github/workflows/ci\.yml)$'
+          SHARED='^(pnpm-lock\.yaml|package\.json|nx\.json|tsconfig\.base\.json|\.github/workflows/ci\.yml|packages/shared/(contracts|api-client|crypto)/)'
           if grep -Eq "^(apps/backend/|backend/)|$SHARED" /tmp/changed.txt; then
             echo "backend=true" >> $GITHUB_OUTPUT
           else
@@ -79,6 +81,19 @@ jobs:
           else
             echo "frontend=false" >> $GITHUB_OUTPUT
           fi
+
+  gateway-njs-tests:
+    name: Gateway njs JWT unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+      - run: node --test infrastructure/gateway/nginx/njs/jwt.test.mjs
 
   commitlint:
     name: Commitlint
@@ -98,22 +113,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Validate PR commits
         run: |
@@ -128,8 +131,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    outputs:
-      cache-key: ${{ steps.cache-key-gen.outputs.key }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -140,31 +141,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Generate Cache Key
-        id: cache-key-gen
-        run: |
-          echo "key=${{ runner.os }}-monorepo-pnpm-v5-${{ hashFiles('pnpm-lock.yaml', 'apps/backend/prisma/schema.prisma') }}" >> $GITHUB_OUTPUT
-
-      - name: Cache Node Modules & Prisma
-        id: monorepo-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ steps.cache-key-gen.outputs.key }}
-
-      - name: Install Dependencies (On Cache Miss)
-        if: steps.monorepo-cache.outputs.cache-hit != 'true'
-        run: pnpm install --frozen-lockfile
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Verify dependency security backports
         run: pnpm test:security
@@ -191,22 +171,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Cache Nx task outputs
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -247,22 +215,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Install FFmpeg for media validation
         # FFmpeg comes from Ubuntu; unrelated preinstalled vendor repositories can fail.
@@ -344,22 +300,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Run frontend unit tests (Shard ${{ matrix.shard }}/2)
         if: github.event_name == 'pull_request'
@@ -440,22 +384,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Run migrations
         working-directory: apps/backend
@@ -558,22 +490,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Run migrations
         working-directory: apps/backend
@@ -624,22 +544,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Cache Playwright browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -736,22 +644,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Run Pact consumer contract tests
         working-directory: apps/web
@@ -774,22 +670,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
+          cache: 'pnpm'
 
-      - name: Restore Monorepo Dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            apps/backend/node_modules
-            apps/web/node_modules
-            packages/*/dist
-            packages/*/node_modules
-            packages/*/*/dist
-            packages/*/*/node_modules
-            ~/.cache/prisma
-          key: ${{ needs.setup.outputs.cache-key }}
-          fail-on-cache-miss: true
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Build frontend
         working-directory: apps/web
@@ -1048,7 +932,14 @@ jobs:
 
       - name: Install Trivy CLI
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          set -euo pipefail
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
+          sudo install -m 0755 "$RUNNER_TEMP/trivy" /usr/local/bin/trivy
 
       - name: Generate CycloneDX SBOM
         run: |
@@ -1073,16 +964,17 @@ jobs:
         id: trivy_scanner
         run: |
           trivy image social-network-backend:ci-${{ github.sha }} --severity CRITICAL,HIGH --ignore-unfixed --ignorefile .trivyignore --format sarif -o trivy-backend.sarif --exit-code 0
+          trivy image social-network-backend:ci-${{ github.sha }} --severity CRITICAL --ignore-unfixed --ignorefile .trivyignore --exit-code 1
 
       - name: Upload Trivy SARIF report (image category)
-        if: always() && steps.trivy_scanner.outcome == 'success'
+        if: always() && hashFiles('trivy-backend.sarif') != ''
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-backend.sarif
           category: trivy-backend-image
 
       - name: Upload Trivy SARIF report (root category)
-        if: always() && steps.trivy_scanner.outcome == 'success'
+        if: always() && hashFiles('trivy-backend.sarif') != ''
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-backend.sarif
@@ -1127,7 +1019,14 @@ jobs:
 
       - name: Install Trivy CLI
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          set -euo pipefail
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
+          sudo install -m 0755 "$RUNNER_TEMP/trivy" /usr/local/bin/trivy
 
       - name: Generate CycloneDX SBOM
         run: |
@@ -1152,9 +1051,10 @@ jobs:
         id: trivy_scanner
         run: |
           trivy image social-network-frontend:ci-${{ github.sha }} --severity CRITICAL,HIGH --ignore-unfixed --ignorefile .trivyignore --format sarif -o trivy-frontend.sarif --exit-code 0
+          trivy image social-network-frontend:ci-${{ github.sha }} --severity CRITICAL --ignore-unfixed --ignorefile .trivyignore --exit-code 1
 
       - name: Upload Trivy SARIF report (image category)
-        if: always() && steps.trivy_scanner.outcome == 'success'
+        if: always() && hashFiles('trivy-frontend.sarif') != ''
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-frontend.sarif

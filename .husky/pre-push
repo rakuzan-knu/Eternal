@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
 
-echo "Running typecheck..."
-pnpm run typecheck
+echo "Running affected typecheck..."
+npx nx affected -t typecheck
 echo "Typecheck passed"

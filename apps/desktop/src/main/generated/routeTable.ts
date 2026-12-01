@@ -4,19 +4,19 @@ export const routeTable = [
     "external": false
   },
   {
-    "pattern": "^/integrations/github/callback(?:/.*)?/?$",
+    "pattern": "^/integrations/github(?:/.*)?/?$",
     "external": true
   },
   {
-    "pattern": "^/api/integrations/github/callback(?:/.*)?/?$",
+    "pattern": "^/api/integrations/github(?:/.*)?/?$",
     "external": true
   },
   {
-    "pattern": "^/v1/integrations/github/callback(?:/.*)?/?$",
+    "pattern": "^/v1/integrations/github(?:/.*)?/?$",
     "external": true
   },
   {
-    "pattern": "^/api/v1/integrations/github/callback(?:/.*)?/?$",
+    "pattern": "^/api/v1/integrations/github(?:/.*)?/?$",
     "external": true
   },
   {

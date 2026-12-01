@@ -1,28 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: social-network-backend
+  name: social-network-backend-core
   labels:
-    app.kubernetes.io/name: social-network-backend
-    Service: social-network-backend
+    app.kubernetes.io/name: social-network-backend-core
+    app.kubernetes.io/part-of: social-network
+    app.kubernetes.io/component: backend
+    service-role: core
     Environment: Prod
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/name: social-network-backend
+      app.kubernetes.io/name: social-network-backend-core
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: social-network-backend
-        Service: social-network-backend
+        app.kubernetes.io/name: social-network-backend-core
+        app.kubernetes.io/part-of: social-network
+        app.kubernetes.io/component: backend
+        service-role: core
         Environment: Prod
     spec:
+      terminationGracePeriodSeconds: 45
       securityContext:
         runAsNonRoot: true
-        runAsUser: 10001
-        runAsGroup: 10001
-        fsGroup: 10001
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
         seccompProfile:
           type: RuntimeDefault
       topologySpreadConstraints:
@@ -31,11 +36,11 @@ spec:
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: social-network-backend
+              app.kubernetes.io/name: social-network-backend-core
       containers:
         - name: backend
-          image: ghcr.io/subvincdebian/social-network-backend:v1.0.0
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/subvincdebian/social-network-backend:stable
+          imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -43,30 +48,47 @@ spec:
               drop:
                 - ALL
           ports:
-            - containerPort: 3000
+            - containerPort: 7860
               name: http
+          env:
+            - name: SERVICE_ROLE
+              value: 'core'
+            - name: PORT
+              value: '7860'
+            - name: BACKGROUND_ENABLED
+              value: 'true'
           envFrom:
             - secretRef:
                 name: backend-secrets
           resources:
             requests:
-              cpu: 50m
-              memory: 128Mi
+              cpu: 100m
+              memory: 512Mi
             limits:
-              cpu: 500m
-              memory: 256Mi
+              cpu: 1000m
+              memory: 2560Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 10']
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            failureThreshold: 30
+            periodSeconds: 5
           livenessProbe:
             httpGet:
               path: /health/live
-              port: 3000
-            initialDelaySeconds: 15
+              port: 7860
             periodSeconds: 10
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
               path: /health/ready
-              port: 3000
-            initialDelaySeconds: 10
+              port: 7860
             periodSeconds: 5
+            timeoutSeconds: 5
           volumeMounts:
             - name: tmp-dir
               mountPath: /tmp
@@ -77,10 +99,437 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: social-network-backend-messenger
+  labels:
+    app.kubernetes.io/name: social-network-backend-messenger
+    app.kubernetes.io/part-of: social-network
+    app.kubernetes.io/component: backend
+    service-role: messenger
+    Environment: Prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-backend-messenger
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: social-network-backend-messenger
+        app.kubernetes.io/part-of: social-network
+        app.kubernetes.io/component: backend
+        service-role: messenger
+        Environment: Prod
+    spec:
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: social-network-backend-messenger
+      containers:
+        - name: backend
+          image: ghcr.io/subvincdebian/social-network-backend:main
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 7860
+              name: http
+          env:
+            - name: SERVICE_ROLE
+              value: 'messenger'
+            - name: PORT
+              value: '7860'
+            - name: AUTO_MIGRATE
+              value: 'false'
+            - name: BACKGROUND_ENABLED
+              value: 'true'
+          envFrom:
+            - secretRef:
+                name: backend-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 2560Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 10']
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            failureThreshold: 30
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 7860
+            periodSeconds: 5
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: social-network-backend-reels
+  labels:
+    app.kubernetes.io/name: social-network-backend-reels
+    app.kubernetes.io/part-of: social-network
+    app.kubernetes.io/component: backend
+    service-role: reels
+    Environment: Prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-backend-reels
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: social-network-backend-reels
+        app.kubernetes.io/part-of: social-network
+        app.kubernetes.io/component: backend
+        service-role: reels
+        Environment: Prod
+    spec:
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: social-network-backend-reels
+      containers:
+        - name: backend
+          image: ghcr.io/subvincdebian/social-network-backend:main
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 7860
+              name: http
+          env:
+            - name: SERVICE_ROLE
+              value: 'reels'
+            - name: PORT
+              value: '7860'
+            - name: AUTO_MIGRATE
+              value: 'false'
+            - name: BACKGROUND_ENABLED
+              value: 'true'
+          envFrom:
+            - secretRef:
+                name: backend-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 2560Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 10']
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            failureThreshold: 30
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 7860
+            periodSeconds: 5
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: social-network-backend-music
+  labels:
+    app.kubernetes.io/name: social-network-backend-music
+    app.kubernetes.io/part-of: social-network
+    app.kubernetes.io/component: backend
+    service-role: music
+    Environment: Prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-backend-music
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: social-network-backend-music
+        app.kubernetes.io/part-of: social-network
+        app.kubernetes.io/component: backend
+        service-role: music
+        Environment: Prod
+    spec:
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: social-network-backend-music
+      containers:
+        - name: backend
+          image: ghcr.io/subvincdebian/social-network-backend:main
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 7860
+              name: http
+          env:
+            - name: SERVICE_ROLE
+              value: 'music'
+            - name: PORT
+              value: '7860'
+            - name: AUTO_MIGRATE
+              value: 'false'
+            - name: BACKGROUND_ENABLED
+              value: 'false'
+          envFrom:
+            - secretRef:
+                name: backend-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 2560Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 10']
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            failureThreshold: 30
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 7860
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 7860
+            periodSeconds: 5
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: social-network-gateway
+  labels:
+    app.kubernetes.io/name: social-network-gateway
+    app.kubernetes.io/part-of: social-network
+    app.kubernetes.io/component: gateway
+    Environment: Prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: social-network-gateway
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: social-network-gateway
+        app.kubernetes.io/part-of: social-network
+        app.kubernetes.io/component: gateway
+        Environment: Prod
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: social-network-gateway
+      containers:
+        - name: gateway
+          image: ghcr.io/subvincdebian/social-network-gateway:main
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 10000
+              name: http
+          env:
+            - name: PORT
+              value: '10000'
+            - name: UPSTREAM_SCHEME
+              value: 'http'
+            - name: CORE_HOST
+              value: 'social-network-backend-core'
+            - name: CORE_PORT
+              value: '7860'
+            - name: MESSENGER_HOST
+              value: 'social-network-backend-messenger'
+            - name: MESSENGER_PORT
+              value: '7860'
+            - name: REELS_HOST
+              value: 'social-network-backend-reels'
+            - name: REELS_PORT
+              value: '7860'
+            - name: MUSIC_HOST
+              value: 'social-network-backend-music'
+            - name: MUSIC_PORT
+              value: '7860'
+          envFrom:
+            - secretRef:
+                name: gateway-secrets
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 5']
+          startupProbe:
+            httpGet:
+              path: /health/liveness
+              port: 10000
+            failureThreshold: 12
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/liveness
+              port: 10000
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 10000
+            periodSeconds: 5
+            timeoutSeconds: 3
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: nginx-run
+              mountPath: /var/run
+            - name: nginx-conf-d
+              mountPath: /etc/nginx/conf.d
+            - name: nginx-lib-tmp
+              mountPath: /var/lib/nginx/tmp
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
+        - name: nginx-conf-d
+          emptyDir: {}
+        - name: nginx-lib-tmp
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
   name: social-network-frontend
   labels:
     app.kubernetes.io/name: social-network-frontend
-    Service: social-network-frontend
+    app.kubernetes.io/part-of: social-network
+    app.kubernetes.io/component: frontend
     Environment: Prod
 spec:
   replicas: 2
@@ -91,9 +540,11 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: social-network-frontend
-        Service: social-network-frontend
+        app.kubernetes.io/part-of: social-network
+        app.kubernetes.io/component: frontend
         Environment: Prod
     spec:
+      terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
@@ -110,7 +561,7 @@ spec:
               app.kubernetes.io/name: social-network-frontend
       containers:
         - name: frontend
-          image: ghcr.io/subvincdebian/social-network-frontend:v1.0.0
+          image: ghcr.io/subvincdebian/social-network-frontend:main
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -119,7 +570,7 @@ spec:
               drop:
                 - ALL
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               name: http
           resources:
             requests:
@@ -128,17 +579,25 @@ spec:
             limits:
               cpu: 100m
               memory: 32Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 5']
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 80
+            failureThreshold: 12
+            periodSeconds: 5
           livenessProbe:
             httpGet:
               path: /health
               port: 80
-            initialDelaySeconds: 10
             periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /health
               port: 80
-            initialDelaySeconds: 5
             periodSeconds: 5
           volumeMounts:
             - name: tmp-dir

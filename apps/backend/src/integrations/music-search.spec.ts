@@ -5,6 +5,7 @@ import { PrismaService } from '../common/prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { SoundCloudService } from './soundcloud.service';
 import { SpotifyService } from './spotify.service';
+import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 
 const fetchMock = vi.fn<typeof fetch>();
 let soundcloud: SoundCloudService;
@@ -18,6 +19,7 @@ beforeEach(async () => {
       SpotifyService,
       { provide: RedisService, useValue: {} },
       { provide: PrismaService, useValue: {} },
+      { provide: IntegrationsShowcaseRepository, useValue: {} },
     ],
   }).compile();
   soundcloud = module.get(SoundCloudService);

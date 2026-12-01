@@ -5,9 +5,21 @@
     "version": "1.0.0",
     "description": "Next-generation social network connecting people who matter.",
     "scheme": "eternal",
+    "icon": "./assets/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/00000000-0000-0000-0000-000000000000"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
+    },
     "plugins": [
       [
         "expo-image-picker",
@@ -30,16 +42,27 @@
           "color": "#a855f7",
           "defaultChannel": "messages"
         }
+      ],
+      "@sentry/react-native/expo",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
       ]
     ],
     "splash": {
-      "image": "../desktop/build/icons/256x256.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#050505"
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.eternalsocial.app",
+      "associatedDomains": ["applinks:eternalnet.vercel.app"],
       "infoPlist": {
         "NSFaceIDUsageDescription": "Use Face ID to securely log in to your Eternal account."
       }
@@ -47,8 +70,24 @@
     "android": {
       "package": "com.eternalsocial.app",
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#050505"
       },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            { "scheme": "https", "host": "eternalnet.vercel.app", "pathPrefix": "/p" },
+            { "scheme": "https", "host": "eternalnet.vercel.app", "pathPrefix": "/u" },
+            { "scheme": "https", "host": "eternalnet.vercel.app", "pathPrefix": "/c" },
+            { "scheme": "https", "host": "eternalnet.vercel.app", "pathPrefix": "/chat" },
+            { "scheme": "https", "host": "eternalnet.vercel.app", "pathPrefix": "/invite" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "permissions": ["USE_BIOMETRIC", "USE_FINGERPRINT"]
     },
     "web": {

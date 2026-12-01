@@ -57,16 +57,6 @@ jobs:
             echo "✅ JWT_ACCESS_PRIVATE_KEY secret set - ES256 asymetric signing active."
           fi
 
-      - name: Setup JWT private key for gateway
-        if: matrix.service == 'gateway'
-          && github.event_name != 'pull_request'
-        run: |
-          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
-            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - gateway uses HMAC fallback."
-          else
-            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set."
-          fi
-
       - name: Normalize image name to lowercase
         run: echo "IMAGE_NAME=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
@@ -155,31 +145,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup JWT private key for ES256
-        if: matrix.service == 'backend'
-          && github.event_name != 'pull_request'
-        run: |
-          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
-            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - falling back to HS256 shared secret."
-          else
-            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set - ES256 asymetric signing active."
-          fi
-
-      - name: Setup JWT private key for gateway
-        if: matrix.service == 'gateway'
-          && github.event_name != 'pull_request'
-        run: |
-          if [ -z "${{ secrets.JWT_ACCESS_PRIVATE_KEY }}" ]; then
-            echo "⚠️ JWT_ACCESS_PRIVATE_KEY secret not set - gateway uses HMAC fallback."
-          else
-            echo "✅ JWT_ACCESS_PRIVATE_KEY secret set."
-          fi
-
       - name: Build gateway image
         run: docker build -t eternal-gateway:ci ./infrastructure/gateway
 
-      - name: Start gateway against placeholder upstreams
+      - name: Start gateway against placeholder upstreams (ES256 public key only)
         run: |
+          ES256_PUB=$(node -e '
+            const crypto = require("crypto");
+            const { publicKey } = crypto.generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+            process.stdout.write(publicKey.export({ type: "spki", format: "pem" }).toString());
+          ')
           docker run -d --name gateway -p 8080:10000 \
             -e PORT=10000 \
             -e UPSTREAM_SCHEME=https \
@@ -187,7 +162,7 @@ jobs:
             -e MESSENGER_HOST=example.com -e MESSENGER_PORT=443 \
             -e REELS_HOST=example.com -e REELS_PORT=443 \
             -e MUSIC_HOST=example.com -e MUSIC_PORT=443 \
-            -e JWT_ACCESS_SECRET=ci-smoke-secret \
+            -e JWT_ACCESS_PUBLIC_KEY="$ES256_PUB" \
             eternal-gateway:ci
           for attempt in $(seq 1 30); do
             if curl -fsS http://localhost:8080/healthz > /dev/null; then exit 0; fi
@@ -259,15 +234,22 @@ jobs:
 
       - name: Install Trivy CLI
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          set -euo pipefail
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
+          sudo install -m 0755 "$RUNNER_TEMP/trivy" /usr/local/bin/trivy
 
       - name: Run Trivy vulnerability scanner
         env:
           TRIVY_USERNAME: ${{ github.actor }}
           TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          trivy image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.image }}:latest --severity HIGH,CRITICAL --ignore-unfixed --ignorefile .trivyignore --format sarif -o trivy-${{ matrix.image }}.sarif
-        continue-on-error: true
+          trivy image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.image }}:latest --severity HIGH,CRITICAL --ignore-unfixed --ignorefile .trivyignore --format sarif -o trivy-${{ matrix.image }}.sarif --exit-code 0
+          trivy image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.image }}:latest --severity CRITICAL --ignore-unfixed --ignorefile .trivyignore --exit-code 1
 
       - name: Upload Trivy results to GitHub Security
         if: always() && hashFiles(format('trivy-{0}.sarif', matrix.image)) != ''
@@ -275,5 +257,4 @@ jobs:
         with:
           sarif_file: 'trivy-${{ matrix.image }}.sarif'
           category: 'trivy-${{ matrix.image }}'
-        continue-on-error: true
 

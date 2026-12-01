@@ -1,6 +1,8 @@
 import { roleControllers } from '../config/service-role';
 import { Module, forwardRef } from '@nestjs/common';
 import { IntegrationsController } from './integrations.controller';
+import { IntegrationsMusicRepository } from './integrations-music.repository';
+import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import { SpotifyCallbackController } from './spotify-callback.controller';
 import { IntegrationsService } from './integrations.service';
 import { SteamAuthService } from './steam-auth.service';
@@ -29,6 +31,8 @@ import { MessengerModule } from '../messenger/messenger.module';
   ]),
   providers: [
     IntegrationsService,
+    IntegrationsMusicRepository,
+    IntegrationsShowcaseRepository,
     SteamAuthService,
     SteamPresenceService,
     SpotifyService,

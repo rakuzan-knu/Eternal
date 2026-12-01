@@ -1,4 +1,5 @@
 import { Test, type TestingModule } from '@nestjs/testing';
+import { SitemapRepository } from '../sitemap.repository';
 import { SitemapService } from '../sitemap.service';
 import { PrismaService } from '@common/prisma';
 
@@ -26,6 +27,7 @@ describe('SitemapService', () => {
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
+        SitemapRepository,
         SitemapService,
         {
           provide: PrismaService,

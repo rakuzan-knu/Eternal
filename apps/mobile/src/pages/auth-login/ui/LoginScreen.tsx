@@ -251,6 +251,7 @@ export function LoginScreen({
                 render={({ field: { onChange, onBlur, value } }) => (
                   <Input
                     ref={identityRef}
+                    testID="login-identity-input"
                     placeholder={tr('Email address or phone number')}
                     autoCapitalize="none"
                     autoCorrect={false}
@@ -286,6 +287,7 @@ export function LoginScreen({
                 render={({ field: { onChange, onBlur, value } }) => (
                   <PasswordInput
                     ref={passwordRef}
+                    testID="login-password-input"
                     placeholder={tr('Password')}
                     textContentType="password"
                     autoComplete="current-password"
@@ -317,6 +319,7 @@ export function LoginScreen({
 
               {/* Log in Button */}
               <Button
+                testID="login-submit-button"
                 title={
                   lockoutSeconds > 0
                     ? tr('Locked out ({count}s)', { count: lockoutSeconds })
@@ -339,6 +342,7 @@ export function LoginScreen({
               {/* Biometric Quick Login (Face ID / Fingerprint) */}
               {biometric?.isAvailable && (
                 <Button
+                  testID="login-biometric-button"
                   title={tr('Sign in with {method}', { method: biometric.biometryName })}
                   variant="outline"
                   size="lg"
@@ -368,6 +372,7 @@ export function LoginScreen({
 
               {/* Secondary Button */}
               <Button
+                testID="register-nav-button"
                 title={tr('Create new account')}
                 variant="secondary"
                 size="lg"

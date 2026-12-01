@@ -18,7 +18,7 @@ import { forgotPasswordSchema, type ForgotPasswordDto } from '@social-network/sh
 import { useForgotPassword, useResetPassword } from '@social-network/shared-api-client';
 import { Button, Input, PasswordInput, Alert, GlassCard, AuthFooter } from '@/shared/ui';
 import { haptics, useScreenSecurity, getClipboardEmail } from '@/shared/lib';
-import { ChevronLeft, MailCheck, KeyRound } from 'lucide-react-native';
+import { ChevronLeft, MailCheck } from 'lucide-react-native';
 import axios from 'axios';
 import { tr, trKnown } from '@/shared/lib/i18n';
 

@@ -38,6 +38,10 @@ import { makeJwtAccessPayload, makeJwtRefreshPayload } from '../common/v8/shape-
 import { RegistrationPolicyService } from './registration-policy.service';
 import { timingSafeEqual } from '../common/crypto/timing-safe';
 
+// Pre-computed dummy Argon2id hash for constant-time login rejection when user is not found
+const DUMMY_ARGON2_HASH =
+  '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHR2YWx1ZTEyMw$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -153,6 +157,7 @@ export class AuthService {
     }
 
     if (!user) {
+      await argon2.verify(DUMMY_ARGON2_HASH, dto.password).catch(() => false);
       throw new UnauthorizedException('Invalid credentials');
     }
 
@@ -176,28 +181,13 @@ export class AuthService {
     };
   }
 
-  async findAccount(identifier: string): Promise<FoundAccountResponse> {
-    const user = await this.usersService.findByEmail(identifier.trim().toLowerCase());
-    if (!user) {
-      throw new NotFoundException({
-        errorCode: 'ACCOUNT_NOT_FOUND',
-        message: 'Account not found',
-      });
-    }
-
-    const separator = user.email.indexOf('@');
+  async findAccount(_identifier: string): Promise<{ message: string }> {
     return {
-      id: user.id,
-      name: user.displayName || user.username,
-      role: 'USER',
-      src: user.avatar,
-      maskedEmail: `${user.email.slice(0, 1)}***${user.email.slice(separator)}`,
-      // Phone numbers are not stored on User; SMS recovery is unavailable.
-      maskedPhone: '',
+      message: 'If an account matches that identifier, recovery instructions have been sent.',
     };
   }
 
-  async refresh(refreshToken: string): Promise<{ accessToken: string }> {
+  async refresh(refreshToken: string): Promise<{ accessToken: string; refreshToken: string }> {
     const payload = await this.verifyRefreshToken(refreshToken);
 
     const isRevoked = await this.tokenRevocationService.isTokenRevoked(
@@ -207,12 +197,15 @@ export class AuthService {
     );
     const redisKey = this.buildRefreshKey(payload.sub, payload.jti);
     if (isRevoked) {
+      // Reuse detection: revoke entire session family for this user
       await this.redisService.del(redisKey).catch(() => {});
-      throw new UnauthorizedException('Refresh token is revoked');
+      await this.revokeOtherSessions(payload.sub, '').catch(() => {});
+      await this.tokenRevocationService.revokeAllUserTokens(payload.sub).catch(() => {});
+      throw new UnauthorizedException('Refresh token reuse detected; all sessions revoked');
     }
 
     const exists = await this.redisService.exists(redisKey);
-    if (!exists && !this.redisService.isDegraded?.()) {
+    if (!exists) {
       throw new UnauthorizedException('Refresh token is invalid or expired');
     }
 
@@ -227,10 +220,16 @@ export class AuthService {
       });
     }
 
-    const accessToken = await this.signAccessToken(user.id, user.email, user.username, payload.jti);
+    // Rotate refresh token: invalidate old JTI and issue new pair
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.redisService.del(redisKey);
+    await this.tokenRevocationService.revokeJti(payload.jti, refreshTtlSec);
+
+    const { token: newRefreshToken, jti: newJti } = await this.signRefreshToken(user.id);
+    const accessToken = await this.signAccessToken(user.id, user.email, user.username, newJti);
     await this.sessionsService.touch(payload.jti);
 
-    return { accessToken };
+    return { accessToken, refreshToken: newRefreshToken };
   }
 
   async logout(userId: string, refreshToken: string): Promise<void> {
@@ -281,7 +280,8 @@ export class AuthService {
 
   async revokeRefreshByJti(userId: string, jti: string): Promise<void> {
     await this.redisService.del(this.buildRefreshKey(userId, jti));
-    await this.tokenRevocationService.revokeJti(jti);
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.tokenRevocationService.revokeJti(jti, refreshTtlSec);
   }
 
   async revokeOtherSessions(userId: string, keepJti: string): Promise<void> {
@@ -289,7 +289,8 @@ export class AuthService {
     await Promise.all(
       revokedJtis.map((jti) => this.redisService.del(this.buildRefreshKey(userId, jti))),
     );
-    await this.tokenRevocationService.revokeJtis(revokedJtis);
+    const refreshTtlSec = this.parseTtlToSeconds(this.getRequiredEnv('JWT_REFRESH_TTL'));
+    await this.tokenRevocationService.revokeJtis(revokedJtis, refreshTtlSec);
   }
 
   private async issueTokenPair(
@@ -322,7 +323,7 @@ export class AuthService {
     const payload = makeJwtAccessPayload(userId, email, username, jti);
     // Use the private key (ES256) if explicitly provided; otherwise fall back to the
     // shared secret (HS256) for backward compatibility with existing tokens.
-    const privateKey = process.env.JWT_ACCESS_PRIVATE_KEY;
+    const privateKey = this.configService.get<string>('JWT_ACCESS_PRIVATE_KEY');
     return this.jwtService.signAsync(payload, {
       ...(privateKey
         ? { privateKey, algorithm: 'ES256' }

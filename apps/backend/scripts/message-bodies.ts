@@ -3,6 +3,7 @@ import 'dotenv/config';
 import { createHash } from 'node:crypto';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../src/common/prisma/prisma.service';
+import { MessageBodyOutboxRepository } from '../src/common/cassandra/message-body-outbox.repository';
 import { MessageBodyRepository } from '../src/common/cassandra/message-body.repository';
 import {
   MessageBodyService,
@@ -11,7 +12,7 @@ import {
 
 const prisma = new PrismaService();
 const bodies = new MessageBodyRepository(new ConfigService(process.env));
-const history = new MessageBodyService(prisma, bodies);
+const history = new MessageBodyService(new MessageBodyOutboxRepository(prisma), bodies);
 
 async function requireCompatibleDeployment(): Promise<void> {
   if (!process.argv.includes('--compatible-readers-deployed'))

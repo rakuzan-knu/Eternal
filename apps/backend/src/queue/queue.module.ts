@@ -7,6 +7,7 @@ import { MediaPreviewProcessor } from './processors/media-preview.processor';
 import { SearchIndexingProcessor } from './processors/search-indexing.processor';
 import { MessagesProcessor } from './processors/messages.processor';
 import { VideoTranscodeProcessor } from './processors/video-transcode.processor';
+import { VideoTranscodeRepository } from './processors/video-transcode.repository';
 import { PushModule } from '../notifications/push/push.module';
 import { MessengerModule } from '../messenger/messenger.module';
 import { reelsS3Provider } from '../reels/s3-provider';
@@ -21,6 +22,7 @@ import { reelsS3Provider } from '../reels/s3-provider';
     MediaPreviewProcessor,
     SearchIndexingProcessor,
     MessagesProcessor,
+    VideoTranscodeRepository,
     VideoTranscodeProcessor,
   ],
   exports: [QueueService],

@@ -158,14 +158,16 @@ export function ChatThreadScreen({
     };
   }, [active, conversationId, setOpen]);
 
+  const markReadMutate = markRead.mutate;
   React.useEffect(() => {
-    if (active && isOnline && newestIncoming) markRead.mutate();
-  }, [active, isOnline, newestIncoming]);
+    if (active && isOnline && newestIncoming) markReadMutate();
+  }, [active, isOnline, newestIncoming, markReadMutate]);
 
+  const displayTitle = display?.title;
   React.useEffect(() => {
-    if (active && Platform.OS === 'web' && typeof document !== 'undefined' && display)
-      document.title = `${display.title} • Eternal`;
-  }, [active, display?.title]);
+    if (active && Platform.OS === 'web' && typeof document !== 'undefined' && displayTitle)
+      document.title = `${displayTitle} • Eternal`;
+  }, [active, displayTitle]);
 
   React.useEffect(() => {
     if (!highlight) return;
@@ -314,9 +316,10 @@ export function ChatThreadScreen({
     (items: AttachmentView[], index: number) => setViewer({ images: items, index }),
     [],
   );
+  const reactMutate = react.mutate;
   const onToggleReaction = React.useCallback(
-    (message: ChatMessage, emoji: string) => react.mutate({ message, emoji }),
-    [react.mutate],
+    (message: ChatMessage, emoji: string) => reactMutate({ message, emoji }),
+    [reactMutate],
   );
   const onShowReply = React.useCallback((id: string) => void scrollTo(id), [scrollTo]);
 
@@ -644,6 +647,7 @@ export function ChatThreadScreen({
             )}
             <TextInput
               ref={input}
+              testID="chat-message-input"
               value={text}
               onChangeText={(value) => {
                 setText(value);
@@ -670,25 +674,27 @@ export function ChatThreadScreen({
                 mode?.kind === 'edit' ? tr('Edited message text') : tr('Message text')
               }
             />
-            <IconButton
-              label={mode?.kind === 'edit' ? tr('Save edit') : tr('Send message')}
-              disabled={
-                !canSend ||
-                (!text.trim() && !images.length) ||
-                (send.isPending && images.length > 0)
-              }
-              onPress={submit}
-              style={[
-                s.sendButton,
-                (!canSend || (!text.trim() && !images.length)) && s.sendDisabled,
-              ]}
-            >
-              {mode?.kind === 'edit' ? (
-                <Pencil size={18} color="#fff" />
-              ) : (
-                <Send size={20} color="#fff" />
-              )}
-            </IconButton>
+            <View testID="chat-send-button">
+              <IconButton
+                label={mode?.kind === 'edit' ? tr('Save edit') : tr('Send message')}
+                disabled={
+                  !canSend ||
+                  (!text.trim() && !images.length) ||
+                  (send.isPending && images.length > 0)
+                }
+                onPress={submit}
+                style={[
+                  s.sendButton,
+                  (!canSend || (!text.trim() && !images.length)) && s.sendDisabled,
+                ]}
+              >
+                {mode?.kind === 'edit' ? (
+                  <Pencil size={18} color="#fff" />
+                ) : (
+                  <Send size={20} color="#fff" />
+                )}
+              </IconButton>
+            </View>
           </View>
         </>
       )}

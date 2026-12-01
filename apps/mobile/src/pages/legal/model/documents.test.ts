@@ -29,10 +29,7 @@ it('keeps document ids unique and web paths local', async () => {
 
 it('splits combined effective and updated dates', async () => {
   const terms = await loadDocument('terms', 'en');
-  expect(terms.dates).toEqual([
-    'Effective Date: September 1, 2026',
-    'Last Updated: August 28, 2026',
-  ]);
+  expect(terms.dates).toEqual(['Updated: November 9, 2026']);
 });
 
 it('serves Ukrainian content for Ukrainian locales only', async () => {

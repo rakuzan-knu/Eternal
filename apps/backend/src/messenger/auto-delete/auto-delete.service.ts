@@ -1,19 +1,17 @@
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { ConfigService } from '@nestjs/config';
-import { AutoDeletePeriod } from '@prisma/client';
 import { S3Client } from '@aws-sdk/client-s3';
-import { PrismaService } from '@common/prisma';
 import { MessengerGateway } from '../gateway/messenger.gateway';
 import { AUTO_DELETE_S3_CLIENT } from './s3-provider';
 import { cutoffFor } from './auto-delete.util';
+import { AutoDeleteRepository } from './auto-delete.repository';
 
 import { TraceContext } from '../../common/tracing/trace-context';
 import { chunkQuery } from '../../common/utils/batch-stream.util';
 import { randomUUID } from 'node:crypto';
 import { deleteFromStorage } from '../../common/media/image-processor';
 import { runsBackground } from '../../config/service-role';
-import { withUnreadWriteLock } from '../unread/unread-write-lock';
 
 const PAGE_SIZE = 200;
 const USER_BATCH_SIZE = 500;
@@ -26,7 +24,7 @@ export class AutoDeleteService implements OnModuleInit, OnModuleDestroy {
   private running = false;
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly autoDeleteRepository: AutoDeleteRepository,
     private readonly gateway: MessengerGateway,
     private readonly configService: ConfigService,
     @Inject(AUTO_DELETE_S3_CLIENT) private readonly s3: S3Client,
@@ -59,14 +57,7 @@ export class AutoDeleteService implements OnModuleInit, OnModuleDestroy {
         try {
           await chunkQuery({
             chunkSize: USER_BATCH_SIZE,
-            fetcher: (skip, take) =>
-              this.prisma.user.findMany({
-                where: { autoDeletePeriod: { not: AutoDeletePeriod.OFF } },
-                select: { id: true, autoDeletePeriod: true },
-                skip,
-                take,
-                orderBy: { id: 'asc' },
-              }),
+            fetcher: (skip, take) => this.autoDeleteRepository.findUsersWithAutoDelete(skip, take),
             handler: async (users) => {
               for (const user of users) {
                 const cutoff = cutoffFor(user.autoDeletePeriod, now);
@@ -86,16 +77,11 @@ export class AutoDeleteService implements OnModuleInit, OnModuleDestroy {
 
   private async purgeUserMessages(userId: string, cutoff: Date): Promise<void> {
     while (true) {
-      const messages = await this.prisma.message.findMany({
-        where: { senderId: userId, createdAt: { lt: cutoff } },
-        select: {
-          id: true,
-          conversationId: true,
-          attachments: { select: { url: true } },
-        },
-        take: PAGE_SIZE,
-        orderBy: { createdAt: 'asc' },
-      });
+      const messages = await this.autoDeleteRepository.findExpiredMessages(
+        userId,
+        cutoff,
+        PAGE_SIZE,
+      );
 
       if (messages.length === 0) break;
 
@@ -108,10 +94,9 @@ export class AutoDeleteService implements OnModuleInit, OnModuleDestroy {
       }
 
       const ids = messages.map((m) => m.id);
-      await withUnreadWriteLock(
-        this.prisma,
-        { conversationIds: messages.map((message) => message.conversationId) },
-        (tx) => tx.message.deleteMany({ where: { id: { in: ids } } }),
+      await this.autoDeleteRepository.deleteMessagesWithLock(
+        messages.map((message) => message.conversationId),
+        ids,
       );
 
       for (const message of messages) {

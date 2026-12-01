@@ -72,7 +72,6 @@ vi.mock('react-native', async () => {
   };
 });
 vi.mock('./primitives', async () => {
-  const React = await import('react');
   return {
     colors: {},
     common: {},

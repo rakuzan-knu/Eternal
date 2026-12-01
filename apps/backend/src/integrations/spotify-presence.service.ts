@@ -1,5 +1,5 @@
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import { MessengerGateway } from '../messenger/gateway/messenger.gateway';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
@@ -37,7 +37,7 @@ export class SpotifyPresenceService implements OnModuleInit, OnModuleDestroy {
   private isPolling = false;
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly showcaseRepo: IntegrationsShowcaseRepository,
     private readonly messengerGateway: MessengerGateway,
     private readonly eventEmitter: EventEmitter2,
     private readonly spotifyService: SpotifyService,
@@ -78,7 +78,7 @@ export class SpotifyPresenceService implements OnModuleInit, OnModuleDestroy {
       const uniqueOnlineIds = Array.from(new Set(onlineUserIds));
 
       // 2. Query showcases of online users
-      const showcases = await this.prisma.profileShowcase.findMany({
+      const showcases = await this.showcaseRepo.profileShowcase.findMany({
         where: {
           userId: { in: uniqueOnlineIds },
         },
@@ -184,7 +184,7 @@ export class SpotifyPresenceService implements OnModuleInit, OnModuleDestroy {
         if (hasSpotifyChanged || isPrimaryChanged) {
           connected.spotify = spotify;
 
-          await this.prisma.profileShowcase.update({
+          await this.showcaseRepo.profileShowcase.update({
             where: { userId: sc.userId },
             data: {
               connectedAccounts: connected as unknown as Prisma.InputJsonValue,

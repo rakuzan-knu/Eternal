@@ -14,11 +14,13 @@ import { UsersModule } from '../users/users.module';
 
 import { ConversationsController } from './conversations/conversations.controller';
 import { ConversationsService } from './conversations/conversations.service';
+import { ConversationsPrismaRepository } from './conversations/conversations-prisma.repository';
 import { ConversationsRepository } from './repositories/conversations.repository';
 import { CONVERSATIONS_REPOSITORY } from './interfaces/conversations-repository.interface';
 
 import { MessagesController } from './messages/messages.controller';
 import { MessagesService } from './messages/messages.service';
+import { MessagesPrismaRepository } from './messages/messages-prisma.repository';
 import { UnreadProjectionModule } from './unread/unread-projection.module';
 import { MessagesRepository } from './repositories/messages.repository';
 import { MESSAGES_REPOSITORY } from './interfaces/messages-repository.interface';
@@ -26,6 +28,7 @@ import { MESSAGES_REPOSITORY } from './interfaces/messages-repository.interface'
 import { MessengerGateway } from './gateway/messenger.gateway';
 import { MessengerMapper } from './messenger.mapper';
 import { AutoDeleteService } from './auto-delete/auto-delete.service';
+import { AutoDeleteRepository } from './auto-delete/auto-delete.repository';
 import { autoDeleteS3Provider } from './auto-delete/s3-provider';
 import { PresenceEngineService } from './presence/presence-engine.service';
 import { WsDrainingService } from './gateway/ws-draining.service';
@@ -63,6 +66,7 @@ import { PREKEYS_REPOSITORY } from './interfaces/prekeys-repository.interface';
 import { JamService } from '../integrations/jam.service';
 import { SoundboardController } from './soundboard/soundboard.controller';
 import { SoundboardService } from './soundboard/soundboard.service';
+import { SoundboardRepository } from './soundboard/soundboard.repository';
 import { WatchTogetherController } from './watch-together/watch-together.controller';
 import { WatchTogetherService } from './watch-together/watch-together.service';
 
@@ -97,6 +101,7 @@ import { WatchTogetherService } from './watch-together/watch-together.service';
     CommunitiesService,
     CommunitiesRepository,
     SoundboardService,
+    SoundboardRepository,
     WatchTogetherService,
     {
       provide: CONVERSATIONS_REPOSITORY,
@@ -123,7 +128,9 @@ import { WatchTogetherService } from './watch-together/watch-together.service';
       useClass: PrekeysRepository,
     },
     ConversationsService,
+    ConversationsPrismaRepository,
     MessagesService,
+    MessagesPrismaRepository,
     FoldersService,
     SearchService,
     PrekeysService,
@@ -144,6 +151,7 @@ import { WatchTogetherService } from './watch-together/watch-together.service';
     },
     JamService,
     AutoDeleteService,
+    AutoDeleteRepository,
     autoDeleteS3Provider,
   ],
   exports: [
@@ -154,7 +162,9 @@ import { WatchTogetherService } from './watch-together/watch-together.service';
     SEARCH_REPOSITORY,
     PREKEYS_REPOSITORY,
     ConversationsService,
+    ConversationsPrismaRepository,
     MessagesService,
+    MessagesPrismaRepository,
     FoldersService,
     SearchService,
     PrekeysService,
@@ -171,6 +181,7 @@ import { WatchTogetherService } from './watch-together/watch-together.service';
     OffHeapBufferPoolService,
     JamService,
     SoundboardService,
+    SoundboardRepository,
     WatchTogetherService,
   ],
 })

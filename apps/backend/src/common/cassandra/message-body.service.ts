@@ -1,5 +1,5 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import { MessageBodyOutboxRepository } from './message-body-outbox.repository';
 import { MessageBodyRepository } from './message-body.repository';
 import { createHash } from 'node:crypto';
 
@@ -11,7 +11,7 @@ type BodyNode = { target: object; id: string; revision: bigint };
 @Injectable()
 export class MessageBodyService {
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly outbox: MessageBodyOutboxRepository,
     private readonly bodies: MessageBodyRepository,
   ) {}
 
@@ -64,20 +64,10 @@ export class MessageBodyService {
 
   async processOne(id?: string): Promise<boolean> {
     await this.bodies.connect();
-    const event = await this.prisma.outboxEvent.findFirst({
-      where: {
-        ...(id ? { id } : {}),
-        eventType: { in: MESSAGE_BODY_EVENTS },
-        OR: [
-          { status: 'PENDING' },
-          { status: 'FAILED', updatedAt: { lt: new Date(Date.now() - 15 * 60_000) } },
-        ],
-      },
-      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-    });
+    const event = await this.outbox.findNextEvent(MESSAGE_BODY_EVENTS, id);
     if (!event) return false;
     try {
-      return await this.prisma.$transaction(
+      return await this.outbox.transaction(
         async (tx) => {
           await tx.$executeRaw`SET LOCAL idle_in_transaction_session_timeout = '25s'`;
           // Same lock order as writes/cascades: Message first, then its outbox intent.
@@ -140,14 +130,7 @@ export class MessageBodyService {
       );
     } catch (error) {
       // A concurrent edit/delete may already have replaced this event; never mark its new version failed.
-      await this.prisma.outboxEvent.updateMany({
-        where: { id: event.id, updatedAt: event.updatedAt },
-        data: {
-          status: 'FAILED',
-          retryCount: { increment: 1 },
-          lastError: 'Message history unavailable',
-        },
-      });
+      await this.outbox.markEventFailed(event.id, event.updatedAt, 'Message history unavailable');
       throw error;
     }
   }
@@ -155,7 +138,7 @@ export class MessageBodyService {
   /** Stop submissions and the archive worker before rollback. Capture must remain enabled. */
   async restoreOne(id: string): Promise<void> {
     await this.bodies.connect();
-    await this.prisma.$transaction(
+    await this.outbox.transaction(
       async (tx) => {
         await tx.$executeRaw`SET LOCAL idle_in_transaction_session_timeout = '25s'`;
         const rows = await tx.$queryRaw<

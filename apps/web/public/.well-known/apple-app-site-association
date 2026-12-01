@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAMID.com.eternalsocial.app",
+        "paths": ["/p/*", "/u/*", "/c/*", "/chat/*", "/invite/*"]
+      }
+    ]
+  }
+}

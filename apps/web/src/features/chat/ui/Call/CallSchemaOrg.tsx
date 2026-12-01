@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeJsonLd } from '@/shared/lib/safeJsonLd';
 import { useCallStore } from '../../model/callStore';
 
 interface CallSchemaOrgProps {
@@ -55,9 +56,6 @@ export function CallSchemaOrg({ callId, isLive = true }: CallSchemaOrgProps) {
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
   );
 }

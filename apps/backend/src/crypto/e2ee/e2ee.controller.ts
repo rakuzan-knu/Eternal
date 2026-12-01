@@ -1,10 +1,12 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   HttpCode,
   HttpStatus,
   NotFoundException,
+  Optional,
   Param,
   Post,
   Query,
@@ -14,6 +16,7 @@ import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagg
 import { AuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 import type { RequestUser } from '../../auth/interfaces/jwt-payload.interface';
+import { VisibilityResolver } from '../../users/privacy/visibility.resolver';
 import { E2eeService } from './e2ee.service';
 import {
   KeyExchangeInitDto,
@@ -27,7 +30,10 @@ import {
 @Controller('e2ee')
 @UseGuards(AuthGuard)
 export class E2eeController {
-  constructor(private readonly e2eeService: E2eeService) {}
+  constructor(
+    private readonly e2eeService: E2eeService,
+    @Optional() private readonly visibility?: VisibilityResolver,
+  ) {}
 
   @Post('keys')
   @HttpCode(HttpStatus.OK)
@@ -47,7 +53,14 @@ export class E2eeController {
   async getKey(
     @Param('userId') userId: string,
     @Query('purpose') purpose?: string,
+    @CurrentUser() currentUser?: RequestUser,
   ): Promise<PublicKeyResponseDto> {
+    if (this.visibility && currentUser && currentUser.id !== userId) {
+      const ctx = await this.visibility.loadContext([userId], currentUser.id);
+      if (ctx.blocked.has(userId)) {
+        throw new ForbiddenException('Cannot access E2EE keys for this user');
+      }
+    }
     const key = await this.e2eeService.getPublicKey(userId, purpose ?? 'call');
     if (!key) {
       throw new NotFoundException('Public key not found for user');
@@ -63,7 +76,14 @@ export class E2eeController {
   async getDevices(
     @Param('userId') userId: string,
     @Query('purpose') purpose?: string,
+    @CurrentUser() currentUser?: RequestUser,
   ): Promise<{ userId: string; purpose: string; keys: PublicKeyResponseDto[] }> {
+    if (this.visibility && currentUser && currentUser.id !== userId) {
+      const ctx = await this.visibility.loadContext([userId], currentUser.id);
+      if (ctx.blocked.has(userId)) {
+        throw new ForbiddenException('Cannot access E2EE keys for this user');
+      }
+    }
     const slot = purpose === 'message' ? 'message' : 'call';
     const keys = await this.e2eeService.getPublicKeys(userId, slot);
     return { userId, purpose: slot, keys };

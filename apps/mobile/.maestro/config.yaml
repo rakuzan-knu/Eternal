@@ -1,0 +1,9 @@
+appId: com.eternalsocial.app
+flows:
+  - flows/*
+tags:
+  - mobile
+  - e2e
+env:
+  MAESTRO_TEST_EMAIL: ${MAESTRO_TEST_EMAIL:-e2e@eternalsocial.app}
+  MAESTRO_TEST_PASSWORD: ${MAESTRO_TEST_PASSWORD:-EternalE2E!2026}

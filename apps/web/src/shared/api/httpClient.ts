@@ -17,7 +17,19 @@ interface ExtendedRequestConfig extends InternalAxiosRequestConfig {
 const MAX_429_RETRIES = 3;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+let inMemoryAccessToken: string | null = null;
+
+export function setInMemoryAccessToken(token: string | null): void {
+  inMemoryAccessToken = token;
+}
+
 const getStoredItem = (key: string): string | null => {
+  if (key === 'accessToken') {
+    return inMemoryAccessToken;
+  }
+  if (key === 'refreshToken') {
+    return null;
+  }
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       return window.localStorage.getItem(key);
@@ -32,6 +44,13 @@ const getStoredItem = (key: string): string | null => {
 };
 
 const setStoredItem = (key: string, value: string): void => {
+  if (key === 'accessToken') {
+    inMemoryAccessToken = value;
+    return;
+  }
+  if (key === 'refreshToken') {
+    return;
+  }
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       window.localStorage.setItem(key, value);
@@ -159,25 +178,19 @@ let pendingRefresh: { session: SessionSnapshot; promise: Promise<string> } | nul
 async function refreshSession(session: SessionSnapshot): Promise<string> {
   const base = (apiClient.defaults.baseURL || '').replace(/\/+$/, '');
   const refreshUrl = base.endsWith('/v1') ? `${base}/auth/refresh` : `${base}/v1/auth/refresh`;
-  const response = await axios.post<{ accessToken?: unknown; refreshToken?: unknown }>(
+  const response = await axios.post<{ accessToken?: unknown }>(
     refreshUrl,
-    session.refreshToken ? { refreshToken: session.refreshToken } : {},
+    {},
     { withCredentials: true },
   );
   if (!isSameSession(session)) throw sessionChanged();
-  const { accessToken, refreshToken: newRefreshToken } = response.data;
-  if (
-    typeof accessToken !== 'string' ||
-    !accessToken ||
-    (newRefreshToken !== undefined && typeof newRefreshToken !== 'string')
-  ) {
+  const { accessToken } = response.data;
+  if (typeof accessToken !== 'string' || !accessToken) {
     throw new Error('Invalid token refresh response');
   }
   setStoredItem('accessToken', accessToken);
-  if (newRefreshToken) setStoredItem('refreshToken', newRefreshToken);
   notifyAuthChange('TOKEN_REFRESH', {
     accessToken,
-    refreshToken: newRefreshToken,
     session: {
       userId: session.userId,
       accountId: session.accountId,
@@ -187,9 +200,7 @@ async function refreshSession(session: SessionSnapshot): Promise<string> {
   if (session.accountId) {
     useAccountsStore.setState((state: AccountsState) => ({
       accounts: state.accounts.map((a: SavedAccount) =>
-        a.id === session.accountId
-          ? { ...a, accessToken, refreshToken: newRefreshToken ?? a.refreshToken }
-          : a,
+        a.id === session.accountId ? { ...a, accessToken } : a,
       ),
     }));
   }

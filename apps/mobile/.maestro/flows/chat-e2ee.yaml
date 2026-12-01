@@ -1,0 +1,41 @@
+appId: com.eternalsocial.app
+tags:
+  - chat
+  - e2ee
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible:
+        id: 'login-identity-input'
+    file: ../subflows/login.yaml
+
+# Open first chat thread via deep link or navigation
+- openLink: eternal://chats
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-chat-thread'
+    timeout: 15000
+
+# Send E2EE message
+- tapOn:
+    id: 'chat-message-input'
+- inputText: 'Maestro E2EE ping'
+- tapOn:
+    id: 'chat-send-button'
+- assertVisible: 'Maestro E2EE ping'
+
+# Long-press for edit / reaction actions
+- longPressOn: 'Maestro E2EE ping'
+- assertVisible:
+    text: 'Edit|React|Reply'
+- back
+
+# Offline state check
+- toggleAirplaneMode
+- tapOn:
+    id: 'chat-message-input'
+- assertVisible:
+    text: 'Connect to the internet to send|Offline'
+- toggleAirplaneMode

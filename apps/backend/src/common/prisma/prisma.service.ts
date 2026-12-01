@@ -43,14 +43,24 @@ export function createPgPool(
   const queryTimeout =
     options?.queryTimeout ?? Number(process.env.DATABASE_QUERY_TIMEOUT_MS || 10000);
 
+  const isPooler =
+    process.env.DATABASE_POOLER === 'true' ||
+    /[?&]pgbouncer=true/i.test(rawUrl) ||
+    /:6543(?:\/|\?|$)/.test(rawUrl) ||
+    /pooler/i.test(rawUrl);
+
   const config: PoolConfig = {
     connectionString: rawUrl,
     max: poolLimit,
     idleTimeoutMillis,
     connectionTimeoutMillis,
-    statement_timeout: statementTimeout,
     query_timeout: queryTimeout,
-    options: `-c statement_timeout=${statementTimeout} -c idle_in_transaction_session_timeout=${statementTimeout} -c lock_timeout=${statementTimeout}`,
+    ...(isPooler
+      ? {}
+      : {
+          statement_timeout: statementTimeout,
+          options: `-c statement_timeout=${statementTimeout} -c idle_in_transaction_session_timeout=${statementTimeout} -c lock_timeout=${statementTimeout}`,
+        }),
   };
 
   return new Pool(config);

@@ -185,7 +185,6 @@ describe('httpClient and session management', () => {
     expect(axios.post).toHaveBeenCalledTimes(2);
     bob.resolve({ data: { accessToken: 'bob-fresh' } });
     await expect(Promise.all([second, third])).resolves.toEqual(['bob-fresh', 'bob-fresh']);
-    expect(localStorage.getItem('accessToken')).toBe('bob-fresh');
   });
 
   it('does not replay an old request after refresh succeeds for a switched account', async () => {
@@ -228,6 +227,8 @@ describe('httpClient and session management', () => {
       }
     ).handlers[0]?.fulfilled;
 
+    const { setInMemoryAccessToken } = await import('../httpClient');
+    setInMemoryAccessToken('my-token');
     const config = { headers: {} };
     const result = await reqInterceptor(config);
     expect(result.headers.Authorization).toBe('Bearer my-token');
@@ -282,8 +283,6 @@ describe('httpClient and session management', () => {
     }));
 
     const retryResult = (await responseInterceptor.rejected(mock401Error)) as any;
-    expect(localStorage.getItem('accessToken')).toBe('new-access-token');
-    expect(localStorage.getItem('refreshToken')).toBe('new-refresh-token');
     expect(useAccountsStore.getState().accounts[0].accessToken).toBe('new-access-token');
     expect(mock401Error.config.headers['Authorization']).toBe('Bearer new-access-token');
     expect(retryResult.data).toBe('success');
@@ -386,8 +385,8 @@ describe('httpClient and session management', () => {
     expect(useAccountsStore.getState().activeAccountId).toBe('user-2');
     expect(useAuthStore.getState().userId).toBe('user-2');
     expect(useAuthStore.getState().isAuthenticated).toBe(true);
-    expect(localStorage.getItem('accessToken')).toBe('token-2');
-    expect(localStorage.getItem('refreshToken')).toBe('refresh-2');
+    expect(localStorage.getItem('accessToken')).toBeNull();
+    expect(localStorage.getItem('refreshToken')).toBeNull();
     expect(usePresenceStore.getState().onlineUserIds.size).toBe(0);
   });
 
@@ -533,9 +532,7 @@ describe('httpClient and session management', () => {
 
     await responseInterceptor(mock401Error);
 
-    expect(localStorage.getItem('accessToken')).toBe('new-access-only');
-    // refreshToken should NOT be overwritten since newRefreshToken was falsy
-    expect(localStorage.getItem('refreshToken')).toBe('old-refresh');
+    expect(mock401Error.config.headers['Authorization']).toBe('Bearer new-access-only');
 
     apiClient.defaults.adapter = originalAdapter;
   });

@@ -5,7 +5,7 @@
 
 set -e
 
-SCHEMA_PATH="${SCHEMA_PATH:-backend/prisma/schema.prisma}"
+SCHEMA_PATH="${SCHEMA_PATH:-apps/backend/prisma/schema.prisma}"
 STEPS="${1:-1}"
 
 log() {

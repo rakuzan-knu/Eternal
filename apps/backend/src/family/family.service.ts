@@ -17,7 +17,7 @@ import { Prisma } from '@prisma/client';
 import { Cron } from '@nestjs/schedule';
 import { runsBackground } from '../config/service-role';
 import { MessengerGateway } from '../messenger/gateway/messenger.gateway';
-import { PrismaService } from '@common/prisma';
+import { FamilyRepository } from './family.repository';
 import { completedYears } from '../common/utils/age.util';
 import {
   FamilyLinkStatus,
@@ -48,7 +48,7 @@ export function calculateAgeFromBirthDate(birthDate?: Date | string | null): num
 export class FamilyService {
   private readonly logger = new Logger(FamilyService.name);
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly familyRepo: FamilyRepository,
     private readonly safeguardService: FamilySafeguardService,
     @Optional()
     @Inject(forwardRef(() => MessengerGateway))
@@ -75,24 +75,24 @@ export class FamilyService {
   async cleanupExpiredState(): Promise<void> {
     if (!runsBackground('core')) return;
     const now = new Date();
-    await this.prisma.$transaction([
-      this.prisma.familyInvite.deleteMany({
+    await this.familyRepo.$transaction([
+      this.familyRepo.familyInvite.deleteMany({
         where: { OR: [{ expiresAt: { lte: now } }, { consumedAt: { not: null } }] },
       }),
-      this.prisma.familyLink.deleteMany({
+      this.familyRepo.familyLink.deleteMany({
         where: { status: { not: 'ACTIVE' }, expiresAt: { lte: now } },
       }),
-      this.prisma.familyPairAttempts.deleteMany({
+      this.familyRepo.familyPairAttempts.deleteMany({
         where: { windowStart: { lte: new Date(now.getTime() - PAIR_TTL_MS) } },
       }),
-      this.prisma.familyScreenUsage.deleteMany({
+      this.familyRepo.familyScreenUsage.deleteMany({
         where: { utcDate: { lt: new Date(now.getTime() - 86400_000).toISOString().slice(0, 10) } },
       }),
     ]);
     const adultCutoff = new Date(
       Date.UTC(now.getUTCFullYear() - 18, now.getUTCMonth(), now.getUTCDate() + 1),
     );
-    const agedOut = await this.prisma.familyLink.findMany({
+    const agedOut = await this.familyRepo.familyLink.findMany({
       where: {
         status: 'ACTIVE',
         child: { OR: [{ birthDate: null }, { birthDate: { lt: adultCutoff } }] },
@@ -101,7 +101,7 @@ export class FamilyService {
       take: 100,
     });
     for (const link of agedOut) {
-      await this.prisma.$transaction(async (tx) => {
+      await this.familyRepo.$transaction(async (tx) => {
         await lockFamilyUsers(tx, [link.childId, link.parentId]);
         const child = await tx.user.findUnique({
           where: { id: link.childId },
@@ -156,7 +156,7 @@ export class FamilyService {
         token = randomBytes(32).toString('base64url');
       const expiresAt = new Date(Date.now() + PAIR_TTL_MS);
       try {
-        await this.prisma.$transaction(async (tx) => {
+        await this.familyRepo.$transaction(async (tx) => {
           await lockFamilyUsers(tx, [childId]);
           const child = await tx.user.findUnique({
             where: { id: childId },
@@ -197,11 +197,11 @@ export class FamilyService {
       throw new BadRequestException('A pairing code is required.');
     const digest = hashInvite(rawCodeOrToken.trim());
     // Resolve only the child ID before locking; consumption and eligibility are checked again under locks.
-    const lookup = await this.prisma.familyInvite.findFirst({
+    const lookup = await this.familyRepo.familyInvite.findFirst({
       where: { OR: [{ codeHash: digest }, { tokenHash: digest }] },
       select: { childId: true },
     });
-    const outcome = await this.prisma.$transaction(async (tx) => {
+    const outcome = await this.familyRepo.$transaction(async (tx) => {
       await lockFamilyUsers(tx, lookup ? [parentId, lookup.childId] : [parentId]);
       const parent = await tx.user.findUnique({
         where: { id: parentId },
@@ -296,11 +296,11 @@ export class FamilyService {
     if (approved) this.assertEnrollmentOpen();
     if (typeof approved !== 'boolean' || typeof linkId !== 'string' || !linkId)
       throw new BadRequestException('A link ID and boolean approval are required.');
-    const lookup = await this.prisma.familyLink.findUnique({ where: { id: linkId } });
+    const lookup = await this.familyRepo.familyLink.findUnique({ where: { id: linkId } });
     if (!lookup) throw new NotFoundException('Link request not found.');
     if (lookup.childId !== childId)
       throw new ForbiddenException('You cannot confirm a link request for another account.');
-    const link = await this.prisma.$transaction(async (tx) => {
+    const link = await this.familyRepo.$transaction(async (tx) => {
       await lockFamilyUsers(tx, [childId, lookup.parentId]);
       const current = await tx.familyLink.findUniqueOrThrow({
         where: { id: linkId },
@@ -344,12 +344,12 @@ export class FamilyService {
   }
 
   async getPendingInvite(childId: string): Promise<PendingPairRequestDto | null> {
-    const child = await this.prisma.user.findUnique({
+    const child = await this.familyRepo.user.findUnique({
       where: { id: childId },
       select: { birthDate: true },
     });
     if (!isCurrentMinor(child?.birthDate)) return null;
-    const link = await this.prisma.familyLink.findFirst({
+    const link = await this.familyRepo.familyLink.findFirst({
       where: { childId, status: 'PENDING_CONFIRMATION', expiresAt: { gt: new Date() } },
       orderBy: { createdAt: 'desc' },
       include: { parent: { select: familyUserSelect } },
@@ -359,8 +359,8 @@ export class FamilyService {
 
   async getMembers(userId: string) {
     const [user, links] = await Promise.all([
-      this.prisma.user.findUnique({ where: { id: userId }, select: { birthDate: true } }),
-      this.prisma.familyLink.findMany({
+      this.familyRepo.user.findUnique({ where: { id: userId }, select: { birthDate: true } }),
+      this.familyRepo.familyLink.findMany({
         where: { status: 'ACTIVE', OR: [{ parentId: userId }, { childId: userId }] },
         include: familyMembersInclude,
       }),
@@ -402,11 +402,11 @@ export class FamilyService {
   }
 
   async revokeFamilyLink(userId: string, linkId: string) {
-    const lookup = await this.prisma.familyLink.findUnique({ where: { id: linkId } });
+    const lookup = await this.familyRepo.familyLink.findUnique({ where: { id: linkId } });
     if (!lookup) throw new NotFoundException('Family link not found.');
     if (lookup.parentId !== userId && lookup.childId !== userId)
       throw new ForbiddenException('You do not have permission to disconnect this family link.');
-    await this.prisma.$transaction(async (tx) => {
+    await this.familyRepo.$transaction(async (tx) => {
       await lockFamilyUsers(tx, [lookup.parentId, lookup.childId]);
       await tx.familyLink.update({
         where: { id: linkId },
@@ -426,7 +426,7 @@ export class FamilyService {
   }
 
   async getFamilySettings(userId: string): Promise<FamilySettingsDto> {
-    const settings = await this.prisma.familySettings.findUnique({ where: { userId } });
+    const settings = await this.familyRepo.familySettings.findUnique({ where: { userId } });
     return {
       weeklyDigest: settings?.weeklyDigest ?? true,
       newFriendAlerts: settings?.newFriendAlerts ?? true,
@@ -443,7 +443,7 @@ export class FamilyService {
   ): Promise<FamilySettingsDto> {
     const { pinCode, ...preferences } = patch;
     const pinHash = pinCode ? await argon2.hash(pinCode) : undefined;
-    await this.prisma.$transaction(async (tx) => {
+    await this.familyRepo.$transaction(async (tx) => {
       await lockFamilyUsers(tx, [userId]);
       const current = await tx.familySettings.findUnique({ where: { userId } });
       if (preferences.pinEnabled && !pinHash && !current?.pinHash)
@@ -463,7 +463,7 @@ export class FamilyService {
   }
 
   async isActiveParentOf(parentId: string, childId: string): Promise<boolean> {
-    return hasActiveFamily(this.prisma, childId, parentId);
+    return this.familyRepo.hasActiveFamily(childId, parentId);
   }
   async getActivitySummary(
     childId: string,
@@ -481,16 +481,16 @@ export class FamilyService {
     let purchaseAmount = 0;
     let reportsSharedCount = 0;
 
-    if (this.prisma) {
+    if (this.familyRepo) {
       try {
         // 1. New friends: mutual follow established within the last 7 days
         // User A follows User B and User B follows User A, both ACCEPTED.
-        const myFollowings = await this.prisma.follow.findMany({
+        const myFollowings = await this.familyRepo.follow.findMany({
           where: { followerId: childId, status: 'ACCEPTED' },
           select: { followingId: true, createdAt: true },
         });
 
-        const myFollowers = await this.prisma.follow.findMany({
+        const myFollowers = await this.familyRepo.follow.findMany({
           where: { followingId: childId, status: 'ACCEPTED' },
           select: { followerId: true, createdAt: true },
         });
@@ -511,14 +511,14 @@ export class FamilyService {
         }
 
         // 2. Messaging users: distinct participants in conversations where messages were exchanged in the last 7 days
-        const childParticipations = await this.prisma.conversationParticipant.findMany({
+        const childParticipations = await this.familyRepo.conversationParticipant.findMany({
           where: { userId: childId },
           select: { conversationId: true },
         });
         const conversationIds = childParticipations.map((p) => p.conversationId);
 
         if (conversationIds.length > 0) {
-          const activeConversations = await this.prisma.message.findMany({
+          const activeConversations = await this.familyRepo.message.findMany({
             where: {
               conversationId: { in: conversationIds },
               createdAt: { gte: sevenDaysAgo },
@@ -529,7 +529,7 @@ export class FamilyService {
           const activeConvIds = activeConversations.map((m) => m.conversationId);
 
           if (activeConvIds.length > 0) {
-            const otherParticipants = await this.prisma.conversationParticipant.findMany({
+            const otherParticipants = await this.familyRepo.conversationParticipant.findMany({
               where: {
                 conversationId: { in: activeConvIds },
                 userId: { not: childId },
@@ -542,7 +542,7 @@ export class FamilyService {
         }
 
         // 3. Voice & video call minutes in the last 7 days
-        const calls = await this.prisma.callParticipant.findMany({
+        const calls = await this.familyRepo.callParticipant.findMany({
           where: {
             userId: childId,
             call: {
@@ -571,7 +571,7 @@ export class FamilyService {
         voiceVideoMinutes = Math.round(totalCallMs / (1000 * 60));
 
         // 4. Reports filed by the child in the last 7 days
-        reportsSharedCount = await this.prisma.report.count({
+        reportsSharedCount = await this.familyRepo.report.count({
           where: {
             reporterId: childId,
             createdAt: { gte: sevenDaysAgo },

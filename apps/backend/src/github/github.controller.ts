@@ -85,14 +85,14 @@ export class GithubController {
   }
 
   @Get('api/auth/github/callback')
+  @Header('Cross-Origin-Opener-Policy', 'unsafe-none')
   @ApiOperation({ summary: 'GitHub OAuth authorization callback (api prefix)' })
   async handleApiCallback(
-    @Query('code') code: string,
-    @Query('state') state: string,
+    @Query(new ZodValidationPipe(githubCallbackQuerySchema)) query: GithubCallbackQueryDto,
     @Req() req: Request,
     @Res() res: Response,
   ): Promise<void> {
-    await this.githubService.handleOAuthCallback(code, state, req, res);
+    await this.githubService.handleOAuthCallback(query.code, query.state, req, res);
   }
 
   @Delete('auth/github')
@@ -125,8 +125,9 @@ export class GithubController {
   async handleWebhook(
     @Headers('x-hub-signature-256') signature: string | undefined,
     @Body() body: Record<string, unknown>,
+    @Req() req?: Request & { rawBody?: Buffer },
   ): Promise<{ handled: boolean; message: string }> {
-    const rawBodyString = JSON.stringify(body);
+    const rawBodyString = req?.rawBody ? req.rawBody.toString('utf8') : JSON.stringify(body);
     const isValid = this.githubService.verifySignature(rawBodyString, signature);
     if (!isValid) {
       throw new UnauthorizedException('Invalid GitHub Webhook HMAC Signature');

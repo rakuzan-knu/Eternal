@@ -5,7 +5,7 @@ import {
   BadRequestException,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import type { Prisma } from '@prisma/client';
 import { RedisService } from '../redis/redis.service';
 import type { Response } from 'express';
@@ -240,7 +240,7 @@ export class SpotifyService {
   >();
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly showcaseRepo: IntegrationsShowcaseRepository,
     private readonly redis: RedisService,
     private readonly soundCloudService: SoundCloudService,
   ) {}
@@ -371,7 +371,7 @@ export class SpotifyService {
         typeof data.refresh_token === 'string' ? data.refresh_token : refreshToken;
 
       // Update in database
-      const showcase = await this.prisma.profileShowcase.findUnique({
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({
         where: { userId },
       });
 
@@ -386,7 +386,7 @@ export class SpotifyService {
             tokenExpiresAt: Date.now() + expiresIn * 1000,
           };
 
-          await this.prisma.profileShowcase.update({
+          await this.showcaseRepo.profileShowcase.update({
             where: { userId },
             data: { connectedAccounts: connected as Prisma.InputJsonValue },
           });
@@ -744,7 +744,7 @@ export class SpotifyService {
     totalPlaylists: number;
     user: { id: string; username: string; avatarUrl: string | null; spotifyUrl: string } | null;
   }> {
-    const showcase = await this.prisma.profileShowcase.findUnique({
+    const showcase = await this.showcaseRepo.profileShowcase.findUnique({
       where: { userId },
     });
 
@@ -854,7 +854,7 @@ export class SpotifyService {
       librarySyncedAt: new Date().toISOString(),
     };
 
-    await this.prisma.profileShowcase.update({
+    await this.showcaseRepo.profileShowcase.update({
       where: { userId },
       data: { connectedAccounts: connected as Prisma.InputJsonValue },
     });
@@ -1122,7 +1122,7 @@ export class SpotifyService {
           }
         }
         if (!resolved) {
-          const existingShowcase = await this.prisma.profileShowcase.findUnique({
+          const existingShowcase = await this.showcaseRepo.profileShowcase.findUnique({
             where: { userId },
           });
           const existingConnected = existingShowcase?.connectedAccounts as Record<
@@ -1220,7 +1220,7 @@ export class SpotifyService {
       }
 
       // Save into ProfileShowcase
-      const showcase = await this.prisma.profileShowcase.findUnique({
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({
         where: { userId },
       });
 
@@ -1249,7 +1249,7 @@ export class SpotifyService {
         favoritePlaylists: existingSpotify.favoritePlaylists || [],
       };
 
-      await this.prisma.profileShowcase.upsert({
+      await this.showcaseRepo.profileShowcase.upsert({
         where: { userId },
         create: {
           userId,
@@ -1378,7 +1378,7 @@ export class SpotifyService {
       favoritePlaylists?: string[];
     },
   ): Promise<Record<string, unknown>> {
-    const showcase = await this.prisma.profileShowcase.findUnique({
+    const showcase = await this.showcaseRepo.profileShowcase.findUnique({
       where: { userId },
     });
     if (!showcase) {
@@ -1399,7 +1399,7 @@ export class SpotifyService {
     };
     connected.spotify = updatedSpotify;
 
-    await this.prisma.profileShowcase.update({
+    await this.showcaseRepo.profileShowcase.update({
       where: { userId },
       data: { connectedAccounts: connected as Prisma.InputJsonValue },
     });
@@ -1432,7 +1432,7 @@ export class SpotifyService {
   ): Promise<{ success: boolean; isLiked: boolean }> {
     try {
       const isSoundCloud = trackId.startsWith('sc-') || trackId.startsWith('soundcloud-');
-      const showcase = await this.prisma.profileShowcase.findUnique({
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({
         where: { userId },
       });
       const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
@@ -1448,7 +1448,7 @@ export class SpotifyService {
           likedTracks = likedTracks.filter((id: string) => id !== trackId);
         }
         connected.soundcloud = { ...soundcloud, likedTracks };
-        await this.prisma.profileShowcase.update({
+        await this.showcaseRepo.profileShowcase.update({
           where: { userId },
           data: { connectedAccounts: connected as Prisma.InputJsonValue },
         });
@@ -1526,7 +1526,7 @@ export class SpotifyService {
         likedSongsCount: Math.max(0, currentCount + (like ? 1 : -1)),
       };
 
-      await this.prisma.profileShowcase.update({
+      await this.showcaseRepo.profileShowcase.update({
         where: { userId },
         data: { connectedAccounts: connected as Prisma.InputJsonValue },
       });
@@ -1544,7 +1544,7 @@ export class SpotifyService {
   async checkTrackLiked(userId: string, trackId: string): Promise<{ isLiked: boolean }> {
     try {
       const isSoundCloud = trackId.startsWith('sc-') || trackId.startsWith('soundcloud-');
-      const showcase = await this.prisma.profileShowcase.findUnique({
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({
         where: { userId },
       });
       const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
@@ -1618,7 +1618,7 @@ export class SpotifyService {
     deviceId?: string,
   ): Promise<{ success: boolean }> {
     try {
-      const showcase = await this.prisma.profileShowcase.findUnique({ where: { userId } });
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({ where: { userId } });
       const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
       const spotify = connected.spotify as SpotifyConnectedAccount | undefined;
       if (!spotify) return { success: false };
@@ -1651,7 +1651,7 @@ export class SpotifyService {
     deviceId?: string,
   ): Promise<{ success: boolean }> {
     try {
-      const showcase = await this.prisma.profileShowcase.findUnique({ where: { userId } });
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({ where: { userId } });
       const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
       const spotify = connected.spotify as SpotifyConnectedAccount | undefined;
       if (!spotify) return { success: false };
@@ -2053,7 +2053,7 @@ export class SpotifyService {
   async getUserSpotifyToken(
     userId: string,
   ): Promise<{ accessToken: string | null; expiresIn: number }> {
-    const showcase = await this.prisma.profileShowcase.findUnique({
+    const showcase = await this.showcaseRepo.profileShowcase.findUnique({
       where: { userId },
     });
     const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
@@ -2148,7 +2148,7 @@ export class SpotifyService {
 
       // If 401 (token expired/invalidated), auto-refresh token and retry once
       if (res.status === 401) {
-        const showcase = await this.prisma.profileShowcase.findUnique({ where: { userId } });
+        const showcase = await this.showcaseRepo.profileShowcase.findUnique({ where: { userId } });
         const connected = showcase?.connectedAccounts as Record<string, unknown> | null;
         const spotify = connected?.spotify as SpotifyConnectedAccount | undefined;
         if (spotify?.refreshToken) {

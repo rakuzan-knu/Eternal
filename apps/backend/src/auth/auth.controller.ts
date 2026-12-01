@@ -45,6 +45,7 @@ import { AuthGuard } from './guards/jwt-auth.guard';
 import type { RequestUser } from './interfaces/jwt-payload.interface';
 import { TurnstileService } from './turnstile.service';
 import { RegistrationPolicyService } from './registration-policy.service';
+import type { Response as ExpressResponse } from 'express';
 import { RegistrationOpenGuard } from './guards/registration-open.guard';
 import { HighPriority } from '../common/resilience/request-priority.decorator';
 import {
@@ -156,7 +157,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Find an account for password recovery' })
   findAccount(
     @Body(new ZodValidationPipe(findAccountSchema)) dto: FindAccountDto,
-  ): Promise<FoundAccountResponse> {
+  ): Promise<{ message: string }> {
     return this.authService.findAccount(dto.identifier);
   }
 
@@ -176,12 +177,43 @@ export class AuthController {
   async refresh(
     @Body(new ZodValidationPipe(refreshBodySchema)) dto?: RefreshBodyDto,
     @Req() req?: Request,
+    @Res({ passthrough: true }) res?: ExpressResponse,
   ): Promise<{ accessToken: string }> {
     const token = extractRefreshToken(req, dto?.refreshToken);
     if (!token) {
       throw new UnauthorizedException('Refresh token is missing or expired');
     }
-    return this.authService.refresh(token);
+
+    // CSRF protection for cookie-based refresh: validate Origin/Referer when present
+    if (!dto?.refreshToken && req) {
+      const originHeader = req.headers?.['origin'];
+      const refererHeader = req.headers?.['referer'];
+      const source = originHeader || refererHeader;
+      if (source) {
+        const allowedRaw = process.env.CORS_ORIGIN || '';
+        const allowed = allowedRaw
+          .split(',')
+          .map((o) => o.trim())
+          .filter(Boolean);
+        if (allowed.length > 0) {
+          let sourceOrigin = source;
+          try {
+            sourceOrigin = new URL(source).origin;
+          } catch {
+            throw new UnauthorizedException('Invalid Origin/Referer header');
+          }
+          if (!allowed.includes(sourceOrigin)) {
+            throw new UnauthorizedException('Cross-origin refresh rejected');
+          }
+        }
+      }
+    }
+
+    const { accessToken, refreshToken } = await this.authService.refresh(token);
+    if (res && req) {
+      setRefreshTokenCookie(res, req, refreshToken);
+    }
+    return { accessToken };
   }
 
   @Post('change-password')

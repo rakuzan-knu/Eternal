@@ -1,5 +1,6 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { MessagesService } from '../messages.service';
+import { MessagesPrismaRepository } from '../messages-prisma.repository';
 import type { IConversationsRepository } from '../../interfaces/conversations-repository.interface';
 import type { IMessagesRepository } from '../../interfaces/messages-repository.interface';
 import type { MessengerMapper } from '../../messenger.mapper';
@@ -186,7 +187,7 @@ describe('MessagesService', () => {
       mockConvsRepo as unknown as IConversationsRepository,
       mockMessagesRepo as unknown as IMessagesRepository,
       mockMapper as unknown as MessengerMapper,
-      mockPrisma as unknown as PrismaService,
+      new MessagesPrismaRepository(mockPrisma as unknown as PrismaService),
       mockConfigService as unknown as ConfigService,
     );
     assertOwnedUrl = jest.fn().mockResolvedValue(undefined);

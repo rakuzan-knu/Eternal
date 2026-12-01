@@ -73,9 +73,10 @@ function FilteredStoryVideo({
         if (!mounted && directory)
           void FileSystem.deleteAsync(directory, { idempotent: true }).catch(() => undefined);
       });
+    const currentView = view.current;
     return () => {
       mounted = false;
-      view.current?.injectJavaScript("document.querySelector('video')?.pause();true;");
+      currentView?.injectJavaScript("document.querySelector('video')?.pause();true;");
       if (directory)
         void FileSystem.deleteAsync(directory, { idempotent: true }).catch(() => undefined);
     };

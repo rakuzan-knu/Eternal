@@ -9,10 +9,10 @@ on:
       - 'packages/text-pipeline/**'
       - 'packages/blinded-crypto/**'
       - 'packages/feed-score/**'
-      - 'backend/src/messenger/services/**'
-      - 'backend/src/common/text-pipeline/**'
-      - 'backend/src/messenger/gateway/blinded-sfu.service.ts'
-      - 'backend/src/users/users.service.ts'
+      - 'apps/backend/src/messenger/services/**'
+      - 'apps/backend/src/common/text-pipeline/**'
+      - 'apps/backend/src/messenger/gateway/blinded-sfu.service.ts'
+      - 'apps/backend/src/users/users.service.ts'
       - '.github/workflows/native.yml'
   pull_request:
     paths:
@@ -21,10 +21,10 @@ on:
       - 'packages/text-pipeline/**'
       - 'packages/blinded-crypto/**'
       - 'packages/feed-score/**'
-      - 'backend/src/messenger/services/**'
-      - 'backend/src/common/text-pipeline/**'
-      - 'backend/src/messenger/gateway/blinded-sfu.service.ts'
-      - 'backend/src/users/users.service.ts'
+      - 'apps/backend/src/messenger/services/**'
+      - 'apps/backend/src/common/text-pipeline/**'
+      - 'apps/backend/src/messenger/gateway/blinded-sfu.service.ts'
+      - 'apps/backend/src/users/users.service.ts'
       - '.github/workflows/native.yml'
   workflow_dispatch:
 
@@ -73,6 +73,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
         with:
           toolchain: stable
+          components: clippy
       - name: Cache cargo
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -86,10 +87,32 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('packages/*/rust/Cargo.lock', 'packages/*/rust/Cargo.toml') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
-      - run: cargo test --manifest-path packages/native/rust/Cargo.toml
-      - run: cargo test --manifest-path packages/text-pipeline/rust/Cargo.toml
-      - run: cargo test --manifest-path packages/blinded-crypto/rust/Cargo.toml
-      - run: cargo test --manifest-path packages/feed-score/rust/Cargo.toml
+      - name: Run cargo test & clippy
+        run: |
+          for manifest in \
+            packages/native/rust/Cargo.toml \
+            packages/text-pipeline/rust/Cargo.toml \
+            packages/blinded-crypto/rust/Cargo.toml \
+            packages/feed-score/rust/Cargo.toml; do
+            cargo test --manifest-path "$manifest"
+            cargo clippy --manifest-path "$manifest" --all-targets -- -D warnings
+          done
+
+      - name: Install cargo-audit & cargo-deny
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        with:
+          tool: cargo-audit,cargo-deny
+
+      - name: Run cargo audit & cargo deny
+        run: |
+          for manifest in \
+            packages/native/rust/Cargo.toml \
+            packages/text-pipeline/rust/Cargo.toml \
+            packages/blinded-crypto/rust/Cargo.toml \
+            packages/feed-score/rust/Cargo.toml; do
+            cargo audit --file "$(dirname "$manifest")/Cargo.lock"
+            cargo deny --manifest-path "$manifest" check
+          done
 
   perf-gates:
     name: perf budget gates (micro-benchmarks vs baseline)

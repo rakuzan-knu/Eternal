@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import tailwindcss from '@tailwindcss/vite';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
 import path from 'path';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,9 +18,29 @@ function presentationRendererPlugin(): Plugin {
           const urlObj = new URL(rawUrl, `http://${req.headers.host || 'localhost'}`);
           const fileName = urlObj.searchParams.get('fileName') || 'presentation.pptx';
 
+          const ext = path.extname(fileName).toLowerCase();
+          if (ext !== '.pptx' && ext !== '.ppt') {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(
+              JSON.stringify({ success: false, error: 'Only .pptx and .ppt files are allowed' }),
+            );
+            return;
+          }
+
+          const MAX_BODY_BYTES = 50 * 1024 * 1024;
+          let totalBytes = 0;
           const chunks: Buffer[] = [];
           for await (const chunk of req) {
-            chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+            const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+            totalBytes += buf.length;
+            if (totalBytes > MAX_BODY_BYTES) {
+              res.statusCode = 413;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ success: false, error: 'Payload too large' }));
+              return;
+            }
+            chunks.push(buf);
           }
           const fileBuffer = Buffer.concat(chunks);
 
@@ -35,7 +56,6 @@ function presentationRendererPlugin(): Plugin {
             fs.mkdirSync(cacheBaseDir, { recursive: true });
           }
           const tempDir = fs.mkdtempSync(path.join(cacheBaseDir, 'run_'));
-          const ext = path.extname(fileName) || '.pptx';
           const tempFilePath = path.join(tempDir, `pres_${Date.now()}${ext}`);
           fs.writeFileSync(tempFilePath, fileBuffer);
 
@@ -242,7 +262,23 @@ try {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), presentationRendererPlugin()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    ...(process.env.ENABLE_PPTX_DEV_RENDERER === 'true' ? [presentationRendererPlugin()] : []),
+    ...(process.env.SENTRY_AUTH_TOKEN
+      ? [
+          sentryVitePlugin({
+            org: process.env.SENTRY_ORG,
+            project: process.env.SENTRY_PROJECT,
+            authToken: process.env.SENTRY_AUTH_TOKEN,
+            sourcemaps: {
+              filesToDeleteAfterUpload: ['dist/assets/**/*.map'],
+            },
+          }),
+        ]
+      : []),
+  ],
   esbuild: {
     target: 'es2022',
     legalComments: 'none',
@@ -311,6 +347,7 @@ export default defineConfig({
     },
   },
   server: {
+    host: '127.0.0.1',
     watch: {
       ignored: [
         '**/test-results*/**',
@@ -324,7 +361,7 @@ export default defineConfig({
     manifest: true,
     target: 'es2022',
     chunkSizeWarningLimit: 600,
-    sourcemap: false,
+    sourcemap: 'hidden',
     rollupOptions: {
       output: {
         onlyExplicitManualChunks: true,

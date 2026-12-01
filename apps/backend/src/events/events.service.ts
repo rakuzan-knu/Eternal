@@ -132,11 +132,7 @@ export class EventsService implements OnModuleInit, OnModuleDestroy {
   }
 
   /** Basic stats per type per day. Admin use only. */
-  async getStats(query: {
-    from?: string;
-    to?: string;
-    type?: UserEventType;
-  }): Promise<{
+  async getStats(query: { from?: string; to?: string; type?: UserEventType }): Promise<{
     total: number;
     byType: Record<string, number>;
     daily: { date: string; count: number }[];

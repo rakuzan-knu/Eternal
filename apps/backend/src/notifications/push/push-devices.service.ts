@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { PushDevicesRepository } from './push-devices.repository';
 import type { PushDeviceView, RegisterPushDeviceDto } from '@common/contracts';
 import type { PushLocale } from './push-copy';
 
@@ -11,7 +11,7 @@ export interface PushTarget {
 
 @Injectable()
 export class PushDevicesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly repo: PushDevicesRepository) {}
 
   async register(
     userId: string,
@@ -19,7 +19,7 @@ export class PushDevicesService {
     dto: RegisterPushDeviceDto,
   ): Promise<PushDeviceView> {
     const session = sessionJti
-      ? await this.prisma.session.findUnique({
+      ? await this.repo.session.findUnique({
           where: { jti: sessionJti },
           select: { userId: true },
         })
@@ -32,7 +32,7 @@ export class PushDevicesService {
       sessionJti: linkedJti ?? null,
       lastSeenAt: new Date(),
     };
-    const device = await this.prisma.pushDevice.upsert({
+    const device = await this.repo.pushDevice.upsert({
       where: { token: dto.token },
       create: { token: dto.token, ...data },
       update: data,
@@ -45,12 +45,12 @@ export class PushDevicesService {
   }
 
   async remove(userId: string, token: string): Promise<void> {
-    await this.prisma.pushDevice.deleteMany({ where: { userId, token } });
+    await this.repo.pushDevice.deleteMany({ where: { userId, token } });
   }
 
   async targets(userIds: readonly string[]): Promise<PushTarget[]> {
     if (!userIds.length) return [];
-    const rows = await this.prisma.pushDevice.findMany({
+    const rows = await this.repo.pushDevice.findMany({
       where: { userId: { in: [...new Set(userIds)] } },
       select: { userId: true, token: true, locale: true },
     });
@@ -59,6 +59,6 @@ export class PushDevicesService {
 
   async forget(tokens: readonly string[]): Promise<void> {
     if (!tokens.length) return;
-    await this.prisma.pushDevice.deleteMany({ where: { token: { in: [...tokens] } } });
+    await this.repo.pushDevice.deleteMany({ where: { token: { in: [...tokens] } } });
   }
 }

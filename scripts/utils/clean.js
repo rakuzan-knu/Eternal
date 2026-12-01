@@ -11,24 +11,39 @@ const rootDir = path.resolve(__dirname, '../..');
 const TARGETS = [
   {
     label: 'node_modules',
-    paths: ['node_modules', 'backend/node_modules', 'frontend/node_modules'],
+    paths: [
+      'node_modules',
+      'apps/backend/node_modules',
+      'apps/web/node_modules',
+      'apps/desktop/node_modules',
+      'apps/mobile/node_modules',
+    ],
   },
   {
     label: 'build output',
-    paths: ['backend/dist', 'frontend/dist', 'backend/coverage', 'frontend/coverage', 'coverage'],
+    paths: [
+      'apps/backend/dist',
+      'apps/web/dist',
+      'apps/desktop/dist',
+      'apps/backend/coverage',
+      'apps/web/coverage',
+      'coverage',
+    ],
   },
   {
     label: 'cache files',
     paths: [
-      'backend/.eslintcache',
-      'frontend/.eslintcache',
+      'apps/backend/.eslintcache',
+      'apps/web/.eslintcache',
+      'apps/desktop/.eslintcache',
+      'apps/mobile/.eslintcache',
       '.cache',
       '.nx/cache',
-      'backend/node_modules/.cache',
-      'frontend/node_modules/.cache',
+      'apps/backend/node_modules/.cache',
+      'apps/web/node_modules/.cache',
     ],
   },
-  { label: 'storybook-static', paths: ['frontend/storybook-static'] },
+  { label: 'storybook-static', paths: ['apps/web/storybook-static'] },
 ];
 
 function dirSize(dirPath) {

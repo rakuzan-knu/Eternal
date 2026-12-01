@@ -185,8 +185,25 @@ export class TokenRevocationService {
       return false;
     } catch (err) {
       this.logger.warn(`TRL verification check error: ${(err as Error).message}`);
-      return false;
+      return this.checkLocalFallback(jti, userId, tokenIssuedAtSec);
     }
+  }
+
+  private checkLocalFallback(jti?: string, userId?: string, tokenIssuedAtSec?: number): boolean {
+    if (jti) {
+      const fallbackExp = this.fallbackRevokedJtis.get(jti);
+      if (fallbackExp && fallbackExp > Date.now()) {
+        return true;
+      }
+    }
+    if (userId && this.fallbackRevokedUsers.has(userId)) {
+      const revokedAtMs = this.fallbackRevokedUsers.get(userId);
+      if (revokedAtMs !== undefined) {
+        if (!tokenIssuedAtSec) return true;
+        if (tokenIssuedAtSec * 1000 <= revokedAtMs) return true;
+      }
+    }
+    return false;
   }
 
   private parseTtlToSeconds(ttl: string): number {

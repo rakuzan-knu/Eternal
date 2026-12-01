@@ -30,49 +30,6 @@ export interface AuthState {
 }
 
 const memoryStorage = new Map<string, string>();
-let tauriStorePromise: Promise<{
-  get: <T>(key: string) => Promise<T | null>;
-  set: (key: string, val: unknown) => Promise<void>;
-  delete: (key: string) => Promise<boolean>;
-  save?: () => Promise<void>;
-} | null> | null = null;
-
-async function getTauriStore() {
-  if (typeof window === 'undefined') return null;
-
-  const isTauri = Boolean(
-    (window as unknown as { __TAURI_INTERNALS__?: unknown; __TAURI__?: unknown })
-      .__TAURI_INTERNALS__ ||
-    (window as unknown as { __TAURI_INTERNALS__?: unknown; __TAURI__?: unknown }).__TAURI__,
-  );
-
-  if (!isTauri) return null;
-
-  if (!tauriStorePromise) {
-    tauriStorePromise = (async () => {
-      try {
-        // Dynamically load @tauri-apps/plugin-store if available at runtime
-        const pkg = '@tauri-apps/plugin-store';
-        const mod = (await import(/* @vite-ignore */ pkg)) as {
-          load: (
-            path: string,
-            options?: { autoSave?: boolean },
-          ) => Promise<{
-            get: <T>(key: string) => Promise<T | null>;
-            set: (key: string, val: unknown) => Promise<void>;
-            delete: (key: string) => Promise<boolean>;
-            save?: () => Promise<void>;
-          }>;
-        };
-        return await mod.load('.auth-secure.dat', { autoSave: true });
-      } catch {
-        return null;
-      }
-    })();
-  }
-
-  return tauriStorePromise;
-}
 
 let customStorageAdapter: StateStorage | null = null;
 
@@ -85,11 +42,6 @@ export const tauriSecureStorage: StateStorage = {
     if (customStorageAdapter) {
       return customStorageAdapter.getItem(name);
     }
-    const store = await getTauriStore();
-    if (store) {
-      const val = await store.get<string>(name);
-      return val ?? null;
-    }
     if (typeof localStorage !== 'undefined') {
       return localStorage.getItem(name);
     }
@@ -99,12 +51,6 @@ export const tauriSecureStorage: StateStorage = {
   setItem: async (name: string, value: string): Promise<void> => {
     if (customStorageAdapter) {
       await customStorageAdapter.setItem(name, value);
-      return;
-    }
-    const store = await getTauriStore();
-    if (store) {
-      await store.set(name, value);
-      await store.save?.();
       return;
     }
     if (typeof localStorage !== 'undefined') {
@@ -117,12 +63,6 @@ export const tauriSecureStorage: StateStorage = {
   removeItem: async (name: string): Promise<void> => {
     if (customStorageAdapter) {
       await customStorageAdapter.removeItem(name);
-      return;
-    }
-    const store = await getTauriStore();
-    if (store) {
-      await store.delete(name);
-      await store.save?.();
       return;
     }
     if (typeof localStorage !== 'undefined') {

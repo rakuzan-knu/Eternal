@@ -6,7 +6,7 @@ import {
   Inject,
   forwardRef,
 } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { MessengerGateway } from '../messenger/gateway/messenger.gateway';
@@ -63,7 +63,7 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
   private isPolling = false;
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly showcaseRepo: IntegrationsShowcaseRepository,
     private readonly eventEmitter: EventEmitter2,
     @Inject(forwardRef(() => MessengerGateway))
     private readonly messengerGateway: MessengerGateway,
@@ -168,7 +168,7 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
       const uniqueOnlineIds = Array.from(new Set(onlineUserIds));
 
       // 2. Query showcases of online users
-      const showcases = await this.prisma.profileShowcase.findMany({
+      const showcases = await this.showcaseRepo.profileShowcase.findMany({
         where: {
           userId: { in: uniqueOnlineIds },
         },
@@ -288,7 +288,7 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
               // Fallback to active Spotify playback if user is listening to music!
               const fallbackMusic = connected.spotify?.currentActivity || null;
 
-              await this.prisma.profileShowcase.update({
+              await this.showcaseRepo.profileShowcase.update({
                 where: { userId: entry.userId },
                 data: {
                   connectedAccounts: connected as unknown as Prisma.InputJsonValue,
@@ -364,7 +364,7 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
               connected.steam.currentActivity = newActivity;
             }
 
-            await this.prisma.profileShowcase.update({
+            await this.showcaseRepo.profileShowcase.update({
               where: { userId: entry.userId },
               data: {
                 connectedAccounts: connected as unknown as Prisma.InputJsonValue,

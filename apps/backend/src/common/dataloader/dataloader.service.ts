@@ -1,7 +1,7 @@
 import { MessageBodyService } from '../cassandra/message-body.service';
 import { Injectable, Optional } from '@nestjs/common';
 import DataLoader from 'dataloader';
-import { PrismaService } from '@common/prisma';
+import { DataLoaderRepository } from './dataloader.repository';
 import type { UserSnapshot } from '@common/contracts';
 
 export interface PostStats {
@@ -61,7 +61,7 @@ export interface ScopedLoaders {
 @Injectable()
 export class DataLoaderService {
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly repo: DataLoaderRepository,
     @Optional() private readonly messageBodies?: MessageBodyService,
   ) {}
 
@@ -71,7 +71,7 @@ export class DataLoaderService {
   createUserLoader(): DataLoader<string, UserSnapshot | null> {
     return new DataLoader<string, UserSnapshot | null>(async (userIds: readonly string[]) => {
       const ids = Array.from(new Set(userIds));
-      const users = await this.prisma.user.findMany({
+      const users = await this.repo.user.findMany({
         where: { id: { in: ids } },
         select: {
           id: true,
@@ -99,7 +99,7 @@ export class DataLoaderService {
   createAvatarLoader(): DataLoader<string, string | null> {
     return new DataLoader<string, string | null>(async (userIds: readonly string[]) => {
       const ids = Array.from(new Set(userIds));
-      const users = await this.prisma.user.findMany({
+      const users = await this.repo.user.findMany({
         where: { id: { in: ids } },
         select: { id: true, avatar: true },
       });
@@ -119,7 +119,7 @@ export class DataLoaderService {
   createMessageReactionsLoader(): DataLoader<string, unknown[]> {
     return new DataLoader<string, unknown[]>(async (messageIds: readonly string[]) => {
       const ids = Array.from(new Set(messageIds));
-      const reactions = await this.prisma.messageReaction.findMany({
+      const reactions = await this.repo.messageReaction.findMany({
         where: { messageId: { in: ids } },
         select: {
           id: true,
@@ -177,7 +177,7 @@ export class DataLoaderService {
         // Execute batch counts efficiently
         const counts = await Promise.all(
           keys.map((key) =>
-            this.prisma.message.count({
+            this.repo.message.count({
               where: {
                 conversationId: key.conversationId,
                 senderId: { notIn: [key.userId, ...(key.hiddenUserIds || [])] },
@@ -208,17 +208,17 @@ export class DataLoaderService {
     return new DataLoader<string, PostStats>(async (postIds: readonly string[]) => {
       const ids = Array.from(new Set(postIds));
       const [likes, comments, reposts] = await Promise.all([
-        this.prisma.like.groupBy({
+        this.repo.like.groupBy({
           by: ['postId'],
           where: { postId: { in: ids } },
           _count: { _all: true },
         }),
-        this.prisma.comment.groupBy({
+        this.repo.comment.groupBy({
           by: ['postId'],
           where: { postId: { in: ids }, isDeleted: false },
           _count: { _all: true },
         }),
-        this.prisma.repost.groupBy({
+        this.repo.repost.groupBy({
           by: ['postId'],
           where: { postId: { in: ids } },
           _count: { _all: true },
@@ -244,12 +244,12 @@ export class DataLoaderService {
     return new DataLoader<string, CommentStats>(async (commentIds: readonly string[]) => {
       const ids = Array.from(new Set(commentIds));
       const [likes, replies] = await Promise.all([
-        this.prisma.commentLike.groupBy({
+        this.repo.commentLike.groupBy({
           by: ['commentId'],
           where: { commentId: { in: ids } },
           _count: { _all: true },
         }),
-        this.prisma.comment.groupBy({
+        this.repo.comment.groupBy({
           by: ['parentId'],
           where: { parentId: { in: ids }, isDeleted: false },
           _count: { _all: true },
@@ -272,7 +272,7 @@ export class DataLoaderService {
   createMessageLoader(): DataLoader<string, MessageSnapshot | null> {
     return new DataLoader<string, MessageSnapshot | null>(async (messageIds: readonly string[]) => {
       const ids = Array.from(new Set(messageIds));
-      const messages = await this.prisma.message.findMany({
+      const messages = await this.repo.message.findMany({
         where: { id: { in: ids } },
         select: {
           id: true,
@@ -308,7 +308,7 @@ export class DataLoaderService {
   createUserBadgesLoader(): DataLoader<string, string[]> {
     return new DataLoader<string, string[]>(async (userIds: readonly string[]) => {
       const ids = Array.from(new Set(userIds));
-      const badges = await this.prisma.userBadge.findMany({
+      const badges = await this.repo.userBadge.findMany({
         where: { userId: { in: ids } },
         select: { userId: true, badgeId: true },
       });
@@ -337,7 +337,7 @@ export class DataLoaderService {
         const followerIds = Array.from(new Set(keys.map((k) => k.followerId)));
         const followingIds = Array.from(new Set(keys.map((k) => k.followingId)));
 
-        const follows = await this.prisma.follow.findMany({
+        const follows = await this.repo.follow.findMany({
           where: {
             followerId: { in: followerIds },
             followingId: { in: followingIds },
@@ -369,21 +369,21 @@ export class DataLoaderService {
         const postIds = Array.from(new Set(keys.map((k) => k.postId)));
 
         const [likes, savedPosts, reposts] = await Promise.all([
-          this.prisma.like.findMany({
+          this.repo.like.findMany({
             where: {
               userId: { in: userIds },
               postId: { in: postIds },
             },
             select: { userId: true, postId: true },
           }),
-          this.prisma.savedPost.findMany({
+          this.repo.savedPost.findMany({
             where: {
               userId: { in: userIds },
               postId: { in: postIds },
             },
             select: { userId: true, postId: true },
           }),
-          this.prisma.repost.findMany({
+          this.repo.repost.findMany({
             where: {
               userId: { in: userIds },
               postId: { in: postIds },

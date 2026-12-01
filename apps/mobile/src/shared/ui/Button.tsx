@@ -45,7 +45,7 @@ export function Button({
 }: ButtonProps) {
   const isDisabled = disabled || loading;
 
-  const handlePress = (e: any) => {
+  const handlePress = (e: GestureResponderEvent) => {
     if (isDisabled) return;
     haptics.light();
     onPress?.(e);

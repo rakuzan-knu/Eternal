@@ -43,7 +43,7 @@ describe('useAccountsStore', () => {
     expect(useAccountsStore.getState().accounts[1].username).toBe('jane_doe');
   });
 
-  it('switches active account and updates auth store + localStorage', () => {
+  it('switches active account and updates auth store without writing tokens to localStorage', () => {
     const acc1: SavedAccount = {
       id: 'acc-1',
       username: 'john',
@@ -63,8 +63,8 @@ describe('useAccountsStore', () => {
     const switched = useAccountsStore.getState().switchAccount('acc-1');
     expect(switched).toEqual(acc1);
     expect(useAccountsStore.getState().activeAccountId).toBe('acc-1');
-    expect(localStorage.getItem('accessToken')).toBe('token-1');
-    expect(localStorage.getItem('refreshToken')).toBe('refresh-1');
+    expect(localStorage.getItem('accessToken')).toBeNull();
+    expect(localStorage.getItem('refreshToken')).toBeNull();
     expect(useAuthStore.getState().userId).toBe('acc-1');
     expect(useAuthStore.getState().isAuthenticated).toBe(true);
 

@@ -100,8 +100,7 @@ export class E2eeService {
         });
         return true;
       } catch {
-        // Fallback check: valid base64 payload of appropriate length
-        return buffer.length >= 32 && buffer.length <= 4096;
+        return false;
       }
     } catch {
       return false;
@@ -152,8 +151,15 @@ export class E2eeService {
     this.localKeyStore.set(deviceKey, record);
     await this.redisService.set(deviceKey, JSON.stringify(record), 86400 * 30);
     const registryKey = E2eeService.registryRedisKey(userId, purpose);
+    const existingDevices = (await this.redisService
+      .smembers(registryKey)
+      .catch(() => [])) as string[];
+    if (existingDevices.length >= 10 && !existingDevices.includes(deviceId)) {
+      throw new BadRequestException('Maximum number of E2EE devices reached (10)');
+    }
     this.localRegistryAdd(registryKey, deviceId);
     await this.redisService.sadd(registryKey, deviceId);
+    await this.redisService.expire?.(registryKey, 86400 * 30);
 
     this.logger.log(
       `Registered E2EE public key for user ${userId} (${record.algorithm}, ${purpose}, device ${deviceId}, v${e2eeVersion})`,

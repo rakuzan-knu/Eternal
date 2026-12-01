@@ -2,6 +2,7 @@ import { ServiceUnavailableException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { FamilyService } from '../family.service';
 import { FamilySafeguardService } from '../family-safeguard.service';
+import { FamilyRepository } from '../family.repository';
 import { PrismaService } from '@common/prisma';
 
 describe('Family enrollment during a coordinated rollout', () => {
@@ -9,6 +10,7 @@ describe('Family enrollment during a coordinated rollout', () => {
     const module = await Test.createTestingModule({
       providers: [
         FamilyService,
+        { provide: FamilyRepository, useValue: {} },
         { provide: PrismaService, useValue: {} },
         { provide: FamilySafeguardService, useValue: {} },
       ],

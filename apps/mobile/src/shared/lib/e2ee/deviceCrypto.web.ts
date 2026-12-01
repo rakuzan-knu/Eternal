@@ -2,12 +2,41 @@ import { E2eeProtocol, bytesToBase64, createWebCryptoBackend } from '@social-net
 
 const DB_NAME = 'eternal-mobile-e2ee';
 const STORE = 'keys';
-const RECORD = 'message-identity-v1';
-const DEVICE_KEY = 'e2ee_device_id_v1';
+const RECORD_PREFIX = 'message-identity-v1';
+const DEVICE_KEY_PREFIX = 'e2ee_device_id_v1';
 
+let currentUserId: string | null = null;
 let pair: CryptoKeyPair | null = null;
 let publicKeySpki: string | null = null;
 let loading: Promise<{ publicKeySpki: string }> | null = null;
+
+const scopedKey = (prefix: string, userId: string | null) =>
+  userId ? `${prefix}:${userId}` : prefix;
+
+export function setDeviceCryptoUserId(userId: string | null): void {
+  if (currentUserId === userId) return;
+  currentUserId = userId;
+  pair = null;
+  publicKeySpki = null;
+  loading = null;
+}
+
+export async function clearDeviceIdentity(userId?: string | null): Promise<void> {
+  const targetUser = userId !== undefined ? userId : currentUserId;
+  pair = null;
+  publicKeySpki = null;
+  loading = null;
+  try {
+    await run('readwrite', (store) => store.delete(scopedKey(RECORD_PREFIX, targetUser)));
+  } catch {
+    // ignore IndexedDB errors on cleanup
+  }
+  try {
+    localStorage.removeItem(scopedKey(DEVICE_KEY_PREFIX, targetUser));
+  } catch {
+    // ignore localStorage errors on cleanup
+  }
+}
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -43,9 +72,10 @@ function run<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) => IDB
 export function initDeviceIdentity(): Promise<{ publicKeySpki: string }> {
   if (pair && publicKeySpki) return Promise.resolve({ publicKeySpki });
   loading ??= (async () => {
+    const recordKey = scopedKey(RECORD_PREFIX, currentUserId);
     let stored: CryptoKeyPair | undefined;
     try {
-      stored = await run<CryptoKeyPair | undefined>('readonly', (store) => store.get(RECORD));
+      stored = await run<CryptoKeyPair | undefined>('readonly', (store) => store.get(recordKey));
     } catch {
       stored = undefined;
     }
@@ -54,7 +84,7 @@ export function initDeviceIdentity(): Promise<{ publicKeySpki: string }> {
         'deriveKey',
         'deriveBits',
       ]);
-      await run('readwrite', (store) => store.put(stored, RECORD));
+      await run('readwrite', (store) => store.put(stored, recordKey));
     }
     pair = stored;
     publicKeySpki = bytesToBase64(
@@ -69,10 +99,11 @@ export function initDeviceIdentity(): Promise<{ publicKeySpki: string }> {
 
 export async function getDeviceId(): Promise<string> {
   try {
-    let id = localStorage.getItem(DEVICE_KEY);
+    const deviceKey = scopedKey(DEVICE_KEY_PREFIX, currentUserId);
+    let id = localStorage.getItem(deviceKey);
     if (!id) {
       id = `mobile-web-${crypto.randomUUID()}`;
-      localStorage.setItem(DEVICE_KEY, id);
+      localStorage.setItem(deviceKey, id);
     }
     return id;
   } catch {

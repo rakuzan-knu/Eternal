@@ -34,6 +34,11 @@ jobs:
     env:
       VERCEL_API_TOKEN: ${{ secrets.VERCEL_TOKEN || 'dummy_token' }}
       TF_VAR_vercel_api_token: ${{ secrets.VERCEL_TOKEN || 'dummy_token' }}
+      TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN || 'dummy_cloudflare_token' }}
+      TF_VAR_cloudflare_zone_id: ${{ secrets.CLOUDFLARE_ZONE_ID || 'dummy_zone_id' }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_ENDPOINT_URL_S3: ${{ secrets.R2_ENDPOINT_URL }}
 
     steps:
       - name: Checkout code
@@ -42,7 +47,7 @@ jobs:
       - name: Setup HashiCorp Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: '1.7.0'
+          terraform_version: '1.10.5'
 
       - name: Terraform Format Check
         run: terraform fmt -check
@@ -51,7 +56,12 @@ jobs:
         run: node ../../scripts/ci/verify-terraform.cjs
 
       - name: Terraform Init
-        run: terraform init
+        run: |
+          if [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_ENDPOINT_URL_S3" ]; then
+            terraform init
+          else
+            terraform init -backend=false
+          fi
 
       - name: Terraform Validate
         run: terraform validate

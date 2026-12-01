@@ -15,7 +15,7 @@ import {
 import { SteamAuthService } from './steam-auth.service';
 import type { Request, Response } from 'express';
 import { RedisService } from '../redis/redis.service';
-import { PrismaService } from '@common/prisma';
+import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import type { Prisma } from '@prisma/client';
 import { randomInt } from 'node:crypto';
 import { removePlatformData } from './platform.utils';
@@ -102,7 +102,7 @@ export class IntegrationsService {
   private cachedTwitchAppTokenExpiresAt: number = 0;
 
   constructor(
-    private readonly prisma: PrismaService,
+    private readonly showcaseRepo: IntegrationsShowcaseRepository,
     private readonly redis: RedisService,
     @Optional() private readonly steamAuth?: SteamAuthService,
   ) {}
@@ -169,7 +169,7 @@ export class IntegrationsService {
     const steamData = await this.getPlatformData('steam', steamId, { featuredGame: 'dota2' });
 
     if (userId) {
-      const showcase = await this.prisma.profileShowcase.findUnique({
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({
         where: { userId },
       });
       const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
@@ -180,7 +180,7 @@ export class IntegrationsService {
         authenticatedAt: new Date().toISOString(),
       };
 
-      await this.prisma.profileShowcase.upsert({
+      await this.showcaseRepo.profileShowcase.upsert({
         where: { userId },
         create: {
           userId,
@@ -670,13 +670,13 @@ export class IntegrationsService {
     }
 
     if (targetUserId && data) {
-      const showcase = await this.prisma.profileShowcase.findUnique({
+      const showcase = await this.showcaseRepo.profileShowcase.findUnique({
         where: { userId: targetUserId },
       });
       const connected = (showcase?.connectedAccounts as Record<string, any>) || {};
       connected[p] = data;
 
-      await this.prisma.profileShowcase.upsert({
+      await this.showcaseRepo.profileShowcase.upsert({
         where: { userId: targetUserId },
         create: {
           userId: targetUserId,
@@ -824,7 +824,7 @@ export class IntegrationsService {
     // Ownership 100% PROVEN! Fetch rich data
     const fullData = await this.fetchRoblox(session.username);
 
-    const showcase = await this.prisma.profileShowcase.findUnique({
+    const showcase = await this.showcaseRepo.profileShowcase.findUnique({
       where: { userId },
     });
     const connected = (showcase?.connectedAccounts as Record<string, unknown>) || {};
@@ -838,7 +838,7 @@ export class IntegrationsService {
       authenticatedAt: new Date().toISOString(),
     };
 
-    await this.prisma.profileShowcase.upsert({
+    await this.showcaseRepo.profileShowcase.upsert({
       where: { userId },
       create: {
         userId,
@@ -1786,7 +1786,7 @@ export class IntegrationsService {
 
   async unlinkPlatform(userId: string, username: string, platform: string): Promise<void> {
     const p = (platform || '').toLowerCase().trim();
-    const showcase = await this.prisma.profileShowcase.findUnique({
+    const showcase = await this.showcaseRepo.profileShowcase.findUnique({
       where: { userId },
     });
 
@@ -1794,7 +1794,7 @@ export class IntegrationsService {
       const existingConnected = (showcase.connectedAccounts as Record<string, unknown>) || {};
       const updatedConnected = removePlatformData(existingConnected, p);
 
-      await this.prisma.profileShowcase.update({
+      await this.showcaseRepo.profileShowcase.update({
         where: { userId },
         data: {
           connectedAccounts: updatedConnected as Prisma.InputJsonObject,

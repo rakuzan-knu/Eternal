@@ -11,6 +11,11 @@
     ],
     "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json", "{workspaceRoot}/nx.json"]
   },
+  "s3": {
+    "bucket": "eternal-nx-cache",
+    "region": "auto",
+    "forcePathStyle": true
+  },
   "targetDefaults": {
     "build": {
       "dependsOn": ["^build"],

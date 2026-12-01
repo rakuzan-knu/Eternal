@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@common/prisma';
+import { UnreadProjectionRepository } from './unread-projection.repository';
 import {
   buildUnreadCountsQuery,
   buildUnreadOracleQuery,
@@ -19,7 +19,7 @@ export class UnreadProjectionService {
   private readonly logger = new Logger(UnreadProjectionService.name);
   private capability?: { available: boolean; expiresAt: number };
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly unreadProjectionRepository: UnreadProjectionRepository) {}
 
   private get mode(): UnreadMode {
     const value = process.env.UNREAD_PROJECTION_MODE;
@@ -29,7 +29,9 @@ export class UnreadProjectionService {
   private async available(refresh = false): Promise<boolean> {
     if (!refresh && this.capability && this.capability.expiresAt > Date.now())
       return this.capability.available;
-    const rows = await this.prisma.$queryRaw<Array<{ available: boolean }>>(Prisma.sql`
+    const rows = await this.unreadProjectionRepository.queryRaw<
+      Array<{ available: boolean }>
+    >(Prisma.sql`
       SELECT to_regclass('"UnreadSenderCount"') IS NOT NULL
         AND to_regprocedure('unread_projection_reconcile(text)') IS NOT NULL
         AND to_regprocedure('unread_projection_reset_read(text,timestamp without time zone)') IS NOT NULL
@@ -53,14 +55,14 @@ export class UnreadProjectionService {
   async getUnreadCount(userId: string): Promise<{ count: number }> {
     const useProjection = await this.canUseProjection();
     if (!useProjection) {
-      const rows = await this.prisma.$queryRaw<Array<{ count: bigint }>>(
+      const rows = await this.unreadProjectionRepository.queryRaw<Array<{ count: bigint }>>(
         buildUnreadOracleQuery(userId),
       );
       return { count: Number(rows[0]?.count ?? 0) };
     }
-    const rows = await this.prisma.$queryRaw<Array<{ count: bigint; mismatches: string[] }>>(
-      buildUnreadTotalQuery(userId, { useProjection: true, shadow: this.mode === 'shadow' }),
-    );
+    const rows = await this.unreadProjectionRepository.queryRaw<
+      Array<{ count: bigint; mismatches: string[] }>
+    >(buildUnreadTotalQuery(userId, { useProjection: true, shadow: this.mode === 'shadow' }));
     await this.invalidateMismatches(userId, rows[0]?.mismatches ?? []);
     return { count: Number(rows[0]?.count ?? 0) };
   }
@@ -74,7 +76,7 @@ export class UnreadProjectionService {
     if (conversationIds.length > 100)
       throw new RangeError('Unread hydration is limited to 100 conversations');
     const useProjection = await this.canUseProjection();
-    const rows = await this.prisma.$queryRaw<CountRow[]>(
+    const rows = await this.unreadProjectionRepository.queryRaw<CountRow[]>(
       buildUnreadCountsQuery(userId, {
         conversationIds,
         includeArchived: true,
@@ -97,7 +99,7 @@ export class UnreadProjectionService {
     this.logger.error(
       `Unread shadow mismatch for ${conversationIds.length} memberships; falling back until reconciliation`,
     );
-    await this.prisma.$executeRaw(Prisma.sql`
+    await this.unreadProjectionRepository.executeRaw(Prisma.sql`
       UPDATE "ConversationParticipant" SET "unreadProjectionReady" = false, "unreadProjectionVerifiedAt" = NULL
       WHERE "userId" = ${userId} AND "conversationId" IN (${Prisma.join([...conversationIds])})
     `);
@@ -108,12 +110,12 @@ export class UnreadProjectionService {
     // Migration may arrive while the badge's negative capability result is cached.
     // A stale pre-migration UPDATE would otherwise be clamped by the new guard.
     if (await this.available(true)) {
-      await this.prisma.$queryRaw(Prisma.sql`
+      await this.unreadProjectionRepository.queryRaw(Prisma.sql`
         SELECT unread_projection_reset_read(id) FROM "ConversationParticipant"
         WHERE "conversationId" = ${conversationId} AND "userId" = ${userId} AND "leftAt" IS NULL
       `);
     } else {
-      await this.prisma.$executeRaw(Prisma.sql`
+      await this.unreadProjectionRepository.executeRaw(Prisma.sql`
         UPDATE "ConversationParticipant" SET "lastReadAt" = timestamp 'epoch'
         WHERE "conversationId" = ${conversationId} AND "userId" = ${userId} AND "leftAt" IS NULL
       `);
@@ -127,7 +129,7 @@ export class UnreadProjectionService {
   ): Promise<{ processed: number; cursor: string; wrapped: boolean }> {
     if (!(await this.available())) return { processed: 0, cursor: '', wrapped: true };
     const batchLimit = Math.max(1, Math.min(200, Math.trunc(limit) || 25));
-    return this.prisma.$transaction(
+    return this.unreadProjectionRepository.transaction(
       async (tx) => {
         const rows = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`
         SELECT id FROM "ConversationParticipant" WHERE id > ${afterId}

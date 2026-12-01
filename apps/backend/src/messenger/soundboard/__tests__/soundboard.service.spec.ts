@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { SoundboardService } from '../soundboard.service';
+import { SoundboardRepository } from '../soundboard.repository';
 import type { PrismaService } from '@common/prisma';
 import type { ConversationsService } from '../../conversations/conversations.service';
 
@@ -17,7 +18,7 @@ describe('SoundboardService', () => {
       assertMember: vi.fn().mockResolvedValue(true),
     };
 
-    service = new SoundboardService(mockPrisma, mockConvsService);
+    service = new SoundboardService(new SoundboardRepository(mockPrisma), mockConvsService);
   });
 
   describe('onModuleInit', () => {

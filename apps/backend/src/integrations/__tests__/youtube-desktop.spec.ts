@@ -18,6 +18,7 @@ import { ServiceRoleGuard } from '../../config/service-role.guard';
 import { YouTubeDesktopController } from '../youtube-desktop.controller';
 import { YouTubeDesktopService } from '../youtube-desktop.service';
 import { IntegrationsService } from '../integrations.service';
+import { IntegrationsShowcaseRepository } from '../integrations-showcase.repository';
 
 describe('YouTube desktop system-browser handoff', () => {
   let app: NestFastifyApplication;
@@ -68,6 +69,7 @@ describe('YouTube desktop system-browser handoff', () => {
       providers: [
         YouTubeDesktopService,
         IntegrationsService,
+        IntegrationsShowcaseRepository,
         JwtStrategy,
         { provide: RedisService, useValue: { getClient: () => rawRedis, del: vi.fn() } },
         {

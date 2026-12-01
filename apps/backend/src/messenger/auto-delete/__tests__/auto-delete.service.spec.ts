@@ -4,6 +4,7 @@ import type { MessengerGateway } from '../../gateway/messenger.gateway';
 import type { ConfigService } from '@nestjs/config';
 import type { S3Client } from '@aws-sdk/client-s3';
 import { AutoDeleteService } from '../auto-delete.service';
+import { AutoDeleteRepository } from '../auto-delete.repository';
 
 describe('AutoDeleteService', () => {
   let service: AutoDeleteService;
@@ -58,7 +59,7 @@ describe('AutoDeleteService', () => {
     };
 
     service = new AutoDeleteService(
-      mockPrisma as unknown as PrismaService,
+      new AutoDeleteRepository(mockPrisma as unknown as PrismaService),
       mockGateway as unknown as MessengerGateway,
       mockConfigService as unknown as ConfigService,
       mockS3 as unknown as S3Client,

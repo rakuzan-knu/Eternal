@@ -13,15 +13,56 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly usersService: UsersService,
     private readonly tokenRevocationService: TokenRevocationService,
   ) {
-    const publicKey = configService.get<string>('JWT_ACCESS_PUBLIC_KEY');
+    const publicKey = configService.get<string>('JWT_ACCESS_PUBLIC_KEY')?.replace(/\\n/g, '\n');
+    const prevPublicKey = configService
+      .get<string>('JWT_ACCESS_PUBLIC_KEY_PREVIOUS')
+      ?.replace(/\\n/g, '\n');
     const secret = configService.get<string>('JWT_ACCESS_SECRET');
 
-    // Backward‑compatible: prefer public key (ES256) if set, otherwise fall back to secret (HS256).
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: publicKey ?? secret ?? '',
-      ...(publicKey ? { verifyOptions: { algorithms: ['ES256'] } } : {}),
+      algorithms: ['ES256', 'HS256'],
+      secretOrKeyProvider: (
+        _request: unknown,
+        rawJwtToken: string,
+        done: (err: unknown, secretOrKey?: string | Buffer) => void,
+      ) => {
+        try {
+          const headerSegment = rawJwtToken.split('.')[0];
+          if (!headerSegment) {
+            return done(new UnauthorizedException('Malformed JWT header'));
+          }
+          const header = JSON.parse(Buffer.from(headerSegment, 'base64url').toString('utf8')) as {
+            alg?: string;
+            kid?: string;
+          };
+
+          if (header.alg === 'ES256') {
+            if (header.kid === 'previous' && prevPublicKey) {
+              return done(null, prevPublicKey);
+            }
+            if (publicKey) {
+              return done(null, publicKey);
+            }
+            if (prevPublicKey) {
+              return done(null, prevPublicKey);
+            }
+            return done(new UnauthorizedException('ES256 public key not configured'));
+          }
+
+          if (header.alg === 'HS256') {
+            if (secret) {
+              return done(null, secret);
+            }
+            return done(new UnauthorizedException('HS256 secret not configured'));
+          }
+
+          return done(new UnauthorizedException('Unsupported token algorithm'));
+        } catch {
+          return done(new UnauthorizedException('Invalid JWT header'));
+        }
+      },
     });
   }
 

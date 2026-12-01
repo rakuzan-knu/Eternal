@@ -1,5 +1,5 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@common/prisma';
+import { SeoBotMiddlewareRepository } from './seo-bot-middleware.repository';
 
 export interface BotRenderOptions {
   userAgent?: string;
@@ -13,7 +13,7 @@ export class SeoBotMiddlewareService {
   private readonly CDN_BASE_URL = process.env.CDN_BASE_URL || 'https://eternalnet.vercel.app';
   private readonly SITE_NAME = 'Eternal';
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly seoBotRepo: SeoBotMiddlewareRepository) {}
 
   isSearchBot(userAgent?: string): boolean {
     if (!userAgent) return false;
@@ -46,30 +46,7 @@ export class SeoBotMiddlewareService {
     const profileMatch = path.match(/^\/(?:@|profile\/)([a-zA-Z0-9_.-]+)/);
     if (profileMatch) {
       const username = profileMatch[1];
-      const user = await this.prisma.user.findFirst({
-        where: {
-          username: {
-            equals: username,
-            mode: 'insensitive',
-          },
-        },
-        select: {
-          id: true,
-          username: true,
-          displayName: true,
-          bio: true,
-          avatar: true,
-          banner: true,
-          isVerified: true,
-          _count: {
-            select: {
-              posts: true,
-              followers: true,
-              following: true,
-            },
-          },
-        },
-      });
+      const user = await this.seoBotRepo.findUserProfileByUsername(username);
 
       if (!user) {
         throw new NotFoundException(`User @${username} not found`);
@@ -161,27 +138,7 @@ export class SeoBotMiddlewareService {
     const postMatch = path.match(/^\/(?:post|p)\/([a-zA-Z0-9_-]+)/);
     if (postMatch) {
       const postId = postMatch[1];
-      const post = await this.prisma.post.findFirst({
-        where: {
-          id: postId,
-        },
-        include: {
-          author: {
-            select: {
-              username: true,
-              displayName: true,
-              avatar: true,
-              isVerified: true,
-            },
-          },
-          media: {
-            take: 1,
-            select: {
-              url: true,
-            },
-          },
-        },
-      });
+      const post = await this.seoBotRepo.findPostById(postId);
 
       if (!post) {
         throw new NotFoundException(`Post ${postId} not found`);

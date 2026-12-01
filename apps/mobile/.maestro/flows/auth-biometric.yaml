@@ -1,0 +1,18 @@
+appId: com.eternalsocial.app
+tags:
+  - auth
+  - biometric
+---
+- launchApp:
+    clearState: true
+- runFlow: ../subflows/login.yaml
+- assertVisible:
+    id: 'mobile-feed'
+
+# Relaunch without clearing state to verify persisted session / biometric lock screen
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: 'mobile-feed|login-biometric-button'
+    timeout: 15000

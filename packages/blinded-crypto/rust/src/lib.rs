@@ -14,6 +14,7 @@ use napi_derive::napi;
 use num_bigint::BigUint;
 
 pub const CRATE_VERSION: u32 = 1;
+const MAX_HEX_CHARS: usize = 1024; // 4096 bits max
 
 fn err(code: &str, detail: &str) -> napi::Error {
     napi::Error::new(napi::Status::InvalidArg, format!("blinded-crypto: {code}: {detail}"))
@@ -24,6 +25,12 @@ fn parse_hex(hex: &str, field: &str) -> Result<BigUint, napi::Error> {
         return Err(err("EMPTY_INPUT", field));
     }
     let clean = hex.strip_prefix("0x").or_else(|| hex.strip_prefix("0X")).unwrap_or(hex);
+    if clean.len() > MAX_HEX_CHARS {
+        return Err(err(
+            "INPUT_TOO_LARGE",
+            &format!("{field} exceeds {MAX_HEX_CHARS} hex chars"),
+        ));
+    }
     if clean.is_empty() || !clean.bytes().all(|b| b.is_ascii_hexdigit()) {
         return Err(err("INVALID_MESSAGE", &format!("{field} is not hex")));
     }
@@ -48,6 +55,25 @@ fn parse_modulus(n_hex: &str) -> Result<BigUint, napi::Error> {
     Ok(n)
 }
 
+/// Constant-time-style Montgomery ladder modular exponentiation.
+/// Performs a fixed number of squarings and multiplications per bit of `modulus`
+/// to mitigate timing side-channels on the private exponent `d`.
+fn modpow_ct(base: &BigUint, exp: &BigUint, modulus: &BigUint) -> BigUint {
+    let bits = modulus.bits().max(exp.bits());
+    let mut r0 = BigUint::from(1u32);
+    let mut r1 = base % modulus;
+    for i in (0..bits).rev() {
+        if exp.bit(i) {
+            r0 = (&r0 * &r1) % modulus;
+            r1 = (&r1 * &r1) % modulus;
+        } else {
+            r1 = (&r0 * &r1) % modulus;
+            r0 = (&r0 * &r0) % modulus;
+        }
+    }
+    r0
+}
+
 /// s' = (m')^d mod n. Returns canonical hex.
 pub fn sign_blinded_core(n_hex: &str, d_hex: &str, blinded_hex: &str) -> Result<String, String> {
     let n = parse_modulus(n_hex).map_err(|e| e.reason.clone())?;
@@ -59,7 +85,7 @@ pub fn sign_blinded_core(n_hex: &str, d_hex: &str, blinded_hex: &str) -> Result<
     if m >= n {
         return Err("blinded-crypto: INVALID_MESSAGE: blinded out of range [0, n)".to_string());
     }
-    Ok(to_canonical_hex(&m.modpow(&d, &n)))
+    Ok(to_canonical_hex(&modpow_ct(&m, &d, &n)))
 }
 
 /// Accepts iff s^e mod n === m. Never throws on bad input — returns false.

@@ -7,7 +7,7 @@ import { EventEmitter } from 'node:events';
 import { Readable } from 'node:stream';
 import * as path from 'node:path';
 import * as fs from 'fs/promises';
-import { PrismaService } from '@common/prisma';
+import { VideoTranscodeRepository } from '../video-transcode.repository';
 import { VideoTranscodeProcessor, MAX_VIDEO_SOURCE_BYTES } from '../video-transcode.processor';
 
 const { spawnMock, send } = vi.hoisted(() => ({
@@ -25,7 +25,7 @@ vi.mock('@aws-sdk/client-s3', async (importOriginal) => ({
     send = send;
   },
 }));
-vi.mock('@common/prisma', () => ({ PrismaService: class {} }));
+vi.mock('../video-transcode.repository', () => ({ VideoTranscodeRepository: class {} }));
 vi.mock('child_process', () => ({ spawn: spawnMock }));
 vi.mock('fs/promises', () => ({
   mkdtemp: vi.fn().mockResolvedValue('/tmp/hls-test'),
@@ -52,7 +52,7 @@ describe('VideoTranscodeProcessor source contract', () => {
     const s3 = new S3Client({ region: 'us-east-1' });
     processor = new VideoTranscodeProcessor(
       new ConfigService({ R2_BUCKET: 'trusted-bucket' }),
-      new PrismaService(),
+      new VideoTranscodeRepository(null as never),
       s3,
     );
   });
@@ -196,7 +196,7 @@ describe('VideoTranscodeProcessor media availability', () => {
     const prisma = { reel: { update: vi.fn() }, postMedia: { update: vi.fn() } };
     const processor = new VideoTranscodeProcessor(
       new ConfigService(),
-      prisma as unknown as PrismaService,
+      prisma as unknown as VideoTranscodeRepository,
       new S3Client({ region: 'us-east-1' }),
     );
     spawnMock.mockImplementation(() => {

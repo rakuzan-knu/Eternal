@@ -13,6 +13,7 @@ import { useReelsFeed } from '@/features/reels/api/reelsApi';
 import { ReelCard } from '@/features/reels/ui/ReelCard';
 import { ReelPlaceholder } from '@/features/reels/ui/ReelPlaceholder';
 import SkeletonBone from '@/shared/ui/SkeletonBone';
+import { safeJsonLd } from '@/shared/lib/safeJsonLd';
 import { ReelVideoPool } from '@/features/reels/lib/reelVideoPool';
 import { sendDirectMessage } from '@/features/chat';
 
@@ -311,7 +312,7 @@ export const ReelsPage: React.FC = () => {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: safeJsonLd({
               '@context': 'https://schema.org',
               '@type': 'VideoObject',
               name: activeReel.caption || `Reel by ${activeReel.author.username}`,

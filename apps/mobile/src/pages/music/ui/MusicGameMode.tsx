@@ -55,13 +55,14 @@ export function MusicGameMode() {
     const timer = setTimeout(() => setDebounced(query.trim()), 300);
     return () => clearTimeout(timer);
   }, [query]);
+  const exitGameMode = music.exitGameMode;
   React.useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined')
       document.title = `${tr('Game Mode')} • Eternal`;
     const back = () => {
       if (panel !== 'Playlists') setPanel('Playlists');
       else if (selected) setSelected(null);
-      else music.exitGameMode();
+      else exitGameMode();
       return true;
     };
     const subscription = BackHandler.addEventListener('hardwareBackPress', back);
@@ -76,7 +77,7 @@ export function MusicGameMode() {
       subscription.remove();
       if (Platform.OS === 'web') window.removeEventListener('keydown', keyboard);
     };
-  }, [panel, selected, music.exitGameMode]);
+  }, [panel, selected, exitGameMode]);
   const detail = useQuery({
     queryKey: ['mobile', music.userId, 'music', 'game-playlist', selected?.id],
     queryFn: ({ signal }) => {
