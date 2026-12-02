@@ -6,6 +6,7 @@ import type { PrismaService } from '../apps/backend/src/common/prisma/prisma.ser
 import { MessagesRepository } from '../apps/backend/src/messenger/repositories/messages.repository';
 import { MessagesService } from '../apps/backend/src/messenger/messages/messages.service';
 import { AutoDeleteService } from '../apps/backend/src/messenger/auto-delete/auto-delete.service';
+import { AutoDeleteRepository } from '../apps/backend/src/messenger/auto-delete/auto-delete.repository';
 import type { IConversationsRepository } from '../apps/backend/src/messenger/interfaces/conversations-repository.interface';
 import type { MessengerMapper } from '../apps/backend/src/messenger/messenger.mapper';
 import type { MessengerGateway } from '../apps/backend/src/messenger/gateway/messenger.gateway';
@@ -285,7 +286,7 @@ if (process.argv[1]?.endsWith('unread-projection-write-integration.ts')) {
   } as unknown as ConfigService;
   const emitted: string[] = [];
   const autoDelete = new AutoDeleteService(
-    bridge(undefined, 'unread-auto-delete'),
+    new AutoDeleteRepository(bridge(undefined, 'unread-auto-delete')),
     {
       emitMessageDeleted: (_conversationId: string, id: string) => {
         emitted.push(id);
