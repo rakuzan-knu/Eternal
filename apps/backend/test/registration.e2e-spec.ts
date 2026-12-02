@@ -64,12 +64,16 @@ describe('Self-service Ukraine registration with PostgreSQL, Redis and automatic
         { provide: SESSIONS_REPOSITORY, useClass: SessionsRepository },
         { provide: VisibilityResolver, useValue: {} },
         { provide: TurnstileService, useValue: { verifyToken: captcha } },
-        { provide: TokenRevocationService, useValue: { isTokenRevoked: () => false } },
+        {
+          provide: TokenRevocationService,
+          useValue: { isTokenRevoked: () => false, revokeJti: async () => undefined },
+        },
         {
           provide: RedisService,
           useValue: {
             set: (key: string, value: string, ttl: number) => redis.set(key, value, 'EX', ttl),
             exists: (key: string) => redis.exists(key),
+            del: (key: string) => redis.del(key),
             withLock: async <T>(_key: string, action: () => Promise<T>) => action(),
           },
         },

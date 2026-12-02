@@ -76,7 +76,7 @@ describe.skipIf(!connection)('outbox terminal publication on PostgreSQL', () => 
         headers: { traceId: 'synthetic-trace', context: 'synthetic-only' },
         lastError: 'earlier synthetic failure',
         createdAt: new Date(++sequence * 1000),
-        updatedAt: new Date(0),
+        updatedAt: new Date(),
       },
     });
   };

@@ -57,7 +57,7 @@ jobs:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-version: '39.2.0'
+          vercel-version: 'latest'
           working-directory: ./
 
       - name: Run Synthetic Smoke Test on Staged Deployment
