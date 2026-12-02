@@ -61,6 +61,14 @@ export default defineConfig({
         __dirname,
         '../../packages/feed-score/src/index.ts',
       ),
+      '@social-network/shared-proto/users/v1': path.resolve(
+        __dirname,
+        '../../packages/shared/proto/src/gen/internal/users/v1/users_pb.ts',
+      ),
+      '@social-network/shared-proto': path.resolve(
+        __dirname,
+        '../../packages/shared/proto/src/index.ts',
+      ),
     },
   },
   test: {
