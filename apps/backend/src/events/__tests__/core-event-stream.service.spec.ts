@@ -12,7 +12,7 @@ function createMockConnection() {
     writableEnded: false,
     destroyed: false,
     statusCode: 200,
-    headers: {} as Record<string, unknown>,
+    headers: {},
     chunks: [] as string[],
     writeHead(status: number, headers: Record<string, unknown>) {
       this.statusCode = status;

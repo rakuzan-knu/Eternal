@@ -209,7 +209,7 @@ describe('Core BFF Endpoints (e2e)', () => {
 
     await request(app.getHttpServer())
       .get('/v1/bff/bootstrap')
-      .set('If-None-Match', res.headers.etag as string)
+      .set('If-None-Match', res.headers.etag)
       .expect(304);
   });
 
@@ -249,7 +249,7 @@ describe('Core BFF Endpoints (e2e)', () => {
 
     await request(app.getHttpServer())
       .get('/v1/bff/profile/bob?postsLimit=5')
-      .set('If-None-Match', res.headers.etag as string)
+      .set('If-None-Match', res.headers.etag)
       .expect(304);
   });
 

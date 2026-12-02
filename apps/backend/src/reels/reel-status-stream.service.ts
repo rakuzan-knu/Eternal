@@ -49,7 +49,7 @@ export class ReelStatusStreamService implements OnModuleDestroy {
     const headers: Record<string, string | number | string[]> = {};
     for (const [key, value] of Object.entries(reply.getHeaders())) {
       if (value !== undefined) {
-        headers[key] = value as string | number | string[];
+        headers[key] = value;
       }
     }
     headers['content-type'] = 'text/event-stream; charset=utf-8';

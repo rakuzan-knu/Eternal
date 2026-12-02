@@ -94,12 +94,7 @@ server {
         set $upstream_host $sse_upstream_host;
         rewrite ^/api/v1(/.*)$ /v1$1 break;
         proxy_pass ${UPSTREAM_SCHEME}://$sse_upstream;
-        include snippets/proxy-common.conf;
-        proxy_buffering off;
-        proxy_cache off;
-        proxy_read_timeout 3600s;
-        chunked_transfer_encoding off;
-        add_header X-Accel-Buffering no;
+        include snippets/proxy-sse.conf;
     }
 
     # GitHub OAuth belongs to core and must precede general /integrations routing.

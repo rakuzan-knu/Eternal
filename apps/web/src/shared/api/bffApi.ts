@@ -5,11 +5,11 @@ import {
   type BffBootstrapResponseDto,
   type BffProfileResponseDto,
 } from '@social-network/shared-contracts';
-import { api } from './httpClient';
+import { apiClient } from './httpClient';
 import { queryKeys } from './queryKeys';
 
 export async function fetchBffBootstrap(signal?: AbortSignal): Promise<BffBootstrapResponseDto> {
-  const { data } = await api.get<unknown>('/bff/bootstrap', signal ? { signal } : undefined);
+  const { data } = await apiClient.get<unknown>('/bff/bootstrap', signal ? { signal } : undefined);
   return bffBootstrapResponseSchema.parse(data);
 }
 
@@ -18,7 +18,7 @@ export async function fetchBffProfile(
   postsLimit = 12,
   signal?: AbortSignal,
 ): Promise<BffProfileResponseDto> {
-  const { data } = await api.get<unknown>(`/bff/profile/${encodeURIComponent(username)}`, {
+  const { data } = await apiClient.get<unknown>(`/bff/profile/${encodeURIComponent(username)}`, {
     params: { postsLimit },
     ...(signal ? { signal } : {}),
   });

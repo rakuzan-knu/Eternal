@@ -2,12 +2,13 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 
 export interface SseRequest {
   raw: IncomingMessage;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 export interface SseReply {
-  getHeaders(): Record<string, unknown>;
-  hijack(): void;
   raw: ServerResponse;
+  getHeaders(): Record<string, number | string | string[] | undefined>;
+  hijack(): void;
 }
 
 export type CoreSseEventType =
@@ -32,19 +33,6 @@ export interface CoreSseUserEventPayload {
 export interface CoreSseBroadcastEventPayload {
   event: CoreSseEventType;
   data: Record<string, unknown>;
-}
-
-import type { IncomingMessage, ServerResponse } from 'node:http';
-
-export interface SseRequest {
-  raw: IncomingMessage;
-  headers?: Record<string, string | string[] | undefined>;
-}
-
-export interface SseReply {
-  raw: ServerResponse;
-  getHeaders(): Record<string, number | string | string[] | undefined>;
-  hijack(): void;
 }
 
 export interface BufferedSseEvent {
