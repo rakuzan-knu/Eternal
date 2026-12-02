@@ -30,8 +30,8 @@ import {
 import { ModerationService } from './moderation.service';
 
 @ApiTags('admin')
-@Controller('admin')
 @UseGuards(AuthGuard, PlatformAdminGuard)
+@Controller('admin')
 @ApiBearerAuth()
 export class ModerationController {
   constructor(private readonly moderationService: ModerationService) {}
