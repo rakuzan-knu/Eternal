@@ -17,8 +17,10 @@ import { MessagesRepository } from '../src/messenger/repositories/messages.repos
 import { CONVERSATIONS_REPOSITORY } from '../src/messenger/interfaces/conversations-repository.interface';
 import { MESSAGES_REPOSITORY } from '../src/messenger/interfaces/messages-repository.interface';
 import { MessagesService } from '../src/messenger/messages/messages.service';
+import { MessagesPrismaRepository } from '../src/messenger/messages/messages-prisma.repository';
 import { MessengerMapper } from '../src/messenger/messenger.mapper';
 import { UnreadProjectionService } from '../src/messenger/unread/unread-projection.service';
+import { UnreadProjectionRepository } from '../src/messenger/unread/unread-projection.repository';
 import { VisibilityResolver } from '../src/users/privacy/visibility.resolver';
 import { PrivacyRepository } from '../src/users/privacy/repositories/privacy.repository';
 import { PRIVACY_REPOSITORY } from '../src/users/privacy/interfaces/privacy-repository.interface';
@@ -56,11 +58,13 @@ describe.skipIf(!connectionString)(
           CommunitiesRepository,
           ConversationsRepository,
           MessagesRepository,
+          MessagesPrismaRepository,
           MessagesService,
           FamilySafeguardService,
           VisibilityResolver,
           { provide: PRIVACY_REPOSITORY, useClass: PrivacyRepository },
           MessengerMapper,
+          UnreadProjectionRepository,
           UnreadProjectionService,
           OutboxService,
           { provide: PrismaService, useValue: prisma },

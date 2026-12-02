@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { Prisma } from '../apps/backend/node_modules/@prisma/client';
 import type { PrismaService } from '../apps/backend/src/common/prisma/prisma.service';
 import { UnreadProjectionService } from '../apps/backend/src/messenger/unread/unread-projection.service';
+import { UnreadProjectionRepository } from '../apps/backend/src/messenger/unread/unread-projection.repository';
 import { MessagesService } from '../apps/backend/src/messenger/messages/messages.service';
 import { MessagesRepository } from '../apps/backend/src/messenger/repositories/messages.repository';
 import type { IConversationsRepository } from '../apps/backend/src/messenger/interfaces/conversations-repository.interface';
@@ -98,7 +99,9 @@ const databaseBridge = {
     },
   },
 };
-const projection = new UnreadProjectionService(databaseBridge as unknown as PrismaService);
+const projection = new UnreadProjectionService(
+  new UnreadProjectionRepository(databaseBridge as unknown as PrismaService),
+);
 process.env.UNREAD_PROJECTION_MODE = 'off';
 assert.equal(await projection.canUseProjection(), false);
 assert.deepEqual(await projection.getUnreadCount('reader'), { count: 1 });
@@ -106,7 +109,9 @@ assert.deepEqual([...(await projection.getConversationCounts('reader', ['c']))],
 assert.deepEqual(await projection.getUnreadCount('stranger'), { count: 0 });
 sql(`ALTER TABLE "UnreadSenderCount" RENAME TO "UnreadSenderCount_missing";`);
 process.env.UNREAD_PROJECTION_MODE = 'on';
-const beforeMigration = new UnreadProjectionService(databaseBridge as unknown as PrismaService);
+const beforeMigration = new UnreadProjectionService(
+  new UnreadProjectionRepository(databaseBridge as unknown as PrismaService),
+);
 assert.equal(await beforeMigration.canUseProjection(), false);
 assert.deepEqual(
   await beforeMigration.getUnreadCount('reader'),
