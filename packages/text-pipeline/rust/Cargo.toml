@@ -3,7 +3,7 @@ name = "text-pipeline-native"
 version = "1.0.0"
 edition = "2021"
 description = "Native accelerator for @social-network/text-pipeline v1 (napi-rs). Behavior-identical to the TS core; vectors/v1.json is the shared contract."
-license = "MIT"
+license = "LicenseRef-Proprietary"
 publish = false
 
 [lib]
