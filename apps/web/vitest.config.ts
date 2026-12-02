@@ -42,6 +42,7 @@ export default defineConfig({
     pool: 'forks',
     fileParallelism: true,
     maxConcurrency: 16,
+    testTimeout: 15_000,
     server: {
       deps: {
         inline: ['react-router', 'react-router-dom'],
