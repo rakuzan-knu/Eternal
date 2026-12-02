@@ -13,7 +13,7 @@ use napi_derive::napi;
 use serde_json::{json, Value};
 
 pub const CRATE_VERSION: u32 = 1;
-const LN2: f64 = 0.6931471805599453;
+const LN2: f64 = std::f64::consts::LN_2;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Mutual {

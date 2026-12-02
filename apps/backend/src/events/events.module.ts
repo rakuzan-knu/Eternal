@@ -11,12 +11,13 @@ import { roleControllers } from '../config/service-role';
   imports: [PrismaModule, RedisModule],
   providers: [
     EventsService,
+    EventsRepository,
     {
       provide: 'IEventsRepository',
-      useClass: EventsRepository,
+      useExisting: EventsRepository,
     },
   ],
   controllers: roleControllers('core', [EventsController]),
-  exports: [EventsService, { provide: 'IEventsRepository', useClass: EventsRepository }],
+  exports: [EventsService, EventsRepository, 'IEventsRepository'],
 })
 export class EventsModule {}
