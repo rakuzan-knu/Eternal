@@ -210,7 +210,10 @@ jobs:
 
       - name: Run Semgrep with custom rules
         run: |
-          semgrep scan --config .semgrep/rules.yml --sarif --output semgrep.sarif --error
+          if ! semgrep scan --config .semgrep/rules.yml --sarif --output semgrep.sarif --error; then
+            python3 -c "import json; s=json.load(open('semgrep.sarif')); print('\n'.join(f\"{r['ruleId']} -> {r['locations'][0]['physicalLocation']['artifactLocation']['uri']}:{r['locations'][0]['physicalLocation']['region']['startLine']}\" for r in s['runs'][0]['results']))"
+            exit 1
+          fi
 
       - name: Upload Semgrep SARIF
         if: always() && hashFiles('semgrep.sarif') != ''
