@@ -12,14 +12,18 @@ import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fa
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { type Request, type Response } from 'express';
 import { Logger as PinoLogger } from 'nestjs-pino';
-import * as zlib from 'zlib';
 import { AppModule } from './app.module';
 import { RedisIoAdapter } from './common/adapters/redis-io.adapter';
+import { createFastifyCompressOptions } from './common/http/compression.config';
 import { setupGracefulShutdown } from './common/lifecycle/graceful-shutdown';
 import { setupFdGuard } from './common/lifecycle/fd-guard';
 import './instrument';
-import { getServiceRole } from './config/service-role';
+import { getServiceRole, ownsRole } from './config/service-role';
 import { includeServiceCorsOrigin } from './config/cors-origins';
+import { fastifyConnectPlugin } from '@connectrpc/connect-fastify';
+import { INTERNAL_RPC_PREFIX, isInternalRpcEnabled } from './internal-rpc/internal-rpc.config';
+import { createUserAccessConnectRoutes } from './internal-rpc/user-access.connect.routes';
+import { UserAccessLocalService } from './internal-rpc/user-access.local.service';
 
 EventEmitter.defaultMaxListeners = 50;
 if (typeof process.setMaxListeners === 'function') {
@@ -60,18 +64,7 @@ async function bootstrap() {
 
   await app.register(fastifyCookie);
 
-  await app.register(fastifyCompress, {
-    threshold: 1024,
-    encodings: ['br', 'gzip', 'deflate'],
-    brotliOptions: {
-      params: {
-        [zlib.constants.BROTLI_PARAM_QUALITY]: 4,
-      },
-    },
-    zlibOptions: {
-      level: 6,
-    },
-  });
+  await app.register(fastifyCompress, createFastifyCompressOptions());
 
   await app.register(fastifyMultipart, {
     limits: {
@@ -120,6 +113,15 @@ async function bootstrap() {
 
   setupApiVersioning(app);
 
+  if (isInternalRpcEnabled() && ownsRole('core')) {
+    const userAccessLocalService = app.get(UserAccessLocalService);
+    await app.register(fastifyConnectPlugin, {
+      prefix: INTERNAL_RPC_PREFIX,
+      routes: createUserAccessConnectRoutes(userAccessLocalService),
+    });
+    logger.log(`Internal ConnectRPC server enabled at ${INTERNAL_RPC_PREFIX}`);
+  }
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -164,6 +166,7 @@ async function bootstrap() {
       'X-Idempotency-Key',
       'X-Idempotent-Replay',
       'X-Cache-Lookup',
+      'ETag',
     ],
     credentials: true,
   });
@@ -289,10 +292,7 @@ export default async function handler(req: Request, res: Response): Promise<void
     app.useLogger(app.get(PinoLogger));
     await app.register(fastifyHelmet, { contentSecurityPolicy: false });
     await app.register(fastifyCookie);
-    await app.register(fastifyCompress, {
-      threshold: 1024,
-      encodings: ['br', 'gzip', 'deflate'],
-    });
+    await app.register(fastifyCompress, createFastifyCompressOptions());
     await app.register(fastifyMultipart, {
       limits: { fileSize: 100 * 1024 * 1024, files: 10 },
       attachFieldsToBody: false,
@@ -333,6 +333,15 @@ export default async function handler(req: Request, res: Response): Promise<void
       },
     });
     setupApiVersioning(app);
+
+    if (isInternalRpcEnabled() && ownsRole('core')) {
+      const userAccessLocalService = app.get(UserAccessLocalService);
+      await app.register(fastifyConnectPlugin, {
+        prefix: INTERNAL_RPC_PREFIX,
+        routes: createUserAccessConnectRoutes(userAccessLocalService),
+      });
+      logger.log(`Internal ConnectRPC server enabled at ${INTERNAL_RPC_PREFIX}`);
+    }
     app.useGlobalPipes(
       new ValidationPipe({
         whitelist: true,
@@ -348,6 +357,16 @@ export default async function handler(req: Request, res: Response): Promise<void
           : ['http://localhost:5173', 'http://localhost:3000'],
       ),
       methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+      exposedHeaders: [
+        'Content-Range',
+        'X-Total-Count',
+        'X-Trace-Id',
+        'X-Correlation-Id',
+        'X-Idempotency-Key',
+        'X-Idempotent-Replay',
+        'X-Cache-Lookup',
+        'ETag',
+      ],
       credentials: true,
     });
     const redisIoAdapter = new RedisIoAdapter(app);

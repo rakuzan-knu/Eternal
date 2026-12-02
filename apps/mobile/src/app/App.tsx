@@ -23,6 +23,8 @@ import { WifiOff } from 'lucide-react-native';
 import { FeedScreen } from '@/pages/feed';
 import { inviteTokenFromInput } from '@/pages/communities';
 import { getMobileApi } from '@/shared/api/client';
+import { useMobileBffBootstrap } from '@/shared/api/bffApi';
+import { useCoreEventStream } from '@/shared/api/useCoreEventStream';
 import { isNetworkOnline } from '@/shared/lib/network';
 import { languageReady, tr, useLanguage } from '@/shared/lib/i18n';
 import { OutboxSyncEngine } from '@/shared/lib/outbox';
@@ -140,6 +142,8 @@ function AppContent() {
   const clearPendingInvite = React.useCallback(() => setPendingInvite(null), []);
   const [isOnline, setIsOnline] = React.useState(true);
   const { isAuthenticated, user, clearSession } = useAuthStore();
+  useMobileBffBootstrap(user?.id ?? null, isAuthenticated);
+  useCoreEventStream();
   const { isLocked, unlock } = useAppLock(isAuthenticated);
   const language = useLanguage();
 

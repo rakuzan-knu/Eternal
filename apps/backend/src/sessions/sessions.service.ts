@@ -1,7 +1,15 @@
-import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  Optional,
+} from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { UAParser } from 'ua-parser-js';
 import geoip from 'geoip-lite';
 import { RedisService } from '../redis/redis.service';
+import { CORE_SSE_USER_EVENT } from '../events/core-event-stream.types';
 import {
   SESSIONS_REPOSITORY,
   type CreateSessionData,
@@ -20,6 +28,7 @@ export class SessionsService {
     @Inject(SESSIONS_REPOSITORY)
     private readonly sessionsRepo: ISessionsRepository,
     private readonly redisService: RedisService,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   async create(userId: string, jti: string, meta: RequestMeta): Promise<string | null> {
@@ -75,8 +84,16 @@ export class SessionsService {
     return this.sessionsRepo.deleteByJti(jti);
   }
 
-  revokeOthers(userId: string, keepJti: string): Promise<string[]> {
-    return this.sessionsRepo.deleteOtherJtis(userId, keepJti);
+  async revokeOthers(userId: string, keepJti: string): Promise<string[]> {
+    const revokedJtis = await this.sessionsRepo.deleteOtherJtis(userId, keepJti);
+    if (revokedJtis.length > 0) {
+      this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+        userId,
+        event: 'session.revoked',
+        data: { revokedJtis, keepJti },
+      });
+    }
+    return revokedJtis;
   }
 
   async listForUser(userId: string, currentJti?: string): Promise<SessionViewDto[]> {
@@ -98,6 +115,11 @@ export class SessionsService {
     if (!row) throw new NotFoundException('Session not found');
     if (row.userId !== userId) throw new ForbiddenException('Not your session');
     await this.sessionsRepo.deleteById(sessionId);
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId,
+      event: 'session.revoked',
+      data: { sessionId, jti: row.jti },
+    });
     return row.jti;
   }
 

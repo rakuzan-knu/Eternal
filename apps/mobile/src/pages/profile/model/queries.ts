@@ -5,6 +5,7 @@ import { feedApi } from '../../feed/api/feedApi';
 import { feedKeys } from '../../feed/model/queries';
 import { nextCursor } from '../../feed/model/feed';
 import { profileApi, type ProfilePostsKind } from '../api/profileApi';
+import { bffApi, hydrateMobileProfileCache } from '@/shared/api/bffApi';
 import { applyFollow, followState, isNotFound } from './profile';
 
 export const profileKeys = {
@@ -15,9 +16,31 @@ export const profileKeys = {
 };
 
 export function useProfile(userId: string, username: string) {
+  const client = useQueryClient();
   return useQuery({
     queryKey: profileKeys.detail(userId, username),
-    queryFn: ({ signal }) => profileApi.byUsername(username, signal),
+    queryFn: async ({ signal }) => {
+      try {
+        const bff = await bffApi.profile(username, 10, signal);
+        hydrateMobileProfileCache(client, username, bff);
+        client.setQueryData(profileKeys.posts(userId, bff.profile.id, 'posts'), {
+          pages: [
+            {
+              data: bff.posts.data,
+              meta: {
+                nextCursor: bff.posts.nextCursor,
+                hasNextPage: bff.posts.hasMore,
+              },
+            },
+          ],
+          pageParams: [undefined],
+        });
+        return bff.profile as UserProfileDto;
+      } catch (error) {
+        if (isNotFound(error)) throw error;
+        return profileApi.byUsername(username, signal);
+      }
+    },
     enabled: !!username,
     staleTime: 60_000,
     retry: (count, error) => !isNotFound(error) && count < 1,

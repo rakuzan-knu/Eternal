@@ -10,10 +10,13 @@ import {
   Post,
   Query,
   Req,
+  Res,
   UploadedFile,
   UseGuards,
   UseInterceptors,
+  Optional,
 } from '@nestjs/common';
+import type { SseReply, SseRequest } from '../events/core-event-stream.types';
 import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { FastifyFileInterceptor } from '../common/interceptors/fastify-file.interceptor';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -32,11 +35,24 @@ import {
   reportReelSchema,
 } from '../common/contracts/reels';
 import { ReelsService } from './reels.service';
+import { ReelStatusStreamService } from './reel-status-stream.service';
 
 @ApiTags('Reels')
 @Controller('reels')
 export class ReelsController {
-  constructor(private readonly reelsService: ReelsService) {}
+  constructor(
+    private readonly reelsService: ReelsService,
+    @Optional() private readonly reelStatusStream?: ReelStatusStreamService,
+  ) {}
+
+  @Get(':id/status/stream')
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Stream reel transcode status via SSE until ready or failed' })
+  @ApiResponse({ status: 200, description: 'SSE stream established' })
+  streamStatus(@Param('id') id: string, @Req() req: SseRequest, @Res() reply: SseReply): void {
+    this.reelStatusStream?.connect(id, req, reply);
+  }
 
   @Get('feed')
   @UseGuards(OptionalJwtAuthGuard)

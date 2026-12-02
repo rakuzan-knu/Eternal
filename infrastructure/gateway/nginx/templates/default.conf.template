@@ -8,6 +8,16 @@ map $http_x_forwarded_proto $gateway_forwarded_proto {
     ''      $scheme;
 }
 
+map $uri $sse_upstream {
+    ~^/api/v1/reels/ eternal_reels;
+    default          eternal_core;
+}
+
+map $uri $sse_upstream_host {
+    ~^/api/v1/reels/ ${REELS_HOST};
+    default          ${CORE_HOST};
+}
+
 upstream eternal_core {
     server ${CORE_HOST}:${CORE_PORT} max_fails=0;
     keepalive 8;
@@ -77,6 +87,19 @@ server {
     location @gateway_unavailable {
         default_type application/json;
         return 502 '{"statusCode":502,"message":"Upstream service unavailable","error":"Bad Gateway"}';
+    }
+
+    # Multiplexed core SSE & reels transcode status SSE
+    location ~ ^/api/v1/(events/stream|reels/[^/]+/status/stream)$ {
+        set $upstream_host $sse_upstream_host;
+        rewrite ^/api/v1(/.*)$ /v1$1 break;
+        proxy_pass ${UPSTREAM_SCHEME}://$sse_upstream;
+        include snippets/proxy-common.conf;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 3600s;
+        chunked_transfer_encoding off;
+        add_header X-Accel-Buffering no;
     }
 
     # GitHub OAuth belongs to core and must precede general /integrations routing.

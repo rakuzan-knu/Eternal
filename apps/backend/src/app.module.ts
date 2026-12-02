@@ -48,6 +48,7 @@ import { OutboxModule } from './common/outbox/outbox.module';
 import { LockModule } from './common/lock';
 import { IdempotencyModule } from './common/idempotency/idempotency.module';
 import { IdempotencyInterceptor } from './common/idempotency/idempotency.interceptor';
+import { HttpCacheInterceptor } from './common/interceptors/http-cache.interceptor';
 import { SnowflakeModule } from './common/id/snowflake.module';
 import {
   ResilienceModule,
@@ -72,6 +73,7 @@ import { ProfileFramesModule } from './profile-frames/profile-frames.module';
 import { ProfileEffectsModule } from './profile-effects/profile-effects.module';
 import { NameplatesModule } from './nameplates/nameplates.module';
 import { ModerationModule } from './moderation/moderation.module';
+import { InternalRpcModule } from './internal-rpc/internal-rpc.module';
 
 import { CorrelationIdMiddleware } from './common/middleware/correlation-id.middleware';
 
@@ -86,6 +88,7 @@ import type { MiddlewareConsumer, NestModule } from '@nestjs/common';
     ProfileEffectsModule,
     ProfileFramesModule,
     ModerationModule,
+    InternalRpcModule,
     SentryModule.forRoot(),
     LoggerModule.forRootAsync({
       inject: [ConfigService],
@@ -333,6 +336,10 @@ import type { MiddlewareConsumer, NestModule } from '@nestjs/common';
     {
       provide: APP_INTERCEPTOR,
       useClass: DeprecationInterceptor,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: HttpCacheInterceptor,
     },
   ],
 })

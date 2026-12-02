@@ -32,6 +32,7 @@ packageExtensions:
       '@types/react': '*'
 
 onlyBuiltDependencies:
+  - '@bufbuild/buf'
   - '@prisma/client'
   - '@swc/core'
   - 'argon2'

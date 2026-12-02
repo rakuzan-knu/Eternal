@@ -11,6 +11,8 @@ import {
   Inject,
   forwardRef,
 } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { CORE_SSE_USER_EVENT } from '../events/core-event-stream.types';
 import { createHash, randomBytes, randomInt } from 'node:crypto';
 import * as argon2 from 'argon2';
 import { Prisma } from '@prisma/client';
@@ -53,6 +55,7 @@ export class FamilyService {
     @Optional()
     @Inject(forwardRef(() => MessengerGateway))
     private readonly gateway?: MessengerGateway,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   onModuleInit(): void {
@@ -417,11 +420,17 @@ export class FamilyService {
         await tx.familyScreenUsage.deleteMany({ where: { userId: lookup.childId } });
       }
     });
-    this.gateway?.emitToUser(
-      lookup.parentId === userId ? lookup.childId : lookup.parentId,
-      'family:member_removed',
-      { linkId, removedByUserId: userId, reason: 'REVOKED_BY_MEMBER' },
-    );
+    const otherUserId = lookup.parentId === userId ? lookup.childId : lookup.parentId;
+    this.gateway?.emitToUser(otherUserId, 'family:member_removed', {
+      linkId,
+      removedByUserId: userId,
+      reason: 'REVOKED_BY_MEMBER',
+    });
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId: otherUserId,
+      event: 'family.updated',
+      data: { linkId, action: 'revoked', removedByUserId: userId },
+    });
     return { success: true, message: 'Family Center link has been disconnected.' };
   }
 

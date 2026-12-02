@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useOptimistic, useTransition } fro
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { useUIStore } from '../../shared/model/useUIStore';
 import { useUserByUsername } from '../../entities/profile/model/useUserByUsername';
+import { useBffProfile } from '@/shared/api/bffApi';
 import { useCurrentUser } from '../../entities/profile/model/useCurrentUser';
 import { useAuthStore } from '../../shared/model/useAuthStore';
 import { useUserReposts } from '../../entities/post/model/useUserReposts';
@@ -57,6 +58,7 @@ export default function ProfilePage() {
     ? '__reserved__'
     : rawUsername || currentUser?.username || 'my_profile';
 
+  useBffProfile(isReserved || effectiveUsername === 'my_profile' ? undefined : effectiveUsername);
   const { data: user, isLoading, error } = useUserByUsername(effectiveUsername);
 
   const isOwnProfile = Boolean(

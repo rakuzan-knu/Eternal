@@ -1,4 +1,13 @@
-import { ConflictException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+  Optional,
+} from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { CORE_SSE_BROADCAST_EVENT } from '../events/core-event-stream.types';
 import { createHash } from 'node:crypto';
 import type { FeatureFlag, Prisma } from '@prisma/client';
 import {
@@ -23,6 +32,7 @@ export class FeatureFlagsService {
     @Inject(FEATURE_FLAGS_REPOSITORY)
     private readonly repository: IFeatureFlagsRepository,
     private readonly redis: RedisService,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   /**
@@ -217,6 +227,10 @@ export class FeatureFlagsService {
     const updated = await this.repository.update(key, data);
 
     await this.invalidateCache();
+    this.eventEmitter?.emit(CORE_SSE_BROADCAST_EVENT, {
+      event: 'feature_flags.updated',
+      data: { key: updated.key, isEnabled: updated.isEnabled, action: 'updated' },
+    });
 
     return {
       id: updated.id,
@@ -241,5 +255,9 @@ export class FeatureFlagsService {
 
     await this.repository.delete(key);
     await this.invalidateCache();
+    this.eventEmitter?.emit(CORE_SSE_BROADCAST_EVENT, {
+      event: 'feature_flags.updated',
+      data: { key, action: 'deleted' },
+    });
   }
 }

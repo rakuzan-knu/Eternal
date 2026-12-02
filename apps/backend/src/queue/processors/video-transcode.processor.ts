@@ -1,4 +1,13 @@
-import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  Logger,
+  OnModuleDestroy,
+  OnModuleInit,
+  Optional,
+} from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { REEL_TRANSCODE_STATUS_EVENT } from '../../reels/reel-status-stream.service';
 import { GetObjectCommand, PutObjectCommand, type S3Client } from '@aws-sdk/client-s3';
 import { ConfigService } from '@nestjs/config';
 import { Worker, type Job } from 'bullmq';
@@ -52,6 +61,7 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
     private readonly configService: ConfigService,
     private readonly repo: VideoTranscodeRepository,
     @Inject(REELS_S3_CLIENT) private readonly s3: S3Client,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   onModuleInit(): void {
@@ -109,14 +119,46 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
     const data = job.data as VideoHlsTranscodeJobData;
     this.logger.log(`Starting adaptive HLS transcoding for reel=${data.reelId ?? 'n/a'}`);
 
-    const output = await this.transcodeToAdaptiveHls(data);
+    if (data.reelId) {
+      this.eventEmitter?.emit(REEL_TRANSCODE_STATUS_EVENT, {
+        reelId: data.reelId,
+        status: 'processing',
+        progress: 10,
+      });
+    }
+
+    let output: { masterPlaylistUrl: string | null; thumbnailUrl?: string; blurhash?: string };
+    try {
+      output = await this.transcodeToAdaptiveHls(data);
+    } catch (err) {
+      if (data.reelId) {
+        this.eventEmitter?.emit(REEL_TRANSCODE_STATUS_EVENT, {
+          reelId: data.reelId,
+          status: 'failed',
+          progress: 100,
+          error: (err as Error).message,
+        });
+      }
+      throw err;
+    }
 
     if (!output.masterPlaylistUrl) {
       this.logger.warn(
         `Adaptive HLS is unavailable for reel=${data.reelId ?? 'n/a'}; retaining original media`,
       );
     }
-    if (!output.masterPlaylistUrl && !output.thumbnailUrl && !output.blurhash) return;
+    if (!output.masterPlaylistUrl && !output.thumbnailUrl && !output.blurhash) {
+      if (data.reelId) {
+        this.eventEmitter?.emit(REEL_TRANSCODE_STATUS_EVENT, {
+          reelId: data.reelId,
+          status: 'ready',
+          progress: 100,
+          masterPlaylistUrl: null,
+          thumbnailUrl: null,
+        });
+      }
+      return;
+    }
 
     // Persist processed HLS & BlurHash metadata in database
     if (data.reelId) {
@@ -127,6 +169,13 @@ export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
           ...(output.thumbnailUrl ? { thumbnailUrl: output.thumbnailUrl } : {}),
           ...(output.blurhash ? { blurhash: output.blurhash } : {}),
         },
+      });
+      this.eventEmitter?.emit(REEL_TRANSCODE_STATUS_EVENT, {
+        reelId: data.reelId,
+        status: 'ready',
+        progress: 100,
+        masterPlaylistUrl: output.masterPlaylistUrl ?? null,
+        thumbnailUrl: output.thumbnailUrl ?? null,
       });
     } else if (data.mediaId) {
       await this.repo.postMedia.update({

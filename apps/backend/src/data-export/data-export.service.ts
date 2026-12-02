@@ -1,9 +1,12 @@
 import {
   BadRequestException,
   Injectable,
+  Optional,
   PayloadTooLargeException,
   UnauthorizedException,
 } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { CORE_SSE_USER_EVENT } from '../events/core-event-stream.types';
 import type {
   CoreDataExportRequest,
   DataExportPage,
@@ -32,10 +35,22 @@ export class DataExportService {
     private readonly auth: AuthService,
     private readonly repository: DataExportRepository,
     private readonly cursors: DataExportCursor,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
-  core(userId: string, request: CoreDataExportRequest): Promise<DataExportPage> {
-    return this.exportPage(userId, 'core', request);
+  async core(userId: string, request: CoreDataExportRequest): Promise<DataExportPage> {
+    const page = await this.exportPage(userId, 'core', request);
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId,
+      event: 'data_export.updated',
+      data: {
+        service: 'core',
+        section: request.section,
+        status: page.nextCursor ? 'in_progress' : 'ready',
+        exportedAt: page.exportedAt,
+      },
+    });
+    return page;
   }
 
   messenger(userId: string, request: MessengerDataExportRequest): Promise<DataExportPage> {

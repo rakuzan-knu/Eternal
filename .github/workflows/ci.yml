@@ -70,7 +70,7 @@ jobs:
           MB=$(git merge-base "$BASE" HEAD)
           git diff --name-only "$MB" HEAD > /tmp/changed.txt
 
-          SHARED='^(pnpm-lock\.yaml|package\.json|nx\.json|tsconfig\.base\.json|\.github/workflows/ci\.yml|packages/shared/(contracts|api-client|crypto)/)'
+          SHARED='^(pnpm-lock\.yaml|package\.json|nx\.json|tsconfig\.base\.json|\.github/workflows/ci\.yml|packages/shared/(contracts|api-client|crypto|proto)/)'
           if grep -Eq "^(apps/backend/|backend/)|$SHARED" /tmp/changed.txt; then
             echo "backend=true" >> $GITHUB_OUTPUT
           else
@@ -94,6 +94,44 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       - run: node --test infrastructure/gateway/nginx/njs/jwt.test.mjs
+
+  proto-checks:
+    name: Protobuf — buf lint & breaking
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [plan]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
+
+      - name: Run buf lint
+        run: pnpm --filter @social-network/shared-proto lint
+
+      - name: Run buf breaking
+        env:
+          BASE_SHA: ${{ needs.plan.outputs.base-sha }}
+        run: |
+          if git cat-file -e "${BASE_SHA}:packages/shared/proto/buf.yaml" 2>/dev/null; then
+            pnpm --filter @social-network/shared-proto exec buf breaking --against ".git#ref=${BASE_SHA},subdir=packages/shared/proto"
+          else
+            echo "Skipping buf breaking: packages/shared/proto/buf.yaml does not exist on base commit ${BASE_SHA}"
+          fi
+
+      - name: Typecheck generated proto stubs
+        run: pnpm --filter @social-network/shared-proto typecheck
 
   commitlint:
     name: Commitlint

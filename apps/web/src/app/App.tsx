@@ -26,6 +26,7 @@ import { lazyWithRetry } from '../shared/lib/lazyWithRetry';
 
 import { useUIStore } from '../shared/model/useUIStore';
 import { useAuthStore } from '../shared/model/useAuthStore';
+import { useBffBootstrap } from '../shared/api/bffApi';
 import { useSpotifyPlayerStore } from '../shared/model/useSpotifyPlayerStore';
 import {
   useThemeStore,
@@ -247,6 +248,8 @@ export default function App() {
 
 function AppContent() {
   useDesktopIntegration();
+  const bffUserId = useAuthStore((state) => state.userId);
+  useBffBootstrap(bffUserId);
   const isSidebarExpanded = useUIStore((state) => state.isSidebarExpanded);
   const isSidebarPinned = useUIStore((state) => state.isSidebarPinned);
   const isEditProfileOpen = useUIStore((state) => state.isEditProfileOpen);

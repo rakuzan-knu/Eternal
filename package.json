@@ -103,6 +103,7 @@
     "vitest": "^4.1.12"
   },
   "allowScripts": {
+    "@bufbuild/buf": true,
     "esbuild": true,
     "prisma": true,
     "@prisma/client": true,

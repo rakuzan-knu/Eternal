@@ -1,5 +1,6 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Worker, type Job } from 'bullmq';
 import Redis from 'ioredis';
 import { QUEUE_MEDIA_PREVIEWS, MediaJobType } from '../queue.constants';
@@ -7,16 +8,24 @@ import { QueueService } from '../queue.service';
 import sharp from 'sharp';
 import { TraceContext } from '../../common/tracing/trace-context';
 import { runsBackground } from '../../config/service-role';
+import { CORE_SSE_USER_EVENT } from '../../events/core-event-stream.types';
 
 export interface ImageOptimizeJobData {
   bufferBase64: string;
   width?: number;
   height?: number;
   quality?: number;
+  userId?: string;
+  postId?: string;
+  storyId?: string;
+  mediaId?: string;
 }
 
 export interface LinkPreviewJobData {
   url: string;
+  userId?: string;
+  postId?: string;
+  storyId?: string;
   conversationId?: string;
   messageId?: string;
 }
@@ -30,6 +39,7 @@ export class MediaPreviewProcessor implements OnModuleInit, OnModuleDestroy {
   constructor(
     private readonly configService: ConfigService,
     @Optional() private readonly queueService?: QueueService,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   onModuleInit(): void {
@@ -130,10 +140,34 @@ export class MediaPreviewProcessor implements OnModuleInit, OnModuleDestroy {
         })
         .webp({ quality: imgData.quality ?? 80 })
         .toBuffer();
+      if (imgData.userId) {
+        this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+          userId: imgData.userId,
+          event: 'media.preview_ready',
+          data: {
+            postId: imgData.postId ?? null,
+            storyId: imgData.storyId ?? null,
+            mediaId: imgData.mediaId ?? null,
+            kind: 'image_optimize',
+          },
+        });
+      }
     } else if (jobName === (MediaJobType.LINK_PREVIEW as string)) {
       const linkData = job.data as LinkPreviewJobData;
       if (!linkData?.url) return;
       this.logger.debug(`Background processing OpenGraph preview for URL: ${linkData.url}`);
+      if (linkData.userId) {
+        this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+          userId: linkData.userId,
+          event: 'media.preview_ready',
+          data: {
+            url: linkData.url,
+            postId: linkData.postId ?? null,
+            storyId: linkData.storyId ?? null,
+            kind: 'link_preview',
+          },
+        });
+      }
     } else {
       this.logger.debug(`Unknown media job type: ${jobName}`);
     }

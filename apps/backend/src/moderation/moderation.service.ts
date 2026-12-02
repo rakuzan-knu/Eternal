@@ -5,8 +5,11 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { CORE_SSE_USER_EVENT } from '../events/core-event-stream.types';
 import type {
   AdminReportsQueryDto,
   AdminReportView,
@@ -36,6 +39,7 @@ export class ModerationService {
     private readonly usersService: UsersService,
     private readonly postsService: PostsService,
     private readonly config: ConfigService,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   listReports(query: AdminReportsQueryDto): Promise<{
@@ -121,6 +125,11 @@ export class ModerationService {
     if (!action) throw new ConflictException('User is not banned');
 
     await this.usersService.invalidateUserCache(userId);
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId,
+      event: 'moderation.updated',
+      data: { action: 'unbanned', userId },
+    });
     this.logger.log(`Unbanned user ${userId} by moderator ${moderatorId}`);
     return action;
   }
@@ -140,6 +149,16 @@ export class ModerationService {
   private async revokeUserAccess(userId: string): Promise<void> {
     await this.authService.revokeOtherSessions(userId, '');
     await this.tokenRevocationService.revokeAllUserTokens(userId);
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId,
+      event: 'session.revoked',
+      data: { reason: 'moderation_ban', userId },
+    });
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId,
+      event: 'moderation.updated',
+      data: { action: 'banned', userId },
+    });
   }
 
   private isPlatformAdministrator(userId: string): boolean {

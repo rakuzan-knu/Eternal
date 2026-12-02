@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package internal.users.v1;
+
+// UserAccessService exposes core user access, ban, and block checks for internal
+// service-to-service calls (e.g. messenger -> core) when services are split.
+service UserAccessService {
+  // CheckUserAccess evaluates whether actor_user_id is allowed to interact with
+  // target_user_id (ban status, bidirectional blocks, and messaging permission).
+  rpc CheckUserAccess(CheckUserAccessRequest) returns (CheckUserAccessResponse);
+
+  // CheckUserBan returns whether a user exists and is currently banned.
+  rpc CheckUserBan(CheckUserBanRequest) returns (CheckUserBanResponse);
+
+  // CheckBlockStatus returns bidirectional block state between two users.
+  rpc CheckBlockStatus(CheckBlockStatusRequest) returns (CheckBlockStatusResponse);
+}
+
+enum AccessDenyReason {
+  ACCESS_DENY_REASON_UNSPECIFIED = 0;
+  ACCESS_DENY_REASON_ACTOR_NOT_FOUND = 1;
+  ACCESS_DENY_REASON_TARGET_NOT_FOUND = 2;
+  ACCESS_DENY_REASON_ACTOR_BANNED = 3;
+  ACCESS_DENY_REASON_TARGET_BANNED = 4;
+  ACCESS_DENY_REASON_ACTOR_BLOCKED_TARGET = 5;
+  ACCESS_DENY_REASON_TARGET_BLOCKED_ACTOR = 6;
+}
+
+message CheckUserAccessRequest {
+  string actor_user_id = 1;
+  string target_user_id = 2;
+}
+
+message CheckUserAccessResponse {
+  bool allowed = 1;
+  bool actor_banned = 2;
+  bool target_banned = 3;
+  bool actor_blocked_target = 4;
+  bool target_blocked_actor = 5;
+  AccessDenyReason deny_reason = 6;
+}
+
+message CheckUserBanRequest {
+  string user_id = 1;
+}
+
+message CheckUserBanResponse {
+  bool exists = 1;
+  bool is_banned = 2;
+  string banned_reason = 3;
+  int64 banned_at_unix_ms = 4;
+}
+
+message CheckBlockStatusRequest {
+  string actor_user_id = 1;
+  string target_user_id = 2;
+}
+
+message CheckBlockStatusResponse {
+  bool actor_blocked_target = 1;
+  bool target_blocked_actor = 2;
+  bool is_blocked_either_way = 3;
+}

@@ -6,7 +6,8 @@ import {
   Optional,
   forwardRef,
 } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
+import { CORE_SSE_USER_EVENT } from '../events/core-event-stream.types';
 import { NOTIFICATIONS_REPOSITORY } from './interfaces/notifications-repository.interface';
 import type { INotificationsRepository } from './interfaces/notifications-repository.interface';
 import type { Prisma } from '@prisma/client';
@@ -41,6 +42,7 @@ export class NotificationsService {
     @Inject(forwardRef(() => MessengerGateway))
     @Optional()
     private readonly gateway?: MessengerGateway,
+    @Optional() private readonly eventEmitter?: EventEmitter2,
   ) {}
 
   @OnEvent(NOTIFICATION_EVENTS.CREATE, { async: true })
@@ -138,9 +140,17 @@ export class NotificationsService {
 
     const dto = NotificationResponseDto.fromPrisma(notificationRecord);
 
-    // 5. Backend Preference Guard & Real-time WebSocket Broadcast
+    // 5. Backend Preference Guard & Real-time Broadcast
     // Check if recipient enabled notifications for this category
     const isPushAllowed = await this.isNotificationPushAllowed(userId, type, actorId);
+
+    if (isPushAllowed) {
+      this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+        userId,
+        event: 'notification.created',
+        data: { notificationId: dto.id, type: dto.type },
+      });
+    }
 
     if (this.gateway && isPushAllowed) {
       try {
@@ -237,6 +247,12 @@ export class NotificationsService {
     }
 
     const dto = NotificationResponseDto.fromPrisma(updated);
+
+    this.eventEmitter?.emit(CORE_SSE_USER_EVENT, {
+      userId,
+      event: 'notification.read',
+      data: { notificationId: id, allRead: false },
+    });
 
     if (this.gateway) {
       try {

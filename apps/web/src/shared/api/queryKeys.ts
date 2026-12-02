@@ -137,7 +137,13 @@ const featureFlags = {
   single: (key: string) => ['feature-flags', key] as const,
 } as const;
 
+const bff = {
+  bootstrap: (userId: string | null) => ['bff', 'bootstrap', userId ?? 'anon'] as const,
+  profile: (username: string) => ['bff', 'profile', username] as const,
+} as const;
+
 export const queryKeys = {
+  bff,
   communities: {
     root: ['communities'] as const,
     directory: (q: string, after?: string) =>
@@ -229,4 +235,6 @@ export type AppQueryKey =
   | ReturnType<typeof profile.followList>
   | ReturnType<typeof profile.showcase>
   | typeof featureFlags.all
-  | ReturnType<typeof featureFlags.single>;
+  | ReturnType<typeof featureFlags.single>
+  | ReturnType<typeof bff.bootstrap>
+  | ReturnType<typeof bff.profile>;
