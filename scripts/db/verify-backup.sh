@@ -88,7 +88,7 @@ trap cleanup EXIT
 
 # Step 3: Restore Dump into Temporary Database
 log "Step 3: Restoring SQL dump into temporary database..."
-if ! restore_stream | psql -X -v ON_ERROR_STOP=1 -h "$TEST_HOST" -p "$TEST_PORT" -U "$TEST_USER" -d "$TEST_DB_NAME" > /dev/null 2>&1; then
+if ! restore_stream | psql -X -v ON_ERROR_STOP=1 -h "$TEST_HOST" -p "$TEST_PORT" -U "$TEST_USER" -d "$TEST_DB_NAME" > /dev/null; then
   log "❌ Restore drill failed: backup stream or SQL restoration failed."
   exit 1
 fi
