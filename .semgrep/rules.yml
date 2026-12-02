@@ -42,7 +42,9 @@ rules:
       - pattern-not: |
           @$DECORATOR(...)
           $METHOD(...) {
-            <... runsBackground(...) ...>
+            ...
+            if (<... runsBackground(...) ...>) ...
+            ...
           }
     paths:
       include:
