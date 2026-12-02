@@ -54,7 +54,6 @@ jobs:
         if: env.VERCEL_TOKEN != ''
         uses: amondnet/vercel-action@de09aeac2ace6599ec9b11ef87558759a496bac4 # v25.0.0
         with:
-          vercel-version: 'latest'
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}

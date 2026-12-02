@@ -9,7 +9,7 @@ describe('OAuth URL service routing', () => {
     vi.resetModules();
     const { getApiUrl } = await import('../httpClient');
     expect(getApiUrl('/integrations/github/auth?userId=123&origin=https%3A%2F%2Fweb.example')).toBe(
-      'https://music.example/v1/integrations/github/auth?userId=123&origin=https%3A%2F%2Fweb.example',
+      'https://core.example/v1/integrations/github/auth?userId=123&origin=https%3A%2F%2Fweb.example',
     );
     expect(getApiUrl('/integrations/spotify/auth')).toBe(
       'https://music.example/v1/integrations/spotify/auth',

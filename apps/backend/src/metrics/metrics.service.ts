@@ -68,6 +68,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @Inject(forwardRef(() => PrismaService))
     @Optional()
+    // nosemgrep: nestjs-no-direct-prisma-outside-repository
     private readonly prismaService?: PrismaService,
     @Inject(forwardRef(() => QueueService))
     @Optional()

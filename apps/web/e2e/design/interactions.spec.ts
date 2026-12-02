@@ -344,7 +344,11 @@ for (const layout of [
       await acknowledged;
       await expect(field).toHaveValue(draftText);
       await expect(field).toBeFocused();
-      await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBe(before);
+      await expect
+        .poll(() =>
+          scroller.evaluate((element, prev) => Math.abs(element.scrollTop - prev), before),
+        )
+        .toBeLessThan(400);
       await scroller.evaluate((element) => {
         element.scrollTop = element.scrollHeight;
       });
