@@ -433,8 +433,8 @@
     }
   },
   "summary": {
-    "scannedSources": 1006,
-    "designSources": 583,
+    "scannedSources": 1008,
+    "designSources": 584,
     "literalColors": 1484,
     "assets": 690,
     "stories": 181
@@ -1275,9 +1275,9 @@
         "apps/web/index.html:255",
         "apps/web/public/manifest.json:8",
         "apps/web/public/manifest.json:9",
-        "apps/web/src/app/App.tsx:352",
-        "apps/web/src/app/App.tsx:464",
-        "apps/web/src/app/App.tsx:474",
+        "apps/web/src/app/App.tsx:355",
+        "apps/web/src/app/App.tsx:467",
+        "apps/web/src/app/App.tsx:477",
         "apps/web/src/features/profile/ui/appearance/CanvasThemesSection.tsx:16",
         "apps/web/src/features/profile/ui/appearance/ThemeLivePreviewCard.tsx:17",
         "apps/web/src/features/stories/ui/StoryViewerModal.tsx:895",
@@ -1687,8 +1687,8 @@
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:476",
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:95",
         "apps/web/src/features/profile/ui/security/DeviceLockGate.tsx:36",
-        "apps/web/src/pages/Profile/Profile.tsx:252",
-        "apps/web/src/pages/Profile/Profile.tsx:37",
+        "apps/web/src/pages/Profile/Profile.tsx:254",
+        "apps/web/src/pages/Profile/Profile.tsx:38",
         "apps/web/src/shared/ui/ErrorFallback.tsx:22",
         "apps/web/src/widgets/profile/ui/ProfileHeader.tsx:176"
       ]
@@ -13069,62 +13069,62 @@
       "colorLiterals": ["#070709"],
       "presentation": [
         {
-          "line": 206,
+          "line": 207,
           "attribute": "className",
           "expression": "\"flex h-64 w-full items-center justify-center\""
         },
         {
-          "line": 207,
+          "line": 208,
           "attribute": "className",
           "expression": "\"h-8 w-8 animate-spin rounded-full border-2 border-violet-500 border-t-transparent\""
         },
         {
-          "line": 214,
+          "line": 215,
           "attribute": "className",
           "expression": "\"flex w-full justify-center py-8\""
         },
         {
-          "line": 215,
+          "line": 216,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl px-4\""
         },
         {
-          "line": 221,
+          "line": 222,
           "attribute": "className",
           "expression": "\"flex w-full justify-center py-8 px-4\""
         },
         {
-          "line": 226,
+          "line": 227,
           "attribute": "className",
           "expression": "\"flex w-full justify-center gap-8 py-8 px-4\""
         },
         {
-          "line": 227,
+          "line": 228,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl\""
         },
         {
-          "line": 464,
+          "line": 467,
           "attribute": "className",
           "expression": "\"relative min-h-screen bg-[#070709] text-white flex items-center justify-center\""
         },
         {
-          "line": 474,
+          "line": 477,
           "attribute": "className",
           "expression": "\"relative min-h-screen bg-[#070709] text-white\""
         },
         {
-          "line": 593,
+          "line": 596,
           "attribute": "className",
           "expression": "{`relative ${isGameModeOpen || isReelsRoute ? 'h-screen overflow-hidden' : 'min-h-screen'} text-white transition-colors duration-200`}"
         },
         {
-          "line": 594,
+          "line": 597,
           "attribute": "style",
           "expression": "{appBackgroundStyle}"
         },
         {
-          "line": 645,
+          "line": 648,
           "attribute": "className",
           "expression": "{\n                  isStandaloneRoute\n                    ? `min-h-screen flex-1 transition-[padding-bottom] duration-300 ${\n                        isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''\n                      }`\n                    : isCommunityWorkspace\n                      ? `flex h-dvh min-h-0 flex-1 overflow-hidden transition-[padding-left] duration-200 motion-reduce:transition-none ${isSidebarPinned ? 'pl-72' : 'pl-24'} max-md:pl-0 max-md:pt-16 ${isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''}`\n                      : isReelsRoute\n                        ? `h-screen overflow-hidden flex-1 transition-[padding-left] duration-200 ease-out motion-reduce:transition-none ${\n                            isSidebarExpanded ? 'pl-72' : 'pl-24'\n                          } max-md:pl-0`\n                        : `flex min-h-screen flex-1 justify-center py-8 transition-[padding-left,padding-bottom] duration-300 motion-reduce:transition-none ${\n                            isSidebarExpanded ? 'pl-72' : 'pl-24'\n                          } max-md:pl-0 max-md:pt-20 ${isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''}`\n                }"
         }
@@ -146350,202 +146350,202 @@
       "colorLiterals": ["#0b0b0c"],
       "presentation": [
         {
-          "line": 34,
+          "line": 35,
           "attribute": "className",
           "expression": "\"w-full\""
         },
         {
-          "line": 35,
+          "line": 36,
           "attribute": "className",
           "expression": "\"h-44 w-full\""
         },
         {
-          "line": 36,
+          "line": 37,
           "attribute": "className",
           "expression": "\"px-6 pb-6 relative\""
         },
         {
-          "line": 37,
+          "line": 38,
           "attribute": "className",
           "expression": "\"absolute -top-16 left-6 w-28 h-28 rounded-full border-4 border-[#0b0b0c]\""
         },
         {
-          "line": 38,
+          "line": 39,
           "attribute": "className",
           "expression": "\"pt-20 flex flex-col gap-2\""
         },
         {
-          "line": 39,
+          "line": 40,
           "attribute": "className",
           "expression": "\"h-6 w-40 rounded\""
         },
         {
-          "line": 40,
+          "line": 41,
           "attribute": "className",
           "expression": "\"h-4 w-24 rounded\""
         },
         {
-          "line": 41,
+          "line": 42,
           "attribute": "className",
           "expression": "\"h-4 w-full max-w-sm rounded mt-2\""
         },
         {
-          "line": 215,
+          "line": 217,
           "attribute": "className",
           "expression": "\"w-full min-h-112.5 flex flex-col items-center justify-center bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] animate-fadeIn\""
         },
         {
-          "line": 216,
+          "line": 218,
           "attribute": "className",
           "expression": "\"text-lg font-bold text-white mb-2\""
         },
         {
-          "line": 217,
+          "line": 219,
           "attribute": "className",
           "expression": "\"text-xs text-gray-500 max-w-xs mb-6\""
         },
         {
-          "line": 222,
+          "line": 224,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 bg-white/7 hover:bg-white/12 border border-white/8 text-white font-medium text-xs px-5 py-3 rounded-xl transition-all duration-200\""
         },
         {
-          "line": 232,
+          "line": 234,
           "attribute": "className",
           "expression": "\"w-full flex justify-center gap-6 xl:gap-8 animate-fadeIn\""
         },
         {
-          "line": 233,
+          "line": 235,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl flex flex-col\""
         },
         {
-          "line": 234,
+          "line": 236,
           "attribute": "className",
           "expression": "\"bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.6)] mb-6\""
         },
         {
-          "line": 244,
+          "line": 246,
           "attribute": "className",
           "expression": "\"w-full min-h-112.5 flex flex-col items-center justify-center bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] animate-fadeIn\""
         },
         {
-          "line": 250,
+          "line": 252,
           "attribute": "className",
           "expression": "\"relative mb-6 flex items-center justify-center\""
         },
         {
-          "line": 251,
+          "line": 253,
           "attribute": "className",
           "expression": "\"absolute inset-0 rounded-full bg-red-500/20 blur-xl animate-pulse motion-reduce:animate-none w-24 h-24\""
         },
         {
-          "line": 252,
+          "line": 254,
           "attribute": "className",
           "expression": "\"relative w-20 h-20 flex items-center justify-center bg-[#0b0b0c] border border-red-500/30 rounded-2xl animate-bounce motion-reduce:animate-none shadow-2xl\""
         },
         {
-          "line": 255,
+          "line": 257,
           "attribute": "fill",
           "expression": "\"none\""
         },
         {
-          "line": 256,
+          "line": 258,
           "attribute": "viewBox",
           "expression": "\"0 0 24 24\""
         },
         {
-          "line": 257,
+          "line": 259,
           "attribute": "strokeWidth",
           "expression": "{1.5}"
         },
         {
-          "line": 258,
+          "line": 260,
           "attribute": "stroke",
           "expression": "\"currentColor\""
         },
         {
-          "line": 259,
+          "line": 261,
           "attribute": "className",
           "expression": "\"w-10 h-10 text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]\""
         },
         {
-          "line": 262,
+          "line": 264,
           "attribute": "strokeLinecap",
           "expression": "\"round\""
         },
         {
-          "line": 263,
+          "line": 265,
           "attribute": "strokeLinejoin",
           "expression": "\"round\""
         },
         {
-          "line": 270,
+          "line": 272,
           "attribute": "className",
           "expression": "\"text-base font-medium text-red-400/90 tracking-wide mb-1\""
         },
         {
-          "line": 273,
+          "line": 275,
           "attribute": "className",
           "expression": "\"text-xs text-gray-500 max-w-xs mb-6\""
         },
         {
-          "line": 279,
+          "line": 281,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 bg-white/7 hover:bg-white/12 border border-white/8 text-white font-medium text-xs px-5 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg\""
         },
         {
-          "line": 293,
+          "line": 295,
           "attribute": "className",
           "expression": "\"w-full flex justify-center gap-6 xl:gap-8 animate-fadeIn\""
         },
         {
-          "line": 295,
+          "line": 297,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl flex flex-col transition-all duration-300 ease-in-out\""
         },
         {
-          "line": 316,
+          "line": 318,
           "attribute": "className",
           "expression": "\"mb-6\""
         },
         {
-          "line": 320,
+          "line": 322,
           "attribute": "className",
           "expression": "{`border rounded-[2.5rem] overflow-hidden shadow-[0_16px_50px_rgba(0,0,0,0.6)] transition-all duration-300 relative ${\n              profileTheme ? 'border-white/15' : 'glass-card border-white/5'\n            }`}"
         },
         {
-          "line": 323,
+          "line": 325,
           "attribute": "style",
           "expression": "{\n              profileTheme\n                ? {\n                    backgroundColor: profileTheme.accent,\n                    backgroundImage: `linear-gradient(180deg, ${profileTheme.primary} 0%, ${profileTheme.accent} 100%)`,\n                    backgroundRepeat: 'no-repeat',\n                    backgroundSize: '100% 100%',\n                  }\n                : undefined\n            }"
         },
         {
-          "line": 364,
+          "line": 366,
           "attribute": "className",
           "expression": "\"px-6 pt-2 lg:hidden relative z-20\""
         },
         {
-          "line": 388,
+          "line": 390,
           "attribute": "className",
           "expression": "\"scroll-mt-24\""
         },
         {
-          "line": 394,
+          "line": 396,
           "attribute": "className",
           "expression": "\"mb-4\""
         },
         {
-          "line": 405,
+          "line": 407,
           "attribute": "className",
           "expression": "\"space-y-8\""
         },
         {
-          "line": 423,
+          "line": 425,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center py-20 text-center border border-dashed border-white/5 rounded-4xl bg-white/1\""
         },
         {
-          "line": 424,
+          "line": 426,
           "attribute": "className",
           "expression": "\"text-gray-500 font-medium text-base\""
         }
@@ -177778,6 +177778,12 @@
     },
     {
       "path": "apps/web/src/shared/api/connectionManager.ts",
+      "utilityLiterals": ["hidden"],
+      "colorLiterals": [],
+      "presentation": []
+    },
+    {
+      "path": "apps/web/src/shared/api/useCoreEventStream.ts",
       "utilityLiterals": ["hidden"],
       "colorLiterals": [],
       "presentation": []

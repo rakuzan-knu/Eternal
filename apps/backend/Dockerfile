@@ -39,6 +39,7 @@ RUN pnpm --parallel \
          --filter @social-network/blinded-crypto \
          --filter @social-network/feed-score \
          --filter @social-network/native \
+         --filter @social-network/shared-proto \
          build \
     && pnpm --filter backend build
 

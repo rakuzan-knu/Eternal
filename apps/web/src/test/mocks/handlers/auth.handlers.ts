@@ -1,6 +1,35 @@
 import { http, HttpResponse } from 'msw';
 
 export const authHandlers = [
+  http.get('*/bff/bootstrap', () => {
+    return HttpResponse.json({
+      user: null,
+      featureFlags: {},
+      unreadNotifications: {
+        total: 0,
+        likes: 0,
+        comments: 0,
+        follows: 0,
+        mentions: 0,
+        reposts: 0,
+        system: 0,
+      },
+      familyStatus: {
+        isParent: false,
+        isChild: false,
+        activeLinksCount: 0,
+        hasPendingInvite: false,
+        hasPin: false,
+      },
+      activeCosmetics: {
+        decoration: null,
+        nameplate: null,
+        profileFrame: null,
+        profileEffect: null,
+      },
+    });
+  }),
+
   http.post('*/auth/login', async ({ request }) => {
     const body = (await request.json()) as { email: string; password: string };
 

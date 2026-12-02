@@ -125,7 +125,7 @@ jobs:
           BASE_SHA: ${{ needs.plan.outputs.base-sha }}
         run: |
           if git cat-file -e "${BASE_SHA}:packages/shared/proto/buf.yaml" 2>/dev/null; then
-            pnpm --filter @social-network/shared-proto exec buf breaking --against ".git#ref=${BASE_SHA},subdir=packages/shared/proto"
+            ./packages/shared/proto/node_modules/.bin/buf breaking packages/shared/proto --against ".git#ref=${BASE_SHA},subdir=packages/shared/proto"
           else
             echo "Skipping buf breaking: packages/shared/proto/buf.yaml does not exist on base commit ${BASE_SHA}"
           fi

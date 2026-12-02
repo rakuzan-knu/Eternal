@@ -14,7 +14,7 @@
     "dev:mobile": "pnpm --filter @social-network/mobile start",
     "dev": "concurrently -n backend,frontend -c blue,green \"pnpm dev:backend\" \"pnpm dev:frontend\"",
     "build": "nx run-many -t build",
-    "build:native": "pnpm build:codec && pnpm build:text && pnpm build:blind && pnpm build:feed && pnpm --filter @social-network/native build",
+    "build:native": "pnpm build:codec && pnpm build:text && pnpm build:blind && pnpm build:feed && pnpm --filter @social-network/native build && pnpm --filter @social-network/shared-proto build",
     "build:codec": "pnpm --filter @social-network/msg-codec build",
     "build:text": "pnpm --filter @social-network/text-pipeline build",
     "build:blind": "pnpm --filter @social-network/blinded-crypto build",

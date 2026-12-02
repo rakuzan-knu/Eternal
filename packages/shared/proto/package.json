@@ -4,16 +4,26 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": "./src/index.ts",
-    "./users/v1": "./src/gen/internal/users/v1/users_pb.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./users/v1": {
+      "types": "./dist/gen/internal/users/v1/users_pb.d.ts",
+      "default": "./dist/gen/internal/users/v1/users_pb.js"
+    }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "generate": "buf generate",
     "lint": "buf lint",
-    "breaking": "buf breaking --against '.git#branch=main,subdir=packages/shared/proto'",
+    "breaking": "buf breaking --against \"$(git rev-parse --show-toplevel)/.git#branch=main,subdir=packages/shared/proto\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
