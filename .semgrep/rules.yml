@@ -43,7 +43,7 @@ rules:
           @$DECORATOR(...)
           $METHOD(...) {
             ...
-            runsBackground
+            runsBackground(...)
             ...
           }
     paths:
