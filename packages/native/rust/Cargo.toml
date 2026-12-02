@@ -3,7 +3,7 @@ name = "msg-codec-native"
 version = "1.0.0"
 edition = "2021"
 description = "Native accelerator for @social-network/native msg-codec v1 (napi-rs). Byte-identical to src/codec.ts."
-license = "MIT"
+license = "LicenseRef-Proprietary"
 publish = false
 
 [lib]
