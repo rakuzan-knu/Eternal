@@ -73,6 +73,7 @@ import { RedisSelfHealingService } from './redis-self-healing.service';
     RedisSelfHealingService,
   ],
   exports: [
+    REDIS_CLIENT,
     RedisService,
     ThrottlerStorageRedisService,
     RedisBloomFilterService,

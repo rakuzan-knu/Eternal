@@ -178,15 +178,21 @@ fn is_url_body_char(c: char) -> bool {
 
 fn scheme_end(input: &str, byte: usize) -> Option<usize> {
     let rest = &input[byte..];
-    if rest.len() >= 7 && rest.as_bytes()[4] == b':' && rest.as_bytes()[5] == b'/' && rest.as_bytes()[6] == b'/' {
-        if rest[..4].eq_ignore_ascii_case("http") {
-            return Some(byte + 7);
-        }
+    if rest.len() >= 7
+        && rest.as_bytes()[4] == b':'
+        && rest.as_bytes()[5] == b'/'
+        && rest.as_bytes()[6] == b'/'
+        && rest[..4].eq_ignore_ascii_case("http")
+    {
+        return Some(byte + 7);
     }
-    if rest.len() >= 8 && rest.as_bytes()[5] == b':' && rest.as_bytes()[6] == b'/' && rest.as_bytes()[7] == b'/' {
-        if rest[..5].eq_ignore_ascii_case("https") {
-            return Some(byte + 8);
-        }
+    if rest.len() >= 8
+        && rest.as_bytes()[5] == b':'
+        && rest.as_bytes()[6] == b'/'
+        && rest.as_bytes()[7] == b'/'
+        && rest[..5].eq_ignore_ascii_case("https")
+    {
+        return Some(byte + 8);
     }
     None
 }
@@ -252,10 +258,10 @@ pub fn find_links(input: &str) -> Vec<Link> {
         }
         // Unbalanced trailing ')'.
         let (mut opens, mut closes) = (0usize, 0usize);
-        for k in bf..j {
-            if cur.chars[k].1 == '(' {
+        for &(_, ch) in &cur.chars[bf..j] {
+            if ch == '(' {
                 opens += 1;
-            } else if cur.chars[k].1 == ')' {
+            } else if ch == ')' {
                 closes += 1;
             }
         }
@@ -613,8 +619,10 @@ pub fn codec_version() -> u32 {
 
 #[napi]
 pub fn self_test() -> bool {
-    let mut opts = PipelineOptions::default();
-    opts.linkify = true;
+    let opts = PipelineOptions {
+        linkify: true,
+        ..Default::default()
+    };
     let r = process_text_core("Hello @alex #hi https://example.com", &opts);
     r.mentions.iter().any(|s| s.value == "alex")
         && r.hashtags.iter().any(|s| s.value == "#hi")
@@ -709,9 +717,7 @@ pub fn levenshtein(a: &str, b: &str, max_dist: usize, max_len: usize) -> usize {
         let mut row_min = curr[0];
         let from = (i.saturating_sub(max_dist)).max(1);
         let to = (i.saturating_add(max_dist)).min(len1);
-        for j in 1..from {
-            curr[j] = inf;
-        }
+        curr[1..from].fill(inf);
         for j in from..=to {
             let cost = if s1[j - 1] == s2[i - 1] { 0 } else { 1 };
             let v = curr[j - 1]
@@ -723,9 +729,7 @@ pub fn levenshtein(a: &str, b: &str, max_dist: usize, max_len: usize) -> usize {
                 row_min = v;
             }
         }
-        for j in (to + 1)..=len1 {
-            curr[j] = inf;
-        }
+        curr[(to + 1)..=len1].fill(inf);
         if row_min > max_dist {
             return inf;
         }

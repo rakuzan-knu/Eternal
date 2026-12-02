@@ -8,9 +8,11 @@ import { REELS_S3_CLIENT } from '../../reels/s3-provider';
 import { MessengerGateway } from '../../messenger/gateway/messenger.gateway';
 import { CallsCDCService } from '../../messenger/calls/calls-cdc.service';
 import { AutoDeleteService } from '../../messenger/auto-delete/auto-delete.service';
+import { AutoDeleteRepository } from '../../messenger/auto-delete/auto-delete.repository';
 import { AUTO_DELETE_S3_CLIENT } from '../../messenger/auto-delete/s3-provider';
 import { PresenceEngineService } from '../../messenger/presence/presence-engine.service';
 import { SteamPresenceService } from '../../integrations/steam-presence.service';
+import { IntegrationsShowcaseRepository } from '../../integrations/integrations-showcase.repository';
 import { SpotifyPresenceService } from '../../integrations/spotify-presence.service';
 import { SpotifyService } from '../../integrations/spotify.service';
 import { OutboxPublisherService } from '../../common/outbox/outbox-publisher.service';
@@ -63,8 +65,10 @@ describe('Background process ownership with shared providers', () => {
       providers: [
         ...workers,
         CallsCDCService,
+        AutoDeleteRepository,
         AutoDeleteService,
         PresenceEngineService,
+        IntegrationsShowcaseRepository,
         SteamPresenceService,
         SpotifyPresenceService,
         OutboxPublisherService,
