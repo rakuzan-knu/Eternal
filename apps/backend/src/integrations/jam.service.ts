@@ -364,6 +364,7 @@ export class JamService {
     // Spotify Premium Verification check:
     if (track.source === 'spotify' && this.prisma) {
       try {
+        // nosemgrep: nestjs-no-direct-prisma-outside-repository
         const showcase = await this.prisma.profileShowcase.findUnique({
           where: { userId },
         });

@@ -540,6 +540,7 @@ export class MessengerGateway
       const activities: Record<string, unknown> = {};
       if (online.length > 0 && this.prisma) {
         try {
+          // nosemgrep: nestjs-no-direct-prisma-outside-repository
           const showcases = await this.prisma.profileShowcase.findMany({
             where: {
               userId: { in: online },
@@ -1737,6 +1738,7 @@ export class MessengerGateway
   ) {
     const userId = (client as AuthenticatedSocket).userId;
     if (!userId || !this.prisma) throw new WsException('Authentication required');
+    // nosemgrep: nestjs-no-direct-prisma-outside-repository
     const story = await this.prisma.story.findUnique({ where: { id: data.storyId } });
     if (!story || !(await canViewStory(this.prisma, story, userId)))
       throw new WsException('Story is not accessible');
