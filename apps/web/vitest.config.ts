@@ -39,7 +39,7 @@ export default defineConfig({
     environment: 'jsdom',
     passWithNoTests: true,
     setupFiles: ['./src/test/polyfills.ts', './src/test/setup.ts'],
-    pool: 'forks',
+    pool: 'threads',
     fileParallelism: true,
     maxConcurrency: 16,
     testTimeout: 15_000,

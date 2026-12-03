@@ -284,6 +284,35 @@ jobs:
       - name: Verify backup restore failure handling
         run: node --test scripts/db/__tests__/verify-backup.test.mjs
 
+      - name: Upload backend coverage
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-unit-test-coverage
+          path: apps/backend/coverage/
+          retention-days: 7
+
+  backend-integration:
+    name: Backend — PostgreSQL Integration Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [plan]
+    if: needs.plan.outputs.backend-changed == 'true' || github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
+
       - name: Verify media and outbox races on isolated PostgreSQL
         run: |
           fixture=eternal-private-orphan-ci
@@ -306,16 +335,8 @@ jobs:
 
       - name: Verify unread projection against isolated PostgreSQL
         run: |
-          docker pull postgres:16-alpine
+          docker pull postgres:17-alpine
           node scripts/test-unread-projection.mjs
-
-      - name: Upload backend coverage
-        if: always() && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: backend-unit-test-coverage
-          path: apps/backend/coverage/
-          retention-days: 7
 
   frontend-unit-tests:
     name: Frontend — Unit Tests (Shard ${{ matrix.shard }}/2)
@@ -446,10 +467,15 @@ jobs:
         working-directory: apps/backend
         run: pnpm exec vitest run --config vitest.config.e2e.ts test/${{ matrix.module }}.e2e-spec.ts
 
-      - name: Run security E2E tests (token revocation & sessions)
+      - name: Run security E2E tests (token revocation, sessions & account recovery)
         if: matrix.module == 'auth'
         working-directory: apps/backend
-        run: pnpm exec vitest run --config vitest.config.e2e.ts test/token-revocation.e2e-spec.ts test/sessions.e2e-spec.ts
+        run: pnpm exec vitest run --config vitest.config.e2e.ts test/token-revocation.e2e-spec.ts test/sessions.e2e-spec.ts test/account-recovery.e2e-spec.ts
+
+      - name: Run hardening E2E tests
+        if: matrix.module == 'health'
+        working-directory: apps/backend
+        run: pnpm exec vitest run --config vitest.config.e2e.ts test/extreme-hardening.e2e-spec.ts
 
       - name: Create isolated community fixture database
         if: matrix.module == 'chat'
@@ -1138,6 +1164,7 @@ jobs:
       - plan
       - nx-affected
       - backend-unit-tests
+      - backend-integration
       - frontend-unit-tests
       - backend-e2e
       - backend-contract-test
