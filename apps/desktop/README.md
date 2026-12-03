@@ -1,10 +1,10 @@
 # 🖥️ Desktop Application
 
-Реалізація на **Electron 45 + electron-vite + electron-builder**: [план](../../docs/desktop/DESKTOP_PLAN.md),
-[пакування](../../docs/desktop/PHASE_6.md),
-[адміністрування й політики](../../docs/desktop/ADMIN_GUIDE.md),
-[CI та релізи](../../docs/desktop/PHASE_8.md),
-[магазини та умови публікації](../../docs/desktop/PHASE_9.md).
+Built with **Electron 45 + electron-vite + electron-builder**: [architecture plan](../../docs/desktop/DESKTOP_PLAN.md),
+[packaging](../../docs/desktop/PHASE_6.md),
+[administration & policies](../../docs/desktop/ADMIN_GUIDE.md),
+[CI & releases](../../docs/desktop/PHASE_8.md),
+[stores & publication terms](../../docs/desktop/PHASE_9.md).
 
 ## 📌 Status: Implemented
 

@@ -21,9 +21,9 @@ Read [LICENSE.md](./LICENSE.md), the [third-party attributions](./apps/web/src/p
 
 We track all work transparently on GitHub:
 
-- [🐛 Bug Report](https://github.com/rakuzan-knu/social-network/issues/new?template=bug_report.md)
-- [🚀 Feature Request](https://github.com/rakuzan-knu/social-network/issues/new?template=feature_request.md)
-- [💬 Discussions](https://github.com/rakuzan-knu/social-network/discussions) for architecture questions and ideas.
+- [🐛 Bug Report](https://github.com/rakuzan-knu/Eternal/issues/new?template=bug_report.md)
+- [🚀 Feature Request](https://github.com/rakuzan-knu/Eternal/issues/new?template=feature_request.md)
+- [💬 Discussions](https://github.com/rakuzan-knu/Eternal/discussions) for architecture questions and ideas.
 
 ---
 
@@ -100,9 +100,9 @@ We strictly adhere to **Conventional Commits**, enforced locally by Husky & Comm
 - **Strict 4-Tier Layering**: `Controller -> Service -> Repository -> PrismaService`.
 - Controllers and services **MUST NEVER** invoke `PrismaService` directly.
 - **Validation**: Enforced strictly via **Zod contracts** (`@common/contracts`) and `ZodValidationPipe`. Zero `class-validator` runtime reflection.
-- **Testing**: Backend tests are strictly End-to-End (`backend/test/` using Jest & Supertest). Do not introduce unit tests (`*.spec.ts`) in `backend/src/`.
+- **Testing**: Backend E2E tests live in `apps/backend/test/` and run via Vitest (`pnpm test:e2e`).
 
-### 🟩 Frontend (React 19 + Vite 8 + FSD)
+### 🟩 Frontend (React 19 + Vite 6 + FSD)
 
 - **Feature-Sliced Design (FSD)**: `app -> pages -> widgets -> features -> entities -> shared`.
 - Imports are strictly unidirectional: import only from lower layers.
@@ -169,4 +169,4 @@ pnpm test
 - Check our [Documentation Portal](./docs/README.md).
 - Open an issue or join our community discussions on GitHub!
 
-Thank you for helping make Eternal Social Network better for everyone! 🎉
+Thank you for helping make Eternal better for everyone! 🎉
