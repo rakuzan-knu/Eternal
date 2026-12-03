@@ -82,8 +82,8 @@
     "validate": "pnpm validate:eol && pnpm validate:env && pnpm validate:actions && pnpm typecheck && pnpm lint && pnpm knip"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@lhci/cli": "^0.16.1",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
@@ -94,8 +94,8 @@
     "eslint": "9.39.5",
     "husky": "^9.1.7",
     "js-yaml": "^5.5.0",
-    "knip": "^6.48.0",
-    "lint-staged": "^17.6.2",
+    "knip": "^6.49.0",
+    "lint-staged": "^17.6.3",
     "nx": "^23.3.3",
     "prettier": "^3.10.1",
     "semantic-release": "^25.0.9",
