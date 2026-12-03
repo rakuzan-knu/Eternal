@@ -42,6 +42,7 @@ RUN --mount=type=cache,target=/app/apps/web/node_modules/.vite \
 FROM nginx:alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc AS production
 
 RUN apk update && apk upgrade --no-cache \
+    && apk add --no-cache --upgrade 'busybox>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' \
     && (apk del --no-cache tiff libtiff libtiffxx 2>/dev/null || true) \
     && rm -rf /var/cache/apk/*
 

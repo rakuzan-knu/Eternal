@@ -12,6 +12,9 @@ concurrency:
   group: deploy-backend-render-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 env:
   RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
   RENDER_CORE_SERVICE_ID: ${{ secrets.RENDER_CORE_SERVICE_ID }}

@@ -67,6 +67,9 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
+  if (event.origin !== self.location.origin) {
+    return;
+  }
   if (event.data && (event.data.type === 'LOGOUT' || event.data.type === 'CLEAR_CACHE')) {
     event.waitUntil(
       caches.keys().then((cacheNames) => {

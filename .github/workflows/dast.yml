@@ -10,6 +10,9 @@ on:
         required: false
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   zap-baseline:
     name: OWASP ZAP Baseline Scan
