@@ -10,7 +10,7 @@ import { AttachmentType, MessageType } from '@common/contracts';
 import { PrivacyDimension } from '@prisma/client';
 import { Readable } from 'node:stream';
 
-jest.mock('../../../common/media/image-processor', () => ({
+vi.mock('../../../common/media/image-processor', () => ({
   uploadToStorageWithFallback: jest
     .fn()
     .mockResolvedValue('https://storage.local/attachments/file.jpg'),
@@ -667,10 +667,10 @@ describe('MessagesService', () => {
 
   describe('reactions, pins, read status and search', () => {
     it('adds and removes reactions', async () => {
-      await service.addReaction('msg-1', 'usr-1', { messageId: 'msg-1', emoji: '❤️' });
+      await service.addReaction('msg-1', 'usr-1', { messageId: 'msg-1', emoji: 'вќ¤пёЏ' });
       expect(mockMessagesRepo.addReaction).toHaveBeenCalled();
 
-      await service.removeReaction('msg-1', 'usr-1', '❤️');
+      await service.removeReaction('msg-1', 'usr-1', 'вќ¤пёЏ');
       expect(mockMessagesRepo.removeReaction).toHaveBeenCalled();
     });
 

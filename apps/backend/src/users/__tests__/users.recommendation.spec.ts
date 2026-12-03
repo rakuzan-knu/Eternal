@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-jest.mock('sanitize-html', () => ({
+vi.mock('sanitize-html', () => ({
   __esModule: true,
   default: (str: string) => str,
 }));
@@ -318,7 +318,7 @@ describe('UsersService - Hybrid Recommendation Algorithm', () => {
         { latitude: 50.4501, longitude: 30.5234 },
       );
 
-      // ONE mget for all cities, ONE pipeline for all distances — never N calls.
+      // ONE mget for all cities, ONE pipeline for all distances вЂ” never N calls.
       expect(redis.mget).toHaveBeenCalledTimes(1);
       expect(redis.mget.mock.calls[0][0]).toHaveLength(3);
       expect(redis.geodistMany).toHaveBeenCalledTimes(1);

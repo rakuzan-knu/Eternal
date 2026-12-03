@@ -4,7 +4,7 @@ import type { RedisService } from '../../../redis/redis.service';
 import type { Job } from 'bullmq';
 import { SearchJobType } from '../../queue.constants';
 
-jest.mock('bullmq', () => {
+vi.mock('bullmq', () => {
   return {
     Worker: jest.fn().mockImplementation(function () {
       return {
@@ -15,7 +15,7 @@ jest.mock('bullmq', () => {
   };
 });
 
-jest.mock('ioredis', () => {
+vi.mock('ioredis', () => {
   const MockRedis = jest.fn().mockImplementation(function () {
     return {
       on: jest.fn().mockReturnThis(),

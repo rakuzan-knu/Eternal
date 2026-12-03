@@ -3,7 +3,7 @@ import type { ConfigService } from '@nestjs/config';
 import axios from 'axios';
 import { TurnstileService } from '../turnstile.service';
 
-jest.mock('axios');
+vi.mock('axios');
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 describe('TurnstileService', () => {

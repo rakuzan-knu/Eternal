@@ -21,7 +21,7 @@ const mockGetJobCounts = jest.fn().mockResolvedValue({
   delayed: 2,
 });
 
-jest.mock('bullmq', () => {
+vi.mock('bullmq', () => {
   return {
     Queue: jest.fn().mockImplementation(function () {
       return {
@@ -37,7 +37,7 @@ jest.mock('bullmq', () => {
   };
 });
 
-jest.mock('ioredis', () => {
+vi.mock('ioredis', () => {
   const MockRedis = jest.fn().mockImplementation(function () {
     return {
       on: jest.fn().mockReturnThis(),

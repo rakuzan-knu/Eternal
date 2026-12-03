@@ -29,7 +29,7 @@ const StoryPrivacy = {
   CLOSE_FRIENDS: 'CLOSE_FRIENDS',
 } as const;
 
-jest.mock('../../common/media/image-processor', () => ({
+vi.mock('../../common/media/image-processor', () => ({
   deleteFromStorage: jest.fn().mockResolvedValue(undefined),
   optimizePostImage: jest.fn().mockResolvedValue({
     buffer: Buffer.from('opt-image'),
@@ -94,7 +94,7 @@ describe('StoriesService', () => {
         id: 'react-1',
         storyId: 'story-1',
         userId: 'user-2',
-        emoji: '🔥',
+        emoji: 'рџ”Ґ',
         createdAt: new Date(),
       },
     ],
@@ -128,7 +128,7 @@ describe('StoriesService', () => {
         id: 'react-1',
         storyId: 'story-1',
         userId: 'user-2',
-        emoji: '❤️',
+        emoji: 'вќ¤пёЏ',
         createdAt: new Date(),
       }),
       recordPollVote: jest.fn().mockResolvedValue({
@@ -404,10 +404,10 @@ describe('StoriesService', () => {
     });
 
     it('records a reaction on a story', async () => {
-      const res = await service.recordReaction('story-1', 'user-2', { emoji: '❤️' });
+      const res = await service.recordReaction('story-1', 'user-2', { emoji: 'вќ¤пёЏ' });
 
-      expect(repo.recordReaction).toHaveBeenCalledWith('story-1', 'user-2', '❤️');
-      expect(res.emoji).toBe('❤️');
+      expect(repo.recordReaction).toHaveBeenCalledWith('story-1', 'user-2', 'вќ¤пёЏ');
+      expect(res.emoji).toBe('вќ¤пёЏ');
     });
 
     it('records a poll vote and validates overlays and option indices', async () => {
@@ -570,7 +570,7 @@ describe('StoriesService', () => {
   });
   it('protects close friends, expired and inaccessible stories on interaction routes', async () => {
     repo.findById.mockResolvedValueOnce({ ...mockStory, privacy: 'CLOSE_FRIENDS' });
-    await expect(service.recordReaction('story-1', 'user-2', { emoji: '🔥' })).rejects.toThrow(
+    await expect(service.recordReaction('story-1', 'user-2', { emoji: 'рџ”Ґ' })).rejects.toThrow(
       ForbiddenException,
     );
     repo.findById.mockResolvedValueOnce({ ...mockStory, expiresAt: new Date(0) });

@@ -7,7 +7,7 @@ const jestMockHoistPlugin = {
   name: 'jest-mock-hoist-compatibility',
   enforce: 'pre' as const,
   transform(code: string, id: string) {
-    if ((id.endsWith('.spec.ts') || id.endsWith('.e2e-spec.ts')) && code.includes('jest.mock(')) {
+    if ((id.endsWith('.spec.ts') || id.endsWith('.e2e-spec.ts')) && code.includes('vi.mock(')) {
       return {
         code: code.replace(/\bjest\.mock\(/g, 'vi.mock('),
         map: null,

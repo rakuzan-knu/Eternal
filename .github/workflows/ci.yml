@@ -137,7 +137,6 @@ jobs:
     name: Commitlint
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: [setup]
     if: github.event_name == 'pull_request'
     permissions:
       contents: read
@@ -196,7 +195,7 @@ jobs:
     name: Nx — Affected Lint, Typecheck & Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: [setup, plan]
+    needs: [plan]
     permissions:
       contents: read
     steps:
@@ -241,7 +240,7 @@ jobs:
     # Keep strict decoding on the stable runner until its package includes 618fc15.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    needs: [setup, plan]
+    needs: [plan]
     if: needs.plan.outputs.backend-changed == 'true' || github.event_name != 'pull_request'
     permissions:
       contents: read
@@ -322,7 +321,7 @@ jobs:
     name: Frontend — Unit Tests (Shard ${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [setup, plan]
+    needs: [plan]
     if: needs.plan.outputs.frontend-changed == 'true' || github.event_name != 'pull_request'
     permissions:
       contents: read
@@ -366,7 +365,7 @@ jobs:
     # Match the media-validation environment of backend-unit-tests.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    needs: [setup, plan]
+    needs: [plan]
     if: needs.plan.outputs.backend-changed == 'true'
     permissions:
       contents: read
@@ -377,7 +376,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: user
           POSTGRES_PASSWORD: password
@@ -447,6 +446,11 @@ jobs:
         working-directory: apps/backend
         run: pnpm exec vitest run --config vitest.config.e2e.ts test/${{ matrix.module }}.e2e-spec.ts
 
+      - name: Run security E2E tests (token revocation & sessions)
+        if: matrix.module == 'auth'
+        working-directory: apps/backend
+        run: pnpm exec vitest run --config vitest.config.e2e.ts test/token-revocation.e2e-spec.ts test/sessions.e2e-spec.ts
+
       - name: Create isolated community fixture database
         if: matrix.module == 'chat'
         run: docker exec ${{ job.services.postgres.id }} createdb -U user channel_layout_test
@@ -481,14 +485,14 @@ jobs:
     name: Backend — API Contract Verification
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [setup, plan]
+    needs: [plan]
     if: needs.plan.outputs.backend-changed == 'true'
     permissions:
       contents: read
 
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: user
           POSTGRES_PASSWORD: password
@@ -566,7 +570,7 @@ jobs:
     name: Frontend — Playwright E2E (Shard ${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [setup, plan]
+    needs: [plan]
     if: needs.plan.outputs.frontend-changed == 'true'
     permissions:
       contents: read
@@ -597,8 +601,18 @@ jobs:
         working-directory: apps/web
         run: pnpm exec playwright install --with-deps chromium
 
+      - name: Build application for preview E2E
+        working-directory: apps/web
+        env:
+          VITE_API_URL: http://127.0.0.1:3000
+          VITE_GIPHY_API_KEY: e2e-own-test-key
+          VITE_GIPHY_CHAT_API_KEY: e2e-chat-test-key
+        run: pnpm build
+
       - name: Run Playwright E2E suite (Shard ${{ matrix.shard }}/2)
         working-directory: apps/web
+        env:
+          PLAYWRIGHT_USE_PREVIEW: '1'
         run: pnpm exec playwright test --shard=${{ matrix.shard }}/2
         timeout-minutes: 15
 
@@ -615,7 +629,9 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 30
     needs: [plan]
-    if: needs.plan.outputs.frontend-changed == 'true'
+    if: >-
+      needs.plan.outputs.frontend-changed == 'true' &&
+      (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run-full-ci'))
     permissions:
       contents: read
     steps:
@@ -670,7 +686,7 @@ jobs:
     name: Frontend — Pact Consumer Tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [setup, plan]
+    needs: [plan]
     if: needs.plan.outputs.frontend-changed == 'true'
     permissions:
       contents: read
@@ -695,8 +711,10 @@ jobs:
     name: Frontend — Lighthouse & Bundle Size
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    needs: [setup, plan]
-    if: github.event_name == 'pull_request' && needs.plan.outputs.frontend-changed == 'true'
+    needs: [plan]
+    if: >-
+      needs.plan.outputs.frontend-changed == 'true' &&
+      (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run-full-ci'))
     permissions:
       contents: read
       pull-requests: write
@@ -816,8 +834,10 @@ jobs:
     name: Docker — Build & Scan (Backend)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [setup, plan]
-    if: needs.plan.outputs.backend-changed == 'true' || github.event_name != 'pull_request'
+    needs: [plan]
+    if: >-
+      (needs.plan.outputs.backend-changed == 'true' || github.event_name != 'pull_request') &&
+      (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run-full-ci'))
     permissions:
       contents: read
       security-events: write
@@ -1022,8 +1042,10 @@ jobs:
     name: Docker — Build & Scan (Frontend)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [setup, plan]
-    if: needs.plan.outputs.frontend-changed == 'true' || github.event_name != 'pull_request'
+    needs: [plan]
+    if: >-
+      (needs.plan.outputs.frontend-changed == 'true' || github.event_name != 'pull_request') &&
+      (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run-full-ci'))
     permissions:
       contents: read
       security-events: write

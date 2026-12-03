@@ -2,7 +2,7 @@ import Redis from 'ioredis';
 import { RedisModule } from '../redis.module';
 import type { RedisService } from '../redis.service';
 
-jest.mock('ioredis');
+vi.mock('ioredis');
 
 describe('RedisModule', () => {
   let mockRedisService: {

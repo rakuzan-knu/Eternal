@@ -10,7 +10,7 @@ import { UsersService } from '../users.service';
 import type { RedisService } from '../../redis/redis.service';
 import type { VisibilityResolver, VisibilityContext } from '../privacy/visibility.resolver';
 
-jest.mock('argon2', () => ({
+vi.mock('argon2', () => ({
   verify: jest
     .fn()
     .mockImplementation((_hash: string, pw: string) => Promise.resolve(pw === 'correct_pw')),
@@ -547,7 +547,7 @@ describe('UsersService', () => {
       expect(hiddenProf.isOnline).toBe(false);
     });
 
-    it('does not expose a minor’s birth date even when birthday visibility allows it', () => {
+    it('does not expose a minorвЂ™s birth date even when birthday visibility allows it', () => {
       const birthDate = '2008-11-09T00:00:00.000Z';
       const raw = {
         ...baseDbUser,

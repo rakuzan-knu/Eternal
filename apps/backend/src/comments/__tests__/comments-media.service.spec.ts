@@ -3,7 +3,7 @@ import { CommentsMediaService } from '../comments-media.service';
 import type { ConfigService } from '@nestjs/config';
 import type { S3Client } from '@aws-sdk/client-s3';
 
-jest.mock('sharp', () => {
+vi.mock('sharp', () => {
   const mockSharp = jest.fn().mockImplementation(function () {
     return {
       rotate: jest.fn().mockReturnThis(),

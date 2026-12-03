@@ -5,7 +5,7 @@ import type { SoundCloudService } from '../../integrations/soundcloud.service';
 import { ShowcaseMediaType } from '@common/contracts';
 import axios from 'axios';
 
-jest.mock('axios');
+vi.mock('axios');
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 describe('MediaProxyService', () => {

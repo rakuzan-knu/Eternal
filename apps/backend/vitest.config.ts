@@ -7,7 +7,7 @@ const jestMockHoistPlugin = {
   name: 'jest-mock-hoist-compatibility',
   enforce: 'pre' as const,
   transform(code: string, id: string) {
-    if ((id.endsWith('.spec.ts') || id.endsWith('.e2e-spec.ts')) && code.includes('jest.mock(')) {
+    if ((id.endsWith('.spec.ts') || id.endsWith('.e2e-spec.ts')) && code.includes('vi.mock(')) {
       return {
         code: code.replace(/\bjest\.mock\(/g, 'vi.mock('),
         map: null,
@@ -90,11 +90,8 @@ export default defineConfig({
       exclude: [
         'src/**/*.module.ts',
         'src/**/main.ts',
-        'src/**/*.dto.ts',
         'src/**/*.interface.ts',
         'src/**/*.decorator.ts',
-        'src/**/*.guard.ts',
-        'src/**/*.strategy.ts',
         'src/**/__tests__/**',
       ],
       thresholds: {

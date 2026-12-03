@@ -3,7 +3,7 @@ import type { ConfigService } from '@nestjs/config';
 import type { Job } from 'bullmq';
 import { MediaJobType } from '../../queue.constants';
 
-jest.mock('sharp', () => {
+vi.mock('sharp', () => {
   const mockSharp = {
     resize: jest.fn().mockReturnThis(),
     webp: jest.fn().mockReturnThis(),
@@ -15,7 +15,7 @@ jest.mock('sharp', () => {
   };
 });
 
-jest.mock('bullmq', () => {
+vi.mock('bullmq', () => {
   return {
     Worker: jest.fn().mockImplementation(function () {
       return {
@@ -26,7 +26,7 @@ jest.mock('bullmq', () => {
   };
 });
 
-jest.mock('ioredis', () => {
+vi.mock('ioredis', () => {
   return {
     default: jest.fn().mockImplementation(function () {
       return {

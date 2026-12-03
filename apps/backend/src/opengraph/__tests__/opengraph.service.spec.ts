@@ -1,4 +1,4 @@
-jest.mock('../pinned-http-fetch', () => ({
+vi.mock('../pinned-http-fetch', () => ({
   fetchPinned: (url: string, init: RequestInit) => global.fetch(url, init),
 }));
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
@@ -12,7 +12,7 @@ import {
   parseYouTubeStartSeconds,
 } from '../opengraph.service';
 
-jest.mock('dns', () => ({
+vi.mock('dns', () => ({
   promises: {
     lookup: jest.fn(),
   },

@@ -3,8 +3,11 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
-  // Performance and design suites run through their dedicated configs.
+  // Performance, audit, and design suites run through their dedicated configs.
   testIgnore: [
+    '**/audit-remediation.spec.ts',
+    '**/ui-review.spec.ts',
+    '**/search-performance.spec.ts',
     '**/media-performance.spec.ts',
     '**/memory-performance.spec.ts',
     '**/data-window-performance.spec.ts',
@@ -12,17 +15,17 @@ export default defineConfig({
   ],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  timeout: 120_000,
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 2 : undefined,
+  timeout: 90_000,
   expect: {
-    timeout: 30_000,
+    timeout: 20_000,
   },
-  globalTimeout: 20 * 60 * 1000,
+  globalTimeout: 15 * 60 * 1000,
   reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:5173',
-    trace: 'on',
+    trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
   projects: [
@@ -43,7 +46,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm exec vite --host 127.0.0.1 --port 5173',
+    command:
+      process.env.PLAYWRIGHT_USE_PREVIEW === '1'
+        ? 'pnpm exec vite preview --host 127.0.0.1 --port 5173 --strictPort'
+        : 'pnpm exec vite --host 127.0.0.1 --port 5173',
     // Pin the API origin for the test dev server: a developer's .env may point
     // VITE_API_URL at a deployed backend, but e2e mocks must target a fixed
     // local origin (mirrored by the API_BASE default in e2e/fixtures.ts).

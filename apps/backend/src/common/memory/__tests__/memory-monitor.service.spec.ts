@@ -3,8 +3,8 @@ import { MemoryMonitorService } from '../memory-monitor.service';
 import * as v8 from 'node:v8';
 import * as fs from 'node:fs/promises';
 
-jest.mock('node:v8');
-jest.mock('node:fs/promises');
+vi.mock('node:v8');
+vi.mock('node:fs/promises');
 
 describe('MemoryMonitorService', () => {
   let service: MemoryMonitorService;

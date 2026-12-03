@@ -2,7 +2,7 @@ import { S3Client } from '@aws-sdk/client-s3';
 import { ConfigService } from '@nestjs/config';
 import { S3_CLIENT, s3Provider } from '../s3-provider';
 
-jest.mock('@aws-sdk/client-s3', () => ({
+vi.mock('@aws-sdk/client-s3', () => ({
   S3Client: jest.fn().mockImplementation(function (config: Record<string, unknown>) {
     return {
       config,

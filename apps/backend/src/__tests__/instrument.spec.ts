@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/nestjs';
 
-jest.mock('dotenv', () => ({
+vi.mock('dotenv', () => ({
   config: jest.fn(),
 }));
 

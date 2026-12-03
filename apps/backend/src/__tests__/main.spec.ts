@@ -11,12 +11,12 @@ const { mockAddHook } = vi.hoisted(() => ({
   mockAddHook: vi.fn<(event: string, hook: SendHook) => void>(),
 }));
 
-jest.mock('../instrument', () => ({}));
-jest.mock('dotenv', () => ({
+vi.mock('../instrument', () => ({}));
+vi.mock('dotenv', () => ({
   config: jest.fn(),
 }));
 
-jest.mock('../app.module', () => ({
+vi.mock('../app.module', () => ({
   AppModule: class MockAppModule {},
 }));
 
@@ -50,11 +50,11 @@ vi.mock('@nestjs/swagger', async (importOriginal: () => Promise<Record<string, u
   };
 });
 
-jest.mock('@fastify/helmet', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
-jest.mock('@fastify/compress', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
-jest.mock('@fastify/cookie', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
-jest.mock('@fastify/multipart', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
-jest.mock('@nestjs/platform-fastify', () => {
+vi.mock('@fastify/helmet', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
+vi.mock('@fastify/compress', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
+vi.mock('@fastify/cookie', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
+vi.mock('@fastify/multipart', () => ({ default: jest.fn(() => jest.fn()), __esModule: true }));
+vi.mock('@nestjs/platform-fastify', () => {
   return {
     FastifyAdapter: jest.fn().mockImplementation(function () {
       return {
@@ -63,12 +63,12 @@ jest.mock('@nestjs/platform-fastify', () => {
     }),
   };
 });
-jest.mock('@nestjs/platform-socket.io', () => ({
+vi.mock('@nestjs/platform-socket.io', () => ({
   IoAdapter: jest.fn().mockImplementation(function () {
     return {};
   }),
 }));
-jest.mock('../common/adapters/redis-io.adapter', () => ({
+vi.mock('../common/adapters/redis-io.adapter', () => ({
   RedisIoAdapter: jest.fn().mockImplementation(function () {
     return {
       connectToRedis: jest.fn().mockResolvedValue(undefined),
@@ -78,7 +78,7 @@ jest.mock('../common/adapters/redis-io.adapter', () => ({
   }),
 }));
 
-jest.mock('nestjs-pino', () => ({
+vi.mock('nestjs-pino', () => ({
   Logger: class MockPinoLogger {
     log = jest.fn();
     warn = jest.fn();

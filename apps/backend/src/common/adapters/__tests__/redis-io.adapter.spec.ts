@@ -1,7 +1,7 @@
 import { RedisIoAdapter } from '../redis-io.adapter';
 import type { INestApplication } from '@nestjs/common';
 
-jest.mock('ioredis', () => {
+vi.mock('ioredis', () => {
   const MockRedis = jest.fn().mockImplementation(function () {
     return {
       duplicate: jest.fn().mockReturnThis(),
@@ -25,7 +25,7 @@ jest.mock('ioredis', () => {
   };
 });
 
-jest.mock('@socket.io/redis-adapter', () => ({
+vi.mock('@socket.io/redis-adapter', () => ({
   createAdapter: jest.fn().mockReturnValue(jest.fn()),
 }));
 
