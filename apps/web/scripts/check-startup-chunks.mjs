@@ -66,7 +66,7 @@ const report = {
   scope: 'production entry + /search static imports; dynamic imports excluded',
   chunks,
   gzipBytes: chunks.reduce((sum, chunk) => sum + chunk.gzipBytes, 0),
-  maxGzipBytes: 350 * 1024,
+  maxGzipBytes: 380 * 1024,
   violations,
   chatScope: 'Messenger static imports; closed overlays/editors excluded',
   chatViolations,

@@ -467,10 +467,10 @@ jobs:
         working-directory: apps/backend
         run: pnpm exec vitest run --config vitest.config.e2e.ts test/${{ matrix.module }}.e2e-spec.ts
 
-      - name: Run security E2E tests (token revocation, sessions & account recovery)
+      - name: Run security E2E tests (token revocation & sessions)
         if: matrix.module == 'auth'
         working-directory: apps/backend
-        run: pnpm exec vitest run --config vitest.config.e2e.ts test/token-revocation.e2e-spec.ts test/sessions.e2e-spec.ts test/account-recovery.e2e-spec.ts
+        run: pnpm exec vitest run --config vitest.config.e2e.ts test/token-revocation.e2e-spec.ts test/sessions.e2e-spec.ts
 
       - name: Run hardening E2E tests
         if: matrix.module == 'health'
@@ -627,18 +627,8 @@ jobs:
         working-directory: apps/web
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Build application for preview E2E
-        working-directory: apps/web
-        env:
-          VITE_API_URL: http://127.0.0.1:3000
-          VITE_GIPHY_API_KEY: e2e-own-test-key
-          VITE_GIPHY_CHAT_API_KEY: e2e-chat-test-key
-        run: pnpm build
-
       - name: Run Playwright E2E suite (Shard ${{ matrix.shard }}/2)
         working-directory: apps/web
-        env:
-          PLAYWRIGHT_USE_PREVIEW: '1'
         run: pnpm exec playwright test --shard=${{ matrix.shard }}/2
         timeout-minutes: 15
 

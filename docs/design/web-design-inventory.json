@@ -3357,7 +3357,7 @@
       "references": [
         "apps/web/src/features/chat/ui/MediaLightbox.tsx:1044",
         "apps/web/src/features/chat/ui/MessageBubble.tsx:359",
-        "apps/web/src/features/chat/ui/MessageList.tsx:786",
+        "apps/web/src/features/chat/ui/MessageList.tsx:788",
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:1511",
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:1800",
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:2866",
@@ -3666,7 +3666,7 @@
     {
       "value": "#18181c",
       "references": [
-        "apps/web/src/features/chat/ui/MessageList.tsx:689",
+        "apps/web/src/features/chat/ui/MessageList.tsx:691",
         "apps/web/src/features/music/ui/EditPlaylistDetailsModal.tsx:116",
         "apps/web/src/features/posts/ui/UndoHideSnackbar.tsx:28"
       ]
@@ -3744,8 +3744,8 @@
         "apps/web/src/features/chat/ui/MessageBubble.tsx:298",
         "apps/web/src/features/chat/ui/MessageComposer.tsx:1612",
         "apps/web/src/features/chat/ui/MessageContextMenu.tsx:374",
-        "apps/web/src/features/chat/ui/MessageList.tsx:939",
-        "apps/web/src/features/chat/ui/MessageList.tsx:945",
+        "apps/web/src/features/chat/ui/MessageList.tsx:941",
+        "apps/web/src/features/chat/ui/MessageList.tsx:947",
         "apps/web/src/features/chat/ui/ReactionBadge.tsx:185",
         "apps/web/src/features/chat/ui/ReactionBadge.tsx:186",
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:2629",
@@ -4907,7 +4907,7 @@
     },
     {
       "value": "#252530",
-      "references": ["apps/web/src/features/chat/ui/MessageList.tsx:786"]
+      "references": ["apps/web/src/features/chat/ui/MessageList.tsx:788"]
     },
     {
       "value": "#252535",
@@ -50790,182 +50790,182 @@
       "colorLiterals": ["#161722", "#18181c", "#181926", "#252530"],
       "presentation": [
         {
-          "line": 667,
+          "line": 669,
           "attribute": "className",
           "expression": "\"flex-1 overflow-y-auto py-4\""
         },
         {
-          "line": 686,
+          "line": 688,
           "attribute": "className",
           "expression": "\"flex-1 flex flex-col items-center justify-center p-6 text-center animate-fadeIn select-none\""
         },
         {
-          "line": 687,
+          "line": 689,
           "attribute": "className",
           "expression": "\"relative mb-4 group\""
         },
         {
-          "line": 688,
+          "line": 690,
           "attribute": "className",
           "expression": "\"absolute -inset-2 rounded-full bg-linear-to-r from-blue-600 via-indigo-500 to-purple-600 opacity-30 blur-lg group-hover:opacity-60 transition duration-500\""
         },
         {
-          "line": 689,
+          "line": 691,
           "attribute": "className",
           "expression": "\"relative p-1 rounded-full bg-[#18181c] border border-white/10 shadow-2xl\""
         },
         {
-          "line": 690,
+          "line": 692,
           "attribute": "size",
           "expression": "\"xl\""
         },
         {
-          "line": 694,
+          "line": 696,
           "attribute": "className",
           "expression": "\"text-xl font-bold text-white tracking-tight flex items-center gap-1.5\""
         },
         {
-          "line": 697,
+          "line": 699,
           "attribute": "className",
           "expression": "\"text-xs text-gray-400 font-medium mt-0.5\""
         },
         {
-          "line": 699,
+          "line": 701,
           "attribute": "className",
           "expression": "\"text-xs text-gray-400 mt-2 max-w-xs leading-relaxed\""
         },
         {
-          "line": 707,
+          "line": 709,
           "attribute": "className",
           "expression": "\"relative flex-1 flex flex-col min-h-0 overflow-x-hidden\""
         },
         {
-          "line": 735,
+          "line": 737,
           "attribute": "className",
           "expression": "\"flex-1 custom-scrollbar py-2 overflow-y-auto overflow-x-hidden\""
         },
         {
-          "line": 736,
+          "line": 738,
           "attribute": "style",
           "expression": "{{\n          overflowAnchor: 'none',\n          overflowX: 'hidden',\n          transform: 'translateZ(0)',\n        }}"
         },
         {
-          "line": 744,
+          "line": 746,
           "attribute": "className",
           "expression": "\"absolute top-0 inset-x-0 z-10 w-full mx-auto px-1 sm:px-2.5 pointer-events-none\""
         },
         {
-          "line": 745,
+          "line": 747,
           "attribute": "style",
           "expression": "{{\n              maxWidth: contentMaxWidth ? `${contentMaxWidth}px` : '880px',\n            }}"
         },
         {
-          "line": 755,
+          "line": 757,
           "attribute": "style",
           "expression": "{{\n            height: `${totalSize}px`,\n            width: '100%',\n            position: 'relative',\n          }}"
         },
         {
-          "line": 777,
+          "line": 779,
           "attribute": "className",
           "expression": "{`${rowWrapperClass} sticky top-2 z-20 flex justify-center py-2 pointer-events-none`}"
         },
         {
-          "line": 778,
+          "line": 780,
           "attribute": "style",
           "expression": "{rowWrapperStyle}"
         },
         {
-          "line": 786,
+          "line": 788,
           "attribute": "className",
           "expression": "{`px-3.5 py-1 rounded-full bg-[#161722]/95 border border-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.06)] text-[11px] font-medium text-gray-300 pointer-events-auto select-none transition-all duration-300 cursor-pointer hover:bg-[#252530] hover:border-purple-400/50 hover:text-purple-300 hover:shadow-[0_0_15px_rgba(168,85,247,0.35)] active:scale-95 group ${\n                      isHighlighted ? 'animate-dateJumpPulse ring-2 ring-purple-500/80' : ''\n                    }`}"
         },
         {
-          "line": 797,
+          "line": 799,
           "attribute": "className",
           "expression": "{rowWrapperClass}"
         },
         {
-          "line": 797,
+          "line": 799,
           "attribute": "style",
           "expression": "{rowWrapperStyle}"
         },
         {
-          "line": 806,
+          "line": 808,
           "attribute": "className",
           "expression": "{rowWrapperClass}"
         },
         {
-          "line": 806,
+          "line": 808,
           "attribute": "style",
           "expression": "{rowWrapperStyle}"
         },
         {
-          "line": 818,
+          "line": 820,
           "attribute": "className",
           "expression": "{rowWrapperClass}"
         },
         {
-          "line": 818,
-          "attribute": "style",
-          "expression": "{rowWrapperStyle}"
-        },
-        {
-          "line": 835,
-          "attribute": "className",
-          "expression": "{rowWrapperClass}"
-        },
-        {
-          "line": 835,
+          "line": 820,
           "attribute": "style",
           "expression": "{rowWrapperStyle}"
         },
         {
           "line": 837,
           "attribute": "className",
+          "expression": "{rowWrapperClass}"
+        },
+        {
+          "line": 837,
+          "attribute": "style",
+          "expression": "{rowWrapperStyle}"
+        },
+        {
+          "line": 839,
+          "attribute": "className",
           "expression": "{`rounded-2xl transition-all ${\n                        highlightMessageId === message.id ? 'animate-jumpHighlight' : ''\n                      }`}"
         },
         {
-          "line": 892,
+          "line": 894,
           "attribute": "style",
           "expression": "{{\n                  position: 'absolute',\n                  top: 0,\n                  left: 0,\n                  width: '100%',\n                  transform: `translateY(${virtualItem.start}px)`,\n                }}"
         },
         {
-          "line": 907,
+          "line": 909,
           "attribute": "className",
           "expression": "\"w-full mx-auto px-1 sm:px-2.5 transition-[max-width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]\""
         },
         {
-          "line": 908,
+          "line": 910,
           "attribute": "style",
           "expression": "{{\n            maxWidth: contentMaxWidth ? `${contentMaxWidth}px` : '880px',\n          }}"
         },
         {
-          "line": 918,
+          "line": 920,
           "attribute": "className",
           "expression": "\"pointer-events-none absolute bottom-4 inset-x-0 mx-auto px-4 z-30 transition-[max-width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex justify-end\""
         },
         {
-          "line": 919,
+          "line": 921,
           "attribute": "style",
           "expression": "{{\n            maxWidth: contentMaxWidth ? `${contentMaxWidth}px` : '880px',\n          }}"
         },
         {
-          "line": 939,
+          "line": 941,
           "attribute": "className",
           "expression": "\"pointer-events-auto group w-10 h-10 rounded-full bg-[#181926]/95 border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center text-gray-300 hover:text-white hover:bg-purple-600/30 hover:border-purple-400/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.4)] transition-all duration-200 active:scale-95 animate-popIn cursor-pointer mr-1 sm:mr-2\""
         },
         {
-          "line": 942,
+          "line": 944,
           "attribute": "size",
           "expression": "{20}"
         },
         {
-          "line": 942,
+          "line": 944,
           "attribute": "className",
           "expression": "\"group-hover:translate-y-0.5 transition-transform\""
         },
         {
-          "line": 945,
+          "line": 947,
           "attribute": "className",
           "expression": "\"absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-linear-to-r from-purple-500 to-indigo-500 text-[10.5px] font-bold text-white flex items-center justify-center border-2 border-[#181926] shadow-[0_0_10px_rgba(168,85,247,0.7)] animate-popIn tabular-nums\""
         }
