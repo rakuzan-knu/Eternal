@@ -17,6 +17,8 @@ jobs:
     name: Run Chaos Scenarios (Redis Outage, DB Latency, Backend Crash)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      JWT_ACCESS_SECRET: chaos-test-jwt-access-secret-placeholder
 
     steps:
       - name: Checkout repository

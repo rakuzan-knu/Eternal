@@ -59,7 +59,7 @@ RUN cd /app/deploy \
 FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS production
 
 RUN apk update && apk upgrade --no-cache \
-    && apk add --no-cache tini openssl libc6-compat bash ffmpeg \
+    && apk add --no-cache tini openssl libc6-compat bash 'ffmpeg>=8.1.4-r0' \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
     && rm -rf /usr/local/lib/node_modules/corepack /usr/local/bin/corepack \
     && rm -rf /root/.npm /root/.cache

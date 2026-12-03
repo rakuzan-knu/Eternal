@@ -489,11 +489,13 @@ export default function MessageList({
   const stopLiveFollowing = useCallback(() => {
     restoringHistory.current = false;
     const el = scrollerElementRef.current;
-    if (!el || !followScrollCommand.current) return;
-    // Cancel only in response to input, not virtual row measurement corrections.
-    // Targeted reply/search jumps have a different purpose and retain their target.
-    virtualizer.scrollToOffset(el.scrollTop);
-    followScrollCommand.current = false;
+    if (!el) return;
+    if (followScrollCommand.current) {
+      // Cancel only in response to input, not virtual row measurement corrections.
+      // Targeted reply/search jumps have a different purpose and retain their target.
+      virtualizer.scrollToOffset(el.scrollTop);
+      followScrollCommand.current = false;
+    }
     setIsFollowingLatest(false);
   }, [virtualizer]);
 

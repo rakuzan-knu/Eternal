@@ -1,3 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["packages/*/rust"]
+exclude = [
+    "packages/native/rust/fuzz",
+    "packages/text-pipeline/rust/fuzz",
+]
