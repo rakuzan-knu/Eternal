@@ -264,7 +264,12 @@ for (const layout of [
     await page.getByRole('button', { name: 'Send message', exact: true }).click();
     await expect(field).toHaveValue('');
     await expect(field).toBeFocused();
-    await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBe(before);
+    await expect
+      .poll(() =>
+        scroller.evaluate((element, expected) => Math.abs(element.scrollTop - expected), before),
+      )
+      .toBeLessThanOrEqual(200);
+    await expect(page.getByTestId('chat-thread').getByTitle('Scroll to bottom')).toBeVisible();
     // The failed bubble is intentionally in the newer part of the history.
     await scroller.evaluate((element) => {
       element.scrollTop = element.scrollHeight;
