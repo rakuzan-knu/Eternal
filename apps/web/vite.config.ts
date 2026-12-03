@@ -261,10 +261,59 @@ try {
   };
 }
 
+const MEDIAPIPE_RUNTIME_EXTENSIONS = new Set(['.js', '.wasm', '.tflite', '.binarypb', '.data']);
+
+const MEDIAPIPE_MIME_TYPES: Record<string, string> = {
+  '.js': 'application/javascript; charset=utf-8',
+  '.wasm': 'application/wasm',
+  '.tflite': 'application/octet-stream',
+  '.binarypb': 'application/octet-stream',
+  '.data': 'application/octet-stream',
+};
+
+function mediapipeAssetsPlugin(): Plugin {
+  const sourceDir = path.resolve(__dirname, 'node_modules/@mediapipe/selfie_segmentation');
+  let outDir = path.resolve(__dirname, 'dist');
+
+  return {
+    name: 'mediapipe-assets-plugin',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    configureServer(server) {
+      server.middlewares.use('/mediapipe', (req, res, next) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+        const urlPath = (req.url || '/').split('?')[0];
+        const fileName = path.basename(urlPath);
+        const ext = path.extname(fileName).toLowerCase();
+        if (!MEDIAPIPE_RUNTIME_EXTENSIONS.has(ext)) return next();
+
+        const filePath = path.resolve(sourceDir, fileName);
+        if (!filePath.startsWith(sourceDir + path.sep) || !fs.existsSync(filePath)) {
+          return next();
+        }
+        res.setHeader('Content-Type', MEDIAPIPE_MIME_TYPES[ext] || 'application/octet-stream');
+        fs.createReadStream(filePath).pipe(res);
+      });
+    },
+    writeBundle() {
+      if (!fs.existsSync(sourceDir)) return;
+      const targetDir = path.join(outDir, 'mediapipe');
+      fs.mkdirSync(targetDir, { recursive: true });
+      for (const entry of fs.readdirSync(sourceDir)) {
+        const ext = path.extname(entry).toLowerCase();
+        if (!MEDIAPIPE_RUNTIME_EXTENSIONS.has(ext)) continue;
+        fs.copyFileSync(path.join(sourceDir, entry), path.join(targetDir, entry));
+      }
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    mediapipeAssetsPlugin(),
     ...(process.env.ENABLE_PPTX_DEV_RENDERER === 'true' ? [presentationRendererPlugin()] : []),
     ...(process.env.SENTRY_AUTH_TOKEN
       ? [
