@@ -299,6 +299,19 @@ fn decode_header_inner(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], u32), Cod
     ))
 }
 
+pub fn decode_header_core(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], u32), CodecError> {
+    decode_header_inner(src)
+}
+
+pub fn decode_packet_core(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], &[u8]), CodecError> {
+    let (t, seq, ts, raw_id, plen) = decode_header_inner(src)?;
+    let total = HEADER_SIZE + plen as usize;
+    if src.len() < total {
+        return Err(CodecError::Truncated);
+    }
+    Ok((t, seq, ts, raw_id, &src[HEADER_SIZE..total]))
+}
+
 #[napi]
 pub fn decode_header(src: Buffer, offset: u32) -> napi::Result<NativeDecodedHeader> {
     let off = offset as usize;

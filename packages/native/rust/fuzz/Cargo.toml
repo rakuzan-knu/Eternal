@@ -11,6 +11,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 
 [dependencies.native]
+package = "msg-codec-native"
 path = ".."
 
 [[bin]]

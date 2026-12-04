@@ -11,6 +11,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 
 [dependencies.text-pipeline]
+package = "text-pipeline-native"
 path = ".."
 
 [[bin]]
