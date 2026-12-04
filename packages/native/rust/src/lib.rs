@@ -299,11 +299,14 @@ fn decode_header_inner(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], u32), Cod
     ))
 }
 
-pub fn decode_header_core(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], u32), CodecError> {
+pub type DecodedHeaderCore = (u16, u32, u64, [u8; 16], u32);
+pub type DecodedPacketCore<'a> = (u16, u32, u64, [u8; 16], &'a [u8]);
+
+pub fn decode_header_core(src: &[u8]) -> Result<DecodedHeaderCore, CodecError> {
     decode_header_inner(src)
 }
 
-pub fn decode_packet_core(src: &[u8]) -> Result<(u16, u32, u64, [u8; 16], &[u8]), CodecError> {
+pub fn decode_packet_core(src: &[u8]) -> Result<DecodedPacketCore<'_>, CodecError> {
     let (t, seq, ts, raw_id, plen) = decode_header_inner(src)?;
     let total = HEADER_SIZE + plen as usize;
     if src.len() < total {
