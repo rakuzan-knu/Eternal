@@ -26,7 +26,7 @@ jobs:
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -179,7 +179,7 @@ jobs:
           fetch-depth: 0
 
       - name: TruffleHog Secret Scan
-        uses: trufflesecurity/trufflehog@e32e7455a7cade3bf7e5d8497476e8598553ebea # main
+        uses: trufflesecurity/trufflehog@f0e85943d890fd2dd7752fa050cad4749bf4a954 # main
         with:
           path: ./
           extra_args: --debug --only-verified
