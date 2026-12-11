@@ -1,4 +1,5 @@
 import {
+  ForbiddenException,
   Body,
   Controller,
   Get,
@@ -18,6 +19,9 @@ import { PermissionsGuard } from '../access/permissions.guard';
 import { RequirePermission } from '../access/require-permission.decorator';
 import { Actor, type AccessActor } from '../access/actor';
 import { StepUpGuard, RequireStepUp } from '../access/step-up.guard';
+import { StepUpService } from '../access/step-up.service';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import type { RequestUser } from '../auth/interfaces/jwt-payload.interface';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
 import {
   adminReportsQuerySchema,
@@ -38,7 +42,10 @@ import { ModerationService } from './moderation.service';
 @Controller('admin')
 @ApiBearerAuth()
 export class ModerationController {
-  constructor(private readonly moderationService: ModerationService) {}
+  constructor(
+    private readonly moderationService: ModerationService,
+    private readonly stepUp: StepUpService,
+  ) {}
 
   @Get('reports')
   @RequirePermission('report.read')
@@ -56,11 +63,19 @@ export class ModerationController {
   @ApiOperation({ summary: 'Resolve a report by dismissing, banning or deleting content' })
   @ApiResponse({ status: 200, description: 'Report action applied successfully.' })
   @ApiResponse({ status: 404, description: 'Report not found.' })
-  applyReportAction(
+  async applyReportAction(
     @Param('id', new ParseUUIDPipe()) id: string,
     @Body(new ZodValidationPipe(moderationActionSchema)) body: ModerationActionDto,
     @Actor() actor: AccessActor,
+    @CurrentUser() user: RequestUser,
   ) {
+    // A ban from the report queue is permanent, so it needs the same step-up as /users/:id/ban.
+    if (body.action === 'BAN_USER' && !(await this.stepUp.verifiedUntil(user.id, user.sessionJti))) {
+      throw new ForbiddenException({
+        errorCode: 'STEP_UP_REQUIRED',
+        message: 'Confirm your identity to continue',
+      });
+    }
     return this.moderationService.applyReportAction(id, body, actor);
   }
 

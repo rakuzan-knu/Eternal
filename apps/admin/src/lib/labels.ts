@@ -45,3 +45,14 @@ export const REASON_PRESETS = [
   'Насилие или угрозы',
   'Дезинформация',
 ] as const;
+
+export const REPORT_CATEGORY_LABEL: Record<string, string> = {
+  SPAM: 'Спам',
+  SUICIDE_SELF_HARM: 'Самоповреждение',
+  IMPERSONATION: 'Выдаёт себя за другого',
+  VIOLENCE_DANGEROUS_ORGS: 'Насилие',
+  NUDITY_SEXUAL: 'Сексуальный контент',
+  RESTRICTED_GOODS: 'Запрещённые товары',
+  FRAUD: 'Мошенничество',
+  OTHER: 'Другое',
+};

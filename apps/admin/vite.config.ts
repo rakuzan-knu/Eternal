@@ -15,11 +15,14 @@ function originOf(value: string | undefined): string | null {
   }
 }
 
-function contentSecurityPolicy(apiOrigin: string | null, dev: boolean): string {
+const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
+
+function contentSecurityPolicy(apiOrigin: string | null, dev: boolean, captcha: boolean): string {
   const connect = ["'self'", apiOrigin, dev ? 'ws://localhost:*' : null].filter(Boolean).join(' ');
   return [
     "default-src 'none'",
-    `script-src 'self'`,
+    `script-src 'self'${captcha ? ` ${TURNSTILE_ORIGIN}` : ''}`,
+    `frame-src ${captcha ? TURNSTILE_ORIGIN : "'none'"}`,
     `style-src 'self'${dev ? " 'unsafe-inline'" : ''}`,
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
@@ -32,7 +35,7 @@ function contentSecurityPolicy(apiOrigin: string | null, dev: boolean): string {
   ].join('; ');
 }
 
-function cspPlugin(apiOrigin: string | null): Plugin {
+function cspPlugin(apiOrigin: string | null, captcha: boolean): Plugin {
   let dev = false;
   return {
     name: 'admin-csp',
@@ -40,7 +43,7 @@ function cspPlugin(apiOrigin: string | null): Plugin {
       dev = config.command === 'serve';
     },
     transformIndexHtml(html) {
-      const policy = contentSecurityPolicy(apiOrigin, dev).replace(
+      const policy = contentSecurityPolicy(apiOrigin, dev, captcha).replace(
         dev ? '; upgrade-insecure-requests' : '',
         '',
       );
@@ -53,7 +56,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const apiOrigin = originOf(env.VITE_API_URL ?? 'http://localhost:3000');
   return {
-    plugins: [react(), tailwindcss(), cspPlugin(apiOrigin)],
+    plugins: [react(), tailwindcss(), cspPlugin(apiOrigin, Boolean(env.VITE_TURNSTILE_SITE_KEY))],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -10,9 +10,13 @@ function toUser(value: { id: string; username: string; displayName?: string | nu
   return { id: value.id, username: value.username, displayName: value.displayName ?? null };
 }
 
-export async function signIn(identity: string, password: string): Promise<void> {
+export async function signIn(
+  identity: string,
+  password: string,
+  turnstileToken?: string | null,
+): Promise<void> {
   const data = await request<LoginResponse>('POST', '/auth/login', {
-    body: { identity: identity.trim(), password },
+    body: { identity: identity.trim(), password, turnstileToken: turnstileToken ?? undefined },
   });
   session.signIn(data.accessToken, toUser(data.user));
 }

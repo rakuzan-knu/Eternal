@@ -1,0 +1,203 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AdminReportView, ModerationActionDto } from '@social-network/shared-contracts';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { ReasonDialog } from '@/features/ReasonDialog';
+import { useAccess } from '@/lib/access';
+import { api } from '@/lib/api';
+import { formatRelative } from '@/lib/format';
+import { REPORT_CATEGORY_LABEL, REPORT_STATUS_LABEL } from '@/lib/labels';
+import { useStepUp } from '@/lib/stepUp';
+import { useCursorList } from '@/lib/useCursorList';
+import { Badge } from '@/ui/Badge';
+import { Button } from '@/ui/Button';
+import { SelectField } from '@/ui/Field';
+import { PageHeader } from '@/ui/Page';
+import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
+import { toast } from '@/ui/Toast';
+import { UserCell } from '@/ui/UserCell';
+
+type Action = 'DISMISS' | 'DELETE_CONTENT' | 'BAN_USER';
+
+const STATUS_OPTIONS = [
+  { value: 'PENDING', label: 'Ожидают' },
+  { value: 'REVIEWED', label: 'Просмотрены' },
+  { value: 'ACTION_TAKEN', label: 'Приняты меры' },
+  { value: 'DISMISSED', label: 'Отклонены' },
+  { value: '', label: 'Все' },
+];
+
+const CATEGORY_OPTIONS = [
+  { value: '', label: 'Все категории' },
+  ...Object.entries(REPORT_CATEGORY_LABEL).map(([value, label]) => ({ value, label })),
+];
+
+const ACTION_COPY: Record<Action, { title: string; confirm: string; done: string; danger: boolean }> = {
+  DISMISS: { title: 'Отклонить жалобу', confirm: 'Отклонить', done: 'Жалоба отклонена', danger: false },
+  DELETE_CONTENT: { title: 'Удалить пост', confirm: 'Удалить пост', done: 'Пост удалён', danger: true },
+  BAN_USER: { title: 'Заблокировать автора навсегда', confirm: 'Заблокировать', done: 'Пользователь заблокирован', danger: true },
+};
+
+function ReportCard({ report, onAction }: { report: AdminReportView; onAction: (action: Action) => void }) {
+  const { can } = useAccess();
+  const open = report.status === 'PENDING' || report.status === 'REVIEWED';
+  return (
+    <article className="rounded-2xl border border-line bg-surface">
+      <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5 text-xs text-muted">
+        <Badge tone={report.category === 'SUICIDE_SELF_HARM' ? 'danger' : 'neutral'}>
+          {REPORT_CATEGORY_LABEL[report.category] ?? report.category}
+        </Badge>
+        {!open && <Badge tone="ok">{REPORT_STATUS_LABEL[report.status]}</Badge>}
+        <span>
+          от @{report.reporter.username} · {formatRelative(report.createdAt)}
+        </span>
+      </header>
+      <div className="grid gap-4 px-4 py-3 md:grid-cols-[220px_1fr]">
+        <div className="flex flex-col gap-1">
+          <span className="text-xs text-faint">На кого</span>
+          <UserCell user={report.reported} />
+          {report.reported.isBanned && <Badge tone="danger">Заблокирован</Badge>}
+        </div>
+        <div className="min-w-0">
+          {report.post ? (
+            <blockquote className="line-clamp-6 border-l-2 border-line-strong pl-3 text-[13px] leading-relaxed whitespace-pre-wrap text-ink">
+              {report.post.content || <span className="text-faint">Пост без текста</span>}
+            </blockquote>
+          ) : report.messageId ? (
+            <p className="text-[13px] text-muted">Жалоба на сообщение в чате. Содержимое зашифровано и в панели не показывается.</p>
+          ) : (
+            <p className="text-[13px] text-muted">Жалоба на профиль.</p>
+          )}
+          {report.details && (
+            <p className="mt-2 text-xs text-muted">
+              <span className="text-faint">Комментарий: </span>
+              {report.details}
+            </p>
+          )}
+          {report.resolutionNote && (
+            <p className="mt-2 text-xs text-muted">
+              <span className="text-faint">Решение: </span>
+              {report.resolutionNote}
+            </p>
+          )}
+        </div>
+      </div>
+      {open && can('report.resolve') && (
+        <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-4 py-2.5">
+          <Button size="sm" variant="ghost" onClick={() => onAction('DISMISS')}>
+            Отклонить
+          </Button>
+          {report.post && can('post.delete.any') && (
+            <Button size="sm" onClick={() => onAction('DELETE_CONTENT')}>
+              Удалить пост
+            </Button>
+          )}
+          {can('user.ban.permanent') && !report.reported.isBanned && (
+            <Button size="sm" variant="danger" onClick={() => onAction('BAN_USER')}>
+              Заблокировать
+            </Button>
+          )}
+        </footer>
+      )}
+    </article>
+  );
+}
+
+export default function Reports() {
+  const [params, setParams] = useSearchParams();
+  const status = params.get('status') ?? 'PENDING';
+  const category = params.get('category') ?? '';
+  const stepUp = useStepUp();
+  const client = useQueryClient();
+  const [target, setTarget] = useState<{ report: AdminReportView; action: Action } | null>(null);
+  const [deleteContent, setDeleteContent] = useState(false);
+
+  const list = useCursorList<AdminReportView>(['admin', 'reports'], '/admin/reports', {
+    status: status || undefined,
+    category: category || undefined,
+  });
+
+  const mutation = useMutation({
+    mutationFn: ({ id, body }: { id: string; body: ModerationActionDto }) =>
+      stepUp(() => api.post<AdminReportView>(`/admin/reports/${id}/action`, body)),
+    onSuccess: (_, { body }) => {
+      toast(ACTION_COPY[body.action].done);
+      void client.invalidateQueries({ queryKey: ['admin', 'reports'] });
+      void client.invalidateQueries({ queryKey: ['overview'] });
+    },
+  });
+
+  const setFilter = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value || key === 'status') next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  };
+
+  const copy = target ? ACTION_COPY[target.action] : null;
+
+  return (
+    <>
+      <PageHeader title="Жалобы" description="Сначала самые старые. Решение и причина попадают в журнал аудита." />
+      <div className="mb-4 flex flex-wrap gap-3 [&>*]:w-48">
+        <SelectField label="Статус" options={STATUS_OPTIONS} value={status} onChange={(e) => setFilter('status', e.target.value)} />
+        <SelectField label="Категория" options={CATEGORY_OPTIONS} value={category} onChange={(e) => setFilter('category', e.target.value)} />
+      </div>
+      {list.isError && <ErrorState error={list.error} onRetry={() => void list.refetch()} />}
+      {list.isPending && <TableSkeleton rows={4} />}
+      {list.isSuccess && list.items.length === 0 && (
+        <EmptyState title={status === 'PENDING' ? 'Очередь пуста' : 'Жалоб нет'}>
+          {status === 'PENDING' ? 'Новые жалобы появятся здесь.' : 'Попробуйте другой фильтр.'}
+        </EmptyState>
+      )}
+      <div className="flex flex-col gap-3">
+        {list.items.map((report) => (
+          <ReportCard
+            key={report.id}
+            report={report}
+            onAction={(action) => {
+              setDeleteContent(false);
+              setTarget({ report, action });
+            }}
+          />
+        ))}
+      </div>
+      {list.hasNextPage && (
+        <div className="mt-4 flex justify-center">
+          <Button variant="ghost" busy={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
+            Показать ещё
+          </Button>
+        </div>
+      )}
+      <ReasonDialog
+        open={target !== null}
+        title={copy?.title ?? ''}
+        description={target ? `@${target.report.reported.username}` : undefined}
+        confirmLabel={copy?.confirm ?? ''}
+        danger={copy?.danger}
+        presets={target?.action !== 'DISMISS'}
+        onClose={() => setTarget(null)}
+        onConfirm={(reason) => {
+          const { report, action } = target!;
+          const body: ModerationActionDto =
+            action === 'BAN_USER'
+              ? { action, reason, deleteContent: deleteContent && Boolean(report.post) }
+              : { action, note: reason };
+          return mutation.mutateAsync({ id: report.id, body });
+        }}
+      >
+        {target?.action === 'BAN_USER' && target.report.post && (
+          <label className="flex items-center gap-2 text-sm text-muted">
+            <input
+              type="checkbox"
+              checked={deleteContent}
+              onChange={(event) => setDeleteContent(event.target.checked)}
+              className="h-4 w-4 accent-[var(--color-accent)]"
+            />
+            Также удалить этот пост
+          </label>
+        )}
+      </ReasonDialog>
+    </>
+  );
+}

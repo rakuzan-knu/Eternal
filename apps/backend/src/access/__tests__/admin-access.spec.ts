@@ -103,6 +103,37 @@ describe('admin route protection', () => {
       expect(guardsOf(handler!), `${controller.name}.${name}`).toContain(StepUpGuard);
     }
   });
+
+  it('requires step-up for a permanent ban issued from the report queue', async () => {
+    const service = { applyReportAction: vi.fn().mockResolvedValue({ id: 'r' }) };
+    const stepUp = { verifiedUntil: vi.fn().mockResolvedValue(null) };
+    const controller = new ModerationController(service as never, stepUp as never);
+    const actor = { id: 'mod' } as AccessActor;
+    const user = { id: 'mod', sessionJti: 'jti' } as never;
+    const reportId = '00000000-0000-4000-8000-000000000001';
+
+    await expect(
+      controller.applyReportAction(
+        reportId,
+        { action: 'BAN_USER', reason: 'spam', deleteContent: false },
+        actor,
+        user,
+      ),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(service.applyReportAction).not.toHaveBeenCalled();
+
+    await controller.applyReportAction(reportId, { action: 'DISMISS' }, actor, user);
+    expect(service.applyReportAction).toHaveBeenCalledTimes(1);
+
+    stepUp.verifiedUntil.mockResolvedValue(new Date(Date.now() + 60_000));
+    await controller.applyReportAction(
+      reportId,
+      { action: 'BAN_USER', reason: 'spam', deleteContent: false },
+      actor,
+      user,
+    );
+    expect(service.applyReportAction).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('PermissionsGuard', () => {
