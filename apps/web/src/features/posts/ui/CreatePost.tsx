@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { isAxiosError } from 'axios';
 import { X, Loader2, AlertCircle, Eye, Edit3 } from 'lucide-react';
@@ -57,6 +58,8 @@ export default function CreatePost({
   isPending = false,
   draft,
 }: CreatePostProps) {
+  const pollsOn = useFeatureEnabled('polls');
+  const postVideoOn = useFeatureEnabled('post_video');
   const { data: currentUser } = useCurrentUser();
   const [localText, setLocalText] = useState('');
   const text = draft?.text ?? localText;
@@ -97,6 +100,10 @@ export default function CreatePost({
     try {
       setIsCompressing(true);
       setErrorMessage(null);
+      if (!postVideoOn && selected.some((file) => file.type.startsWith('video'))) {
+        setErrorMessage('Video in posts is temporarily unavailable.');
+        return false;
+      }
       for (const file of selected) await validateMediaUpload(file, 'post');
       const compressed = await compressMediaFiles(selected);
       for (let i = 0; i < compressed.length; i++) {
@@ -404,7 +411,7 @@ export default function CreatePost({
     const validOptions = pollOptions.map((o) => o.text.trim()).filter(Boolean);
     let optimisticPoll = null;
 
-    if (showPoll && validOptions.length >= 2) {
+    if (pollsOn && showPoll && validOptions.length >= 2) {
       fd.append('poll', JSON.stringify(validOptions));
       optimisticPoll = {
         id: `poll-temp-${Date.now()}`,
@@ -607,7 +614,7 @@ export default function CreatePost({
             onGifSelect={handleGifSelect}
             usePortal={true}
           />
-          <AddPollButton isOpen={showPoll} onToggle={() => setShowPoll((v) => !v)} />
+          {pollsOn && <AddPollButton isOpen={showPoll} onToggle={() => setShowPoll((v) => !v)} />}
         </div>
         <button
           type="button"

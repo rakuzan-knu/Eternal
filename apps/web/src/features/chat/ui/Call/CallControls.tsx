@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -123,6 +124,7 @@ export function CallControls({
   onOpenSettings,
   onSendReaction,
 }: CallControlsProps) {
+  const soundboardOn = useFeatureEnabled('soundboard');
   const [isReactionsOpen, setIsReactionsOpen] = useState(false);
   const [isToolsSheetOpen, setIsToolsSheetOpen] = useState(false);
   const [activePopover, setActivePopover] = useState<'mic' | 'audio' | 'camera' | null>(null);
@@ -402,28 +404,33 @@ export function CallControls({
         </div>
 
         {/* 5. Soundboard Button */}
-        <div className="relative shrink-0">
-          <button
-            type="button"
-            data-soundboard-trigger="true"
-            onClick={toggleSoundboard}
-            title={isSoundboardOpen ? 'Close soundboard' : 'Soundboard'}
-            aria-label="Soundboard"
-            className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full transition-all duration-200 ${
-              isSoundboardOpen
-                ? 'bg-purple-600/30 text-purple-300 border border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
-                : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
-            }`}
-          >
-            <Radio size={20} className={isSoundboardOpen ? 'text-purple-300' : 'text-purple-400'} />
-          </button>
+        {soundboardOn && (
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              data-soundboard-trigger="true"
+              onClick={toggleSoundboard}
+              title={isSoundboardOpen ? 'Close soundboard' : 'Soundboard'}
+              aria-label="Soundboard"
+              className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full transition-all duration-200 ${
+                isSoundboardOpen
+                  ? 'bg-purple-600/30 text-purple-300 border border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
+                  : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
+              }`}
+            >
+              <Radio
+                size={20}
+                className={isSoundboardOpen ? 'text-purple-300' : 'text-purple-400'}
+              />
+            </button>
 
-          <SoundboardPopover
-            isOpen={isSoundboardOpen}
-            onClose={() => setIsSoundboardOpen(false)}
-            conversationId={conversationId}
-          />
-        </div>
+            <SoundboardPopover
+              isOpen={isSoundboardOpen}
+              onClose={() => setIsSoundboardOpen(false)}
+              conversationId={conversationId}
+            />
+          </div>
+        )}
 
         {/* Interactive Whiteboard (Desktop shortcut) */}
         <div className="hidden xl:flex items-center gap-2.5">

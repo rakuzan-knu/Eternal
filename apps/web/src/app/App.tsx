@@ -280,6 +280,7 @@ function AppContent() {
   const reelUploadEnabled = useFeatureEnabled('reel_upload');
   const musicEnabled = useFeatureEnabled('music');
   const callsEnabled = useFeatureEnabled('calls');
+  const lyricsOn = useFeatureEnabled('lyrics');
   const videoNotesEnabled = useFeatureEnabled('video_notes');
   const commentsEnabled = useFeatureEnabled('comments');
 
@@ -631,7 +632,7 @@ function AppContent() {
           {isGameModeOpen && musicEnabled ? (
             <Suspense fallback={null}>
               <SpotifyGameModePlayer />
-              {isLyricsOpen && <SpotifyLyricsModal />}
+              {isLyricsOpen && lyricsOn && <SpotifyLyricsModal />}
             </Suspense>
           ) : (
             <>
@@ -669,7 +670,7 @@ function AppContent() {
               {!isReelsRoute && musicEnabled && (
                 <Suspense fallback={null}>
                   {isSpotifyDockVisible && <SpotifyBottomDock />}
-                  {isLyricsOpen && <SpotifyLyricsModal />}
+                  {isLyricsOpen && lyricsOn && <SpotifyLyricsModal />}
                   {isMobileExpanded && <SpotifyMobilePlayerSheet />}
                 </Suspense>
               )}

@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -51,6 +52,7 @@ import { FolderRenameModal } from './FolderRenameModal';
 import { DeleteFolderConfirmModal } from './DeleteFolderConfirmModal';
 
 export const MusicLibraryPanel: React.FC = () => {
+  const playlistsOn = useFeatureEnabled('music_playlists');
   const {
     likedTracks,
     playlists,
@@ -2285,30 +2287,32 @@ export const MusicLibraryPanel: React.FC = () => {
                 {/* Right Header Actions: + Create & ... Options */}
                 <div className="flex items-center gap-1.5 shrink-0">
                   <Tooltip label="Create playlist in this folder" position="bottom">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const creatorName =
-                          currentUser?.displayName || currentUser?.username || 'You';
-                        const newPl = createPlaylist(
-                          undefined,
-                          undefined,
-                          undefined,
-                          creatorName,
-                          currentUser?.id,
-                          false,
-                          currentUser?.username,
-                          currentUser?.avatar,
-                          activeFolder.id,
-                        );
-                        if (isLibraryFullWidth) setLibraryFullWidth(false);
-                        navigate(`/music/playlist/${newPl.id}`);
-                      }}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 hover:bg-black/10 text-gray-900 border border-black/10 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                    >
-                      <Plus size={14} />
-                      <span>Create</span>
-                    </button>
+                    {playlistsOn && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const creatorName =
+                            currentUser?.displayName || currentUser?.username || 'You';
+                          const newPl = createPlaylist(
+                            undefined,
+                            undefined,
+                            undefined,
+                            creatorName,
+                            currentUser?.id,
+                            false,
+                            currentUser?.username,
+                            currentUser?.avatar,
+                            activeFolder.id,
+                          );
+                          if (isLibraryFullWidth) setLibraryFullWidth(false);
+                          navigate(`/music/playlist/${newPl.id}`);
+                        }}
+                        className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 hover:bg-black/10 text-gray-900 border border-black/10 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                      >
+                        <Plus size={14} />
+                        <span>Create</span>
+                      </button>
+                    )}
                   </Tooltip>
 
                   {/* 3-dots Menu for Folder */}
@@ -2374,30 +2378,32 @@ export const MusicLibraryPanel: React.FC = () => {
                       Start adding playlists by creating a new one or moving existing playlists from
                       the playlist menu
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const creatorName =
-                          currentUser?.displayName || currentUser?.username || 'You';
-                        const newPl = createPlaylist(
-                          undefined,
-                          undefined,
-                          undefined,
-                          creatorName,
-                          currentUser?.id,
-                          false,
-                          currentUser?.username,
-                          currentUser?.avatar,
-                          activeFolder.id,
-                        );
-                        if (isLibraryFullWidth) setLibraryFullWidth(false);
-                        navigate(`/music/playlist/${newPl.id}`);
-                      }}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 font-bold text-xs shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                    >
-                      <Plus size={15} />
-                      <span>Create playlist</span>
-                    </button>
+                    {playlistsOn && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const creatorName =
+                            currentUser?.displayName || currentUser?.username || 'You';
+                          const newPl = createPlaylist(
+                            undefined,
+                            undefined,
+                            undefined,
+                            creatorName,
+                            currentUser?.id,
+                            false,
+                            currentUser?.username,
+                            currentUser?.avatar,
+                            activeFolder.id,
+                          );
+                          if (isLibraryFullWidth) setLibraryFullWidth(false);
+                          navigate(`/music/playlist/${newPl.id}`);
+                        }}
+                        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 font-bold text-xs shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                      >
+                        <Plus size={15} />
+                        <span>Create playlist</span>
+                      </button>
+                    )}
                   </div>
                 ) : (
                   /* Playlists List inside Folder */

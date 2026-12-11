@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -38,6 +39,7 @@ import {
 } from '@/features/chat/lib/webrtc/callPiPTransition';
 
 export const SpotifyBottomDock: React.FC = () => {
+  const jamOn = useFeatureEnabled('jam');
   const {
     isLight,
     liquidGradient,
@@ -1123,7 +1125,7 @@ export const SpotifyBottomDock: React.FC = () => {
                 </button>
 
                 {/* Liquid Glass Jam Popover */}
-                <JamRoomPopover align="right" />
+                {jamOn && <JamRoomPopover align="right" />}
               </div>
 
               {/* Dynamic Branding Badge: SoundCloud vs Spotify */}
@@ -1154,7 +1156,7 @@ export const SpotifyBottomDock: React.FC = () => {
           </div>
 
           {/* Autoplay Rejection Recovery Banner */}
-          <JamAutoplayBanner />
+          {jamOn && <JamAutoplayBanner />}
         </motion.div>
       )}
     </AnimatePresence>

@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import {
@@ -38,6 +39,7 @@ import { DualCameraModal } from './DualCameraModal';
 import { HolographicCallModal } from './HolographicCallModal';
 
 export function CallModal() {
+  const watchTogetherOn = useFeatureEnabled('watch_together');
   const {
     callStatus,
 
@@ -442,10 +444,12 @@ export function CallModal() {
           )}
 
           {/* Watch Together Live Activity Notification */}
-          <WatchTogetherActivityBanner className="absolute top-20 left-1/2 -translate-x-1/2 w-[92%] max-w-lg z-40" />
+          {watchTogetherOn && (
+            <WatchTogetherActivityBanner className="absolute top-20 left-1/2 -translate-x-1/2 w-[92%] max-w-lg z-40" />
+          )}
 
           {/* Reconnection Grace Period Overlay */}
-          <ReconnectionOverlay onCancelCall={endCall} />
+          {watchTogetherOn && <ReconnectionOverlay onCancelCall={endCall} />}
 
           {/* P2P File Transfer Drawer */}
           {isFileTransferOpen && (
@@ -463,7 +467,7 @@ export function CallModal() {
 
           {/* Frame-Accurate SyncPlay (Watch Together) */}
           <SyncPlayModal
-            isOpen={isSyncPlayOpen}
+            isOpen={watchTogetherOn && isSyncPlayOpen}
             engine={syncPlayEngine ?? null}
             onClose={() => setIsSyncPlayOpen(false)}
             driftMs={syncPlayDriftMs}

@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { ModerationMenuSlot } from '@/features/moderation';
 import React, { useState, useRef, useEffect, useOptimistic, useTransition } from 'react';
 import { Link } from 'react-router-dom';
@@ -45,6 +46,11 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProps) {
+  const likesOn = useFeatureEnabled('likes');
+  const commentsOn = useFeatureEnabled('comments');
+  const repostsOn = useFeatureEnabled('reposts');
+  const bookmarksOn = useFeatureEnabled('bookmarks');
+  const pollsOn = useFeatureEnabled('polls');
   const locale = useLocale();
   const [showVoters, setShowVoters] = useState(false);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
@@ -403,7 +409,7 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
           <ExpandableText text={post.text} />
           {firstUrl && <LinkPreviewCard url={firstUrl} />}
           <PostMedia media={media} />
-          {post.poll && (
+          {pollsOn && post.poll && (
             <>
               <PollDisplay
                 postId={post.id}
@@ -433,65 +439,71 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
           <div className="flex flex-wrap gap-2 justify-between items-center text-gray-400 text-xs mt-4">
             <div className="flex flex-wrap items-center gap-3 sm:gap-6">
               {/* Like Button with Pop-up Heart Animation */}
-              <button
-                type="button"
-                onClick={handleLike}
-                className={`min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-pink-500 transition-colors group relative ${
-                  optimisticLikes.isLiked ? 'text-pink-500' : ''
-                }`}
-                title={optimisticLikes.isLiked ? 'Unlike' : 'Like'}
-              >
-                <Heart
-                  size={16}
-                  fill={optimisticLikes.isLiked ? 'currentColor' : 'none'}
-                  className={`transition-all duration-300 ${
-                    isLikePopping
-                      ? 'scale-150 text-pink-500 animate-pulse'
-                      : 'group-hover:scale-110'
-                  } ${optimisticLikes.isLiked ? 'scale-105' : ''}`}
-                />
-                {!hideLikesCount && <span>{optimisticLikes.count}</span>}
-              </button>
+              {likesOn && (
+                <button
+                  type="button"
+                  onClick={handleLike}
+                  className={`min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-pink-500 transition-colors group relative ${
+                    optimisticLikes.isLiked ? 'text-pink-500' : ''
+                  }`}
+                  title={optimisticLikes.isLiked ? 'Unlike' : 'Like'}
+                >
+                  <Heart
+                    size={16}
+                    fill={optimisticLikes.isLiked ? 'currentColor' : 'none'}
+                    className={`transition-all duration-300 ${
+                      isLikePopping
+                        ? 'scale-150 text-pink-500 animate-pulse'
+                        : 'group-hover:scale-110'
+                    } ${optimisticLikes.isLiked ? 'scale-105' : ''}`}
+                  />
+                  {!hideLikesCount && <span>{optimisticLikes.count}</span>}
+                </button>
+              )}
 
               {/* Comment Button */}
-              <button
-                type="button"
-                aria-label="View comments"
-                title="View comments"
-                onClick={() =>
-                  openCommentModal(
-                    isCommentsDisabled ? { ...post, isCommentsDisabled: true } : post,
-                  )
-                }
-                className="min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-blue-400 transition-colors group"
-              >
-                <MessageSquare
-                  size={16}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:scale-110"
-                />{' '}
-                <span>{post.comments ?? 0}</span>
-              </button>
+              {commentsOn && (
+                <button
+                  type="button"
+                  aria-label="View comments"
+                  title="View comments"
+                  onClick={() =>
+                    openCommentModal(
+                      isCommentsDisabled ? { ...post, isCommentsDisabled: true } : post,
+                    )
+                  }
+                  className="min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-blue-400 transition-colors group"
+                >
+                  <MessageSquare
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:scale-110"
+                  />{' '}
+                  <span>{post.comments ?? 0}</span>
+                </button>
+              )}
 
               {/* Repost Button with Scrolling/Spinning Arrows Animation */}
-              <button
-                type="button"
-                onClick={handleRepost}
-                className={`min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-green-400 transition-colors group ${
-                  optimisticReposts.isReposted ? 'text-green-400 font-semibold' : ''
-                }`}
-                title={optimisticReposts.isReposted ? 'Undo repost' : 'Repost'}
-              >
-                <Repeat
-                  size={16}
-                  className={`transition-all duration-300 ${
-                    isRepostSpinning
-                      ? 'rotate-180 scale-125 text-green-400'
-                      : 'group-hover:scale-110'
+              {repostsOn && (
+                <button
+                  type="button"
+                  onClick={handleRepost}
+                  className={`min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-green-400 transition-colors group ${
+                    optimisticReposts.isReposted ? 'text-green-400 font-semibold' : ''
                   }`}
-                />
-                <span>{optimisticReposts.count}</span>
-              </button>
+                  title={optimisticReposts.isReposted ? 'Undo repost' : 'Repost'}
+                >
+                  <Repeat
+                    size={16}
+                    className={`transition-all duration-300 ${
+                      isRepostSpinning
+                        ? 'rotate-180 scale-125 text-green-400'
+                        : 'group-hover:scale-110'
+                    }`}
+                  />
+                  <span>{optimisticReposts.count}</span>
+                </button>
+              )}
 
               {/* Share Button with Shares Count */}
               <button
@@ -509,51 +521,55 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
             </div>
 
             {/* Bookmark Button + Quick Collection Popover */}
-            <div className="relative flex items-center">
-              <div
-                className="flex items-center rounded-full hover:bg-white/10 transition-colors p-0.5"
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
-                onMouseDown={handleTouchStart}
-                onMouseUp={handleTouchEnd}
-              >
-                <button
-                  type="button"
-                  onClick={handleSaveClick}
-                  title={optimisticSaved ? 'Remove from Saved' : 'Save post (Hold for collections)'}
-                  className="min-h-8 min-w-8 flex items-center justify-center p-1 cursor-pointer text-gray-400 hover:text-white transition-colors"
+            {bookmarksOn && (
+              <div className="relative flex items-center">
+                <div
+                  className="flex items-center rounded-full hover:bg-white/10 transition-colors p-0.5"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                  onMouseDown={handleTouchStart}
+                  onMouseUp={handleTouchEnd}
                 >
-                  <Bookmark
-                    size={17}
-                    className={`transition-all duration-200 active:scale-125 ${
-                      optimisticSaved ? 'fill-white text-white' : 'text-gray-400 hover:text-white'
-                    }`}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleSaveClick}
+                    title={
+                      optimisticSaved ? 'Remove from Saved' : 'Save post (Hold for collections)'
+                    }
+                    className="min-h-8 min-w-8 flex items-center justify-center p-1 cursor-pointer text-gray-400 hover:text-white transition-colors"
+                  >
+                    <Bookmark
+                      size={17}
+                      className={`transition-all duration-200 active:scale-125 ${
+                        optimisticSaved ? 'fill-white text-white' : 'text-gray-400 hover:text-white'
+                      }`}
+                    />
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsPopoverOpen((v) => !v);
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsPopoverOpen((v) => !v);
+                    }}
+                    title="Save to collection"
+                    className="min-h-8 min-w-8 flex items-center justify-center p-0.5 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronDown size={12} />
+                  </button>
+                </div>
+
+                {/* Quick Collection Selection Popover */}
+                <SaveToCollectionPopover
+                  postId={post.id}
+                  isOpen={isPopoverOpen}
+                  onClose={() => setIsPopoverOpen(false)}
+                  onPostSaved={() => {
+                    if (!post.isSaved) saveMutation.mutate();
                   }}
-                  title="Save to collection"
-                  className="min-h-8 min-w-8 flex items-center justify-center p-0.5 text-gray-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  <ChevronDown size={12} />
-                </button>
+                />
               </div>
-
-              {/* Quick Collection Selection Popover */}
-              <SaveToCollectionPopover
-                postId={post.id}
-                isOpen={isPopoverOpen}
-                onClose={() => setIsPopoverOpen(false)}
-                onPostSaved={() => {
-                  if (!post.isSaved) saveMutation.mutate();
-                }}
-              />
-            </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { fetchMedia } from '@/shared/lib/privateMedia';
 import React, {
   useCallback,
@@ -168,6 +169,9 @@ export default function MessageComposer({
   e2eePeerUserId = null,
   canAutoFocus = true,
 }: MessageComposerProps) {
+  const voiceMessagesOn = useFeatureEnabled('voice_messages');
+  const videoNotesOn = useFeatureEnabled('video_notes');
+  const chatMediaOn = useFeatureEnabled('chat_media');
   const [text, setText] = useState(() => {
     if (editingMessage) {
       return extractPlainPreview(editingMessage.body || '');
@@ -494,9 +498,10 @@ export default function MessageComposer({
   }, [slowModeSecondsRemaining]);
 
   const canSendMedia =
-    permissionsMask !== undefined
+    chatMediaOn &&
+    (permissionsMask !== undefined
       ? (permissionsMask & Permission.CAN_SEND_MEDIA) !== 0
-      : (permissions.canSendMedia ?? true);
+      : (permissions.canSendMedia ?? true));
   const canSendVoice =
     permissionsMask !== undefined
       ? (permissionsMask & Permission.CAN_SEND_VOICE) !== 0
@@ -565,6 +570,8 @@ export default function MessageComposer({
   };
 
   const recorder = useMediaRecorderGesture({
+    allowVoice: voiceMessagesOn,
+    allowVideo: videoNotesOn,
     onSend: handleSendRecordedMedia,
     onError: (err) => {
       setRecordingError(err);
@@ -1878,38 +1885,40 @@ export default function MessageComposer({
                   />
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onPointerDown={recorder.handlePointerDown}
-                  onPointerMove={recorder.handlePointerMove}
-                  onPointerUp={recorder.handlePointerUp}
-                  onPointerCancel={recorder.discardRecording}
-                  title={
-                    !canSendVoice
-                      ? 'Voice and video notes are restricted in this chat'
-                      : recorder.mode === 'voice'
-                        ? 'Hold to record voice message, click to switch to video'
-                        : 'Hold to record video note, click to switch to voice'
-                  }
-                  disabled={!canSendVoice || isSendingEffective}
-                  className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
-                    !canSendVoice
-                      ? 'opacity-40 cursor-not-allowed text-gray-400 dark:text-gray-600'
-                      : recorder.recordState !== 'idle'
-                        ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.6)] scale-110'
-                        : isLight
-                          ? 'text-gray-700 hover:text-gray-950 hover:bg-black/5'
-                          : 'text-gray-300 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <div
-                    className={`transition-transform duration-200 ${
-                      recorder.mode === 'video' ? 'rotate-y-180' : ''
+                (voiceMessagesOn || videoNotesOn) && (
+                  <button
+                    type="button"
+                    onPointerDown={recorder.handlePointerDown}
+                    onPointerMove={recorder.handlePointerMove}
+                    onPointerUp={recorder.handlePointerUp}
+                    onPointerCancel={recorder.discardRecording}
+                    title={
+                      !canSendVoice
+                        ? 'Voice and video notes are restricted in this chat'
+                        : recorder.mode === 'voice'
+                          ? 'Hold to record voice message, click to switch to video'
+                          : 'Hold to record video note, click to switch to voice'
+                    }
+                    disabled={!canSendVoice || isSendingEffective}
+                    className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
+                      !canSendVoice
+                        ? 'opacity-40 cursor-not-allowed text-gray-400 dark:text-gray-600'
+                        : recorder.recordState !== 'idle'
+                          ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.6)] scale-110'
+                          : isLight
+                            ? 'text-gray-700 hover:text-gray-950 hover:bg-black/5'
+                            : 'text-gray-300 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    {recorder.mode === 'voice' ? <Mic size={18} /> : <Video size={18} />}
-                  </div>
-                </button>
+                    <div
+                      className={`transition-transform duration-200 ${
+                        recorder.mode === 'video' ? 'rotate-y-180' : ''
+                      }`}
+                    >
+                      {recorder.mode === 'voice' ? <Mic size={18} /> : <Video size={18} />}
+                    </div>
+                  </button>
+                )
               )}
             </div>
           </div>

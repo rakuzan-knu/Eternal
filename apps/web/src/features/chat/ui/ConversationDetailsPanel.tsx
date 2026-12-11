@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -97,6 +98,7 @@ export default function ConversationDetailsPanel({
   onOpenSearch,
   onJumpToMessage,
 }: ConversationDetailsPanelProps) {
+  const chatThemesOn = useFeatureEnabled('chat_themes');
   const navigate = useNavigate();
   const currentUserId = useAuthStore((s) => s.userId);
   const isGroup = conversation.type === 'GROUP';
@@ -447,15 +449,17 @@ export default function ConversationDetailsPanel({
           onOpenGallery={(tab) => setGalleryTab(tab)}
         />
 
-        <button
-          onClick={() => setActiveModal('theme')}
-          className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors cursor-pointer"
-        >
-          <span className="flex items-center gap-3 text-sm font-medium">
-            <Palette size={17} className="text-purple-400" /> Change theme
-          </span>
-          <ChevronRight size={16} className="text-gray-500" />
-        </button>
+        {chatThemesOn && (
+          <button
+            onClick={() => setActiveModal('theme')}
+            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            <span className="flex items-center gap-3 text-sm font-medium">
+              <Palette size={17} className="text-purple-400" /> Change theme
+            </span>
+            <ChevronRight size={16} className="text-gray-500" />
+          </button>
+        )}
 
         {conversation.sharedTheme && (
           <div className="mx-1 my-1 px-3 py-2.5 rounded-xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 border border-purple-500/20 flex items-center justify-between gap-2">
@@ -612,7 +616,7 @@ export default function ConversationDetailsPanel({
         />
       )}
 
-      {activeModal === 'theme' && (
+      {activeModal === 'theme' && chatThemesOn && (
         <SelectThemeModal
           conversationId={conversation.id}
           currentTheme={conversation.myTheme}
