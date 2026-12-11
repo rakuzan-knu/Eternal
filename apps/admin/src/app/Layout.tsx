@@ -1,6 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import type { AdminOverviewView, StepUpStatusView } from '@social-network/shared-contracts';
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAccess } from '@/lib/access';
 import { api } from '@/lib/api';
@@ -14,6 +23,25 @@ import { TableSkeleton } from '@/ui/States';
 import { NAV, NAV_GROUPS, type NavItem } from './nav';
 
 const COLLAPSE_KEY = 'eternal-admin.sidebar';
+const HIDDEN_KEY = 'eternal-admin.sidebar-hidden';
+const WIDTH_KEY = 'eternal-admin.sidebar-width';
+const MIN_W = 200;
+const MAX_W = 420;
+const clampWidth = (w: number) => Math.round(Math.min(MAX_W, Math.max(MIN_W, w)));
+function readStore(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeStore(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* ignore */
+  }
+}
 
 function StepUpIndicator() {
   const { data } = useQuery({
@@ -29,7 +57,10 @@ function StepUpIndicator() {
       title={active ? 'Опасные действия подтверждены' : 'Подтверждение личности не активно'}
       className="hidden items-center gap-2 text-xs text-muted hover:text-ink sm:flex"
     >
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-faint'}`} />
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-faint'}`}
+      />
       {active
         ? `Подтверждено до ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`
         : 'Не подтверждено'}
@@ -44,8 +75,11 @@ function Clock() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <span className="hidden items-center gap-1.5 text-xs text-faint tabular-nums md:flex" title="UTC">
-            {now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+    <span
+      className="hidden items-center gap-1.5 text-xs text-faint tabular-nums md:flex"
+      title="UTC"
+    >
+      {now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
     </span>
   );
 }
@@ -60,7 +94,15 @@ function initials(name: string | undefined): string {
 }
 
 /** Ctrl/⌘+K palette: jump to any section or search a user. */
-function CommandPalette({ items, open, onClose }: { items: NavItem[]; open: boolean; onClose: () => void }) {
+function CommandPalette({
+  items,
+  open,
+  onClose,
+}: {
+  items: NavItem[];
+  open: boolean;
+  onClose: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const navigate = useNavigate();
   const { can } = useAccess();
@@ -81,7 +123,13 @@ function CommandPalette({ items, open, onClose }: { items: NavItem[]; open: bool
     const q = query.trim().toLowerCase();
     const sections = items
       .filter((item) => !q || `${item.label} ${item.description}`.toLowerCase().includes(q))
-      .map((item) => ({ key: item.to, icon: item.icon, title: item.label, hint: item.description, go: item.to }));
+      .map((item) => ({
+        key: item.to,
+        icon: item.icon,
+        title: item.label,
+        hint: item.description,
+        go: item.to,
+      }));
     const extra =
       q && can('user.read')
         ? [
@@ -137,10 +185,14 @@ function CommandPalette({ items, open, onClose }: { items: NavItem[]; open: bool
           aria-label="Что найти"
           className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint"
         />
-        <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[10px] text-faint">Esc</kbd>
+        <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[10px] text-faint">
+          Esc
+        </kbd>
       </div>
       <ul role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
-        {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">Ничего не нашлось</li>}
+        {results.length === 0 && (
+          <li className="px-3 py-6 text-center text-sm text-muted">Ничего не нашлось</li>
+        )}
         {results.map((result, index) => (
           <li key={result.key} role="option" aria-selected={index === cursor}>
             <button
@@ -209,7 +261,88 @@ export function Layout() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const [hidden, setHidden] = useState(() => readStore(HIDDEN_KEY) === '1');
+  const [width, setWidth] = useState(() => clampWidth(Number(readStore(WIDTH_KEY)) || 260));
+  const [dragging, setDragging] = useState(false);
+  const toggleHidden = () =>
+    setHidden((value) => {
+      writeStore(HIDDEN_KEY, value ? '0' : '1');
+      return !value;
+    });
+  const commitWidth = (next: number) => {
+    const w = clampWidth(next);
+    setWidth(w);
+    writeStore(WIDTH_KEY, String(w));
+  };
+  const startResize = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const startX = event.clientX;
+    const startW = collapsed ? 76 : width;
+    setDragging(true);
+    const move = (e: PointerEvent) => {
+      const next = startW + e.clientX - startX;
+      if (next < 140) {
+        if (!collapsed) setCollapsedValue(true);
+      } else {
+        if (collapsed) setCollapsedValue(false);
+        commitWidth(next);
+      }
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  const setCollapsedValue = (value: boolean) => {
+    writeStore(COLLAPSE_KEY, value ? '1' : '0');
+    setCollapsed(value);
+  };
+  const onResizeKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 40 : 16;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      if (!collapsed && width - step < 200) setCollapsedValue(true);
+      else commitWidth(width - step);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      if (collapsed) setCollapsedValue(false);
+      else commitWidth(width + step);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setCollapsedValue(true);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setCollapsedValue(false);
+      commitWidth(MAX_W);
+    }
+  };
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        if (window.matchMedia('(min-width: 768px)').matches) toggleHidden();
+        else setMobileOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  const railWidth = hidden ? 0 : collapsed ? 76 : width;
+
   useEffect(() => setMobileOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onEsc = (e: KeyboardEvent) => e.key === 'Escape' && setMobileOpen(false);
+    window.addEventListener('keydown', onEsc);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onEsc);
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   const toggleCollapsed = () => {
     setCollapsed((value) => {
@@ -231,14 +364,14 @@ export function Layout() {
     <div className="relative min-h-dvh">
       <Backdrop subtle />
       <div
-        className={`relative z-10 grid min-h-dvh grid-cols-1 transition-[grid-template-columns] duration-300 ${
-          collapsed ? 'md:grid-cols-[76px_1fr]' : 'md:grid-cols-[260px_1fr]'
-        }`}
+        className={`shell relative z-10 grid min-h-dvh grid-cols-1 ${dragging ? 'select-none' : 'transition-[grid-template-columns] duration-300 ease-[cubic-bezier(.2,.8,.2,1)]'}`}
+        style={{ '--rail': `${railWidth}px` } as CSSProperties}
       >
         <aside
-          className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/[0.06] bg-[#0a0a11]/85 backdrop-blur-xl transition-transform md:sticky md:top-0 md:h-dvh md:w-auto md:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/[0.06] bg-[#0a0a11]/85 backdrop-blur-xl transition-transform max-w-[86vw] pb-[env(safe-area-inset-bottom)] md:sticky md:top-0 md:h-dvh md:w-auto md:max-w-none md:translate-x-0 ${
             mobileOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
+          } ${hidden ? 'md:hidden' : ''}`}
+          aria-label="Боковая панель"
         >
           <div className="flex h-16 items-center justify-between px-4">
             {collapsed ? (
@@ -275,16 +408,17 @@ export function Layout() {
             )}
           </button>
 
-          <nav aria-label="Разделы" className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 pb-3">
+          <nav
+            aria-label="Разделы"
+            className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 pb-3"
+          >
             {NAV_GROUPS.map((group) => {
               const items = visible.filter((item) => item.group === group);
               if (items.length === 0) return null;
               return (
                 <div key={group} className="flex flex-col gap-0.5">
                   {!collapsed && (
-                    <p className="px-2.5 pb-1.5 text-[11px] font-medium text-faint">
-                      {group}
-                    </p>
+                    <p className="px-2.5 pb-1.5 text-[11px] font-medium text-faint">{group}</p>
                   )}
                   {items.map((item) => {
                     const count = counters[item.to];
@@ -309,7 +443,9 @@ export function Layout() {
                             <Icon
                               name={item.icon}
                               size={17}
-                              className={isActive ? 'text-ink' : 'text-faint group-hover:text-muted'}
+                              className={
+                                isActive ? 'text-ink' : 'text-faint group-hover:text-muted'
+                              }
                             />
                             {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
                             {!!count && (
@@ -332,14 +468,18 @@ export function Layout() {
           </nav>
 
           <div className="border-t border-white/[0.06] p-3">
-            <div className={`flex items-center gap-3 rounded-xl p-1.5 ${collapsed ? 'justify-center' : ''}`}>
+            <div
+              className={`flex items-center gap-3 rounded-xl p-1.5 ${collapsed ? 'justify-center' : ''}`}
+            >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-semibold text-ink">
                 {initials(name)}
               </span>
               {!collapsed && (
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13px] font-medium">{name}</p>
-                  <p className="truncate text-[11px] text-faint">{me ? ROLE_LABEL[me.role] : '…'}</p>
+                  <p className="truncate text-[11px] text-faint">
+                    {me ? ROLE_LABEL[me.role] : '…'}
+                  </p>
                 </div>
               )}
               {!collapsed && (
@@ -364,6 +504,27 @@ export function Layout() {
               {!collapsed && 'Свернуть'}
             </button>
           </div>
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Ширина боковой панели"
+            aria-valuemin={76}
+            aria-valuemax={MAX_W}
+            aria-valuenow={collapsed ? 76 : width}
+            tabIndex={0}
+            onPointerDown={startResize}
+            onDoubleClick={() => {
+              setCollapsedValue(false);
+              commitWidth(260);
+            }}
+            onKeyDown={onResizeKey}
+            title="Потяните, чтобы изменить ширину. Двойной клик: по умолчанию"
+            className={`group absolute inset-y-0 -right-1.5 hidden w-3 cursor-col-resize touch-none outline-none md:block`}
+          >
+            <span
+              className={`absolute inset-y-0 left-1/2 w-px -translate-x-1/2 transition-colors duration-150 group-hover:bg-violet-400/70 group-focus-visible:bg-violet-400 ${dragging ? 'bg-violet-400' : 'bg-transparent'}`}
+            />
+          </div>
         </aside>
         {mobileOpen && (
           <button
@@ -374,7 +535,7 @@ export function Layout() {
           />
         )}
 
-        <div className="min-w-0">
+        <div className="min-w-0 md:col-start-2">
           <header className="no-print sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-white/[0.05] bg-canvas/60 px-4 backdrop-blur-xl md:px-8">
             <button
               type="button"
@@ -383,6 +544,16 @@ export function Layout() {
               className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-white/5 md:hidden"
             >
               <Icon name="menu" size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={toggleHidden}
+              aria-label={hidden ? 'Показать боковую панель' : 'Скрыть боковую панель'}
+              aria-pressed={!hidden}
+              title={`${hidden ? 'Показать' : 'Скрыть'} боковую панель (Ctrl+Shift+S)`}
+              className="hidden h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-ink md:grid"
+            >
+              <Icon name="sidebar" size={18} />
             </button>
             <nav aria-label="Путь" className="flex min-w-0 items-center gap-1.5 text-sm">
               <span className="text-faint">Eternal</span>

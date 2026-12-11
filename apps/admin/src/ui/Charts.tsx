@@ -58,7 +58,7 @@ export function DeltaBadge({ value, invert = false }: { value: number | null; in
   const word = up ? 'рост' : down ? 'падение' : 'без изменений';
   return (
     <span
-      className={`text-xs font-medium tabular-nums ${good ? 'text-emerald-400' : bad ? 'text-red-400' : 'text-faint'}`}
+      className={`text-xs font-medium whitespace-nowrap tabular-nums ${good ? 'text-emerald-400' : bad ? 'text-red-400' : 'text-faint'}`}
       title={`${word} к прошлому периоду`}
     >
       <span aria-hidden="true">{up ? '▲ ' : down ? '▼ ' : ''}</span>

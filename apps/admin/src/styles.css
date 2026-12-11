@@ -454,3 +454,15 @@ select {
 select option {
   background: #0d0d14;
 }
+
+/* Resizable / hideable sidebar rail */
+@media (min-width: 768px) {
+  .shell {
+    grid-template-columns: var(--rail, 260px) minmax(0, 1fr);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shell main {
+    padding-inline: 1.25rem;
+  }
+}

@@ -140,7 +140,7 @@ export const announcementSchema = z
 export type AnnouncementDto = z.infer<typeof announcementSchema>;
 
 export const statsQuerySchema = z.object({
-  days: z.coerce.number().int().min(1).max(365).default(30),
+  days: z.coerce.number().int().min(1).max(3660).default(30),
 });
 export type StatsQueryDto = z.infer<typeof statsQuerySchema>;
 

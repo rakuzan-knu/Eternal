@@ -3,7 +3,12 @@ import type { AdminUserDetailView, RestrictionView } from '@social-network/share
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { ConfirmDialog } from '@/features/ConfirmDialog';
-import { BanDialog, RestrictDialog, RevokeRestrictionDialog, invalidateUser } from '@/features/restrictions';
+import {
+  BanDialog,
+  RestrictDialog,
+  RevokeRestrictionDialog,
+  invalidateUser,
+} from '@/features/restrictions';
 import { useAccess } from '@/lib/access';
 import { api } from '@/lib/api';
 import { formatDate, formatDateTime, formatNumber, formatRelative } from '@/lib/format';
@@ -26,7 +31,15 @@ function Stat({ label, value }: { label: string; value: number }) {
   );
 }
 
-function List<T>({ items, empty, render }: { items: T[]; empty: string; render: (item: T) => ReactNode }) {
+function List<T>({
+  items,
+  empty,
+  render,
+}: {
+  items: T[];
+  empty: string;
+  render: (item: T) => ReactNode;
+}) {
   if (items.length === 0) return <p className="text-sm text-faint">{empty}</p>;
   return <ul className="flex flex-col divide-y divide-line">{items.map(render)}</ul>;
 }
@@ -55,7 +68,8 @@ function Notes({ user }: { user: AdminUserDetailView }) {
           <li key={note.id} className="py-2.5 first:pt-0">
             <p className="text-[13px] leading-relaxed whitespace-pre-wrap">{note.text}</p>
             <p className="mt-1 text-xs text-faint">
-              {note.author ? `@${note.author.username}` : 'удалён'} · {formatRelative(note.createdAt)}
+              {note.author ? `@${note.author.username}` : 'удалён'} ·{' '}
+              {formatRelative(note.createdAt)}
             </p>
           </li>
         )}
@@ -117,7 +131,8 @@ export default function UserDetail() {
     );
 
   const user = query.data;
-  const canRestrict = can('user.restrict.post') || can('user.restrict.comment') || can('user.restrict.message');
+  const canRestrict =
+    can('user.restrict.post') || can('user.restrict.comment') || can('user.restrict.message');
 
   return (
     <>
@@ -146,12 +161,15 @@ export default function UserDetail() {
               {user.displayName ?? user.username}
               {user.role !== 'user' && <Badge tone="accent">{ROLE_LABEL[user.role]}</Badge>}
               {user.isBanned && (
-                <Badge tone="danger">{user.bannedUntil ? `Бан до ${formatDateTime(user.bannedUntil)}` : 'Бан'}</Badge>
+                <Badge tone="danger">
+                  {user.bannedUntil ? `Бан до ${formatDateTime(user.bannedUntil)}` : 'Бан'}
+                </Badge>
               )}
             </h1>
             <p className="text-sm text-muted">
               @{user.username}
-              {user.email && can('user.read.private') && ` · ${user.email}`} · с {formatDate(user.createdAt)}
+              {user.email && can('user.read.private') && ` · ${user.email}`} · с{' '}
+              {formatDate(user.createdAt)}
               {user.lastSeenAt && ` · был ${formatRelative(user.lastSeenAt)}`}
             </p>
             <button
@@ -169,7 +187,9 @@ export default function UserDetail() {
         <div className="relative flex flex-wrap gap-2">
           {canRestrict && <Button onClick={() => setDialog('restrict')}>Ограничить</Button>}
           {user.isBanned
-            ? can('user.unban') && <Button onClick={() => setDialog('unban')}>Разблокировать</Button>
+            ? can('user.unban') && (
+                <Button onClick={() => setDialog('unban')}>Разблокировать</Button>
+              )
             : (can('user.ban.temp') || can('user.ban.permanent')) && (
                 <Button variant="danger" onClick={() => setDialog('ban')}>
                   Заблокировать
@@ -184,7 +204,7 @@ export default function UserDetail() {
         </p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">
           <Panel>
             <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -206,10 +226,15 @@ export default function UserDetail() {
               render={(r) => {
                 const active = restrictionTone(r) === 'warn';
                 return (
-                  <li key={r.id} className="flex items-start justify-between gap-3 py-2.5 first:pt-0">
+                  <li
+                    key={r.id}
+                    className="flex items-start justify-between gap-3 py-2.5 first:pt-0"
+                  >
                     <div className="min-w-0">
                       <p className="flex flex-wrap items-center gap-2 text-[13px]">
-                        <Badge tone={active ? 'warn' : 'neutral'}>{RESTRICTION_LABEL[r.type]}</Badge>
+                        <Badge tone={active ? 'warn' : 'neutral'}>
+                          {RESTRICTION_LABEL[r.type]}
+                        </Badge>
                         <span className="text-muted">
                           {r.revokedAt
                             ? `снято ${formatRelative(r.revokedAt)}`
@@ -235,7 +260,10 @@ export default function UserDetail() {
             title="История действий"
             actions={
               can('audit.read') && (
-                <Link to={`/audit?targetId=${user.id}`} className="text-xs text-muted hover:text-ink">
+                <Link
+                  to={`/audit?targetId=${user.id}`}
+                  className="text-xs text-muted hover:text-ink"
+                >
                   Весь журнал
                 </Link>
               )
@@ -248,7 +276,10 @@ export default function UserDetail() {
                 <li key={entry.id} className="py-2.5 first:pt-0">
                   <p className="text-[13px]">
                     {auditActionLabel(entry.action)}
-                    <span className="text-faint"> · {entry.actor ? `@${entry.actor.username}` : 'система'}</span>
+                    <span className="text-faint">
+                      {' '}
+                      · {entry.actor ? `@${entry.actor.username}` : 'система'}
+                    </span>
                   </p>
                   {entry.reason && <p className="mt-0.5 text-xs text-muted">{entry.reason}</p>}
                   <p className="mt-0.5 text-xs text-faint">{formatDateTime(entry.createdAt)}</p>
@@ -276,7 +307,9 @@ export default function UserDetail() {
               render={(role) => (
                 <li key={role.id} className="py-2 text-[13px] first:pt-0">
                   {ROLE_LABEL[role.role]}
-                  {role.expiresAt && <span className="text-faint"> · до {formatDate(role.expiresAt)}</span>}
+                  {role.expiresAt && (
+                    <span className="text-faint"> · до {formatDate(role.expiresAt)}</span>
+                  )}
                 </li>
               )}
             />
@@ -289,7 +322,9 @@ export default function UserDetail() {
                 <li key={s.id} className="py-2 text-[13px] first:pt-0">
                   <p className="truncate">{s.device ?? 'Неизвестное устройство'}</p>
                   <p className="text-xs text-faint">
-                    {s.lastActiveAt ? `активна ${formatRelative(s.lastActiveAt)}` : `вход ${formatRelative(s.createdAt)}`}
+                    {s.lastActiveAt
+                      ? `активна ${formatRelative(s.lastActiveAt)}`
+                      : `вход ${formatRelative(s.createdAt)}`}
                   </p>
                 </li>
               )}
@@ -298,8 +333,18 @@ export default function UserDetail() {
         </div>
       </div>
 
-      <RestrictDialog userId={user.id} username={user.username} open={dialog === 'restrict'} onClose={() => setDialog(null)} />
-      <BanDialog userId={user.id} username={user.username} open={dialog === 'ban'} onClose={() => setDialog(null)} />
+      <RestrictDialog
+        userId={user.id}
+        username={user.username}
+        open={dialog === 'restrict'}
+        onClose={() => setDialog(null)}
+      />
+      <BanDialog
+        userId={user.id}
+        username={user.username}
+        open={dialog === 'ban'}
+        onClose={() => setDialog(null)}
+      />
       <ConfirmDialog
         open={dialog === 'unban'}
         title={`Разблокировать @${user.username}?`}

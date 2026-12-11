@@ -14,11 +14,32 @@ import { LineChart, type ChartSeries } from '@/ui/LineChart';
 import { PageHeader, Panel, Segmented } from '@/ui/Page';
 import { ErrorState, Skeleton } from '@/ui/States';
 
+const ALL_TIME = 3650;
 const RANGES = [
+  { value: 1, label: 'Сегодня' },
   { value: 7, label: '7 дн.' },
   { value: 30, label: '30 дн.' },
   { value: 90, label: '90 дн.' },
+  { value: 365, label: 'Год' },
+  { value: ALL_TIME, label: 'Всё время' },
 ] as const;
+const PERIOD_TITLE: Record<number, string> = {
+  1: 'Сегодня',
+  7: 'За 7 дней',
+  30: 'За 30 дней',
+  90: 'За 90 дней',
+  365: 'За год',
+  [ALL_TIME]: 'За всё время',
+};
+const COMPARE_TO: Record<number, string> = {
+  1: 'ко вчера',
+  7: 'к предыдущим 7 дням',
+  30: 'к предыдущим 30 дням',
+  90: 'к предыдущим 90 дням',
+  365: 'к прошлому году',
+};
+/** Colors that carry meaning: green = good direction, red = bad, gray = no change. */
+const TONE = { good: '#34d399', bad: '#f87171', flat: '#8b8b99' } as const;
 
 const METRICS: Array<{ key: string; label: string; icon: IconName; invert?: boolean }> = [
   { key: 'users.active', label: 'Активные', icon: 'users' },
@@ -33,7 +54,11 @@ const METRICS: Array<{ key: string; label: string; icon: IconName; invert?: bool
 const LABEL = Object.fromEntries(METRICS.map((m) => [m.key, m.label]));
 
 const SERVICE_STYLE = {
-  up: { text: 'работает', cls: 'text-emerald-300', dot: 'bg-emerald-400 text-emerald-400 live-dot' },
+  up: {
+    text: 'работает',
+    cls: 'text-emerald-300',
+    dot: 'bg-emerald-400 text-emerald-400 live-dot',
+  },
   down: { text: 'не отвечает', cls: 'text-red-300', dot: 'bg-red-400' },
   paused: { text: 'на паузе', cls: 'text-muted', dot: 'bg-faint' },
   unknown: { text: 'нет данных', cls: 'text-amber-200', dot: 'bg-amber-400' },
@@ -51,7 +76,11 @@ function useChart(data: AdminOverviewView | undefined, metrics: string[]) {
     const dates = first.map((point) => point.date);
     const series: ChartSeries[] = metrics.map((metric, index) => {
       const byDate = new Map((data?.series[metric] ?? []).map((p) => [p.date, p.value]));
-      return { label: LABEL[metric] ?? metric, color: SERIES[index]!, values: dates.map((d) => byDate.get(d) ?? 0) };
+      return {
+        label: LABEL[metric] ?? metric,
+        color: SERIES[index]!,
+        values: dates.map((d) => byDate.get(d) ?? 0),
+      };
     });
     return { dates, series };
   }, [data, metrics]);
@@ -92,12 +121,18 @@ function QueueCard({
     >
       <span className="min-w-0 flex-1">
         <span className="block text-[13px] text-muted">{label}</span>
-        <span className={`mt-1 block text-[34px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${hot ? 'text-amber-300' : 'text-ink'}`}>
+        <span
+          className={`mt-1 block text-[34px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${hot ? 'text-amber-300' : 'text-ink'}`}
+        >
           {formatNumber(value)}
         </span>
         <span className="mt-1.5 block text-xs text-faint">{hint}</span>
       </span>
-      <Icon name="chevron" size={16} className="text-faint transition-transform group-hover:translate-x-1" />
+      <Icon
+        name="chevron"
+        size={16}
+        className="text-faint transition-transform group-hover:translate-x-1"
+      />
     </Link>
   );
 }
@@ -105,26 +140,28 @@ function QueueCard({
 export default function Overview() {
   const { user } = useSession();
   const [days, setDays] = useState<number>(30);
+  // Fetch twice the window so each card can compare with the previous equal period.
+  const fetchDays = days === ALL_TIME ? ALL_TIME : Math.max(2, days * 2);
   const query = useQuery({
-    queryKey: ['overview', days],
-    queryFn: ({ signal }) => api.get<AdminOverviewView>('/admin/overview', { days }, signal),
+    queryKey: ['overview', fetchDays],
+    queryFn: ({ signal }) =>
+      api.get<AdminOverviewView>('/admin/overview', { days: fetchDays }, signal),
     refetchInterval: 60_000,
   });
   const data = query.data;
-  const growth = useChart(data, GROWTH);
-  const content = useChart(data, CONTENT);
-  const safety = useChart(data, SAFETY);
+  const view = useMemo(() => trimSeries(data, days), [data, days]);
+  const growth = useChart(view, GROWTH);
+  const content = useChart(view, CONTENT);
+  const safety = useChart(view, SAFETY);
 
   return (
     <>
       <PageHeader
         title={`${greeting()}, ${user?.displayName ?? user?.username ?? ''}`}
         description={
-          data ? (
-            `Обновлено ${formatRelative(data.generatedAt)}. Обновляется каждую минуту.`
-          ) : (
-            'Состояние сети за выбранный период.'
-          )
+          data
+            ? `Обновлено ${formatRelative(data.generatedAt)}. Обновляется каждую минуту.`
+            : 'Состояние сети за выбранный период.'
         }
         actions={
           <>
@@ -153,37 +190,74 @@ export default function Overview() {
       {data && (
         <div className="flex flex-col gap-5">
           <div className="stagger grid gap-3 md:grid-cols-3">
-            <QueueCard label="Жалобы в очереди" value={data.queue.pendingReports} to="/reports" icon="reports" urgent hint="Ожидают решения" />
-            <QueueCard label="Активные ограничения" value={data.queue.activeRestrictions} to="/restrictions" icon="restrictions" hint="Запреты на действия" />
-            <QueueCard label="Активные баны" value={data.queue.activeBans} to="/users?status=banned" icon="security" hint="Временные и бессрочные" />
+            <QueueCard
+              label="Жалобы в очереди"
+              value={data.queue.pendingReports}
+              to="/reports"
+              icon="reports"
+              urgent
+              hint="Ожидают решения"
+            />
+            <QueueCard
+              label="Активные ограничения"
+              value={data.queue.activeRestrictions}
+              to="/restrictions"
+              icon="restrictions"
+              hint="Запреты на действия"
+            />
+            <QueueCard
+              label="Активные баны"
+              value={data.queue.activeBans}
+              to="/users?status=banned"
+              icon="security"
+              hint="Временные и бессрочные"
+            />
           </div>
 
           <div>
             <h2 className="mb-3 flex items-baseline gap-2 text-[17px] font-semibold tracking-tight text-ink">
-              Сегодня
-              <span className="text-xs font-normal text-faint">по UTC, рядом изменение ко вчера</span>
+              {PERIOD_TITLE[days]}
+              <span className="text-xs font-normal text-faint">
+                {days === 1
+                  ? 'с 00:00 UTC, изменение ко вчера'
+                  : days === ALL_TIME
+                    ? 'сумма по дням с начала учёта'
+                    : `сумма за период, изменение ${COMPARE_TO[days]}`}
+              </span>
             </h2>
             <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {METRICS.map((metric, index) => {
-                const points = data.series[metric.key] ?? [];
-                const yesterday = points.length > 1 ? points[points.length - 2]!.value : undefined;
+              {METRICS.map((metric) => {
+                const card = periodCard(data, metric.key, days);
+                const change =
+                  card.previous === undefined || card.previous === 0
+                    ? 0
+                    : (card.value - card.previous) / card.previous;
+                const better = metric.invert ? change < -0.005 : change > 0.005;
+                const worse = metric.invert ? change > 0.005 : change < -0.005;
+                const neutral = metric.key === 'moderation.actions';
                 return (
                   <StatCard
                     key={metric.key}
-                    label={metric.label}
+                    label={
+                      metric.key === 'users.active' && days > 1
+                        ? 'Активные в день, в среднем'
+                        : metric.label
+                    }
                     icon={metric.icon}
-                    value={data.today[metric.key] ?? 0}
-                    previous={yesterday}
+                    value={card.value}
+                    previous={card.previous}
                     invert={metric.invert}
-                    trend={points.map((p) => p.value)}
-                    color={SERIES[index % SERIES.length]}
+                    trend={card.trend}
+                    color={
+                      neutral || (!better && !worse) ? TONE.flat : better ? TONE.good : TONE.bad
+                    }
                   />
                 );
               })}
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-2">
             <Panel title="Пользователи" subtitle="Активные и новые по дням">
               <LineChart label="Активные и новые пользователи по дням" {...growth} />
             </Panel>
@@ -204,7 +278,9 @@ export default function Overview() {
                     >
                       <span className="flex items-center gap-2.5">
                         <span className={`h-2 w-2 rounded-full ${style.dot}`} />
-                        <span className="font-medium">{SERVICE_NAME[service.service] ?? service.service}</span>
+                        <span className="font-medium">
+                          {SERVICE_NAME[service.service] ?? service.service}
+                        </span>
                         <span className="font-mono text-[11px] text-faint">{service.service}</span>
                       </span>
                       <span className={`text-xs tabular-nums ${style.cls}`}>
@@ -242,4 +318,46 @@ export default function Overview() {
       )}
     </>
   );
+}
+
+type Overview = NonNullable<ReturnType<typeof useQuery<AdminOverviewView>>['data']>;
+
+/** Keeps only the selected window of each daily series (we fetch twice as much for comparison). */
+function trimSeries(
+  data: AdminOverviewView | undefined,
+  days: number,
+): AdminOverviewView | undefined {
+  if (!data || days === ALL_TIME) return data;
+  const series = Object.fromEntries(
+    Object.entries(data.series).map(([key, points]) => [key, points.slice(-Math.max(days, 2))]),
+  );
+  return { ...data, series };
+}
+
+/** Value for a card: today's live count, the period sum, or the average for daily-active users. */
+function periodCard(data: Overview, key: string, days: number) {
+  const points = data.series[key] ?? [];
+  const today = data.today[key] ?? 0;
+  const values = points.map((p) => p.value);
+  if (values.length) values[values.length - 1] = today;
+  const average = key === 'users.active';
+  const agg = (list: number[]) => {
+    const sum = list.reduce((a, b) => a + b, 0);
+    return average ? Math.round(sum / Math.max(1, list.length)) : sum;
+  };
+  if (days === 1) {
+    return {
+      value: today,
+      previous: values.length > 1 ? values.at(-2) : undefined,
+      trend: values.slice(-30),
+    };
+  }
+  if (days === ALL_TIME) return { value: agg(values), previous: undefined, trend: values };
+  const current = values.slice(-days);
+  const before = values.slice(-days * 2, -days);
+  return {
+    value: agg(current),
+    previous: before.length === days ? agg(before) : undefined,
+    trend: current,
+  };
 }

@@ -78,7 +78,7 @@ function ReportCard({
           от @{report.reporter.username} · {formatRelative(report.createdAt)}
         </span>
       </header>
-      <div className="grid gap-4 px-4 py-3 md:grid-cols-[220px_1fr]">
+      <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 px-4 py-3 md:grid-cols-[220px_1fr]">
         <div className="flex flex-col gap-1">
           <span className="text-xs text-faint">На кого</span>
           <UserCell user={report.reported} />

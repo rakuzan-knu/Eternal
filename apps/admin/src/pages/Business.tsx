@@ -339,7 +339,7 @@ export default function Business() {
             />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1.6fr_1fr]">
             <Panel title="Выручка по дням" subtitle="Наведите на столбец, чтобы увидеть день">
               <BarChart
                 label="Выручка по дням"
@@ -372,7 +372,7 @@ export default function Business() {
             </Panel>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-2">
             <Panel
               title="Рост пользовательской базы"
               subtitle="Зарегистрировано на конец каждого дня"
@@ -416,7 +416,7 @@ export default function Business() {
             </div>
           </Panel>
 
-          <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1.6fr_1fr]">
             <Panel title="Топ товаров" subtitle="Лучшие по выручке за период" flush>
               {data.revenue.topItems.length === 0 ? (
                 <div className="p-5">
@@ -425,106 +425,108 @@ export default function Business() {
                   </EmptyState>
                 </div>
               ) : (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="text-left text-[11px] tracking-wide text-faint uppercase">
-                      <th className="px-5 py-2.5 font-medium">#</th>
-                      <th
-                        className="py-2.5 font-medium"
-                        aria-sort={
-                          sort.key === 'name' ? (sort.desc ? 'descending' : 'ascending') : 'none'
-                        }
-                      >
-                        <button
-                          type="button"
-                          className="uppercase hover:text-ink"
-                          onClick={() =>
-                            setSort((p) => ({
-                              key: 'name',
-                              desc: p.key === 'name' ? !p.desc : true,
-                            }))
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[520px] text-sm">
+                    <thead>
+                      <tr className="text-left text-[11px] tracking-wide text-faint uppercase">
+                        <th className="px-5 py-2.5 font-medium">#</th>
+                        <th
+                          className="py-2.5 font-medium"
+                          aria-sort={
+                            sort.key === 'name' ? (sort.desc ? 'descending' : 'ascending') : 'none'
                           }
                         >
-                          Товар{sort.key === 'name' ? (sort.desc ? ' ↓' : ' ↑') : ''}
-                        </button>
-                      </th>
-                      <th className="py-2.5 font-medium">Категория</th>
-                      <th
-                        className="py-2.5 text-right font-medium"
-                        aria-sort={
-                          sort.key === 'purchases'
-                            ? sort.desc
-                              ? 'descending'
-                              : 'ascending'
-                            : 'none'
-                        }
-                      >
-                        <button
-                          type="button"
-                          className="uppercase hover:text-ink"
-                          onClick={() =>
-                            setSort((p) => ({
-                              key: 'purchases',
-                              desc: p.key === 'purchases' ? !p.desc : true,
-                            }))
+                          <button
+                            type="button"
+                            className="uppercase hover:text-ink"
+                            onClick={() =>
+                              setSort((p) => ({
+                                key: 'name',
+                                desc: p.key === 'name' ? !p.desc : true,
+                              }))
+                            }
+                          >
+                            Товар{sort.key === 'name' ? (sort.desc ? ' ↓' : ' ↑') : ''}
+                          </button>
+                        </th>
+                        <th className="py-2.5 font-medium">Категория</th>
+                        <th
+                          className="py-2.5 text-right font-medium"
+                          aria-sort={
+                            sort.key === 'purchases'
+                              ? sort.desc
+                                ? 'descending'
+                                : 'ascending'
+                              : 'none'
                           }
                         >
-                          Покупок{sort.key === 'purchases' ? (sort.desc ? ' ↓' : ' ↑') : ''}
-                        </button>
-                      </th>
-                      <th
-                        className="px-5 py-2.5 text-right font-medium"
-                        aria-sort={
-                          sort.key === 'cents' ? (sort.desc ? 'descending' : 'ascending') : 'none'
-                        }
-                      >
-                        <button
-                          type="button"
-                          className="uppercase hover:text-ink"
-                          onClick={() =>
-                            setSort((p) => ({
-                              key: 'cents',
-                              desc: p.key === 'cents' ? !p.desc : true,
-                            }))
+                          <button
+                            type="button"
+                            className="uppercase hover:text-ink"
+                            onClick={() =>
+                              setSort((p) => ({
+                                key: 'purchases',
+                                desc: p.key === 'purchases' ? !p.desc : true,
+                              }))
+                            }
+                          >
+                            Покупок{sort.key === 'purchases' ? (sort.desc ? ' ↓' : ' ↑') : ''}
+                          </button>
+                        </th>
+                        <th
+                          className="px-5 py-2.5 text-right font-medium"
+                          aria-sort={
+                            sort.key === 'cents' ? (sort.desc ? 'descending' : 'ascending') : 'none'
                           }
                         >
-                          Выручка{sort.key === 'cents' ? (sort.desc ? ' ↓' : ' ↑') : ''}
-                        </button>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[...data.revenue.topItems]
-                      .sort((a, b) => {
-                        const d =
-                          sort.key === 'name'
-                            ? a.name.localeCompare(b.name, 'ru')
-                            : a[sort.key] - b[sort.key];
-                        return sort.desc ? -d : d;
-                      })
-                      .map((item, i) => (
-                        <tr
-                          key={`${item.category}-${item.name}`}
-                          className="border-t border-white/[0.05] hover:bg-white/[0.02]"
-                        >
-                          <td className="px-5 py-3 text-faint tabular-nums">{i + 1}</td>
-                          <td className="py-3">
-                            <span className="font-medium">{item.name}</span>
-                            <span className="ml-2 text-[11px] text-faint">
-                              {RARITY[item.rarity] ?? item.rarity}
-                            </span>
-                          </td>
-                          <td className="py-3 text-muted">{CATEGORY[item.category]}</td>
-                          <td className="py-3 text-right tabular-nums">
-                            {formatNumber(item.purchases)}
-                          </td>
-                          <td className="px-5 py-3 text-right font-semibold tabular-nums">
-                            {moneyExact(item.cents)}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
+                          <button
+                            type="button"
+                            className="uppercase hover:text-ink"
+                            onClick={() =>
+                              setSort((p) => ({
+                                key: 'cents',
+                                desc: p.key === 'cents' ? !p.desc : true,
+                              }))
+                            }
+                          >
+                            Выручка{sort.key === 'cents' ? (sort.desc ? ' ↓' : ' ↑') : ''}
+                          </button>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...data.revenue.topItems]
+                        .sort((a, b) => {
+                          const d =
+                            sort.key === 'name'
+                              ? a.name.localeCompare(b.name, 'ru')
+                              : a[sort.key] - b[sort.key];
+                          return sort.desc ? -d : d;
+                        })
+                        .map((item, i) => (
+                          <tr
+                            key={`${item.category}-${item.name}`}
+                            className="border-t border-white/[0.05] hover:bg-white/[0.02]"
+                          >
+                            <td className="px-5 py-3 text-faint tabular-nums">{i + 1}</td>
+                            <td className="py-3">
+                              <span className="font-medium">{item.name}</span>
+                              <span className="ml-2 text-[11px] text-faint">
+                                {RARITY[item.rarity] ?? item.rarity}
+                              </span>
+                            </td>
+                            <td className="py-3 text-muted">{CATEGORY[item.category]}</td>
+                            <td className="py-3 text-right tabular-nums">
+                              {formatNumber(item.purchases)}
+                            </td>
+                            <td className="px-5 py-3 text-right font-semibold tabular-nums">
+                              {moneyExact(item.cents)}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </Panel>
             <Panel title="Подписка" subtitle="Скоро">
