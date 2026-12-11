@@ -11,7 +11,6 @@ import {
   grantablePermissionsFor,
   isPlatformRole,
   isScopedRole,
-  type GrantablePlatformRole,
 } from '@social-network/shared-permissions';
 import type { GrantRoleDto, SetRolePermissionsDto, UserRoleView } from '@common/contracts';
 import type { AccessActor } from './actor';
@@ -125,9 +124,7 @@ export class RolesService {
     if (existing.scopeType !== 'platform')
       throw new BadRequestException('Only platform roles have toggles');
     const targetRole = await this.permissions.roleOf(existing.userId);
-    if (
-      !canRevokeRole(actor.permissions.role, existing.role as GrantablePlatformRole, targetRole)
-    ) {
+    if (!canRevokeRole(actor.permissions.role, existing.role, targetRole)) {
       throw new ForbiddenException('You cannot change the role of an equal or higher user');
     }
     const updated = await this.roles.setDenied(
