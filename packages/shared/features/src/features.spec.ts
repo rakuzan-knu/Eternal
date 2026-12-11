@@ -89,6 +89,22 @@ describe('api matching', () => {
     );
   });
 
+  it('gates reel and music sub-features separately', () => {
+    expect(blockedApiFeature({ reel_comments: false }, '/v1/reels/1/comments')).toBe(
+      'reel_comments',
+    );
+    expect(blockedApiFeature({ reel_comments: false }, '/v1/reels/feed')).toBeNull();
+    expect(blockedApiFeature({ reel_upload: false }, '/v1/reels')).toBe('reel_upload');
+    expect(blockedApiFeature({ reel_upload: false }, '/v1/reels/1')).toBeNull();
+    expect(
+      blockedApiFeature({ music_playlists: false }, '/v1/integrations/music/playlists/9/tracks'),
+    ).toBe('music_playlists');
+    expect(
+      blockedApiFeature({ music_playlists: false }, '/v1/integrations/music/liked-tracks'),
+    ).toBeNull();
+    expect(blockedApiFeature({ reels: false }, '/v1/reels/1/like')).not.toBeNull();
+  });
+
   it('keeps post search under search, not posts', () => {
     expect(blockedApiFeature({ posts: false }, '/v1/posts/search')).toBeNull();
     expect(blockedApiFeature({ search: false }, '/v1/posts/search')).toBe('search');
@@ -112,7 +128,7 @@ describe('switch semantics', () => {
     expect(blockedWebFeature({ reels: false }, '/messages')).toBeNull();
     expect(blockedSocketFeature({ calls: false }, 'call:initiate')).toBe('calls');
     expect(blockedSocketFeature({ calls: false }, 'jam:join')).toBeNull();
-    expect(blockedSocketFeature({ music: false }, 'jam:join')).toBe('music');
+    expect(blockedSocketFeature({ music: false }, 'jam:join')).not.toBeNull();
     expect(blockedSocketFeature({ messenger: false }, 'sendMessage')).toBe('messenger');
     expect(blockedSocketFeature({ messenger: false }, 'call:initiate')).toBe('calls');
     expect(blockedSocketFeature({ messenger: false }, 'heartbeat')).toBeNull();

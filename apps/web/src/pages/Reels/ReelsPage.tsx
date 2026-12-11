@@ -17,6 +17,7 @@ import SkeletonBone from '@/shared/ui/SkeletonBone';
 import { safeJsonLd } from '@/shared/lib/safeJsonLd';
 import { ReelVideoPool } from '@/features/reels/lib/reelVideoPool';
 import { sendDirectMessage } from '@/features/chat';
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 
 const CreateReelModal = lazy(() =>
   import('@/features/reels/ui/CreateReelModal').then((module) => ({
@@ -43,6 +44,7 @@ export const ReelsPage: React.FC = () => {
   useEffect(() => () => videoPool.dispose(), [videoPool]);
   const [isMuted, setIsMuted] = useState(true);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const reelUploadEnabled = useFeatureEnabled('reel_upload');
 
   const [hiddenReelIds, setHiddenReelIds] = useState<Set<string>>(new Set());
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -342,14 +344,16 @@ export const ReelsPage: React.FC = () => {
       )}
 
       {/* Floating Create Reel Button */}
-      <button
-        onClick={() => setIsCreateModalOpen(true)}
-        className="fixed top-3 right-3 sm:top-4 sm:right-4 md:top-auto md:bottom-8 md:right-8 z-40 flex items-center gap-2 p-2.5 sm:px-5 sm:py-3 rounded-full bg-linear-to-r from-pink-600 via-purple-600 to-indigo-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:opacity-90 active:scale-95 transition-all group backdrop-blur-sm cursor-pointer"
-        aria-label="Create Reel"
-      >
-        <Plus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-300" />
-        <span className="hidden sm:inline">Create Reel</span>
-      </button>
+      {reelUploadEnabled && (
+        <button
+          onClick={() => setIsCreateModalOpen(true)}
+          className="fixed top-3 right-3 sm:top-4 sm:right-4 md:top-auto md:bottom-8 md:right-8 z-40 flex items-center gap-2 p-2.5 sm:px-5 sm:py-3 rounded-full bg-linear-to-r from-pink-600 via-purple-600 to-indigo-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:opacity-90 active:scale-95 transition-all group backdrop-blur-sm cursor-pointer"
+          aria-label="Create Reel"
+        >
+          <Plus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-300" />
+          <span className="hidden sm:inline">Create Reel</span>
+        </button>
+      )}
 
       {/* Desktop Vertical Navigation Arrows*/}
       <div className="hidden min-[880px]:flex flex-col gap-3 fixed right-5 lg:right-8 top-1/2 -translate-y-1/2 z-30 pointer-events-auto">
@@ -424,13 +428,15 @@ export const ReelsPage: React.FC = () => {
           <p className="text-zinc-400 text-sm mt-2 leading-relaxed">
             Be the pioneer! Create and upload the very first short vertical video for the community.
           </p>
-          <button
-            onClick={() => setIsCreateModalOpen(true)}
-            className="mt-6 px-6 py-3 rounded-2xl bg-linear-to-r from-pink-600 to-indigo-600 text-white font-bold text-sm shadow-lg hover:from-pink-500 hover:to-indigo-500 transition-all flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            Upload First Reel
-          </button>
+          {reelUploadEnabled && (
+            <button
+              onClick={() => setIsCreateModalOpen(true)}
+              className="mt-6 px-6 py-3 rounded-2xl bg-linear-to-r from-pink-600 to-indigo-600 text-white font-bold text-sm shadow-lg hover:from-pink-500 hover:to-indigo-500 transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              Upload First Reel
+            </button>
+          )}
         </div>
       ) : (
         /* Vertical Snap Feed Container */

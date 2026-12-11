@@ -277,6 +277,7 @@ function AppContent() {
   const featureGatePending = useFeatureGatePending(location.pathname);
   const storiesEnabled = useFeatureEnabled('stories');
   const reelsEnabled = useFeatureEnabled('reels');
+  const reelUploadEnabled = useFeatureEnabled('reel_upload');
   const musicEnabled = useFeatureEnabled('music');
   const callsEnabled = useFeatureEnabled('calls');
   const videoNotesEnabled = useFeatureEnabled('video_notes');
@@ -640,7 +641,7 @@ function AppContent() {
                 {isShareModalOpen && <ShareModal />}
                 <ModerationOverlays />
                 {isCommentModalOpen && commentsEnabled && <CommentModal />}
-                {isCreateReelOpen && reelsEnabled && (
+                {isCreateReelOpen && reelsEnabled && reelUploadEnabled && (
                   <CreateReelModal isOpen={isCreateReelOpen} onClose={closeCreateReel} />
                 )}
                 {isGlobalSearchOpen && (

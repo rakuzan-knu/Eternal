@@ -30,6 +30,7 @@ import {
 import { followApi } from '@/entities/user';
 import { useAuthStore } from '@/shared/model/useAuthStore';
 import { BlurHashImage } from '@/shared/ui/BlurHashImage';
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { ReelCommentsDrawer } from './ReelCommentsDrawer';
 import { ReelShareModal } from './ReelShareModal';
 import type { ReelDirectMessageSender } from './ReelSendFriendsModal';
@@ -77,6 +78,10 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
   onRemoveReel,
   renderMenuExtras,
 }) => {
+  const reelLikesOn = useFeatureEnabled('reel_likes');
+  const reelCommentsOn = useFeatureEnabled('reel_comments');
+  const reelSavesOn = useFeatureEnabled('reel_saves');
+  const reelSharesOn = useFeatureEnabled('reel_shares');
   const locale = useLocale();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const captionRef = useRef<HTMLParagraphElement | null>(null);
@@ -389,94 +394,102 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
         </div>
 
         {/* 2. Like Button with Heart and Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleLikeMutation.mutate(reel.id);
-          }}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label={reel.isLiked ? 'Unlike' : 'Like'}
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
-              reel.isLiked
-                ? 'bg-[#fe2c55]/20 text-[#fe2c55] border border-[#fe2c55]/40'
-                : unselectedBtnClass
-            }`}
+        {reelLikesOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleLikeMutation.mutate(reel.id);
+            }}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label={reel.isLiked ? 'Unlike' : 'Like'}
           >
-            <Heart
-              className={`w-6 h-6 transition-transform duration-200 ${
-                reel.isLiked ? 'fill-[#fe2c55] text-[#fe2c55] scale-110' : 'text-current'
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
+                reel.isLiked
+                  ? 'bg-[#fe2c55]/20 text-[#fe2c55] border border-[#fe2c55]/40'
+                  : unselectedBtnClass
               }`}
-            />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.likesCount)}</span>
-        </button>
+            >
+              <Heart
+                className={`w-6 h-6 transition-transform duration-200 ${
+                  reel.isLiked ? 'fill-[#fe2c55] text-[#fe2c55] scale-110' : 'text-current'
+                }`}
+              />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.likesCount)}</span>
+          </button>
+        )}
 
         {/* 3. Comment Button with Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setShowComments(true);
-          }}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label="View comments"
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+        {reelCommentsOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowComments(true);
+            }}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label="View comments"
           >
-            <MessageCircle className="w-6 h-6 text-current fill-current/15" />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.commentsCount)}</span>
-        </button>
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+            >
+              <MessageCircle className="w-6 h-6 text-current fill-current/15" />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.commentsCount)}</span>
+          </button>
+        )}
 
         {/* 4. Bookmark / Favorite Button with Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleSave();
-          }}
-          disabled={toggleSaveMutation.isPending}
-          aria-busy={toggleSaveMutation.isPending}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label={reel.isSaved ? 'Remove from saved' : 'Save to favorites'}
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
-              reel.isSaved
-                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
-                : unselectedBtnClass
-            }`}
+        {reelSavesOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleSave();
+            }}
+            disabled={toggleSaveMutation.isPending}
+            aria-busy={toggleSaveMutation.isPending}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label={reel.isSaved ? 'Remove from saved' : 'Save to favorites'}
           >
-            <Bookmark
-              className={`w-6 h-6 transition-transform duration-200 ${
-                reel.isSaved ? 'fill-amber-400 text-amber-400 scale-110' : 'text-current'
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
+                reel.isSaved
+                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
+                  : unselectedBtnClass
               }`}
-            />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.savedCount ?? 0)}</span>
-        </button>
+            >
+              <Bookmark
+                className={`w-6 h-6 transition-transform duration-200 ${
+                  reel.isSaved ? 'fill-amber-400 text-amber-400 scale-110' : 'text-current'
+                }`}
+              />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.savedCount ?? 0)}</span>
+          </button>
+        )}
 
         {/* 5. Share Button with Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsShareModalOpen(true);
-          }}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label="Share"
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+        {reelSharesOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsShareModalOpen(true);
+            }}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label="Share"
           >
-            <Share2 className="w-6 h-6 text-current" />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.sharesCount)}</span>
-        </button>
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+            >
+              <Share2 className="w-6 h-6 text-current" />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.sharesCount)}</span>
+          </button>
+        )}
 
         {/* 6. Rotating Audio Vinyl Disc */}
         <div className="pt-1.5 flex flex-col items-center">
