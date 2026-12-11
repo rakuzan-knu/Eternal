@@ -14,6 +14,7 @@ import { PageHeader, Segmented, Toolbar } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { SearchInput } from '@/ui/Field';
 import { toast } from '@/ui/Toast';
+import { language, tr } from '@/i18n';
 
 const KEY = ['admin', 'features'] as const;
 const GROUP_LABEL = {
@@ -21,21 +22,22 @@ const GROUP_LABEL = {
   messenger: 'Messenger',
   reels: 'Reels',
   music: 'Music',
-  communities: 'Сообщества',
-  shop: 'Магазин',
-  integrations: 'Интеграции',
+  communities: tr('Communities'),
+  shop: tr('Shop'),
+  integrations: tr('Integrations'),
 } as const;
 type Group = keyof typeof GROUP_LABEL;
 const GROUPS = Object.keys(GROUP_LABEL) as Group[];
 const GROUP_HINT: Record<Group, string> = {
-  core: 'Лента, посты, профиль и уведомления',
-  messenger: 'Личные и групповые чаты, звонки',
-  reels: 'Короткие видео',
-  music: 'Music Hub, плеер и совместное прослушивание',
-  communities: 'Сообщества, каналы, приглашения и модерация. Отдельный сервис',
-  shop: 'Витрина, покупки и оформление профиля. Отдельный сервис',
-  integrations:
-    'Внешние аккаунты: GitHub, Steam, Twitch, Roblox, Facebook, Spotify, SoundCloud, YouTube',
+  core: tr('Feed, posts, profile and notifications'),
+  messenger: tr('Direct and group chats, calls'),
+  reels: tr('Short videos'),
+  music: tr('Music Hub, player and listening together'),
+  communities: tr('Communities, channels, invites and moderation. Separate service'),
+  shop: tr('Storefront, purchases and profile cosmetics. Separate service'),
+  integrations: tr(
+    'External accounts: GitHub, Steam, Twitch, Roblox, Facebook, Spotify, SoundCloud, YouTube',
+  ),
 };
 /** Music platforms live under Music Hub on the server, but admins look for them among integrations. */
 const MUSIC_INTEGRATIONS = new Set(['spotify', 'soundcloud', 'youtube']);
@@ -127,7 +129,11 @@ export default function Features() {
     onSuccess: (_, { key, dto }) => {
       void client.invalidateQueries({ queryKey: KEY });
       void client.invalidateQueries({ queryKey: ['overview'] });
-      toast(`${featureTitle(key)}: ${dto.enabled ? 'включено' : 'выключено'}`);
+      toast(
+        dto.enabled
+          ? tr('{{v0}}: on', { v0: featureTitle(key) })
+          : tr('{{v0}}: off', { v0: featureTitle(key) }),
+      );
     },
   });
 
@@ -151,9 +157,11 @@ export default function Features() {
     <>
       <PageHeader
         icon="features"
-        eyebrow="Управление"
-        title="Фичи"
-        description="Выключенная фича пропадает из интерфейса, её код не загружается, а сервер отклоняет её запросы ещё до базы данных. Дочерние фичи выключаются вместе с родительской."
+        eyebrow={tr('Management')}
+        title={tr('Features')}
+        description={tr(
+          "A turned-off feature disappears from the interface, its code isn't loaded, and the server rejects its requests before they reach the database. Child features turn off together with their parent.",
+        )}
       />
       {query.data && (
         <div className="stagger mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -179,7 +187,7 @@ export default function Features() {
                   <span className="text-sm font-normal text-faint"> / {items.length}</span>
                 </span>
                 <span className="text-[11px] text-faint">
-                  {disabled ? `${disabled} выключено` : 'всё работает'}
+                  {disabled ? tr('{{v0}} turned off', { v0: disabled }) : tr('everything works')}
                 </span>
               </button>
             );
@@ -188,33 +196,33 @@ export default function Features() {
       )}
       <Toolbar>
         <SearchInput
-          label="Поиск фичи"
-          placeholder="Поиск по названию или ключу"
+          label={tr('Search features')}
+          placeholder={tr('Search by name or key')}
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
           className="max-w-xs"
         />
         <Segmented
-          label="Состояние"
+          label={tr('Status')}
           value={state}
           onChange={setState}
           options={[
-            { value: 'all', label: 'Все' },
-            { value: 'on', label: 'Работают' },
-            { value: 'off', label: 'Выключены' },
+            { value: 'all', label: tr('All') },
+            { value: 'on', label: tr('On') },
+            { value: 'off', label: tr('Off') },
           ]}
         />
         {query.data && (
           <span className="ml-auto pr-2 text-xs text-muted">
-            {query.data.length - off} включено · {off} выключено
+            {tr('{{v0}} on · {{v1}} off', { v0: query.data.length - off, v1: off })}
           </span>
         )}
       </Toolbar>
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.isPending && <TableSkeleton rows={10} />}
       {query.data && rows.length === 0 && (
-        <EmptyState title="Ничего не найдено" mood="sad">
-          Попробуйте другой запрос или сбросьте фильтры.
+        <EmptyState title={tr('Nothing found')} mood="sad">
+          {tr('Try another query or reset the filters.')}
         </EmptyState>
       )}
       {rows.length > 0 &&
@@ -236,7 +244,10 @@ export default function Features() {
                 </h2>
                 <span className="truncate text-xs text-faint">{GROUP_HINT[group]}</span>
                 <span className="ml-auto shrink-0 text-xs text-muted tabular-nums">
-                  {groupRows.length - groupOff} из {groupRows.length} работают
+                  {tr('{{v0}} of {{v1}} working', {
+                    v0: groupRows.length - groupOff,
+                    v1: groupRows.length,
+                  })}
                 </span>
               </header>
               <ul className="card divide-y divide-line/70 overflow-hidden">
@@ -258,16 +269,19 @@ export default function Features() {
                           >
                             {featureTitle(item.key)}
                           </span>
-                          {!item.enabled && <Badge tone="warn">Выключено</Badge>}
+                          {!item.enabled && <Badge tone="warn">{tr('Off')}</Badge>}
                           {inherited && (
-                            <Badge>Выключено через «{featureTitle(item.parent ?? '')}»</Badge>
+                            <Badge>
+                              {tr('Off via “{{v0}}”', { v0: featureTitle(item.parent ?? '') })}
+                            </Badge>
                           )}
                         </div>
                         <p className="mt-0.5 truncate text-xs text-faint">
-                          {definition?.description.ru}
-                          {MUSIC_INTEGRATIONS.has(item.key) && ' · входит в Music Hub'}
+                          {definition?.description[language]}
+                          {MUSIC_INTEGRATIONS.has(item.key) && tr(' · part of Music Hub')}
                           {item.updatedAt &&
-                            ` · изменено ${formatRelative(item.updatedAt)}${item.updatedBy ? ` · @${item.updatedBy.username}` : ''}`}
+                            tr(' · changed {{v0}}', { v0: formatRelative(item.updatedAt) }) +
+                              (item.updatedBy ? ` · @${item.updatedBy.username}` : '')}
                         </p>
                         {!item.enabled && item.disabledMessage && (
                           <p className="mt-1 text-xs text-muted">«{item.disabledMessage}»</p>
@@ -275,7 +289,11 @@ export default function Features() {
                       </div>
                       <Switch
                         checked={item.enabled}
-                        label={`${featureTitle(item.key)}: ${item.enabled ? 'выключить' : 'включить'}`}
+                        label={
+                          item.enabled
+                            ? tr('{{v0}}: turn off', { v0: featureTitle(item.key) })
+                            : tr('{{v0}}: turn on', { v0: featureTitle(item.key) })
+                        }
                         disabled={!canWrite || mutation.isPending}
                         onChange={() => {
                           setMessage(item.disabledMessage ?? '');
@@ -295,15 +313,17 @@ export default function Features() {
         danger={target?.enabled ?? false}
         title={
           target
-            ? `${target.enabled ? 'Выключить' : 'Включить'} «${featureTitle(target.key)}»?`
+            ? target.enabled
+              ? tr('Turn off “{{v0}}”?', { v0: featureTitle(target.key) })
+              : tr('Turn on “{{v0}}”?', { v0: featureTitle(target.key) })
             : ''
         }
         description={
           target?.enabled
-            ? 'Изменение применится для всех пользователей за несколько секунд, без деплоя.'
-            : 'Фича снова станет доступна всем пользователям.'
+            ? tr('The change applies to all users within a few seconds, without a deploy.')
+            : tr('The feature will be available to all users again.')
         }
-        confirmLabel={target?.enabled ? 'Выключить' : 'Включить'}
+        confirmLabel={target?.enabled ? tr('Turn off') : tr('Turn on')}
         onClose={() => setTarget(null)}
         onConfirm={(reason) =>
           mutation.mutateAsync({
@@ -318,8 +338,8 @@ export default function Features() {
       >
         {target?.enabled && (
           <TextareaField
-            label="Сообщение для пользователей"
-            hint="Показывается вместо раздела. Можно оставить пустым."
+            label={tr('Message for users')}
+            hint={tr('Shown instead of the section. Can be left empty.')}
             rows={2}
             maxLength={280}
             value={message}

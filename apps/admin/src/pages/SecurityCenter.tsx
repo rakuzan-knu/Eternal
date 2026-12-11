@@ -19,19 +19,20 @@ import { DataTable, type Column } from '@/ui/DataTable';
 import { Panel, Segmented } from '@/ui/Page';
 import { ErrorState, Skeleton } from '@/ui/States';
 import { toast } from '@/ui/Toast';
+import { tr } from '@/i18n';
 
 const KEY = ['admin', 'security'] as const;
 type Tab = 'posture' | 'staff' | 'staffSessions' | 'activity' | 'sessions';
 
 const CONTROL_TITLE: Record<string, string> = {
-  staff_passkeys: 'Passkey у всего персонала',
-  step_up: 'Повторное подтверждение опасных действий',
-  bot_protection: 'Защита от ботов',
-  break_glass: 'Аварийный доступ владельцев',
-  registration: 'Политика регистрации',
-  audit_privacy: 'Приватность журнала аудита',
-  expiring_roles: 'Истекающие роли',
-  off_hours: 'Ночная активность персонала',
+  staff_passkeys: tr('Passkeys for all staff'),
+  step_up: tr('Re-verification for sensitive actions'),
+  bot_protection: tr('Bot protection'),
+  break_glass: tr('Owner break-glass access'),
+  registration: tr('Sign-up policy'),
+  audit_privacy: tr('Audit log privacy'),
+  expiring_roles: tr('Expiring roles'),
+  off_hours: tr('Staff night-time activity'),
 };
 
 function roleNames(roles: string[]) {
@@ -40,17 +41,17 @@ function roleNames(roles: string[]) {
 
 function Score({ value }: { value: number }) {
   const tone = value >= 90 ? 'text-emerald-400' : value >= 70 ? 'text-amber-300' : 'text-red-400';
-  const word = value >= 90 ? 'Хорошо' : value >= 70 ? 'Есть риски' : 'Нужны действия';
+  const word = value >= 90 ? tr('Good') : value >= 70 ? tr('At risk') : tr('Action needed');
   return (
     <div className="card flex flex-col justify-between gap-2 p-5">
-      <span className="text-[13px] text-muted">Оценка защищённости</span>
+      <span className="text-[13px] text-muted">{tr('Security score')}</span>
       <span className="flex items-baseline gap-2">
         <span
           className={`text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${tone}`}
         >
           {value}
         </span>
-        <span className="text-sm text-faint">из 100</span>
+        <span className="text-sm text-faint">{tr('of 100')}</span>
       </span>
       <span className={`text-xs font-medium ${tone}`}>{word}</span>
     </div>
@@ -109,11 +110,11 @@ export function SecurityCenter() {
         }),
       ),
     onSuccess: (result) => {
-      toast(`Сессии завершены: ${result.revoked}`);
+      toast(tr('Sessions ended: {{v0}}', { v0: result.revoked }));
       void client.invalidateQueries({ queryKey: KEY });
     },
     onError: (err) => {
-      if (!(err instanceof StepUpCancelled)) toast('Не удалось завершить сессии', 'danger');
+      if (!(err instanceof StepUpCancelled)) toast(tr("Couldn't end sessions"), 'danger');
     },
   });
   const canRevoke = can('security.sessions.revoke');
@@ -123,7 +124,7 @@ export function SecurityCenter() {
     () => [
       {
         accessorKey: 'username',
-        header: 'Сотрудник',
+        header: tr('Staff member'),
         cell: ({ row }) => (
           <Link
             to={`/users/${row.original.userId}`}
@@ -133,7 +134,7 @@ export function SecurityCenter() {
           </Link>
         ),
       },
-      { id: 'roles', accessorFn: (r) => roleNames(r.roles), header: 'Роли' },
+      { id: 'roles', accessorFn: (r) => roleNames(r.roles), header: tr('Roles') },
       {
         accessorKey: 'passkeys',
         header: 'Passkey',
@@ -141,23 +142,27 @@ export function SecurityCenter() {
           row.original.passkeys > 0 ? (
             <span className="text-emerald-400">{row.original.passkeys}</span>
           ) : (
-            <span className="font-medium text-red-400">нет</span>
+            <span className="font-medium text-red-400">{tr('none')}</span>
           ),
       },
-      { accessorKey: 'sessions', header: 'Сессии' },
-      { id: 'countries', accessorFn: (r) => r.countries.join(', ') || '—', header: 'Страны' },
+      { accessorKey: 'sessions', header: tr('Sessions') },
+      {
+        id: 'countries',
+        accessorFn: (r) => r.countries.join(', ') || '—',
+        header: tr('Countries'),
+      },
       {
         accessorKey: 'lastActiveAt',
-        header: 'Активность',
+        header: tr('Activity'),
         cell: ({ row }) =>
           row.original.lastActiveAt ? formatRelative(row.original.lastActiveAt) : '—',
       },
-      { accessorKey: 'actions7d', header: 'Действий за 7 дн.' },
+      { accessorKey: 'actions7d', header: tr('Actions in 7 d') },
       {
         accessorKey: 'expiresAt',
-        header: 'Роль до',
+        header: tr('Role until'),
         cell: ({ row }) =>
-          row.original.expiresAt ? formatDateTime(row.original.expiresAt) : 'бессрочно',
+          row.original.expiresAt ? formatDateTime(row.original.expiresAt) : tr('permanent'),
       },
       ...(canRevoke
         ? [
@@ -174,7 +179,7 @@ export function SecurityCenter() {
                     setTarget({ userId: row.original.userId, username: row.original.username });
                   }}
                 >
-                  Завершить сессии
+                  {tr('End sessions')}
                 </Button>
               ),
             } satisfies Column<SecurityStaffMember>,
@@ -191,28 +196,28 @@ export function SecurityCenter() {
       (
         [
           {
-            name: 'Контроли',
+            name: tr('Controls'),
             rows: [
-              ['Контроль', 'Статус', 'Детали'],
+              [tr('Control'), tr('Status'), tr('Details')],
               ...data.controls.map((c) => [
                 CONTROL_TITLE[c.key] ?? c.key,
-                c.ok ? 'OK' : 'Риск',
+                c.ok ? 'OK' : tr('Risk'),
                 c.detail,
               ]),
             ],
           },
           {
-            name: 'Персонал',
+            name: tr('Staff'),
             rows: [
               [
-                'Пользователь',
-                'Роли',
+                tr('User'),
+                tr('Roles'),
                 'Passkey',
-                'Сессии',
-                'Страны',
-                'Активность',
-                'Действий 7 дн.',
-                'Роль до',
+                tr('Sessions'),
+                tr('Countries'),
+                tr('Activity'),
+                tr('Actions 7 d'),
+                tr('Role until'),
               ],
               ...data.staff.map((s) => [
                 s.username,
@@ -222,14 +227,14 @@ export function SecurityCenter() {
                 s.countries.join(', '),
                 s.lastActiveAt ?? '',
                 s.actions7d,
-                s.expiresAt ?? 'бессрочно',
+                s.expiresAt ?? tr('permanent'),
               ]),
             ],
           },
           {
-            name: 'Чувствительные действия',
+            name: tr('Sensitive actions'),
             rows: [
-              ['Время', 'Действие', 'Кто', 'Объект', 'Причина'],
+              [tr('Time'), tr('Action'), tr('Who'), tr('Object'), tr('Reason')],
               ...data.privileged.recentSensitive.map((r) => [
                 r.createdAt,
                 r.action,
@@ -240,9 +245,9 @@ export function SecurityCenter() {
             ],
           },
           {
-            name: 'Общие IP',
+            name: tr('Shared IPs'),
             rows: [
-              ['Сеть', 'Аккаунтов', 'Сессий', 'Последний раз'],
+              [tr('Network'), tr('Accounts'), tr('Sessions'), tr('Last seen')],
               ...data.anomalies.sharedIps.map((r) => [
                 r.ipMasked,
                 r.accounts,
@@ -252,9 +257,9 @@ export function SecurityCenter() {
             ],
           },
           {
-            name: 'Аномальные аккаунты',
+            name: tr('Anomalous accounts'),
             rows: [
-              ['Пользователь', 'Сессий', 'Стран'],
+              [tr('User'), tr('Sessions'), tr('Countries')],
               ...data.anomalies.sessionHeavyUsers.map((r) => [r.username, r.sessions, r.countries]),
             ],
           },
@@ -285,21 +290,21 @@ export function SecurityCenter() {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-3">
         <Segmented
-          label="Раздел"
+          label={tr('Section')}
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'posture', label: 'Состояние' },
-            { value: 'staff', label: 'Персонал' },
+            { value: 'posture', label: tr('Status') },
+            { value: 'staff', label: tr('Staff') },
             ...(can('security.sessions.read')
-              ? [{ value: 'staffSessions' as const, label: 'Сессии персонала' }]
+              ? [{ value: 'staffSessions' as const, label: tr('Staff sessions') }]
               : []),
-            { value: 'activity', label: 'Действия персонала' },
-            { value: 'sessions', label: 'Сессии и аномалии' },
+            { value: 'activity', label: tr('Staff actions') },
+            { value: 'sessions', label: tr('Sessions and anomalies') },
           ]}
         />
         <span className="ml-auto text-xs text-faint">
-          Обновлено {formatRelative(data.generatedAt)}
+          {tr('Updated {{v0}}', { v0: formatRelative(data.generatedAt) })}
         </span>
         <Button size="sm" variant="secondary" onClick={exportAll}>
           Excel
@@ -314,25 +319,25 @@ export function SecurityCenter() {
           <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Score value={data.score} />
             <StatCard
-              label="Персонал без passkey"
+              label={tr('Staff without a passkey')}
               value={data.anomalies.staffWithoutPasskey}
-              hint={`из ${data.staff.length} сотрудников`}
+              hint={tr('of {{v0}} staff members', { v0: data.staff.length })}
             />
             <StatCard
-              label="Действия персонала за 7 дней"
+              label={tr('Staff actions in 7 days')}
               value={p.total7d}
               previous={p.previous7d}
-              hint={`${p.offHours7d} ночью по UTC`}
+              hint={tr('{{v0}} at night UTC', { v0: p.offHours7d })}
             />
             <StatCard
-              label="Подозрительные сети"
+              label={tr('Suspicious networks')}
               value={data.anomalies.sharedIps.length}
-              hint="5 и больше аккаунтов с одного IP"
+              hint={tr('5 or more accounts from one IP')}
               invert
             />
           </div>
           {failing.length > 0 && (
-            <Panel title="Что исправить" subtitle="Сначала самое важное">
+            <Panel title={tr('What to fix')} subtitle={tr('Most important first')}>
               <ol className="flex flex-col gap-2">
                 {failing.map((c, i) => (
                   <li key={c.key} className="flex gap-3 text-sm">
@@ -348,7 +353,7 @@ export function SecurityCenter() {
               </ol>
             </Panel>
           )}
-          <Panel title="Контроли" subtitle="Проверяются на сервере при каждом обновлении">
+          <Panel title={tr('Controls')} subtitle={tr('Checked on the server on every refresh')}>
             <ul className="divide-y divide-line/70">
               {data.controls.map((c) => (
                 <li key={c.key} className="flex items-start gap-3 py-3">
@@ -365,7 +370,7 @@ export function SecurityCenter() {
                   <span
                     className={`text-xs font-medium ${c.ok ? 'text-emerald-400' : 'text-red-400'}`}
                   >
-                    {c.ok ? 'В норме' : 'Риск'}
+                    {c.ok ? tr('OK') : tr('Risk')}
                   </span>
                 </li>
               ))}
@@ -376,11 +381,11 @@ export function SecurityCenter() {
 
       {tab === 'staff' && (
         <Panel
-          title="Персонал с доступом к панели"
-          subtitle="Кто, с какими ролями, с passkey ли и откуда входит"
+          title={tr('Staff with panel access')}
+          subtitle={tr('Who, with which roles, with or without a passkey, and from where')}
         >
           <DataTable
-            label="Персонал"
+            label={tr('Staff')}
             columns={staffColumns}
             data={data.staff}
             rowKey={(r) => r.userId}
@@ -398,45 +403,48 @@ export function SecurityCenter() {
 
       {tab === 'activity' && (
         <>
-          <Panel title="Действия персонала по дням" subtitle="За 14 дней, по журналу аудита">
+          <Panel
+            title={tr('Staff actions by day')}
+            subtitle={tr('Last 14 days, from the audit log')}
+          >
             <BarChart
-              label="Действия персонала по дням"
+              label={tr('Staff actions by day')}
               data={p.daily.map((d) => ({
                 label: d.date,
                 value: d.value,
-                detail: `${d.sensitive} чувствительных`,
+                detail: tr('{{v0}} sensitive', { v0: d.sensitive }),
               }))}
             />
           </Panel>
           <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-2">
-            <Panel title="Кто действует" subtitle="За 7 дней">
+            <Panel title={tr('Who acts')} subtitle={tr('Last 7 days')}>
               <Donut
-                label="Действия по сотрудникам"
+                label={tr('Actions by staff member')}
                 center={
                   <span className="text-xl font-semibold tabular-nums">
                     {formatNumber(p.total7d)}
                   </span>
                 }
                 slices={p.byActor.slice(0, 4).map((a, i) => ({
-                  label: a.username ? `@${a.username}` : 'система',
+                  label: a.username ? `@${a.username}` : tr('system'),
                   value: a.count,
                   color: SERIES[i]!,
                 }))}
               />
             </Panel>
-            <Panel title="Какие действия" subtitle="За 7 дней">
+            <Panel title={tr('Which actions')} subtitle={tr('Last 7 days')}>
               <RankList
-                label="Действия по типу"
+                label={tr('Actions by type')}
                 rows={p.byAction.map((a) => ({ label: a.action, value: a.count }))}
               />
             </Panel>
           </div>
           <Panel
-            title="Чувствительные действия"
-            subtitle="Роли, рубильники, баны, выгрузки и сбросы сессий"
+            title={tr('Sensitive actions')}
+            subtitle={tr('Roles, kill switches, bans, exports and session resets')}
           >
             {p.recentSensitive.length === 0 ? (
-              <p className="text-sm text-muted">За две недели таких действий не было.</p>
+              <p className="text-sm text-muted">{tr('No such actions in the last two weeks.')}</p>
             ) : (
               <ul className="divide-y divide-line/70">
                 {p.recentSensitive.map((r) => (
@@ -445,7 +453,7 @@ export function SecurityCenter() {
                     className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2.5 text-sm"
                   >
                     <span className="font-mono text-xs text-ink">{r.action}</span>
-                    <span className="text-muted">{r.actor ? `@${r.actor}` : 'система'}</span>
+                    <span className="text-muted">{r.actor ? `@${r.actor}` : tr('system')}</span>
                     <span className="text-faint">{r.targetType}</span>
                     {r.reason && (
                       <span className="min-w-0 flex-1 truncate text-faint">«{r.reason}»</span>
@@ -464,37 +472,43 @@ export function SecurityCenter() {
       {tab === 'sessions' && (
         <>
           <div className="stagger grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <StatCard label="Активные сессии, 30 дней" value={data.sessions.active30d} />
-            <StatCard label="Активные сессии, 24 часа" value={data.sessions.active24h} />
-            <StatCard label="Новые входы, 24 часа" value={data.sessions.created24h} />
+            <StatCard label={tr('Active sessions, 30 days')} value={data.sessions.active30d} />
+            <StatCard label={tr('Active sessions, 24 hours')} value={data.sessions.active24h} />
+            <StatCard label={tr('New sign-ins, 24 hours')} value={data.sessions.created24h} />
           </div>
           <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-2">
-            <Panel title="Страны" subtitle="Сессии за 30 дней">
+            <Panel title={tr('Countries')} subtitle={tr('Sessions in 30 days')}>
               <RankList
-                label="Сессии по странам"
+                label={tr('Sessions by country')}
                 rows={data.sessions.countries.map((c) => ({ label: c.country, value: c.count }))}
               />
             </Panel>
-            <Panel title="Платформы" subtitle="По user agent">
+            <Panel title={tr('Platforms')} subtitle={tr('By user agent')}>
               <RankList
-                label="Сессии по платформам"
+                label={tr('Sessions by platform')}
                 rows={data.sessions.platforms.map((c) => ({ label: c.platform, value: c.count }))}
               />
             </Panel>
           </div>
           <Panel
-            title="Общие сети"
-            subtitle="Один IP, 5 и больше аккаунтов: фермы ботов, мультиаккаунты или NAT. Адрес обрезан до сети."
+            title={tr('Shared networks')}
+            subtitle={tr(
+              'One IP, 5 or more accounts: bot farms, multi-accounts or NAT. The address is truncated to the network.',
+            )}
           >
             {data.anomalies.sharedIps.length === 0 ? (
-              <p className="text-sm text-muted">Подозрительных сетей нет.</p>
+              <p className="text-sm text-muted">{tr('No suspicious networks.')}</p>
             ) : (
               <ul className="divide-y divide-line/70">
                 {data.anomalies.sharedIps.map((r) => (
                   <li key={r.ipMasked} className="flex items-baseline gap-3 py-2.5 text-sm">
                     <span className="font-mono text-ink">{r.ipMasked}</span>
-                    <span className="text-red-300 tabular-nums">{r.accounts} аккаунтов</span>
-                    <span className="text-faint tabular-nums">{r.sessions} сессий</span>
+                    <span className="text-red-300 tabular-nums">
+                      {tr('{{v0}} accounts', { v0: r.accounts })}
+                    </span>
+                    <span className="text-faint tabular-nums">
+                      {tr('{{v0}} sessions', { v0: r.sessions })}
+                    </span>
                     <span className="ml-auto text-xs text-faint">
                       {formatRelative(r.lastSeenAt)}
                     </span>
@@ -504,11 +518,13 @@ export function SecurityCenter() {
             )}
           </Panel>
           <Panel
-            title="Аккаунты с аномальными сессиями"
-            subtitle="15 и больше сессий или 4 и больше стран за 30 дней: признак угона или продажи аккаунта"
+            title={tr('Accounts with anomalous sessions')}
+            subtitle={tr(
+              '15 or more sessions or 4 or more countries in 30 days: a sign of a hijacked or sold account',
+            )}
           >
             {data.anomalies.sessionHeavyUsers.length === 0 ? (
-              <p className="text-sm text-muted">Таких аккаунтов нет.</p>
+              <p className="text-sm text-muted">{tr('No such accounts.')}</p>
             ) : (
               <ul className="divide-y divide-line/70">
                 {data.anomalies.sessionHeavyUsers.map((r) => (
@@ -519,8 +535,12 @@ export function SecurityCenter() {
                     >
                       @{r.username}
                     </Link>
-                    <span className="text-faint tabular-nums">{r.sessions} сессий</span>
-                    <span className="text-faint tabular-nums">{r.countries} стран</span>
+                    <span className="text-faint tabular-nums">
+                      {tr('{{v0}} sessions', { v0: r.sessions })}
+                    </span>
+                    <span className="text-faint tabular-nums">
+                      {tr('{{v0}} countries', { v0: r.countries })}
+                    </span>
                     {canRevoke && (
                       <Button
                         size="sm"
@@ -528,7 +548,7 @@ export function SecurityCenter() {
                         className="ml-auto"
                         onClick={() => setTarget({ userId: r.userId, username: r.username })}
                       >
-                        Завершить сессии
+                        {tr('End sessions')}
                       </Button>
                     )}
                   </li>
@@ -543,13 +563,16 @@ export function SecurityCenter() {
         open={target !== null}
         danger
         presets={false}
-        title="Завершить все сессии?"
+        title={tr('End all sessions?')}
         description={
           target
-            ? `@${target.username} выйдет на всех устройствах, все выданные токены будут отозваны. Действие попадёт в аудит.`
+            ? tr(
+                '@{{v0}} will be signed out on all devices and all issued tokens will be revoked. The action goes to the audit log.',
+                { v0: target.username },
+              )
             : undefined
         }
-        confirmLabel="Завершить"
+        confirmLabel={tr('End')}
         onClose={() => setTarget(null)}
         onConfirm={(reason) => revoke.mutateAsync({ userId: target!.userId, reason })}
       />
@@ -570,7 +593,7 @@ function deviceOf(s: StaffSessionView): string {
           ? 'macOS'
           : ua.includes('linux')
             ? 'Linux'
-            : 'Неизвестно';
+            : tr('Unknown');
   const browser = ua.includes('edg/')
     ? 'Edge'
     : ua.includes('chrome')
@@ -580,7 +603,7 @@ function deviceOf(s: StaffSessionView): string {
         : ua.includes('safari')
           ? 'Safari'
           : ua.includes('electron')
-            ? 'Приложение'
+            ? tr('App')
             : '';
   return browser ? `${browser}, ${os}` : os;
 }
@@ -608,7 +631,7 @@ function StaffSessions({
     try {
       setRows(await stepUp(() => api.get<StaffSessionView[]>('/admin/security/staff-sessions')));
     } catch (err) {
-      if (!(err instanceof StepUpCancelled)) setError('Не удалось загрузить сессии');
+      if (!(err instanceof StepUpCancelled)) setError(tr("Couldn't load sessions"));
     } finally {
       setBusy(false);
     }
@@ -619,7 +642,7 @@ function StaffSessions({
   const columns: Column<StaffSessionView>[] = [
     {
       accessorKey: 'username',
-      header: 'Сотрудник',
+      header: tr('Staff member'),
       cell: ({ row }) => (
         <Link to={`/users/${row.original.userId}`} className="font-medium text-ink hover:underline">
           @{row.original.username}
@@ -629,7 +652,7 @@ function StaffSessions({
     {
       id: 'role',
       accessorFn: (r) => ROLE_LABEL[r.role as keyof typeof ROLE_LABEL] ?? r.role,
-      header: 'Роль',
+      header: tr('Role'),
     },
     {
       id: 'ip',
@@ -644,24 +667,24 @@ function StaffSessions({
     {
       id: 'city',
       accessorFn: (r) => r.city ?? '',
-      header: 'Город',
+      header: tr('City'),
       cell: ({ row }) => row.original.city ?? '—',
     },
     {
       id: 'country',
       accessorFn: (r) => r.country ?? '',
-      header: 'Страна',
+      header: tr('Country'),
       cell: ({ row }) => row.original.country ?? '—',
     },
-    { id: 'device', accessorFn: deviceOf, header: 'Устройство' },
+    { id: 'device', accessorFn: deviceOf, header: tr('Device') },
     {
       accessorKey: 'createdAt',
-      header: 'Вход',
+      header: tr('Signed in'),
       cell: ({ row }) => formatDateTime(row.original.createdAt),
     },
     {
       accessorKey: 'lastActiveAt',
-      header: 'Активность',
+      header: tr('Activity'),
       cell: ({ row }) => formatRelative(row.original.lastActiveAt),
     },
     ...(canRevoke
@@ -676,7 +699,7 @@ function StaffSessions({
                 variant="secondary"
                 onClick={() => onRevoke(row.original.userId, row.original.username)}
               >
-                Завершить все
+                {tr('End all')}
               </Button>
             ),
           } satisfies Column<StaffSessionView>,
@@ -687,14 +710,14 @@ function StaffSessions({
   if (!rows)
     return (
       <Panel
-        title="Сессии персонала"
-        subtitle="Точный IP, город, страна и устройство каждой сессии"
+        title={tr('Staff sessions')}
+        subtitle={tr('Exact IP, city, country and device of every session')}
       >
         <div className="flex flex-col items-start gap-3">
           <p className="max-w-xl text-sm text-muted">
-            Это чувствительные данные. Чтобы их открыть, нужно повторно подтвердить вход. Каждый
-            просмотр записывается в журнал аудита с вашим именем. Данные не кэшируются и исчезают,
-            когда вы уходите со вкладки.
+            {tr(
+              "This is sensitive data. To open it, you need to verify your sign-in again. Every view is recorded in the audit log with your name. The data isn't cached and disappears when you leave the tab.",
+            )}
           </p>
           {error && (
             <p role="alert" className="text-sm text-danger">
@@ -702,7 +725,7 @@ function StaffSessions({
             </p>
           )}
           <Button variant="primary" busy={busy} onClick={() => void load()}>
-            Подтвердить и показать
+            {tr('Verify and show')}
           </Button>
         </div>
       </Panel>
@@ -710,8 +733,8 @@ function StaffSessions({
 
   return (
     <Panel
-      title="Сессии персонала"
-      subtitle={`${rows.length} сессий. Просмотр записан в аудит.`}
+      title={tr('Staff sessions')}
+      subtitle={tr('{{v0}} sessions. The view was recorded in the audit log.', { v0: rows.length })}
       actions={
         <span className="flex gap-2">
           <Button
@@ -720,15 +743,15 @@ function StaffSessions({
             onClick={() => setReveal((v) => !v)}
             aria-pressed={reveal}
           >
-            {reveal ? 'Скрыть IP' : 'Показать полный IP'}
+            {reveal ? tr('Hide IP') : tr('Show full IP')}
           </Button>
           <Button size="sm" variant="secondary" busy={busy} onClick={() => void load()}>
-            Обновить
+            {tr('Refresh')}
           </Button>
         </span>
       }
     >
-      <DataTable label="Сессии персонала" columns={columns} data={rows} rowKey={(r) => r.id} />
+      <DataTable label={tr('Staff sessions')} columns={columns} data={rows} rowKey={(r) => r.id} />
     </Panel>
   );
 }

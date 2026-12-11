@@ -21,6 +21,7 @@ import { Backdrop, LogoMark, Wordmark } from '@/ui/Brand';
 import { Icon } from '@/ui/Icon';
 import { TableSkeleton } from '@/ui/States';
 import { NAV, NAV_GROUPS, type NavItem } from './nav';
+import { locale, tr } from '@/i18n';
 
 const COLLAPSE_KEY = 'eternal-admin.sidebar';
 const HIDDEN_KEY = 'eternal-admin.sidebar-hidden';
@@ -54,7 +55,7 @@ function StepUpIndicator() {
   return (
     <NavLink
       to="/security"
-      title={active ? 'Опасные действия подтверждены' : 'Подтверждение личности не активно'}
+      title={active ? tr('Sensitive actions verified') : tr('Identity verification is not active')}
       className="hidden items-center gap-2 text-xs text-muted hover:text-ink sm:flex"
     >
       <span
@@ -62,8 +63,10 @@ function StepUpIndicator() {
         className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-faint'}`}
       />
       {active
-        ? `Подтверждено до ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`
-        : 'Не подтверждено'}
+        ? tr('Verified until {{v0}}', {
+            v0: new Date(until).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
+          })
+        : tr('Not verified')}
     </NavLink>
   );
 }
@@ -79,7 +82,7 @@ function Clock() {
       className="hidden items-center gap-1.5 text-xs text-faint tabular-nums md:flex"
       title="UTC"
     >
-      {now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+      {now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
     </span>
   );
 }
@@ -136,8 +139,8 @@ function CommandPalette({
             {
               key: 'user-search',
               icon: 'search' as const,
-              title: `Найти пользователя «${query.trim()}»`,
-              hint: 'Поиск по имени, email или id',
+              title: tr('Find user “{{v0}}”', { v0: query.trim() }),
+              hint: tr('Search by name, email or id'),
               go: `/users?q=${encodeURIComponent(query.trim())}`,
             },
           ]
@@ -157,7 +160,7 @@ function CommandPalette({
       ref={dialog}
       onClose={onClose}
       onClick={(event) => event.target === dialog.current && onClose()}
-      aria-label="Быстрый переход"
+      aria-label={tr('Quick jump')}
       className="mx-auto mt-[12vh] w-[min(94vw,600px)] overflow-hidden rounded-2xl border border-white/10 bg-surface/95 p-0 text-ink shadow-2xl backdrop-blur-xl"
     >
       <div className="flex items-center gap-3 border-b border-line px-4">
@@ -181,8 +184,8 @@ function CommandPalette({
               run(cursor);
             }
           }}
-          placeholder="Раздел, действие или пользователь…"
-          aria-label="Что найти"
+          placeholder={tr('Section, action or user…')}
+          aria-label={tr('What to find')}
           className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint"
         />
         <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[10px] text-faint">
@@ -191,7 +194,7 @@ function CommandPalette({
       </div>
       <ul role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
         {results.length === 0 && (
-          <li className="px-3 py-6 text-center text-sm text-muted">Ничего не нашлось</li>
+          <li className="px-3 py-6 text-center text-sm text-muted">{tr('Nothing found')}</li>
         )}
         {results.map((result, index) => (
           <li key={result.key} role="option" aria-selected={index === cursor}>
@@ -216,9 +219,9 @@ function CommandPalette({
         ))}
       </ul>
       <div className="flex gap-4 border-t border-line px-4 py-2 text-[11px] text-faint">
-        <span>↑↓ выбрать</span>
-        <span>Enter открыть</span>
-        <span>Esc закрыть</span>
+        <span>{tr('↑↓ select')}</span>
+        <span>{tr('Enter open')}</span>
+        <span>{tr('Esc close')}</span>
       </div>
     </dialog>
   );
@@ -371,7 +374,7 @@ export function Layout() {
           className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/[0.06] bg-[#0a0a11]/85 backdrop-blur-xl transition-transform max-w-[86vw] pb-[env(safe-area-inset-bottom)] md:sticky md:top-0 md:h-dvh md:w-auto md:max-w-none md:translate-x-0 ${
             mobileOpen ? 'translate-x-0' : '-translate-x-full'
           } ${hidden ? 'md:hidden' : ''}`}
-          aria-label="Боковая панель"
+          aria-label={tr('Sidebar')}
         >
           <div
             className={`flex h-16 items-center px-3 ${collapsed ? 'justify-center' : 'justify-between pl-4'}`}
@@ -380,8 +383,8 @@ export function Layout() {
               <button
                 type="button"
                 onClick={toggleCollapsed}
-                aria-label="Развернуть меню"
-                title="Развернуть меню"
+                aria-label={tr('Expand menu')}
+                title={tr('Expand menu')}
                 className="group relative hidden h-10 w-10 place-items-center rounded-lg hover:bg-white/5 md:grid"
               >
                 <span className="transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0">
@@ -405,8 +408,8 @@ export function Layout() {
               <button
                 type="button"
                 onClick={toggleCollapsed}
-                aria-label="Свернуть меню"
-                title="Свернуть меню"
+                aria-label={tr('Collapse menu')}
+                title={tr('Collapse menu')}
                 className="hidden h-8 w-8 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-ink md:grid"
               >
                 <Icon name="sidebar" size={18} />
@@ -415,7 +418,7 @@ export function Layout() {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              aria-label="Закрыть меню"
+              aria-label={tr('Close menu')}
               className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-white/5 md:hidden"
             >
               <Icon name="close" size={16} />
@@ -428,19 +431,19 @@ export function Layout() {
             className={`mx-3 mb-3 flex h-9 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 text-xs text-faint hover:border-white/15 hover:text-muted ${
               collapsed ? 'justify-center' : ''
             }`}
-            aria-label="Быстрый переход (Ctrl+K)"
+            aria-label={tr('Quick jump (Ctrl+K)')}
           >
             <Icon name="search" size={15} />
             {!collapsed && (
               <>
-                <span className="flex-1 text-left">Поиск и переход</span>
+                <span className="flex-1 text-left">{tr('Search and jump')}</span>
                 <kbd className="rounded border border-white/10 px-1 text-[10px]">Ctrl K</kbd>
               </>
             )}
           </button>
 
           <nav
-            aria-label="Разделы"
+            aria-label={tr('Sections')}
             className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 pb-3"
           >
             {NAV_GROUPS.map((group) => {
@@ -517,8 +520,8 @@ export function Layout() {
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  aria-label="Выйти"
-                  title="Выйти"
+                  aria-label={tr('Sign out')}
+                  title={tr('Sign out')}
                   className="grid h-8 w-8 place-items-center rounded-lg text-faint hover:bg-white/5 hover:text-red-300"
                 >
                   <Icon name="logout" size={16} />
@@ -529,7 +532,7 @@ export function Layout() {
           <div
             role="separator"
             aria-orientation="vertical"
-            aria-label="Ширина боковой панели"
+            aria-label={tr('Sidebar width')}
             aria-valuemin={76}
             aria-valuemax={MAX_W}
             aria-valuenow={collapsed ? 76 : width}
@@ -540,7 +543,7 @@ export function Layout() {
               commitWidth(260);
             }}
             onKeyDown={onResizeKey}
-            title="Потяните, чтобы изменить ширину. Двойной клик: по умолчанию"
+            title={tr('Drag to resize. Double-click: default')}
             className={`group absolute inset-y-0 -right-1.5 hidden w-3 cursor-col-resize touch-none outline-none md:block`}
           >
             <span
@@ -551,7 +554,7 @@ export function Layout() {
         {mobileOpen && (
           <button
             type="button"
-            aria-label="Закрыть меню"
+            aria-label={tr('Close menu')}
             className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm md:hidden"
             onClick={() => setMobileOpen(false)}
           />
@@ -562,7 +565,7 @@ export function Layout() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Открыть меню"
+              aria-label={tr('Open menu')}
               className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-white/5 md:hidden"
             >
               <Icon name="menu" size={18} />
@@ -570,20 +573,25 @@ export function Layout() {
             <button
               type="button"
               onClick={toggleHidden}
-              aria-label="Показать боковую панель"
-              title="Показать боковую панель (Ctrl+Shift+S)"
+              aria-label={tr('Show sidebar')}
+              title={tr('Show sidebar (Ctrl+Shift+S)')}
               className={`${hidden ? 'md:grid' : ''} hidden h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-ink`}
             >
               <Icon name="sidebar" size={18} />
             </button>
-            <nav aria-label="Путь" className="flex min-w-0 items-center gap-1.5 text-sm">
+            <nav
+              aria-label={tr('Breadcrumbs')}
+              className="flex min-w-0 items-center gap-1.5 text-sm"
+            >
               <span className="text-faint">Eternal</span>
               <Icon name="chevron" size={13} className="text-faint" />
-              <span className="truncate font-medium text-ink">{current?.label ?? 'Раздел'}</span>
+              <span className="truncate font-medium text-ink">
+                {current?.label ?? tr('Section')}
+              </span>
               {current && location.pathname !== current.to && current.to !== '/' && (
                 <>
                   <Icon name="chevron" size={13} className="text-faint" />
-                  <span className="truncate text-muted">Карточка</span>
+                  <span className="truncate text-muted">{tr('Details')}</span>
                 </>
               )}
             </nav>

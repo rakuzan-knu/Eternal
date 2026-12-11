@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { tr } from '@/i18n';
 
 interface UserLike {
   id: string;
@@ -32,12 +33,14 @@ export function Avatar({ user, size = 28 }: { user: UserLike; size?: number }) {
 }
 
 export function UserCell({ user, link = true }: { user: UserLike | null; link?: boolean }) {
-  if (!user) return <span className="text-faint">удалён</span>;
+  if (!user) return <span className="text-faint">{tr('deleted')}</span>;
   const body = (
     <span className="flex min-w-0 items-center gap-2">
       <Avatar user={user} />
       <span className="min-w-0">
-        <span className="block truncate font-medium text-ink">{user.displayName ?? user.username}</span>
+        <span className="block truncate font-medium text-ink">
+          {user.displayName ?? user.username}
+        </span>
         <span className="block truncate text-xs text-faint">@{user.username}</span>
       </span>
     </span>

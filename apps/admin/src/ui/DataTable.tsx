@@ -11,6 +11,7 @@ import type { ReactNode } from 'react';
 import { downloadXlsx, printPdf, type Cell } from '@/lib/export';
 import { Button } from './Button';
 import { Icon } from './Icon';
+import { tr } from '@/i18n';
 
 export const tableFeatureSet = tableFeatures({
   rowSortingFeature,
@@ -83,14 +84,14 @@ export function DataTable<T extends RowData>({
       {exportName && (
         <div className="no-print flex items-center justify-between gap-2 border-b border-line/70 px-4 py-2">
           <span className="text-xs text-muted tabular-nums">
-            {data.length} {hasMore ? 'загружено, есть ещё' : 'всего'}
+            {data.length} {hasMore ? tr('loaded, more available') : tr('total')}
           </span>
           <div className="flex gap-1">
             <Button
               size="sm"
               variant="ghost"
               onClick={exportXlsx}
-              aria-label={`Скачать «${label}» в Excel`}
+              aria-label={tr('Download “{{v0}}” as Excel', { v0: label })}
             >
               <Icon name="download" size={13} /> Excel
             </Button>
@@ -98,7 +99,7 @@ export function DataTable<T extends RowData>({
               size="sm"
               variant="ghost"
               onClick={() => printPdf(label)}
-              aria-label={`Сохранить «${label}» в PDF`}
+              aria-label={tr('Save “{{v0}}” as PDF', { v0: label })}
             >
               PDF
             </Button>
@@ -131,7 +132,7 @@ export function DataTable<T extends RowData>({
                           type="button"
                           onClick={header.column.getToggleSortingHandler()}
                           className="group/th inline-flex items-center gap-1 hover:text-ink"
-                          title="Нажмите, чтобы отсортировать"
+                          title={tr('Click to sort')}
                         >
                           <table.FlexRender header={header} />
                           <span
@@ -170,7 +171,7 @@ export function DataTable<T extends RowData>({
       {hasMore && onLoadMore && (
         <div className="flex justify-center border-t border-line p-2">
           <Button variant="ghost" size="sm" busy={loadingMore} onClick={onLoadMore}>
-            Показать ещё
+            {tr('Show more')}
           </Button>
         </div>
       )}

@@ -85,10 +85,18 @@ export function Mascot({ mood = 'idle', size = 160, className = '', label }: Mas
         d="M136 150c26 4 44-12 42-34-1-12-12-18-18-10 6 12-4 26-26 26Z"
         fill={`url(#${id}-tail)`}
       />
-      <path d="M170 104l3 6 6 2-6 2-3 6-3-6-6-2 6-2Z" fill="#fff" opacity="0.9" className="logo-spark" />
+      <path
+        d="M170 104l3 6 6 2-6 2-3 6-3-6-6-2 6-2Z"
+        fill="#fff"
+        opacity="0.9"
+        className="logo-spark"
+      />
 
       {/* body */}
-      <path d="M58 150c0-30 18-48 42-48s42 18 42 48c0 20-18 32-42 32s-42-12-42-32Z" fill={`url(#${id}-body)`} />
+      <path
+        d="M58 150c0-30 18-48 42-48s42 18 42 48c0 20-18 32-42 32s-42-12-42-32Z"
+        fill={`url(#${id}-body)`}
+      />
       <ellipse cx="100" cy="156" rx="22" ry="18" fill="#f5f3ff" opacity="0.65" />
 
       {/* ears */}
@@ -98,10 +106,21 @@ export function Mascot({ mood = 'idle', size = 160, className = '', label }: Mas
       <path className="ear-r" d="M140 54l4-24-16 14Z" fill="#f0abfc" opacity="0.8" />
 
       {/* head */}
-      <path d="M46 78c0-28 24-44 54-44s54 16 54 44c0 30-24 46-54 46S46 108 46 78Z" fill={`url(#${id}-body)`} />
-      <path d="M70 96c6 12 18 18 30 18s24-6 30-18c-8 4-18 6-30 6s-22-2-30-6Z" fill="#f5f3ff" opacity="0.8" />
+      <path
+        d="M46 78c0-28 24-44 54-44s54 16 54 44c0 30-24 46-54 46S46 108 46 78Z"
+        fill={`url(#${id}-body)`}
+      />
+      <path
+        d="M70 96c6 12 18 18 30 18s24-6 30-18c-8 4-18 6-30 6s-22-2-30-6Z"
+        fill="#f5f3ff"
+        opacity="0.8"
+      />
       {/* forehead star */}
-      <path d="M100 48l2.2 5.6 5.8 2.2-5.8 2.2L100 64l-2.2-5.8-5.8-2.2 5.8-2.2Z" fill="#fff" opacity="0.9" />
+      <path
+        d="M100 48l2.2 5.6 5.8 2.2-5.8 2.2L100 64l-2.2-5.8-5.8-2.2 5.8-2.2Z"
+        fill="#fff"
+        opacity="0.9"
+      />
 
       {/* eyes */}
       {eyesClosed ? (
@@ -144,11 +163,23 @@ export function Mascot({ mood = 'idle', size = 160, className = '', label }: Mas
       <ellipse cx="136" cy="96" rx="7" ry="4" fill="#f472b6" opacity="0.45" />
       <path d="M96 92h8l-4 4Z" fill="#1e1240" />
       {mood === 'sad' ? (
-        <path d="M92 106q8-6 16 0" stroke="#1e1240" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path
+          d="M92 106q8-6 16 0"
+          stroke="#1e1240"
+          strokeWidth="3"
+          fill="none"
+          strokeLinecap="round"
+        />
       ) : mood === 'happy' ? (
         <path d="M90 100q10 12 20 0Z" fill="#1e1240" />
       ) : (
-        <path d="M92 100q4 4 8 0 4 4 8 0" stroke="#1e1240" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        <path
+          d="M92 100q4 4 8 0 4 4 8 0"
+          stroke="#1e1240"
+          strokeWidth="2.6"
+          fill="none"
+          strokeLinecap="round"
+        />
       )}
 
       {/* paws */}
@@ -167,21 +198,52 @@ export function Mascot({ mood = 'idle', size = 160, className = '', label }: Mas
 
       {mood === 'reading' && (
         <g>
-          <rect x="62" y="128" width="76" height="52" rx="6" fill="#fef3c7" stroke="#d6a74a" strokeWidth="2" />
-          <path d="M72 142h56M72 152h48M72 162h52" stroke="#a16207" strokeWidth="2.4" strokeLinecap="round" opacity="0.6" />
+          <rect
+            x="62"
+            y="128"
+            width="76"
+            height="52"
+            rx="6"
+            fill="#fef3c7"
+            stroke="#d6a74a"
+            strokeWidth="2"
+          />
+          <path
+            d="M72 142h56M72 152h48M72 162h52"
+            stroke="#a16207"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
           <circle cx="128" cy="170" r="6" fill="#ef4444" />
         </g>
       )}
       {mood === 'guard' && (
         <g>
-          <path d="M100 126l30 10v18c0 16-14 26-30 30-16-4-30-14-30-30v-18Z" fill="#0e7490" stroke="#67e8f9" strokeWidth="2.5" />
-          <path d="M88 154l8 8 16-16" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M100 126l30 10v18c0 16-14 26-30 30-16-4-30-14-30-30v-18Z"
+            fill="#0e7490"
+            stroke="#67e8f9"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M88 154l8 8 16-16"
+            stroke="#fff"
+            strokeWidth="4"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
       )}
       {mood === 'sleep' && (
         <g fill="#c4b5fd" fontFamily="Inter, sans-serif" fontWeight="700">
-          <text x="150" y="52" fontSize="18" opacity="0.9">z</text>
-          <text x="164" y="36" fontSize="13" opacity="0.6">z</text>
+          <text x="150" y="52" fontSize="18" opacity="0.9">
+            z
+          </text>
+          <text x="164" y="36" fontSize="13" opacity="0.6">
+            z
+          </text>
         </g>
       )}
     </svg>

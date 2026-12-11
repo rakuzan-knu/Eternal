@@ -1,5 +1,6 @@
 import { grantablePermissionsFor, type PlatformRole } from '@social-network/shared-permissions';
 import { PERMISSION_GROUPS } from '@/lib/labels';
+import { tr } from '@/i18n';
 
 /**
  * Checkboxes for one role's permissions. Unchecking switches a permission off for this
@@ -30,9 +31,9 @@ export function PermissionToggles({
   return (
     <fieldset className="flex flex-col gap-3">
       <legend className="mb-1 flex w-full items-baseline justify-between text-xs font-medium text-muted">
-        <span>Права</span>
+        <span>{tr('Permissions')}</span>
         <span className="tabular-nums">
-          {enabled} из {available.size} включено
+          {tr('{{v0}} of {{v1}} on', { v0: enabled, v1: available.size })}
         </span>
       </legend>
       <div className="flex max-h-[42vh] flex-col gap-4 overflow-y-auto rounded-xl border border-line p-3">
@@ -56,7 +57,7 @@ export function PermissionToggles({
                   onChange([...next].sort());
                 }}
               >
-                {group.items.every(([k]) => !off.has(k)) ? 'Снять все' : 'Включить все'}
+                {group.items.every(([k]) => !off.has(k)) ? tr('Clear all') : tr('Enable all')}
               </button>
             </div>
             <ul className="grid gap-1 sm:grid-cols-2">

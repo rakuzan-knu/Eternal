@@ -18,19 +18,20 @@ import { PageHeader } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { toast } from '@/ui/Toast';
 import { UserCell } from '@/ui/UserCell';
+import { tr } from '@/i18n';
 
 type Action = 'DISMISS' | 'DELETE_CONTENT' | 'BAN_USER';
 
 const STATUS_OPTIONS = [
-  { value: 'PENDING', label: 'Ожидают' },
-  { value: 'REVIEWED', label: 'Просмотрены' },
-  { value: 'ACTION_TAKEN', label: 'Приняты меры' },
-  { value: 'DISMISSED', label: 'Отклонены' },
-  { value: '', label: 'Все' },
+  { value: 'PENDING', label: tr('Pending') },
+  { value: 'REVIEWED', label: tr('Reviewed') },
+  { value: 'ACTION_TAKEN', label: tr('Action taken') },
+  { value: 'DISMISSED', label: tr('Dismissed') },
+  { value: '', label: tr('All') },
 ];
 
 const CATEGORY_OPTIONS = [
-  { value: '', label: 'Все категории' },
+  { value: '', label: tr('All categories') },
   ...Object.entries(REPORT_CATEGORY_LABEL).map(([value, label]) => ({ value, label })),
 ];
 
@@ -39,21 +40,21 @@ const ACTION_COPY: Record<
   { title: string; confirm: string; done: string; danger: boolean }
 > = {
   DISMISS: {
-    title: 'Отклонить жалобу',
-    confirm: 'Отклонить',
-    done: 'Жалоба отклонена',
+    title: tr('Dismiss report'),
+    confirm: tr('Dismiss'),
+    done: tr('Report dismissed'),
     danger: false,
   },
   DELETE_CONTENT: {
-    title: 'Удалить пост',
-    confirm: 'Удалить пост',
-    done: 'Пост удалён',
+    title: tr('Delete post'),
+    confirm: tr('Delete post'),
+    done: tr('Post deleted'),
     danger: true,
   },
   BAN_USER: {
-    title: 'Заблокировать автора навсегда',
-    confirm: 'Заблокировать',
-    done: 'Пользователь заблокирован',
+    title: tr('Ban the author permanently'),
+    confirm: tr('Ban'),
+    done: tr('User banned'),
     danger: true,
   },
 };
@@ -75,36 +76,41 @@ function ReportCard({
         </Badge>
         {!open && <Badge tone="ok">{REPORT_STATUS_LABEL[report.status]}</Badge>}
         <span>
-          от @{report.reporter.username} · {formatRelative(report.createdAt)}
+          {tr('from @{{v0}} · {{v1}}', {
+            v0: report.reporter.username,
+            v1: formatRelative(report.createdAt),
+          })}
         </span>
       </header>
       <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 px-4 py-3 md:grid-cols-[220px_1fr]">
         <div className="flex flex-col gap-1">
-          <span className="text-xs text-faint">На кого</span>
+          <span className="text-xs text-faint">{tr('Reported user')}</span>
           <UserCell user={report.reported} />
-          {report.reported.isBanned && <Badge tone="danger">Заблокирован</Badge>}
+          {report.reported.isBanned && <Badge tone="danger">{tr('Banned')}</Badge>}
         </div>
         <div className="min-w-0">
           {report.post ? (
             <blockquote className="line-clamp-6 border-l-2 border-line-strong pl-3 text-[13px] leading-relaxed whitespace-pre-wrap text-ink">
-              {report.post.content || <span className="text-faint">Пост без текста</span>}
+              {report.post.content || <span className="text-faint">{tr('Post without text')}</span>}
             </blockquote>
           ) : report.messageId ? (
             <p className="text-[13px] text-muted">
-              Жалоба на сообщение в чате. Содержимое зашифровано и в панели не показывается.
+              {tr(
+                "Report about a chat message. The content is encrypted and isn't shown in the panel.",
+              )}
             </p>
           ) : (
-            <p className="text-[13px] text-muted">Жалоба на профиль.</p>
+            <p className="text-[13px] text-muted">{tr('Report about a profile.')}</p>
           )}
           {report.details && (
             <p className="mt-2 text-xs text-muted">
-              <span className="text-faint">Комментарий: </span>
+              <span className="text-faint">{tr('Comment:')} </span>
               {report.details}
             </p>
           )}
           {report.resolutionNote && (
             <p className="mt-2 text-xs text-muted">
-              <span className="text-faint">Решение: </span>
+              <span className="text-faint">{tr('Decision:')} </span>
               {report.resolutionNote}
             </p>
           )}
@@ -113,16 +119,16 @@ function ReportCard({
       {open && can('report.resolve') && (
         <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-4 py-2.5">
           <Button size="sm" variant="ghost" onClick={() => onAction('DISMISS')}>
-            Отклонить
+            {tr('Dismiss')}
           </Button>
           {report.post && can('post.delete.any') && (
             <Button size="sm" onClick={() => onAction('DELETE_CONTENT')}>
-              Удалить пост
+              {tr('Delete post')}
             </Button>
           )}
           {can('user.ban.permanent') && !report.reported.isBanned && (
             <Button size="sm" variant="danger" onClick={() => onAction('BAN_USER')}>
-              Заблокировать
+              {tr('Ban')}
             </Button>
           )}
         </footer>
@@ -181,19 +187,19 @@ export default function Reports() {
   const exportReports = () =>
     downloadXlsx('eternal-reports', [
       {
-        name: 'Жалобы',
+        name: tr('Reports'),
         header: [
           'ID',
-          'Создана',
-          'Статус',
-          'Категория',
-          'На кого',
-          'Заблокирован',
-          'От кого',
-          'Описание',
-          'Пост',
-          'Решение',
-          'Рассмотрена',
+          tr('Created'),
+          tr('Status'),
+          tr('Category'),
+          tr('Reported user'),
+          tr('Banned'),
+          tr('Reported by'),
+          tr('Description'),
+          tr('Post'),
+          tr('Decision'),
+          tr('Reviewed'),
         ],
         rows: items.map((r) => [
           r.id,
@@ -201,7 +207,7 @@ export default function Reports() {
           REPORT_STATUS_LABEL[r.status] ?? r.status,
           REPORT_CATEGORY_LABEL[r.category] ?? r.category,
           `@${r.reported.username}`,
-          r.reported.isBanned ? 'да' : 'нет',
+          r.reported.isBanned ? tr('yes') : tr('no'),
           `@${r.reporter.username}`,
           r.details,
           r.post?.content,
@@ -215,14 +221,14 @@ export default function Reports() {
     <>
       <PageHeader
         icon="reports"
-        eyebrow="Модерация"
-        title="Жалобы"
-        description="Сначала самые старые. Решение и причина попадают в журнал аудита."
+        eyebrow={tr('Moderation')}
+        title={tr('Reports')}
+        description={tr('Oldest first. The decision and reason go to the audit log.')}
       />
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="w-48">
           <SelectField
-            label="Статус"
+            label={tr('Status')}
             options={STATUS_OPTIONS}
             value={status}
             onChange={(e) => setFilter('status', e.target.value)}
@@ -230,7 +236,7 @@ export default function Reports() {
         </div>
         <div className="w-48">
           <SelectField
-            label="Категория"
+            label={tr('Category')}
             options={CATEGORY_OPTIONS}
             value={category}
             onChange={(e) => setFilter('category', e.target.value)}
@@ -238,19 +244,19 @@ export default function Reports() {
         </div>
         <div className="w-48">
           <SelectField
-            label="Порядок"
+            label={tr('Order')}
             options={[
-              { value: 'oldest', label: 'Сначала старые' },
-              { value: 'newest', label: 'Сначала новые' },
-              { value: 'reported', label: 'По пользователю' },
+              { value: 'oldest', label: tr('Oldest first') },
+              { value: 'newest', label: tr('Newest first') },
+              { value: 'reported', label: tr('By user') },
             ]}
             value={order}
             onChange={(e) => setFilter('order', e.target.value === 'oldest' ? '' : e.target.value)}
           />
         </div>
         <SearchInput
-          label="Поиск по жалобам"
-          placeholder="Пользователь или текст"
+          label={tr('Search reports')}
+          placeholder={tr('User or text')}
           value={params.get('q') ?? ''}
           onChange={(e) => setFilter('q', e.target.value)}
           className="w-64"
@@ -262,7 +268,7 @@ export default function Reports() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => printPdf('Жалобы')}
+            onClick={() => printPdf(tr('Reports'))}
             disabled={items.length === 0}
           >
             PDF
@@ -271,15 +277,15 @@ export default function Reports() {
       </div>
       {list.isSuccess && list.items.length > 0 && (
         <p className="mb-3 text-xs text-muted tabular-nums">
-          Показано {items.length} из {list.items.length}
-          {list.hasNextPage ? ', есть ещё' : ''}
+          {tr('Showing {{v0}} of {{v1}}', { v0: items.length, v1: list.items.length })}
+          {list.hasNextPage ? tr(', more available') : ''}
         </p>
       )}
       {list.isError && <ErrorState error={list.error} onRetry={() => void list.refetch()} />}
       {list.isPending && <TableSkeleton rows={4} />}
       {list.isSuccess && list.items.length === 0 && (
-        <EmptyState title={status === 'PENDING' ? 'Очередь пуста' : 'Жалоб нет'}>
-          {status === 'PENDING' ? 'Новые жалобы появятся здесь.' : 'Попробуйте другой фильтр.'}
+        <EmptyState title={status === 'PENDING' ? tr('Queue is empty') : tr('No reports')}>
+          {status === 'PENDING' ? tr('New reports will appear here.') : tr('Try another filter.')}
         </EmptyState>
       )}
       <div className="flex flex-col gap-3">
@@ -301,7 +307,7 @@ export default function Reports() {
             busy={list.isFetchingNextPage}
             onClick={() => void list.fetchNextPage()}
           >
-            Показать ещё
+            {tr('Show more')}
           </Button>
         </div>
       )}
@@ -330,7 +336,7 @@ export default function Reports() {
               onChange={(event) => setDeleteContent(event.target.checked)}
               className="h-4 w-4 accent-[var(--color-accent)]"
             />
-            Также удалить этот пост
+            {tr('Also delete this post')}
           </label>
         )}
       </ReasonDialog>

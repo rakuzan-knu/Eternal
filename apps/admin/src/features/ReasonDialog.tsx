@@ -5,6 +5,7 @@ import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
 import { TextareaField } from '@/ui/Field';
 import { errorText } from '@/ui/States';
+import { tr } from '@/i18n';
 
 interface ReasonDialogProps {
   open: boolean;
@@ -67,7 +68,7 @@ export function ReasonDialog({
       <form onSubmit={submit} className="flex flex-col gap-4">
         {children}
         {presets && (
-          <div className="flex flex-wrap gap-1.5" aria-label="Частые причины">
+          <div className="flex flex-wrap gap-1.5" aria-label={tr('Common reasons')}>
             {REASON_PRESETS.map((preset) => (
               <button
                 key={preset}
@@ -86,8 +87,8 @@ export function ReasonDialog({
           </div>
         )}
         <TextareaField
-          label="Причина"
-          hint={`Видна в журнале аудита. ${trimmed.length}/${MAX}`}
+          label={tr('Reason')}
+          hint={tr('Visible in the audit log. {{v0}}/{{v1}}', { v0: trimmed.length, v1: MAX })}
           rows={3}
           maxLength={MAX}
           value={reason}
@@ -101,9 +102,14 @@ export function ReasonDialog({
         )}
         <div className="flex justify-end gap-2 border-t border-line pt-3">
           <Button onClick={close} disabled={busy}>
-            Отмена
+            {tr('Cancel')}
           </Button>
-          <Button type="submit" variant={danger ? 'danger' : 'primary'} busy={busy} disabled={!valid}>
+          <Button
+            type="submit"
+            variant={danger ? 'danger' : 'primary'}
+            busy={busy}
+            disabled={!valid}
+          >
             {confirmLabel}
           </Button>
         </div>

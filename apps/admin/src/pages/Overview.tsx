@@ -13,61 +13,62 @@ import { Icon, type IconName } from '@/ui/Icon';
 import { LineChart, type ChartSeries } from '@/ui/LineChart';
 import { PageHeader, Panel, Segmented } from '@/ui/Page';
 import { ErrorState, Skeleton } from '@/ui/States';
+import { tr } from '@/i18n';
 
 const ALL_TIME = 3650;
 const RANGES = [
-  { value: 1, label: '24 ч' },
-  { value: 7, label: '7 дн.' },
-  { value: 30, label: '30 дн.' },
-  { value: 90, label: '90 дн.' },
-  { value: 365, label: 'Год' },
-  { value: ALL_TIME, label: 'Всё время' },
+  { value: 1, label: tr('24 h') },
+  { value: 7, label: tr('7 d') },
+  { value: 30, label: tr('30 d') },
+  { value: 90, label: tr('90 d') },
+  { value: 365, label: tr('Year') },
+  { value: ALL_TIME, label: tr('All time') },
 ] as const;
 const PERIOD_TITLE: Record<number, string> = {
-  1: 'За 24 часа',
-  7: 'За 7 дней',
-  30: 'За 30 дней',
-  90: 'За 90 дней',
-  365: 'За год',
-  [ALL_TIME]: 'За всё время',
+  1: tr('Last 24 hours'),
+  7: tr('Last 7 days'),
+  30: tr('Last 30 days'),
+  90: tr('Last 90 days'),
+  365: tr('Last year'),
+  [ALL_TIME]: tr('All time'),
 };
 const COMPARE_TO: Record<number, string> = {
-  1: 'к предыдущим 24 часам',
-  7: 'к предыдущим 7 дням',
-  30: 'к предыдущим 30 дням',
-  90: 'к предыдущим 90 дням',
-  365: 'к прошлому году',
+  1: tr('vs the previous 24 hours'),
+  7: tr('vs the previous 7 days'),
+  30: tr('vs the previous 30 days'),
+  90: tr('vs the previous 90 days'),
+  365: tr('vs the previous year'),
 };
 /** Colors that carry meaning: green = good direction, red = bad, gray = no change. */
 const TONE = { good: '#34d399', bad: '#f87171', flat: '#8b8b99' } as const;
 
 const METRICS: Array<{ key: string; label: string; icon: IconName; invert?: boolean }> = [
-  { key: 'users.active', label: 'Активные', icon: 'users' },
-  { key: 'users.new', label: 'Новые пользователи', icon: 'spark' },
-  { key: 'posts.new', label: 'Посты', icon: 'image' },
-  { key: 'comments.new', label: 'Комментарии', icon: 'message' },
-  { key: 'reels.new', label: 'Рилсы', icon: 'film' },
-  { key: 'reports.new', label: 'Жалобы', icon: 'reports', invert: true },
-  { key: 'restrictions.new', label: 'Ограничения', icon: 'restrictions', invert: true },
-  { key: 'moderation.actions', label: 'Действия модерации', icon: 'audit' },
+  { key: 'users.active', label: tr('Active'), icon: 'users' },
+  { key: 'users.new', label: tr('New users'), icon: 'spark' },
+  { key: 'posts.new', label: tr('Posts'), icon: 'image' },
+  { key: 'comments.new', label: tr('Comments'), icon: 'message' },
+  { key: 'reels.new', label: tr('Reels'), icon: 'film' },
+  { key: 'reports.new', label: tr('Reports'), icon: 'reports', invert: true },
+  { key: 'restrictions.new', label: tr('Restrictions'), icon: 'restrictions', invert: true },
+  { key: 'moderation.actions', label: tr('Moderation actions'), icon: 'audit' },
 ];
 const LABEL = Object.fromEntries(METRICS.map((m) => [m.key, m.label]));
 
 const SERVICE_STYLE = {
   up: {
-    text: 'работает',
+    text: tr('up'),
     cls: 'text-emerald-300',
     dot: 'bg-emerald-400 text-emerald-400 live-dot',
   },
-  down: { text: 'не отвечает', cls: 'text-red-300', dot: 'bg-red-400' },
-  paused: { text: 'на паузе', cls: 'text-muted', dot: 'bg-faint' },
-  unknown: { text: 'нет данных', cls: 'text-amber-200', dot: 'bg-amber-400' },
+  down: { text: tr('not responding'), cls: 'text-red-300', dot: 'bg-red-400' },
+  paused: { text: tr('paused'), cls: 'text-muted', dot: 'bg-faint' },
+  unknown: { text: tr('no data'), cls: 'text-amber-200', dot: 'bg-amber-400' },
 } as const;
 const SERVICE_NAME: Record<string, string> = {
-  core: 'Ядро и API',
-  messenger: 'Мессенджер',
-  reels: 'Рилсы',
-  music: 'Музыка',
+  core: tr('Core and API'),
+  messenger: tr('Messenger'),
+  reels: tr('Reels'),
+  music: tr('Music'),
 };
 
 function useChart(data: AdminOverviewView | undefined, metrics: string[]) {
@@ -92,10 +93,10 @@ const SAFETY = ['reports.new', 'moderation.actions'];
 
 function greeting(): string {
   const hour = new Date().getHours();
-  if (hour < 5) return 'Доброй ночи';
-  if (hour < 12) return 'Доброе утро';
-  if (hour < 18) return 'Добрый день';
-  return 'Добрый вечер';
+  if (hour < 5) return tr('Good night');
+  if (hour < 12) return tr('Good morning');
+  if (hour < 18) return tr('Good afternoon');
+  return tr('Good evening');
 }
 
 function QueueCard({
@@ -164,18 +165,20 @@ export default function Overview() {
         title={`${greeting()}, ${user?.displayName ?? user?.username ?? ''}`}
         description={
           data
-            ? `Обновлено ${formatRelative(data.generatedAt)}. Обновляется каждую минуту.`
-            : 'Состояние сети за выбранный период.'
+            ? tr('Updated {{v0}}. Refreshes every minute.', {
+                v0: formatRelative(data.generatedAt),
+              })
+            : tr('Network status for the selected period.')
         }
         actions={
           <>
-            <Segmented label="Период" value={days} options={RANGES} onChange={setDays} />
+            <Segmented label={tr('Period')} value={days} options={RANGES} onChange={setDays} />
             <Button
               variant="secondary"
               size="sm"
               onClick={() => void query.refetch()}
               busy={query.isFetching}
-              aria-label="Обновить"
+              aria-label={tr('Refresh')}
             >
               {!query.isFetching && <Icon name="refresh" size={14} />}
             </Button>
@@ -195,26 +198,26 @@ export default function Overview() {
         <div className="flex flex-col gap-5">
           <div className="stagger grid gap-3 md:grid-cols-3">
             <QueueCard
-              label="Жалобы в очереди"
+              label={tr('Reports in queue')}
               value={data.queue.pendingReports}
               to="/reports"
               icon="reports"
               urgent
-              hint="Ожидают решения"
+              hint={tr('Awaiting decision')}
             />
             <QueueCard
-              label="Активные ограничения"
+              label={tr('Active restrictions')}
               value={data.queue.activeRestrictions}
               to="/restrictions"
               icon="restrictions"
-              hint="Запреты на действия"
+              hint={tr('Action blocks')}
             />
             <QueueCard
-              label="Активные баны"
+              label={tr('Active bans')}
               value={data.queue.activeBans}
               to="/users?status=banned"
               icon="security"
-              hint="Временные и бессрочные"
+              hint={tr('Temporary and permanent')}
             />
           </div>
 
@@ -223,8 +226,10 @@ export default function Overview() {
               {PERIOD_TITLE[days]}
               <span className="text-xs font-normal text-faint">
                 {days === ALL_TIME
-                  ? 'всё с начала учёта'
-                  : `итог за период до текущей минуты, изменение ${COMPARE_TO[days]}`}
+                  ? tr('everything since tracking began')
+                  : tr('total for the period up to this minute, change {{v0}}', {
+                      v0: COMPARE_TO[days],
+                    })}
               </span>
             </h2>
             <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -240,7 +245,7 @@ export default function Overview() {
                 return (
                   <StatCard
                     key={metric.key}
-                    label={metric.key === 'users.active' ? 'Активные пользователи' : metric.label}
+                    label={metric.key === 'users.active' ? tr('Active users') : metric.label}
                     icon={metric.icon}
                     value={card.value}
                     previous={card.previous}
@@ -256,16 +261,16 @@ export default function Overview() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-2">
-            <Panel title="Пользователи" subtitle="Активные и новые по дням">
-              <LineChart label="Активные и новые пользователи по дням" {...growth} />
+            <Panel title={tr('Users')} subtitle={tr('Active and new by day')}>
+              <LineChart label={tr('Active and new users by day')} {...growth} />
             </Panel>
-            <Panel title="Контент" subtitle="Посты, комментарии и рилсы по дням">
-              <LineChart label="Посты, комментарии и рилсы по дням" {...content} />
+            <Panel title={tr('Content')} subtitle={tr('Posts, comments and reels by day')}>
+              <LineChart label={tr('Posts, comments and reels by day')} {...content} />
             </Panel>
-            <Panel title="Безопасность" subtitle="Жалобы против действий модерации">
-              <LineChart label="Жалобы и действия модерации по дням" {...safety} />
+            <Panel title={tr('Security')} subtitle={tr('Reports vs moderation actions')}>
+              <LineChart label={tr('Reports and moderation actions by day')} {...safety} />
             </Panel>
-            <Panel title="Сервисы" subtitle="Состояние четырёх ролей бэкенда">
+            <Panel title={tr('Services')} subtitle={tr('Status of the four backend roles')}>
               <ul className="flex flex-col gap-2">
                 {data.services.map((service) => {
                   const style = SERVICE_STYLE[service.status];
@@ -283,7 +288,8 @@ export default function Overview() {
                       </span>
                       <span className={`text-xs tabular-nums ${style.cls}`}>
                         {style.text}
-                        {service.latencyMs !== null && ` · ${service.latencyMs} мс`}
+                        {service.latencyMs !== null &&
+                          tr(' · {{v0}} ms', { v0: service.latencyMs })}
                       </span>
                     </li>
                   );
@@ -291,14 +297,14 @@ export default function Overview() {
               </ul>
               <div className="mt-4 border-t border-line pt-3">
                 <p className="mb-2 flex items-center justify-between text-xs text-muted">
-                  Выключенные функции
+                  {tr('Turned-off features')}
                   <Link to="/features" className="text-violet-300 hover:text-violet-200">
-                    Все рубильники
+                    {tr('All kill switches')}
                   </Link>
                 </p>
                 {data.disabledFeatures.length === 0 ? (
                   <p className="flex items-center gap-1.5 text-xs text-emerald-300">
-                    <Icon name="check" size={13} /> Всё включено
+                    <Icon name="check" size={13} /> {tr('Everything is on')}
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">

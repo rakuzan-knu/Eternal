@@ -14,9 +14,10 @@ import { SelectField } from '@/ui/Field';
 import { PageHeader } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { UserCell } from '@/ui/UserCell';
+import { tr } from '@/i18n';
 
 const TYPE_OPTIONS = [
-  { value: '', label: 'Все типы' },
+  { value: '', label: tr('All types') },
   ...RESTRICTION_TYPES.map((value) => ({ value, label: RESTRICTION_LABEL[value] })),
 ];
 
@@ -36,19 +37,19 @@ export default function Restrictions() {
     {
       id: 'user',
       accessorFn: (r) => r.user.username,
-      header: 'Пользователь',
+      header: tr('User'),
       cell: ({ row }) => <UserCell user={row.original.user} />,
     },
     {
       id: 'type',
       accessorFn: (r) => r.type,
-      header: 'Что запрещено',
+      header: tr('What is blocked'),
       cell: ({ row }) => <Badge tone="warn">{RESTRICTION_LABEL[row.original.type]}</Badge>,
     },
     {
       id: 'reason',
       accessorFn: (r) => r.reason ?? '',
-      header: 'Причина',
+      header: tr('Reason'),
       cell: ({ row }) => (
         <span className="line-clamp-2 max-w-xs text-muted">{row.original.reason}</span>
       ),
@@ -56,14 +57,20 @@ export default function Restrictions() {
     {
       id: 'until',
       accessorFn: (r) => r.expiresAt ?? '9999',
-      header: 'Срок',
+      header: tr('Duration'),
       cell: ({ row }) => {
         const r = row.original;
         if (r.revokedAt)
-          return <span className="text-faint">снято {formatRelative(r.revokedAt)}</span>;
+          return (
+            <span className="text-faint">
+              {tr('lifted {{v0}}', { v0: formatRelative(r.revokedAt) })}
+            </span>
+          );
         return (
           <span className="text-muted tabular-nums">
-            {r.expiresAt ? `до ${formatDateTime(r.expiresAt)}` : 'бессрочно'}
+            {r.expiresAt
+              ? tr('until {{v0}}', { v0: formatDateTime(r.expiresAt) })
+              : tr('permanent')}
           </span>
         );
       },
@@ -75,7 +82,7 @@ export default function Restrictions() {
       cell: ({ row }) =>
         active && can('user.restrict.revoke') && !row.original.revokedAt ? (
           <Button size="sm" variant="ghost" onClick={() => setRevoke(row.original)}>
-            Снять
+            {tr('Lift')}
           </Button>
         ) : null,
     },
@@ -92,14 +99,14 @@ export default function Restrictions() {
     <>
       <PageHeader
         icon="restrictions"
-        eyebrow="Модерация"
-        title="Ограничения"
-        description="Временные запреты и баны. Истёкшие перестают действовать сами."
+        eyebrow={tr('Moderation')}
+        title={tr('Restrictions')}
+        description={tr('Temporary blocks and bans. Expired ones stop applying on their own.')}
       />
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="w-48">
           <SelectField
-            label="Тип"
+            label={tr('Type')}
             options={TYPE_OPTIONS}
             value={type}
             onChange={(e) => set('type', e.target.value)}
@@ -107,12 +114,12 @@ export default function Restrictions() {
         </div>
         <div
           role="group"
-          aria-label="Состояние"
+          aria-label={tr('Status')}
           className="flex rounded-xl border border-line bg-black/30 p-0.5"
         >
           {[
-            ['true', 'Действуют'],
-            ['false', 'История'],
+            ['true', tr('Active')],
+            ['false', tr('History')],
           ].map(([value, label]) => (
             <button
               key={value}
@@ -131,12 +138,14 @@ export default function Restrictions() {
         <TableSkeleton />
       ) : (
         <DataTable
-          label="Ограничения"
+          label={tr('Restrictions')}
           exportName="eternal-restrictions"
           columns={columns}
           data={list.items}
           rowKey={(row) => row.id}
-          empty={<EmptyState title={active ? 'Активных ограничений нет' : 'История пуста'} />}
+          empty={
+            <EmptyState title={active ? tr('No active restrictions') : tr('History is empty')} />
+          }
           hasMore={list.hasNextPage}
           loadingMore={list.isFetchingNextPage}
           onLoadMore={() => void list.fetchNextPage()}

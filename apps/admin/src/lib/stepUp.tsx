@@ -16,6 +16,7 @@ import { Dialog } from '@/ui/Dialog';
 import { InputField } from '@/ui/Field';
 import { errorText } from '@/ui/States';
 import { ApiError, api, isStepUpRequired } from './api';
+import { tr } from '@/i18n';
 
 export const STEP_UP_KEY = ['step-up'] as const;
 
@@ -25,7 +26,7 @@ const StepUpContext = createContext<Run | null>(null);
 
 export class StepUpCancelled extends Error {
   constructor() {
-    super('Подтверждение отменено');
+    super(tr('Verification cancelled'));
     this.name = 'StepUpCancelled';
   }
 }
@@ -140,9 +141,9 @@ function StepUpDialog({
     } catch (err) {
       if (err instanceof ApiError && err.code === 'PASSKEY_REQUIRED') {
         setPasskeyOnly(true);
-        setError('Для вашего аккаунта нужен passkey.');
+        setError(tr('Your account needs a passkey.'));
       } else if (err instanceof ApiError && err.status === 401) {
-        setError('Неверный пароль.');
+        setError(tr('Wrong password.'));
       } else {
         setError(errorText(err));
       }
@@ -160,7 +161,7 @@ function StepUpDialog({
     } catch (err) {
       setError(
         err instanceof Error && err.name === 'NotAllowedError'
-          ? 'Подтверждение passkey отменено.'
+          ? tr('Passkey verification cancelled.')
           : errorText(err),
       );
       setBusy(null);
@@ -171,8 +172,8 @@ function StepUpDialog({
     <Dialog
       open={open}
       width="sm"
-      title="Подтвердите, что это вы"
-      description="Действие меняет данные других людей. Подтверждение действует 10 минут."
+      title={tr("Confirm it's you")}
+      description={tr("This action changes other people's data. Verification lasts 10 minutes.")}
       onClose={() => {
         reset();
         onCancel();
@@ -185,7 +186,7 @@ function StepUpDialog({
           disabled={busy === 'password'}
           onClick={usePasskey}
         >
-          Подтвердить passkey
+          {tr('Verify with passkey')}
         </Button>
       )}
       {!passkeyOnly && (
@@ -193,12 +194,12 @@ function StepUpDialog({
           {webauthn && (
             <div className="flex items-center gap-3 text-xs text-faint">
               <span className="h-px flex-1 bg-line" />
-              или паролем
+              {tr('or with password')}
               <span className="h-px flex-1 bg-line" />
             </div>
           )}
           <InputField
-            label="Пароль от аккаунта"
+            label={tr('Account password')}
             type="password"
             autoComplete="current-password"
             value={password}
@@ -211,7 +212,7 @@ function StepUpDialog({
             busy={busy === 'password'}
             disabled={!password || busy === 'passkey'}
           >
-            Подтвердить
+            {tr('Confirm')}
           </Button>
         </form>
       )}

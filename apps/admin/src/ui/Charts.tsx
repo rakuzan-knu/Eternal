@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { formatNumber } from '@/lib/format';
 import { Icon } from './Icon';
+import { tr } from '@/i18n';
 
 /** Fixed categorical order, validated for the dark surface. */
 export const SERIES = ['#9887ef', '#e76624', '#00a888', '#d28e05'] as const;
@@ -50,16 +51,16 @@ export function delta(current: number, previous: number): number | null {
 }
 
 export function DeltaBadge({ value, invert = false }: { value: number | null; invert?: boolean }) {
-  if (value === null) return <span className="text-xs text-faint">нет базы</span>;
+  if (value === null) return <span className="text-xs text-faint">{tr('no baseline')}</span>;
   const up = value > 0.05;
   const down = value < -0.05;
   const good = invert ? down : up;
   const bad = invert ? up : down;
-  const word = up ? 'рост' : down ? 'падение' : 'без изменений';
+  const word = up ? tr('up') : down ? tr('down') : tr('no change');
   return (
     <span
       className={`text-xs font-medium whitespace-nowrap tabular-nums ${good ? 'text-emerald-400' : bad ? 'text-red-400' : 'text-faint'}`}
-      title={`${word} к прошлому периоду`}
+      title={tr('{{v0}} vs previous period', { v0: word })}
     >
       <span aria-hidden="true">{up ? '▲ ' : down ? '▼ ' : ''}</span>
       <span className="sr-only">{word} </span>
@@ -165,18 +166,18 @@ export function BarChart({
     <figure className="relative" aria-label={label}>
       <div className="mb-3 flex items-center justify-between gap-3 text-xs">
         <span className="text-muted tabular-nums">
-          Всего <span className="font-semibold text-ink">{format(total)}</span>
+          {tr('Total')} <span className="font-semibold text-ink">{format(total)}</span>
           <span className="mx-1.5 text-faint">·</span>
-          макс. {format(max)}
+          {tr('max {{v0}}', { v0: format(max) })}
         </span>
         <div
           role="group"
-          aria-label="Порядок столбцов"
+          aria-label={tr('Column order')}
           className="flex rounded-lg bg-white/[0.04] p-0.5"
         >
           {[
-            { v: false, t: 'По дате' },
-            { v: true, t: 'По значению' },
+            { v: false, t: tr('By date') },
+            { v: true, t: tr('By value') },
           ].map((o) => (
             <button
               key={o.t}
@@ -198,8 +199,8 @@ export function BarChart({
         style={{ height }}
         tabIndex={0}
         role="group"
-        aria-roledescription="диаграмма"
-        aria-label={`${label}. Стрелки влево и вправо переключают столбцы.`}
+        aria-roledescription={tr('chart')}
+        aria-label={tr('{{v0}}. Left and right arrows switch columns.', { v0: label })}
         onPointerLeave={() => setHover(null)}
         onBlur={() => setHover(null)}
         onKeyDown={(event) => {
@@ -252,15 +253,15 @@ export function BarChart({
             {active.detail && <p className="text-muted">{active.detail}</p>}
             {total > 0 && (
               <p className="text-faint tabular-nums">
-                {((active.value / total) * 100).toFixed(1)}% от суммы
+                {tr('{{v0}}% of total', { v0: ((active.value / total) * 100).toFixed(1) })}
               </p>
             )}
           </div>
         )}
       </div>
       <div className="mt-2 flex justify-between text-[11px] text-faint tabular-nums">
-        <span>{byValue ? 'больше' : rows[0]?.label}</span>
-        <span>{byValue ? 'меньше' : rows[rows.length - 1]?.label}</span>
+        <span>{byValue ? tr('more') : rows[0]?.label}</span>
+        <span>{byValue ? tr('less') : rows[rows.length - 1]?.label}</span>
       </div>
     </figure>
   );

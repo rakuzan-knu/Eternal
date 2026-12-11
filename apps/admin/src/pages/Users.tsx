@@ -10,19 +10,20 @@ import { SearchInput } from '@/ui/Field';
 import { PageHeader } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { UserCell } from '@/ui/UserCell';
+import { tr } from '@/i18n';
 
 const STATUSES = [
-  { value: 'all', label: 'Все' },
-  { value: 'banned', label: 'Заблокированные' },
-  { value: 'restricted', label: 'С ограничениями' },
-  { value: 'staff', label: 'Команда' },
+  { value: 'all', label: tr('All') },
+  { value: 'banned', label: tr('Banned') },
+  { value: 'restricted', label: tr('Restricted') },
+  { value: 'staff', label: tr('Team') },
 ] as const;
 
 const columns: Column<AdminUserListItem>[] = [
   {
     id: 'user',
     accessorFn: (r) => r.username,
-    header: 'Пользователь',
+    header: tr('User'),
     cell: ({ row }) => <UserCell user={row.original} link={false} />,
   },
   {
@@ -34,7 +35,7 @@ const columns: Column<AdminUserListItem>[] = [
   {
     id: 'state',
     accessorFn: (r) => (r.isBanned ? 2 : r.activeRestrictions ? 1 : 0),
-    header: 'Статус',
+    header: tr('Status'),
     cell: ({ row }) => {
       const user = row.original;
       return (
@@ -42,11 +43,13 @@ const columns: Column<AdminUserListItem>[] = [
           {user.role !== 'user' && <Badge tone="accent">{ROLE_LABEL[user.role]}</Badge>}
           {user.isBanned && (
             <Badge tone="danger">
-              {user.bannedUntil ? `Бан до ${formatDate(user.bannedUntil)}` : 'Бан'}
+              {user.bannedUntil
+                ? tr('Banned until {{v0}}', { v0: formatDate(user.bannedUntil) })
+                : tr('Ban')}
             </Badge>
           )}
           {user.activeRestrictions > 0 && (
-            <Badge tone="warn">Ограничений: {user.activeRestrictions}</Badge>
+            <Badge tone="warn">{tr('Restrictions: {{v0}}', { v0: user.activeRestrictions })}</Badge>
           )}
         </span>
       );
@@ -54,7 +57,7 @@ const columns: Column<AdminUserListItem>[] = [
   },
   {
     accessorKey: 'createdAt',
-    header: 'Регистрация',
+    header: tr('Signed up'),
     cell: ({ row }) => (
       <span className="text-muted tabular-nums">{formatDate(row.original.createdAt)}</span>
     ),
@@ -88,21 +91,21 @@ export default function Users() {
     <>
       <PageHeader
         icon="users"
-        eyebrow="Модерация"
-        title="Пользователи"
-        description="Поиск по имени, @username или email."
+        eyebrow={tr('Moderation')}
+        title={tr('Users')}
+        description={tr('Search by name, @username or email.')}
       />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <SearchInput
-          label="Поиск пользователей"
-          placeholder="Поиск"
+          label={tr('Search users')}
+          placeholder={tr('Search')}
           value={text}
           onChange={(e) => setText(e.target.value)}
           className="max-w-xs"
         />
         <div
           role="group"
-          aria-label="Фильтр"
+          aria-label={tr('Filter')}
           className="flex rounded-xl border border-line bg-black/30 p-0.5"
         >
           {STATUSES.map((item) => (
@@ -127,14 +130,16 @@ export default function Users() {
         <TableSkeleton />
       ) : (
         <DataTable
-          label="Пользователи"
+          label={tr('Users')}
           exportName="eternal-users"
           columns={columns}
           data={list.items}
           rowKey={(row) => row.id}
           onRowClick={(row) => navigate(`/users/${row.id}`)}
           empty={
-            <EmptyState title="Никого не нашли">Проверьте написание или смените фильтр.</EmptyState>
+            <EmptyState title={tr('No one found')}>
+              {tr('Check the spelling or change the filter.')}
+            </EmptyState>
           }
           hasMore={list.hasNextPage}
           loadingMore={list.isFetchingNextPage}

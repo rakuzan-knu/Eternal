@@ -1,5 +1,6 @@
 import type { Permission } from '@social-network/shared-permissions';
 import type { IconName } from '@/ui/Icon';
+import { tr } from '@/i18n';
 
 export interface NavItem {
   to: string;
@@ -9,91 +10,91 @@ export interface NavItem {
   permission: Permission;
   /** Also visible with any of these. */
   anyOf?: Permission[];
-  group: 'Работа' | 'Аналитика' | 'Управление' | 'Аккаунт';
+  group: string;
 }
 
 export const NAV: readonly NavItem[] = [
   {
     to: '/',
-    label: 'Обзор',
-    description: 'Пульс платформы и очередь',
+    label: tr('Overview'),
+    description: tr('Platform pulse and queue'),
     icon: 'overview',
     permission: 'dashboard.read',
-    group: 'Работа',
+    group: tr('Work'),
   },
   {
     to: '/reports',
-    label: 'Жалобы',
-    description: 'Очередь модерации',
+    label: tr('Reports'),
+    description: tr('Moderation queue'),
     icon: 'reports',
     permission: 'report.read',
-    group: 'Работа',
+    group: tr('Work'),
   },
   {
     to: '/users',
-    label: 'Пользователи',
-    description: 'Поиск и карточки аккаунтов',
+    label: tr('Users'),
+    description: tr('Search and account cards'),
     icon: 'users',
     permission: 'user.read',
-    group: 'Работа',
+    group: tr('Work'),
   },
   {
     to: '/restrictions',
-    label: 'Ограничения',
-    description: 'Активные запреты и баны',
+    label: tr('Restrictions'),
+    description: tr('Active restrictions and bans'),
     icon: 'restrictions',
     permission: 'user.read',
-    group: 'Работа',
+    group: tr('Work'),
   },
   {
     to: '/business',
-    label: 'Бизнес',
-    description: 'Рост, аудитория и выручка для инвесторов',
+    label: tr('Business'),
+    description: tr('Growth, audience and revenue for investors'),
     icon: 'business',
     permission: 'business.read',
-    group: 'Аналитика',
+    group: tr('Analytics'),
   },
   {
     to: '/features',
-    label: 'Фичи',
-    description: 'Рубильники всех функций',
+    label: tr('Features'),
+    description: tr('Kill switches for every feature'),
     icon: 'features',
     permission: 'flags.read',
-    group: 'Управление',
+    group: tr('Management'),
   },
   {
     to: '/announcements',
-    label: 'Объявления',
-    description: 'Баннеры и техработы',
+    label: tr('Announcements'),
+    description: tr('Banners and maintenance'),
     icon: 'announcements',
     permission: 'announcement.write',
-    group: 'Управление',
+    group: tr('Management'),
   },
   {
     to: '/roles',
-    label: 'Роли',
-    description: 'Команда и права доступа',
+    label: tr('Roles'),
+    description: tr('Team and access rights'),
     icon: 'roles',
     permission: 'roles.read',
-    group: 'Управление',
+    group: tr('Management'),
   },
   {
     to: '/audit',
-    label: 'Аудит',
-    description: 'Журнал действий персонала',
+    label: tr('Audit'),
+    description: tr('Staff action log'),
     icon: 'audit',
     permission: 'audit.read',
-    group: 'Управление',
+    group: tr('Management'),
   },
   {
     to: '/security',
-    label: 'Безопасность',
-    description: 'Ключи входа и подтверждение',
+    label: tr('Security'),
+    description: tr('Sign-in keys and verification'),
     icon: 'security',
     permission: 'moderation.panel',
     anyOf: ['security.read', 'business.read'],
-    group: 'Аккаунт',
+    group: tr('Account'),
   },
 ];
 
-export const NAV_GROUPS = ['Работа', 'Аналитика', 'Управление', 'Аккаунт'] as const;
+export const NAV_GROUPS = [tr('Work'), tr('Analytics'), tr('Management'), tr('Account')] as const;

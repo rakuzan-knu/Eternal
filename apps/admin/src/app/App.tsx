@@ -14,6 +14,7 @@ import { ErrorState } from '@/ui/States';
 import { Toaster } from '@/ui/Toast';
 import { Layout } from './Layout';
 import { NAV } from './nav';
+import { tr } from '@/i18n';
 
 const Login = lazy(() => import('@/pages/Login'));
 const Overview = lazy(() => import('@/pages/Overview'));
@@ -56,10 +57,14 @@ function NotFound() {
     <div className="flex animate-fade-up flex-col items-center py-16 text-center">
       <Mascot mood="sad" size={150} />
       <p className="mt-4 text-6xl font-semibold tracking-tight text-ink">404</p>
-      <p className="mt-2 text-lg font-semibold">Вечик обыскал всё, но страницы тут нет</p>
-      <p className="mt-1 text-sm text-muted">Возможно, ссылка устарела или раздел переехал.</p>
+      <p className="mt-2 text-lg font-semibold">
+        {tr("Vechik searched everywhere, but this page isn't here")}
+      </p>
+      <p className="mt-1 text-sm text-muted">
+        {tr('The link may be outdated or the section has moved.')}
+      </p>
       <Link to="/" className="mt-6">
-        <Button variant="primary">На главную панели</Button>
+        <Button variant="primary">{tr('Back to dashboard')}</Button>
       </Link>
     </div>
   );
@@ -157,7 +162,11 @@ const router = createBrowserRouter([
 
 function Splash() {
   return (
-    <div role="status" aria-label="Загрузка" className="relative grid min-h-dvh place-items-center">
+    <div
+      role="status"
+      aria-label={tr('Loading')}
+      className="relative grid min-h-dvh place-items-center"
+    >
       <Backdrop subtle />
       <div className="relative flex flex-col items-center gap-4">
         <LogoMark size={64} />
@@ -178,13 +187,15 @@ function NoAccess() {
         <div className="flex justify-center">
           <Mascot mood="guard" size={140} />
         </div>
-        <h1 className="mt-3 text-xl font-semibold tracking-tight">Сюда только команде</h1>
+        <h1 className="mt-3 text-xl font-semibold tracking-tight">{tr('Team members only')}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Аккаунт @{user?.username} пока не входит в команду модерации. Если это ошибка, попросите
-          администратора выдать роль в разделе «Роли».
+          {tr(
+            '@{{v0}} is not on the moderation team yet. If this is a mistake, ask an administrator to grant you a role in “Roles”.',
+            { v0: user?.username },
+          )}
         </p>
         <Button className="mt-6" onClick={() => void signOut()}>
-          Выйти
+          {tr('Sign out')}
         </Button>
       </div>
     </main>

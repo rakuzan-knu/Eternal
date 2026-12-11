@@ -8,16 +8,17 @@ import { Icon } from '@/ui/Icon';
 import { Mascot, type MascotMood } from '@/ui/Mascot';
 import { errorText } from '@/ui/States';
 import { TURNSTILE_SITE_KEY, Turnstile } from '@/ui/Turnstile';
+import { tr } from '@/i18n';
 
 const TERMS_VERSION = '2026-12';
 const TERMS_KEY = 'eternal-admin.terms';
 
 const TERMS: string[] = [
-  'Доступ выдаётся лично. Не передавайте аккаунт и не входите с чужих устройств.',
-  'Используйте данные пользователей только для модерации и поддержки, никогда в личных целях.',
-  'Каждое действие записывается в журнал аудита вместе с причиной, временем и IP.',
-  'Опасные действия (баны, роли, рубильники) требуют повторного подтверждения личности.',
-  'О подозрении на взлом или утечку сразу сообщайте администратору.',
+  tr("Access is personal. Don't share your account or sign in from other people's devices."),
+  tr('Use user data only for moderation and support, never for personal purposes.'),
+  tr('Every action is recorded in the audit log with the reason, time and IP.'),
+  tr('Sensitive actions (bans, roles, kill switches) require verifying your identity again.'),
+  tr('Report any suspected breach or leak to an administrator immediately.'),
 ];
 
 function useTermsAccepted() {
@@ -49,7 +50,7 @@ function TermsDialog({ onAccept }: { onAccept: () => void }) {
         onClick={() => dialog.current?.showModal()}
         className="font-medium text-violet-300 underline decoration-violet-300/40 underline-offset-2 hover:text-violet-200"
       >
-        правила работы персонала
+        {tr('staff rules')}
       </button>
       <dialog
         ref={dialog}
@@ -62,12 +63,14 @@ function TermsDialog({ onAccept }: { onAccept: () => void }) {
             <Mascot mood="reading" size={96} />
             <div>
               <p className="text-[11px] font-semibold tracking-[0.16em] text-violet-300/80 uppercase">
-                Версия {TERMS_VERSION}
+                {tr('Version {{v0}}', { v0: TERMS_VERSION })}
               </p>
               <h2 id="terms-title" className="mt-1 text-xl font-semibold tracking-tight">
-                Правила работы персонала
+                {tr('Staff rules')}
               </h2>
-              <p className="mt-1 text-sm text-muted">Вечик прочитал. Теперь твоя очередь, это недолго.</p>
+              <p className="mt-1 text-sm text-muted">
+                {tr("Vechik has read them. Now it's your turn, it won't take long.")}
+              </p>
             </div>
           </div>
           <ol className="relative mt-5 flex flex-col gap-3">
@@ -82,7 +85,7 @@ function TermsDialog({ onAccept }: { onAccept: () => void }) {
           </ol>
           <div className="relative mt-6 flex justify-end gap-2">
             <Button variant="ghost" onClick={() => dialog.current?.close()}>
-              Закрыть
+              {tr('Close')}
             </Button>
             <Button
               variant="primary"
@@ -92,7 +95,7 @@ function TermsDialog({ onAccept }: { onAccept: () => void }) {
               }}
             >
               <Icon name="check" size={15} />
-              Принимаю
+              {tr('I accept')}
             </Button>
           </div>
         </div>
@@ -136,7 +139,7 @@ export default function Login() {
     } catch (err) {
       setError(
         err instanceof ApiError && (err.status === 401 || err.status === 400)
-          ? 'Неверный логин или пароль.'
+          ? tr('Wrong login or password.')
           : errorText(err),
       );
       setBusy(false);
@@ -154,13 +157,15 @@ export default function Login() {
           <Wordmark />
           <div className="max-w-lg animate-fade-up">
             <h1 className="text-[56px] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
-              Управление Eternal.
+              {tr('Eternal management.')}
             </h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
-              Жалобы, пользователи, рубильники и метрики. Каждое действие записывается в журнал.
+              {tr(
+                'Reports, users, kill switches and metrics. Every action is recorded in the log.',
+              )}
             </p>
           </div>
-          <p className="text-xs text-faint">Доступ только для персонала Eternal.</p>
+          <p className="text-xs text-faint">{tr('Access for Eternal staff only.')}</p>
         </section>
 
         {/* Form */}
@@ -171,15 +176,21 @@ export default function Login() {
             </div>
             <div className="relative">
               <div className="pointer-events-none absolute -top-[104px] left-1/2 z-10 -translate-x-1/2">
-                <Mascot mood={mood} size={128} label="Вечик, талисман Eternal" />
+                <Mascot mood={mood} size={128} label={tr('Vechik, the Eternal mascot')} />
               </div>
-              <form onSubmit={submit} className="relative flex flex-col gap-4 rounded-[28px] border border-white/[0.08] bg-[#0c0c13]/90 p-8 pt-10 shadow-[0_40px_80px_-40px_#000] backdrop-blur-xl" noValidate>
+              <form
+                onSubmit={submit}
+                className="relative flex flex-col gap-4 rounded-[28px] border border-white/[0.08] bg-[#0c0c13]/90 p-8 pt-10 shadow-[0_40px_80px_-40px_#000] backdrop-blur-xl"
+                noValidate
+              >
                 <div className="text-center">
-                  <h2 className="text-2xl font-semibold tracking-[-0.02em]">Вход</h2>
-                  <p className="mt-1 text-sm text-muted">Вход для модераторов и администраторов</p>
+                  <h2 className="text-2xl font-semibold tracking-[-0.02em]">{tr('Sign in')}</h2>
+                  <p className="mt-1 text-sm text-muted">
+                    {tr('Sign in for moderators and administrators')}
+                  </p>
                 </div>
                 <InputField
-                  label="Email или телефон"
+                  label={tr('Email or phone')}
                   autoComplete="username"
                   inputMode="email"
                   value={identity}
@@ -192,7 +203,7 @@ export default function Login() {
                 />
                 <div className="relative">
                   <InputField
-                    label="Пароль"
+                    label={tr('Password')}
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password"
                     value={password}
@@ -203,12 +214,12 @@ export default function Login() {
                     onKeyUp={onKey}
                     required
                     className="h-11 pr-11"
-                    hint={capsLock ? 'Включён Caps Lock' : undefined}
+                    hint={capsLock ? tr('Caps Lock is on') : undefined}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                    aria-label={showPassword ? tr('Hide password') : tr('Show password')}
                     aria-pressed={showPassword}
                     className="absolute top-[26px] right-1.5 grid h-8 w-8 place-items-center rounded-lg text-faint hover:bg-white/5 hover:text-ink"
                   >
@@ -224,12 +235,16 @@ export default function Login() {
                     className="mt-0.5 h-4 w-4 shrink-0 accent-violet-500"
                   />
                   <span>
-                    Я прочитал и соблюдаю <TermsDialog onAccept={() => setAccepted(true)} />. Мои действия
-                    записываются в журнал.
+                    {tr('I have read and follow the')}{' '}
+                    <TermsDialog onAccept={() => setAccepted(true)} />
+                    {tr('. My actions are recorded in the log.')}
                   </span>
                 </label>
                 {error && (
-                  <p role="alert" className="flex items-center gap-2 rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-200">
+                  <p
+                    role="alert"
+                    className="flex items-center gap-2 rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-200"
+                  >
                     <Icon name="alert" size={15} />
                     {error}
                   </p>
@@ -241,7 +256,7 @@ export default function Login() {
                   disabled={!identity || !password || captchaMissing || !accepted}
                   className="h-11 text-[15px]"
                 >
-                  Войти
+                  {tr('Sign in')}
                 </Button>
               </form>
             </div>

@@ -2,17 +2,18 @@ import type { ReactNode } from 'react';
 import { ApiError } from '@/lib/api';
 import { Button } from './Button';
 import { Mascot, type MascotMood } from './Mascot';
+import { tr } from '@/i18n';
 
 export function errorText(error: unknown): string {
   if (error instanceof ApiError) {
-    if (error.status === 403) return 'Недостаточно прав для этого действия.';
-    if (error.status === 404) return 'Не найдено.';
-    if (error.status === 429) return 'Слишком много запросов. Подождите немного.';
-    if (error.status >= 500) return 'Сервер не ответил. Попробуйте ещё раз.';
+    if (error.status === 403) return tr("You don't have permission for this action.");
+    if (error.status === 404) return tr('Not found.');
+    if (error.status === 429) return tr('Too many requests. Please wait a moment.');
+    if (error.status >= 500) return tr("The server didn't respond. Please try again.");
     return error.message;
   }
-  if (error instanceof TypeError) return 'Нет связи с сервером.';
-  return 'Что-то пошло не так.';
+  if (error instanceof TypeError) return tr('No connection to the server.');
+  return tr('Something went wrong.');
 }
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
@@ -27,7 +28,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
       </span>
       {onRetry && (
         <Button size="sm" onClick={onRetry}>
-          Повторить
+          {tr('Retry')}
         </Button>
       )}
     </div>
@@ -56,17 +57,12 @@ export function EmptyState({
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`shimmer rounded-xl ${className}`}
-    />
-  );
+  return <div aria-hidden="true" className={`shimmer rounded-xl ${className}`} />;
 }
 
 export function TableSkeleton({ rows = 6 }: { rows?: number }) {
   return (
-    <div role="status" aria-label="Загрузка" className="flex flex-col gap-2">
+    <div role="status" aria-label={tr('Loading')} className="flex flex-col gap-2">
       {Array.from({ length: rows }, (_, index) => (
         <Skeleton key={index} className="h-10" />
       ))}

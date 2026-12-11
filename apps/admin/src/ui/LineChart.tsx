@@ -46,7 +46,8 @@ export function LineChart({ label, dates, series, height = 220, area = true }: L
             fill: area
               ? (u: uPlot) => {
                   const { top, height: h } = u.bbox;
-                  if (!Number.isFinite(top) || !Number.isFinite(h) || h <= 0) return `${item.color}33`;
+                  if (!Number.isFinite(top) || !Number.isFinite(h) || h <= 0)
+                    return `${item.color}33`;
                   const gradient = u.ctx.createLinearGradient(0, top, 0, top + h);
                   gradient.addColorStop(0, `${item.color}40`);
                   gradient.addColorStop(1, `${item.color}00`);

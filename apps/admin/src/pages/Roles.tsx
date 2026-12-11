@@ -31,6 +31,7 @@ import { PageHeader } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton, errorText } from '@/ui/States';
 import { toast } from '@/ui/Toast';
 import { UserCell } from '@/ui/UserCell';
+import { tr } from '@/i18n';
 
 type GrantableRole = GrantablePlatformRole | ScopedRole;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -59,16 +60,16 @@ function UserPicker({
       <div className="flex items-center justify-between rounded-xl border border-line px-3 py-2">
         <UserCell user={value} link={false} />
         <Button size="sm" variant="ghost" onClick={() => onChange(null)}>
-          Изменить
+          {tr('Edit')}
         </Button>
       </div>
     );
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-xs font-medium text-muted">Пользователь</span>
+      <span className="text-xs font-medium text-muted">{tr('User')}</span>
       <SearchInput
-        label="Найти пользователя"
-        placeholder="@username или имя"
+        label={tr('Find user')}
+        placeholder={tr('@username or name')}
         value={text}
         onChange={(e) => setText(e.target.value)}
         autoFocus
@@ -89,7 +90,7 @@ function UserPicker({
         </ul>
       )}
       {q.length >= 2 && query.isSuccess && query.data.items.length === 0 && (
-        <p className="text-xs text-faint">Никого не нашли.</p>
+        <p className="text-xs text-faint">{tr('No one found.')}</p>
       )}
     </div>
   );
@@ -147,7 +148,7 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
     setError(null);
     try {
       await stepUp(() => api.post('/admin/roles', dto));
-      toast(`${ROLE_LABEL[role]}: роль выдана @${user.username}`);
+      toast(tr('{{v0}}: role granted to @{{v1}}', { v0: ROLE_LABEL[role], v1: user.username }));
       void client.invalidateQueries({ queryKey: ['admin', 'roles'] });
       void client.invalidateQueries({ queryKey: ['admin', 'user', user.id] });
       reset();
@@ -162,8 +163,8 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
   return (
     <Dialog
       open={open}
-      title="Выдать роль"
-      description="Роль действует сразу. Снять её можно в любой момент."
+      title={tr('Grant role')}
+      description={tr('The role takes effect immediately. You can revoke it at any time.')}
       onClose={() => {
         if (busy) return;
         reset();
@@ -174,7 +175,7 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
         <UserPicker value={user} onChange={setUser} />
         <div className="grid grid-cols-2 gap-3">
           <SelectField
-            label="Роль"
+            label={tr('Role')}
             value={role}
             onChange={(e) => {
               setRole(e.target.value as GrantableRole);
@@ -183,27 +184,29 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
             options={allowed.map((value) => ({ value, label: ROLE_LABEL[value] }))}
           />
           <InputField
-            label="Действует до"
+            label={tr('Valid until')}
             type="date"
-            hint="Пусто — бессрочно"
+            hint={tr('Empty means permanent')}
             value={expires}
             onChange={(e) => setExpires(e.target.value)}
           />
         </div>
         {scoped && (
           <InputField
-            label="ID сообщества"
+            label={tr('Community ID')}
             placeholder="UUID"
             value={scopeId}
             onChange={(e) => setScopeId(e.target.value)}
-            error={scopeId && !UUID.test(scopeId.trim()) ? 'Нужен UUID сообщества' : null}
+            error={
+              scopeId && !UUID.test(scopeId.trim()) ? tr('A community UUID is required') : null
+            }
           />
         )}
         {!scoped && (
           <PermissionToggles role={role as PlatformRole} denied={denied} onChange={setDenied} />
         )}
         <TextareaField
-          label="Заметка"
+          label={tr('Note')}
           rows={2}
           maxLength={500}
           value={note}
@@ -216,10 +219,10 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
         )}
         <div className="flex justify-end gap-2 border-t border-line pt-3">
           <Button onClick={onClose} disabled={busy}>
-            Отмена
+            {tr('Cancel')}
           </Button>
           <Button type="submit" variant="primary" busy={busy} disabled={!valid}>
-            Выдать
+            {tr('Grant')}
           </Button>
         </div>
       </form>
@@ -246,7 +249,7 @@ export default function Roles() {
     mutationFn: ({ id, reason }: { id: string; reason: string }) =>
       stepUp(() => api.post(`/admin/roles/${id}/revoke`, { reason })),
     onSuccess: () => {
-      toast('Роль снята');
+      toast(tr('Role revoked'));
       void client.invalidateQueries({ queryKey: ['admin', 'roles'] });
     },
   });
@@ -255,13 +258,13 @@ export default function Roles() {
     {
       id: 'user',
       accessorFn: (r) => r.user.username,
-      header: 'Пользователь',
+      header: tr('User'),
       cell: ({ row }) => <UserCell user={row.original.user} />,
     },
     {
       id: 'role',
       accessorFn: (r) => r.role,
-      header: 'Роль',
+      header: tr('Role'),
       cell: ({ row }) => (
         <span className="flex flex-wrap items-center gap-1.5">
           <Badge tone="accent">{ROLE_LABEL[row.original.role]}</Badge>
@@ -270,13 +273,13 @@ export default function Roles() {
               {row.original.scopeId.slice(0, 8)}
             </span>
           )}
-          {row.original.source === 'environment' && <Badge>из конфигурации</Badge>}
+          {row.original.source === 'environment' && <Badge>{tr('from configuration')}</Badge>}
         </span>
       ),
     },
     {
       accessorKey: 'grantedAt',
-      header: 'Выдана',
+      header: tr('Granted'),
       cell: ({ row }) => (
         <span className="text-muted tabular-nums">{formatDate(row.original.grantedAt)}</span>
       ),
@@ -284,7 +287,7 @@ export default function Roles() {
     {
       id: 'expires',
       accessorFn: (r) => r.expiresAt ?? '9999',
-      header: 'До',
+      header: tr('Until'),
       cell: ({ row }) => (
         <span className="text-muted tabular-nums">
           {row.original.expiresAt ? formatDate(row.original.expiresAt) : '—'}
@@ -310,11 +313,11 @@ export default function Roles() {
           <span className="flex justify-end gap-1">
             {role.scopeType === 'platform' && (
               <Button size="sm" variant="ghost" onClick={() => setEditing(role)}>
-                Права
+                {tr('Permissions')}
               </Button>
             )}
             <Button size="sm" variant="ghost" onClick={() => setRevoking(role)}>
-              Снять
+              {tr('Revoke')}
             </Button>
           </span>
         ) : null;
@@ -326,13 +329,15 @@ export default function Roles() {
     <>
       <PageHeader
         icon="roles"
-        eyebrow="Команда"
-        title="Роли"
-        description="Владельцы задаются только в конфигурации сервера. Выдать роль можно только ниже своей."
+        eyebrow={tr('Team')}
+        title={tr('Roles')}
+        description={tr(
+          'Owners are set only in the server configuration. You can only grant roles below your own.',
+        )}
         actions={
           can('roles.grant') && (
             <Button variant="primary" onClick={() => setGranting(true)}>
-              Выдать роль
+              {tr('Grant role')}
             </Button>
           )
         }
@@ -342,12 +347,12 @@ export default function Roles() {
         <TableSkeleton />
       ) : (
         <DataTable
-          label="Роли команды"
+          label={tr('Team roles')}
           exportName="eternal-roles"
           columns={columns}
           data={query.data ?? []}
           rowKey={(row) => row.id}
-          empty={<EmptyState title="Ролей нет" />}
+          empty={<EmptyState title={tr('No roles')} />}
         />
       )}
       <GrantDialog open={granting} onClose={() => setGranting(false)} />
@@ -356,11 +361,16 @@ export default function Roles() {
         open={revoking !== null}
         danger
         presets={false}
-        title="Снять роль"
+        title={tr('Revoke role')}
         description={
-          revoking ? `${ROLE_LABEL[revoking.role]} у @${revoking.user.username}` : undefined
+          revoking
+            ? tr('{{v0}} from @{{v1}}', {
+                v0: ROLE_LABEL[revoking.role],
+                v1: revoking.user.username,
+              })
+            : undefined
         }
-        confirmLabel="Снять"
+        confirmLabel={tr('Lift')}
         onClose={() => setRevoking(null)}
         onConfirm={(reason) => revoke.mutateAsync({ id: revoking!.id, reason })}
       />
@@ -386,7 +396,7 @@ function EditPermissions({ role, onClose }: { role: UserRoleView; onClose: () =>
           reason: reason.trim(),
         }),
       );
-      toast(`Права @${role.user.username} обновлены`);
+      toast(tr('Permissions of @{{v0}} updated', { v0: role.user.username }));
       void client.invalidateQueries({ queryKey: ['admin', 'roles'] });
       onClose();
     } catch (err) {
@@ -398,14 +408,17 @@ function EditPermissions({ role, onClose }: { role: UserRoleView; onClose: () =>
   return (
     <Dialog
       open
-      title={`Права: @${role.user.username}`}
-      description={`${ROLE_LABEL[role.role]}. Выключенные права действуют только для этого человека и применяются сразу.`}
+      title={tr('Permissions: @{{v0}}', { v0: role.user.username })}
+      description={tr(
+        '{{v0}}. Turned-off permissions apply only to this person and take effect immediately.',
+        { v0: ROLE_LABEL[role.role] },
+      )}
       onClose={() => !busy && onClose()}
     >
       <form onSubmit={save} className="flex flex-col gap-4">
         <PermissionToggles role={role.role as PlatformRole} denied={denied} onChange={setDenied} />
         <TextareaField
-          label="Причина"
+          label={tr('Reason')}
           rows={2}
           maxLength={500}
           required
@@ -419,10 +432,10 @@ function EditPermissions({ role, onClose }: { role: UserRoleView; onClose: () =>
         )}
         <div className="flex justify-end gap-2 border-t border-line pt-3">
           <Button onClick={onClose} disabled={busy}>
-            Отмена
+            {tr('Cancel')}
           </Button>
           <Button type="submit" variant="primary" busy={busy} disabled={reason.trim().length < 3}>
-            Сохранить
+            {tr('Save')}
           </Button>
         </div>
       </form>
