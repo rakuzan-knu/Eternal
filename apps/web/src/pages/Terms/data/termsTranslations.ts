@@ -102,7 +102,7 @@ const UK_TERMS: TermsUITranslation = {
 };
 
 // Language map
-const TERMS_TRANSLATION_MAP: Record<SupportedLanguage, TermsUITranslation> = {
+const TERMS_TRANSLATION_MAP: Partial<Record<SupportedLanguage, TermsUITranslation>> = {
   English: EN_TERMS,
   'English (UK)': EN_TERMS,
   Українська: UK_TERMS,

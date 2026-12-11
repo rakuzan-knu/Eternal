@@ -2,42 +2,15 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { syncLanguageCookie } from '@/shared/lib/cookieUtils';
 
-export type SupportedLanguage =
-  | 'Deutsch'
-  | 'English'
-  | 'English (UK)'
-  | 'Español'
-  | 'Français'
-  | 'Italiano'
-  | 'Magyar'
-  | 'Nederlands'
-  | 'Polski'
-  | 'Português (Brasil)'
-  | 'Türkçe'
-  | 'Українська'
-  | '日本語'
-  | '한국어'
-  | '繁體中文'
-  | '简体中文';
+import { LANGUAGES } from '@social-network/shared-i18n';
+
+/** Interface languages, named in the language itself. */
+export type SupportedLanguage = (typeof LANGUAGES)[number]['native'] | 'English (UK)';
 
 export const SUPPORTED_LANGUAGES: SupportedLanguage[] = [
-  'Deutsch',
-  'English',
+  ...LANGUAGES.map((language) => language.native),
   'English (UK)',
-  'Español',
-  'Français',
-  'Italiano',
-  'Magyar',
-  'Nederlands',
-  'Polski',
-  'Português (Brasil)',
-  'Türkçe',
-  'Українська',
-  '日本語',
-  '한국어',
-  '繁體中文',
-  '简体中文',
-];
+].sort((a, b) => a.localeCompare(b)) as SupportedLanguage[];
 
 interface LanguageState {
   currentLanguage: SupportedLanguage;

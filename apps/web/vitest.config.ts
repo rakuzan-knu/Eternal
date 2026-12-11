@@ -7,6 +7,10 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@social-network/shared-i18n': path.resolve(
+        __dirname,
+        '../../packages/shared/i18n/src/index.ts',
+      ),
       '@backend/common/contracts': path.resolve(
         __dirname,
         '../../packages/shared/contracts/src/index.ts',

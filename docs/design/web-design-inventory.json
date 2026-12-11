@@ -434,7 +434,7 @@
   },
   "summary": {
     "scannedSources": 1025,
-    "designSources": 590,
+    "designSources": 589,
     "literalColors": 1488,
     "assets": 690,
     "stories": 181
@@ -178695,12 +178695,6 @@
           "expression": "\"bg-yellow-400/80 text-black rounded-sm px-0.5\""
         }
       ]
-    },
-    {
-      "path": "apps/web/src/shared/lib/language/locale.ts",
-      "utilityLiterals": ["pl-PL", "pt-BR"],
-      "colorLiterals": [],
-      "presentation": []
     },
     {
       "path": "apps/web/src/shared/lib/privateMediaView.tsx",
