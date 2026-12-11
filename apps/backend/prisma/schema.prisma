@@ -1815,6 +1815,7 @@ enum StaffRole {
   moderator
   junior_moderator
   community_moderator
+  investor
 
   @@map("staff_role")
 }

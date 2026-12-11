@@ -397,7 +397,7 @@ export function Layout() {
             </nav>
             <div className="ml-auto flex items-center gap-3">
               <Clock />
-              <StepUpIndicator />
+              {can('moderation.panel') && <StepUpIndicator />}
             </div>
           </header>
           <main className="px-4 py-7 md:px-8">

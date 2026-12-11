@@ -92,9 +92,13 @@ const ADMIN: readonly Permission[] = [
   'announcement.write',
 ];
 
+/** Read-only business metrics: no user data, no actions. */
+const INVESTOR: readonly Permission[] = ['business.read'];
+
 const OWNER: readonly Permission[] = [...PERMISSIONS];
 
 export const PLATFORM_ROLE_PERMISSIONS: Readonly<Record<PlatformRole, readonly Permission[]>> = {
+  investor: INVESTOR,
   junior_moderator: JUNIOR_MODERATOR,
   moderator: MODERATOR,
   admin: ADMIN,

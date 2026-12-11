@@ -142,7 +142,7 @@ function Gate() {
         <ErrorState error={access.error} onRetry={() => void access.refetch()} />
       </main>
     );
-  if (!access.can('moderation.panel')) return <NoAccess />;
+  if (!access.can('moderation.panel') && !access.can('business.read')) return <NoAccess />;
   return (
     <StepUpProvider>
       <RouterProvider router={router} />

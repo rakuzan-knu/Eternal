@@ -439,3 +439,15 @@
 .uplot .u-cursor-pt {
   border-width: 2px !important;
 }
+
+/* Native selects with a quiet custom chevron. */
+select {
+  appearance: none;
+  padding-right: 2.25rem !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1b5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+select option {
+  background: #0d0d14;
+}

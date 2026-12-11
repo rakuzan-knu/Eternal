@@ -6,6 +6,7 @@ import type {
 
 export const ROLE_LABEL: Record<RoleOrUser | 'community_moderator', string> = {
   user: 'Пользователь',
+  investor: 'Инвестор',
   junior_moderator: 'Младший модератор',
   moderator: 'Модератор',
   admin: 'Администратор',
