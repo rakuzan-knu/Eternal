@@ -65,7 +65,7 @@ import {
 import { IMAGE_UPLOAD_ACCEPT } from '@social-network/shared-contracts';
 import { useShowcase } from '@/entities/showcase/model/useShowcase';
 import { ConfigureIntegrationModal } from './integrations/ConfigureIntegrationModal';
-import { PLATFORMS_LIST, type PlatformConfig } from './integrations/platforms';
+import { useEnabledPlatforms, type PlatformConfig } from './integrations/platforms';
 import { UnlinkConfirmationModal } from './integrations/UnlinkConfirmationModal';
 import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { FloatingSelectionToolbar, SelectionFormatType } from '@/shared/ui/editor';
@@ -146,6 +146,7 @@ const TABS_CONFIG: MainTab[] = [
 ];
 
 export default function EditProfileModal() {
+  const enabledPlatforms = useEnabledPlatforms();
   const isEditProfileOpen = useUIStore((s) => s.isEditProfileOpen);
   const closeEditProfile = useUIStore((s) => s.closeEditProfile);
   const editProfileInitialTab = useUIStore((s) => s.editProfileInitialTab);
@@ -1569,7 +1570,7 @@ export default function EditProfileModal() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                      {PLATFORMS_LIST.map((p) => {
+                      {enabledPlatforms.map((p) => {
                         const connectedAccountsMap =
                           (userShowcase?.connectedAccounts as Record<string, any> | undefined) ||
                           {};

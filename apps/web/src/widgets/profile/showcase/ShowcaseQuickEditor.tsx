@@ -75,7 +75,10 @@ import { USER_KEY } from '@/shared/api/queryKeys';
 import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { userApi } from '@/entities/profile/api/userApi';
 import { ConfigureIntegrationModal } from '@/features/profile/ui/integrations/ConfigureIntegrationModal';
-import { PLATFORMS_LIST, type PlatformConfig } from '@/features/profile/ui/integrations/platforms';
+import {
+  useEnabledPlatforms,
+  type PlatformConfig,
+} from '@/features/profile/ui/integrations/platforms';
 import { UnlinkConfirmationModal } from '@/features/profile/ui/integrations/UnlinkConfirmationModal';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 
@@ -195,6 +198,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
   initialTab = 'media',
   initialMediaType = ShowcaseMediaType.GAME,
 }) => {
+  const enabledPlatforms = useEnabledPlatforms();
   const [activeTab, setActiveTab] = useState<
     'media' | 'spotlight' | 'meta' | 'activity' | 'privacy' | 'anthem' | 'wishlist'
   >(initialTab);
@@ -2826,11 +2830,11 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             (() => {
               const connectedAccountsMap =
                 (showcase?.connectedAccounts as Record<string, any> | undefined) || {};
-              const connectedPlatforms = PLATFORMS_LIST.filter((p) => {
+              const connectedPlatforms = enabledPlatforms.filter((p) => {
                 if (p.id === 'github' && currentUser?.githubUsername) return true;
                 return Boolean(connectedAccountsMap[p.id]);
               });
-              const availablePlatforms = PLATFORMS_LIST.filter((p) => {
+              const availablePlatforms = enabledPlatforms.filter((p) => {
                 if (p.id === 'github' && currentUser?.githubUsername) return false;
                 return !connectedAccountsMap[p.id];
               });

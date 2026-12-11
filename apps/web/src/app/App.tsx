@@ -347,6 +347,11 @@ function AppContent() {
   const isLyricsOpen = useSpotifyPlayerStore((s) => s.isLyricsOpen);
   const isMobileExpanded = useSpotifyPlayerStore((s) => s.isMobileExpanded);
   const isSpotifyDockVisible = useSpotifyPlayerStore((s) => s.isDockVisible);
+  React.useEffect(() => {
+    if (!musicEnabled && useSpotifyPlayerStore.getState().isDockVisible) {
+      useSpotifyPlayerStore.getState().closeDock();
+    }
+  }, [musicEnabled]);
   const isSpotifyDockMinimized = useSpotifyPlayerStore((s) => s.isDockMinimized);
   const isGameModeOpen = useSpotifyPlayerStore((s) => s.isGameModeOpen);
 
