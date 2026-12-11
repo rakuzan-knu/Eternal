@@ -7,13 +7,14 @@ import { HeroSection } from './ui/LoginHeroSection';
 import { FloatingCards } from './ui/FloatingCards';
 import { LoginForm } from '../../features/auth/ui/LoginForm';
 import { SEOHead } from '@/shared/seo';
+import { l10n } from '@/shared/lib/i18n';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen w-full bg-[#050505] bg-radial-gradient flex flex-col items-center justify-between px-6 xl:px-12 relative overflow-hidden text-neutral-200 font-sans">
-      <SEOHead title="Log in" canonical="/login" noindex />
+      <SEOHead title={l10n('Log in')} canonical="/login" noindex />
       <div className="hidden lg:flex absolute top-8 left-8 w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 shadow-[0_0_25px_rgba(99,102,241,0.4)] flex items-center justify-center text-xl font-black text-white select-none">
         E
       </div>
@@ -36,8 +37,10 @@ export const LoginPage: React.FC = () => {
 
           <GlassCard className="w-full">
             <div className="text-left mb-6">
-              <h2 className="text-2xl font-bold text-white tracking-tight">Welcome back</h2>
-              <p className="text-sm text-neutral-500 mt-1">Sign in to your account</p>
+              <h2 className="text-2xl font-bold text-white tracking-tight">
+                {l10n('Welcome back')}
+              </h2>
+              <p className="text-sm text-neutral-500 mt-1">{l10n('Sign in to your account')}</p>
             </div>
 
             <LoginForm />
@@ -45,13 +48,13 @@ export const LoginPage: React.FC = () => {
             <div className="flex items-center gap-3 my-5">
               <div className="h-[1px] bg-neutral-800 flex-1" />
               <span className="text-[10px] text-neutral-600 uppercase tracking-widest font-bold">
-                or
+                {l10n('or')}
               </span>
               <div className="h-[1px] bg-neutral-800 flex-1" />
             </div>
 
             <Button variant="secondary" onClick={() => navigate('/register')}>
-              Create new account
+              {l10n('Create new account')}
             </Button>
           </GlassCard>
         </div>

@@ -9,6 +9,7 @@ import {
 import { triggerCircularRippleTransition } from '@/features/chat/lib/themeRippleTransition';
 import { playPresetSelectSound, playToggleSound } from '@/shared/lib/themeSoundFx';
 import { hexToRgb } from '@/shared/lib/themeContrastEngine';
+import { l10n } from '@/shared/lib/i18n';
 
 const BASE_SLOTS: { id: BaseSolidTheme; label: string; bg: string; border: string }[] = [
   { id: 'light', label: 'Light', bg: '#f8fafc', border: 'border-black/15' },
@@ -109,10 +110,10 @@ export function CanvasThemesSection() {
       <div className="flex items-center justify-between">
         <div>
           <h4 className="text-sm font-semibold text-gray-950 dark:text-gray-100">
-            Default Canvas Themes
+            {l10n('Default Canvas Themes')}
           </h4>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-            Choose a base interface tone or customize your RGB shade
+            {l10n('Choose a base interface tone or customize your RGB shade')}
           </p>
         </div>
       </div>
@@ -186,7 +187,7 @@ export function CanvasThemesSection() {
             <div className="flex flex-col items-center justify-center gap-1 text-gray-400 group-hover:text-indigo-300">
               <Plus size={16} />
               <span className="text-[9px] font-semibold uppercase tracking-wider hidden sm:block">
-                Custom
+                {l10n('Custom')}
               </span>
             </div>
           )}
@@ -199,7 +200,7 @@ export function CanvasThemesSection() {
             if (soundFxEnabled) playToggleSound();
             setIsPickerOpen((v) => !v);
           }}
-          title="Open RGB palette"
+          title={l10n('Open RGB palette')}
           className={`aspect-[16/11] rounded-2xl bg-white/[0.04] border border-white/10 hover:border-indigo-400/50 hover:bg-white/[0.08] transition-all duration-200 flex flex-col items-center justify-center gap-1 cursor-pointer outline-none group ${
             isPickerOpen ? 'ring-2 ring-indigo-500/60 bg-white/[0.08]' : ''
           }`}
@@ -209,7 +210,7 @@ export function CanvasThemesSection() {
             className="text-gray-400 group-hover:text-indigo-400 transition-colors"
           />
           <span className="text-[9px] text-gray-400 group-hover:text-gray-200 font-medium hidden sm:block">
-            RGB
+            {l10n('RGB')}
           </span>
         </button>
       </div>
@@ -217,7 +218,9 @@ export function CanvasThemesSection() {
       {/* Recent Canvas Colors Dots */}
       {recentColors.length > 0 && (
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-[11px] text-gray-600 dark:text-gray-400">Recent colors:</span>
+          <span className="text-[11px] text-gray-600 dark:text-gray-400">
+            {l10n('Recent colors:')}
+          </span>
           <div className="flex items-center gap-1.5">
             {recentColors.map((color) => (
               <button
@@ -263,10 +266,10 @@ export function CanvasThemesSection() {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-xs font-semibold text-gray-900 dark:text-gray-200 truncate flex items-center gap-1.5">
-                <span>My Custom Wallpaper</span>
+                <span>{l10n('My Custom Wallpaper')}</span>
                 {themeMode === 'wallpaper' && (
                   <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold bg-cyan-500/15 px-1.5 py-0.5 rounded">
-                    Active
+                    {l10n('Active')}
                   </span>
                 )}
               </span>
@@ -307,7 +310,7 @@ export function CanvasThemesSection() {
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
             <span className="text-xs font-semibold text-gray-200 flex items-center gap-1.5">
               <Sliders size={14} className="text-indigo-400" />
-              Custom RGB Color
+              {l10n('Custom RGB Color')}
             </span>
             <button
               type="button"
@@ -326,7 +329,7 @@ export function CanvasThemesSection() {
             />
             <div className="flex-1 flex flex-col gap-1">
               <label className="text-[10px] text-gray-400 font-medium uppercase tracking-wider">
-                HEX
+                {l10n('HEX')}
               </label>
               <input
                 type="text"
@@ -375,7 +378,7 @@ export function CanvasThemesSection() {
             className="w-full mt-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs font-semibold transition-all shadow-md shadow-indigo-600/30 flex items-center justify-center gap-1.5"
           >
             <Check size={14} />
-            Apply color
+            {l10n('Apply color')}
           </button>
         </div>
       )}

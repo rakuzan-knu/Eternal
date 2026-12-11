@@ -11,6 +11,7 @@ import { UserNameWithBadges } from '@/entities/profile/ui/UserNameWithBadges';
 import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useRemoveFollowerMutation } from '../model/useRemoveFollowerMutation';
 import { useFollowList } from '../model/useFollowList';
+import { l10n } from '@/shared/lib/i18n';
 
 interface UserListModalProps {
   userId: string;
@@ -21,7 +22,7 @@ interface UserListModalProps {
 
 function UserListSkeleton() {
   return (
-    <div className="space-y-2 py-1 px-1" role="status" aria-label="Loading users">
+    <div className="space-y-2 py-1 px-1" role="status" aria-label={l10n('Loading users')}>
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="nameplate-row flex items-center gap-3 px-3 py-2.5 rounded-2xl">
           <SkeletonBone className="w-10 h-10 rounded-full shrink-0" />
@@ -88,7 +89,7 @@ export function UserListModal({ userId, mode, isOwnProfile, onClose }: UserListM
           <button
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Close modal"
+            aria-label={l10n('Close modal')}
           >
             <X size={16} />
           </button>
@@ -104,7 +105,7 @@ export function UserListModal({ userId, mode, isOwnProfile, onClose }: UserListM
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name or username..."
+              placeholder={l10n('Search by name or username...')}
               className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 rounded-2xl pl-9 pr-8 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-black/25 dark:focus:border-white/25 focus:bg-black/[0.06] dark:focus:bg-white/[0.08] transition-all"
             />
             {search && (
@@ -158,7 +159,7 @@ export function UserListModal({ userId, mode, isOwnProfile, onClose }: UserListM
                       className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gray-900 text-white hover:bg-black dark:bg-white dark:text-black dark:hover:bg-gray-100 text-xs font-semibold transition-colors shadow-sm cursor-pointer"
                     >
                       <UserPlus size={14} />
-                      Find friends here
+                      {l10n('Find friends here')}
                     </Link>
                   )}
                 </motion.div>
@@ -207,7 +208,7 @@ export function UserListModal({ userId, mode, isOwnProfile, onClose }: UserListM
                           />
                           {u.followsYou && u.id !== myUserId && (
                             <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300 border border-black/5 dark:border-white/5 tracking-tight select-none">
-                              Follows You
+                              {l10n('Follows You')}
                             </span>
                           )}
                         </div>
@@ -224,7 +225,7 @@ export function UserListModal({ userId, mode, isOwnProfile, onClose }: UserListM
                           onClick={() => removeFollowerMutation.mutate(u.id)}
                           className="text-xs font-semibold px-4 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-gray-700 dark:text-gray-300 bg-black/5 dark:bg-white/5 hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 hover:border-red-500/30 transition-all disabled:opacity-40 shrink-0 cursor-pointer"
                         >
-                          Remove
+                          {l10n('Remove')}
                         </button>
                       ) : (
                         <FollowButton

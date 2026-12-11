@@ -22,6 +22,7 @@ import { MediaDetailModal } from '@/widgets/showcase';
 import { ShowcaseWidgetWrapper } from './ShowcaseWidgetWrapper';
 import { UnsavedChangesBar } from './UnsavedChangesBar';
 import { ShowcaseMediaType, type ShowcaseMediaItemDto } from '@backend/common/contracts';
+import { l10n } from '@/shared/lib/i18n';
 
 const ShowcaseQuickEditor = React.lazy(() =>
   import('./ShowcaseQuickEditor').then((m) => ({ default: m.ShowcaseQuickEditor })),
@@ -378,7 +379,7 @@ export const ProfileShowcaseSidebar: React.FC<ProfileShowcaseSidebarProps> = ({
       {isOwner && (
         <div className="flex items-center justify-between px-1 mb-1">
           <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-            Your Widgets
+            {l10n('Your Widgets')}
           </span>
           <button
             type="button"
@@ -386,7 +387,7 @@ export const ProfileShowcaseSidebar: React.FC<ProfileShowcaseSidebarProps> = ({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/6 dark:hover:bg-white/12 border border-black/10 dark:border-white/8 hover:border-black/20 dark:hover:border-white/20 text-xs font-semibold text-gray-900 dark:text-white transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98"
           >
             <span className="text-indigo-500 dark:text-indigo-400 font-bold">+</span>
-            <span>Add Widget</span>
+            <span>{l10n('Add Widget')}</span>
           </button>
         </div>
       )}
@@ -420,7 +421,9 @@ export const ProfileShowcaseSidebar: React.FC<ProfileShowcaseSidebarProps> = ({
                 <div className="w-10 h-10 rounded-2xl bg-white/4 border border-white/8 flex items-center justify-center text-gray-400 mb-2.5">
                   <LayoutGrid size={18} className="opacity-50 text-gray-400" />
                 </div>
-                <p className="text-xs font-medium text-gray-400">There is nothing here yet...</p>
+                <p className="text-xs font-medium text-gray-400">
+                  {l10n('There is nothing here yet...')}
+                </p>
               </div>
             )}
           </motion.div>
@@ -449,7 +452,9 @@ export const ProfileShowcaseSidebar: React.FC<ProfileShowcaseSidebarProps> = ({
                 <div className="w-10 h-10 rounded-2xl bg-white/4 border border-white/8 flex items-center justify-center text-gray-400 mb-2.5">
                   <Radio size={18} className="opacity-50 text-gray-400" />
                 </div>
-                <p className="text-xs font-medium text-gray-400">There is nothing here yet...</p>
+                <p className="text-xs font-medium text-gray-400">
+                  {l10n('There is nothing here yet...')}
+                </p>
               </div>
             )}
           </motion.div>
@@ -480,7 +485,9 @@ export const ProfileShowcaseSidebar: React.FC<ProfileShowcaseSidebarProps> = ({
                 <div className="w-10 h-10 rounded-2xl bg-white/4 border border-white/8 flex items-center justify-center text-gray-400 mb-2.5">
                   <Bookmark size={18} className="opacity-50 text-gray-400" />
                 </div>
-                <p className="text-xs font-medium text-gray-400">There is nothing here yet...</p>
+                <p className="text-xs font-medium text-gray-400">
+                  {l10n('There is nothing here yet...')}
+                </p>
               </div>
             )}
           </motion.div>
@@ -495,7 +502,7 @@ export const ProfileShowcaseSidebar: React.FC<ProfileShowcaseSidebarProps> = ({
           className="glass-card w-full py-2.5 rounded-2xl border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 text-xs font-semibold text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm mt-1"
         >
           <Share2 size={13} className="text-indigo-600 dark:text-indigo-400" />
-          <span>Share Showcase Card</span>
+          <span>{l10n('Share Showcase Card')}</span>
         </button>
       )}
 

@@ -17,6 +17,7 @@ import {
   ChevronDown,
   X,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 const SPEED_PRESETS = [
   { value: 0.5, labelEn: 'Slow', labelUk: 'Повільно' },
@@ -243,7 +244,7 @@ export const AcknowledgementsPage: React.FC = () => {
       <section className="pt-32 pb-8 px-6 lg:px-12 max-w-7xl mx-auto w-full text-center select-text">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-800/40 text-purple-300 text-xs font-bold uppercase tracking-widest mb-4">
           <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-          <span>Open Source Credits</span>
+          <span>{l10n('Open Source Credits')}</span>
         </div>
 
         <h1 className="wrap-anywhere text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight uppercase mb-4">
@@ -279,7 +280,7 @@ export const AcknowledgementsPage: React.FC = () => {
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white"
-                title="Clear search"
+                title={l10n('Clear search')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -320,7 +321,8 @@ export const AcknowledgementsPage: React.FC = () => {
               <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
               <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
               <span className="text-[11px] font-mono text-neutral-400 ml-2">
-                eternal-credits.sh --total={filteredLibraries.length}
+                {l10n('eternal-credits.sh --total=')}
+                {filteredLibraries.length}
               </span>
             </div>
 
@@ -362,7 +364,7 @@ export const AcknowledgementsPage: React.FC = () => {
                     ? 'bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
                     : 'bg-purple-950/70 hover:bg-purple-900/70 border-purple-800/40 text-purple-200'
                 }`}
-                title="Change scrolling speed"
+                title={l10n('Change scrolling speed')}
               >
                 <Gauge className="w-3.5 h-3.5 text-purple-300" />
                 <span>{speedMultiplier.toFixed(1)}x</span>
@@ -487,7 +489,7 @@ export const AcknowledgementsPage: React.FC = () => {
             {/* Terminal Bottom Bar */}
             <div className="px-6 py-3 bg-[#120c27] border-t border-purple-800/30 flex items-center justify-between text-xs text-neutral-400 relative z-30">
               <span className="font-mono text-[11px]">
-                Clicking opens official GitHub repository in a new tab.
+                {l10n('Clicking opens official GitHub repository in a new tab.')}
               </span>
               <Link
                 to="/licenses"

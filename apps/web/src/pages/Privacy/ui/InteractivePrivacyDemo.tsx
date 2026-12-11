@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Shield, Eye, EyeOff, Music, Timer, Lock, CheckCircle2 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const InteractivePrivacyDemo: React.FC = () => {
   const [ghostMode, setGhostMode] = useState(true);
@@ -16,16 +17,18 @@ export const InteractivePrivacyDemo: React.FC = () => {
             <Shield className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-white">Interactive Privacy Controls Sandbox</h4>
+            <h4 className="text-sm font-bold text-white">
+              {l10n('Interactive Privacy Controls Sandbox')}
+            </h4>
             <p className="text-[11px] text-purple-300/80">
-              Test how Eternal enforces your data isolation settings live
+              {l10n('Test how Eternal enforces your data isolation settings live')}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
           <CheckCircle2 className="w-3.5 h-3.5" />
-          <span>Zero Knowledge Enforcement</span>
+          <span>{l10n('Zero Knowledge Enforcement')}</span>
         </div>
       </div>
 
@@ -38,7 +41,7 @@ export const InteractivePrivacyDemo: React.FC = () => {
               {ghostMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </div>
             <div>
-              <span className="text-xs font-bold text-white block">Ghost Mode</span>
+              <span className="text-xs font-bold text-white block">{l10n('Ghost Mode')}</span>
               <p className="text-[10px] text-neutral-400">
                 {ghostMode
                   ? 'Last seen & online status completely hidden'
@@ -68,7 +71,9 @@ export const InteractivePrivacyDemo: React.FC = () => {
               <Music className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-xs font-bold text-white block">Music Rich Presence</span>
+              <span className="text-xs font-bold text-white block">
+                {l10n('Music Rich Presence')}
+              </span>
               <p className="text-[10px] text-neutral-400">
                 {richPresence ? 'Broadcast current Spotify track' : 'Listening activity hidden'}
               </p>
@@ -96,7 +101,9 @@ export const InteractivePrivacyDemo: React.FC = () => {
               <Lock className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-xs font-bold text-white block">Private Profile (Feed)</span>
+              <span className="text-xs font-bold text-white block">
+                {l10n('Private Profile (Feed)')}
+              </span>
               <p className="text-[10px] text-neutral-400">
                 {privateAccount
                   ? 'Posts only visible to approved friends'
@@ -126,8 +133,12 @@ export const InteractivePrivacyDemo: React.FC = () => {
               <Timer className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-xs font-bold text-white block">Auto-Delete Messages</span>
-              <p className="text-[10px] text-neutral-400">Purge chat history after duration</p>
+              <span className="text-xs font-bold text-white block">
+                {l10n('Auto-Delete Messages')}
+              </span>
+              <p className="text-[10px] text-neutral-400">
+                {l10n('Purge chat history after duration')}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-1 bg-[#120c24] p-1 rounded-xl border border-purple-900/40">
@@ -151,19 +162,19 @@ export const InteractivePrivacyDemo: React.FC = () => {
 
       {/* Simulated Live Privacy State Badge */}
       <div className="mt-5 p-3 rounded-xl bg-[#0c081a] border border-purple-900/40 text-xs text-neutral-300 flex items-center justify-between">
-        <span className="text-purple-300 font-semibold">Active State:</span>
+        <span className="text-purple-300 font-semibold">{l10n('Active State:')}</span>
         <div className="flex flex-wrap gap-2 text-[10px]">
           <span className="px-2 py-0.5 rounded-md bg-purple-900/40 text-purple-200 border border-purple-500/30">
-            Ghost: {ghostMode ? 'ENABLED' : 'DISABLED'}
+            {l10n('Ghost:')} {ghostMode ? 'ENABLED' : 'DISABLED'}
           </span>
           <span className="px-2 py-0.5 rounded-md bg-indigo-900/40 text-indigo-200 border border-indigo-500/30">
-            Feed: {privateAccount ? 'PRIVATE' : 'PUBLIC'}
+            {l10n('Feed:')} {privateAccount ? 'PRIVATE' : 'PUBLIC'}
           </span>
           <span className="px-2 py-0.5 rounded-md bg-emerald-900/40 text-emerald-200 border border-emerald-500/30">
-            Music: {richPresence ? 'BROADCASTING' : 'HIDDEN'}
+            {l10n('Music:')} {richPresence ? 'BROADCASTING' : 'HIDDEN'}
           </span>
           <span className="px-2 py-0.5 rounded-md bg-amber-900/40 text-amber-200 border border-amber-500/30">
-            Chat Retention: {autoDelete.toUpperCase()}
+            {l10n('Chat Retention:')} {autoDelete.toUpperCase()}
           </span>
         </div>
       </div>

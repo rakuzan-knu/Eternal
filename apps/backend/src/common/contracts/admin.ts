@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   GRANTABLE_PLATFORM_ROLES,
+  PERMISSIONS,
   RESTRICTION_DURATIONS,
   RESTRICTION_TYPES,
   SCOPED_ROLES,
@@ -51,6 +52,7 @@ export const grantRoleSchema = z
     scopeId: uuid.optional(),
     expiresAt: z.string().datetime().optional(),
     note: z.string().trim().max(500).optional(),
+    deniedPermissions: z.array(z.enum(PERMISSIONS)).max(64).optional(),
   })
   .superRefine((value, ctx) => {
     const scoped = (SCOPED_ROLES as readonly string[]).includes(value.role);
@@ -71,6 +73,12 @@ export const grantRoleSchema = z
 export type GrantRoleDto = z.infer<typeof grantRoleSchema>;
 
 export const revokeRoleSchema = z.object({ reason });
+
+export const setRolePermissionsSchema = z.object({
+  deniedPermissions: z.array(z.enum(PERMISSIONS)).max(64),
+  reason,
+});
+export type SetRolePermissionsDto = z.infer<typeof setRolePermissionsSchema>;
 export type RevokeRoleDto = z.infer<typeof revokeRoleSchema>;
 
 export const auditQuerySchema = z.object({
@@ -140,7 +148,9 @@ export const announcementSchema = z
 export type AnnouncementDto = z.infer<typeof announcementSchema>;
 
 export const statsQuerySchema = z.object({
-  days: z.coerce.number().int().min(1).max(365).default(30),
+  days: z.coerce.number().int().min(1).max(3660).default(30),
+  /** Rolling window in days for exact period totals (counted up to now, not by calendar day). */
+  window: z.coerce.number().int().min(1).max(3660).optional(),
 });
 export type StatsQueryDto = z.infer<typeof statsQuerySchema>;
 
@@ -211,6 +221,7 @@ export interface UserRoleView {
   grantedAt: string;
   expiresAt: string | null;
   note: string | null;
+  deniedPermissions: string[];
   source: 'database' | 'environment';
 }
 
@@ -318,9 +329,150 @@ export interface AdminOverviewView {
     latencyMs: number | null;
   }>;
   disabledFeatures: FeatureKey[];
+  /** Exact totals for the rolling window ending now; previous is the window before it. */
+  window?: {
+    days: number;
+    metrics: Record<string, { value: number; previous: number | null }>;
+  };
 }
 
 export interface StepUpStatusView {
   verifiedUntil: string | null;
   hasPasskey: boolean;
+}
+
+export type BusinessMetricKey =
+  | 'users'
+  | 'posts'
+  | 'comments'
+  | 'reels'
+  | 'stories'
+  | 'messages'
+  | 'conversations'
+  | 'communities';
+
+export interface BusinessTotal {
+  key: BusinessMetricKey;
+  total: number;
+  /** Created inside the selected period. */
+  period: number;
+  /** Created inside the period of equal length right before it. */
+  previous: number;
+}
+
+export type RevenueCategory = 'decorations' | 'nameplates' | 'effects' | 'frames';
+
+export interface BusinessOverviewView {
+  generatedAt: string;
+  days: number;
+  totals: BusinessTotal[];
+  audience: {
+    dau: number;
+    wau: number;
+    mau: number;
+    /** New users per day inside the period, oldest first. */
+    signups: DailyStatPoint[];
+    /** Registered users at the end of each day, oldest first. */
+    cumulative: DailyStatPoint[];
+  };
+  revenue: {
+    currency: 'USD';
+    lifetimeCents: number;
+    periodCents: number;
+    previousCents: number;
+    purchases: number;
+    payingUsers: number;
+    lifetimePayingUsers: number;
+    byCategory: Array<{ category: RevenueCategory; cents: number; purchases: number }>;
+    daily: Array<{ date: string; cents: number; purchases: number }>;
+    topItems: Array<{
+      category: RevenueCategory;
+      name: string;
+      rarity: string;
+      purchases: number;
+      cents: number;
+    }>;
+  };
+  /** Subscriptions are not launched yet; the panel shows a placeholder until they are. */
+  subscriptions: null;
+}
+
+export interface SecurityStaffMember {
+  userId: string;
+  username: string;
+  displayName: string | null;
+  roles: string[];
+  passkeys: number;
+  passkeyLastUsedAt: string | null;
+  sessions: number;
+  lastActiveAt: string | null;
+  countries: string[];
+  actions7d: number;
+  grantedAt: string;
+  expiresAt: string | null;
+}
+export interface SecurityControl {
+  key: string;
+  ok: boolean;
+  detail: string;
+}
+export interface SecurityOverviewView {
+  generatedAt: string;
+  score: number;
+  controls: SecurityControl[];
+  staff: SecurityStaffMember[];
+  privileged: {
+    total7d: number;
+    previous7d: number;
+    offHours7d: number;
+    daily: Array<{ date: string; value: number; sensitive: number }>;
+    byAction: Array<{ action: string; count: number }>;
+    byActor: Array<{ actorId: string | null; username: string | null; count: number }>;
+    recentSensitive: Array<{
+      id: string;
+      action: string;
+      actor: string | null;
+      targetType: string;
+      targetId: string | null;
+      reason: string | null;
+      createdAt: string;
+    }>;
+  };
+  sessions: {
+    active30d: number;
+    active24h: number;
+    created24h: number;
+    countries: Array<{ country: string; count: number }>;
+    platforms: Array<{ platform: string; count: number }>;
+  };
+  anomalies: {
+    sharedIps: Array<{ ipMasked: string; accounts: number; sessions: number; lastSeenAt: string }>;
+    sessionHeavyUsers: Array<{
+      userId: string;
+      username: string;
+      sessions: number;
+      countries: number;
+    }>;
+    staffWithoutPasskey: number;
+    expiringRoles: number;
+  };
+}
+
+export const revokeSessionsSchema = z.object({
+  reason: z.string().trim().min(3).max(500),
+});
+export type RevokeSessionsDto = z.infer<typeof revokeSessionsSchema>;
+
+export interface StaffSessionView {
+  id: string;
+  userId: string;
+  username: string;
+  role: string;
+  deviceName: string | null;
+  userAgent: string | null;
+  ip: string | null;
+  city: string | null;
+  country: string | null;
+  createdAt: string;
+  lastActiveAt: string;
 }

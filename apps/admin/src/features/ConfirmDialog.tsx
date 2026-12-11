@@ -3,6 +3,7 @@ import { StepUpCancelled } from '@/lib/stepUp';
 import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
 import { errorText } from '@/ui/States';
+import { tr } from '@/i18n';
 
 export function ConfirmDialog({
   open,
@@ -38,7 +39,7 @@ export function ConfirmDialog({
       footer={
         <>
           <Button onClick={close} disabled={busy}>
-            Отмена
+            {tr('Cancel')}
           </Button>
           <Button
             variant={danger ? 'danger' : 'primary'}
@@ -66,7 +67,7 @@ export function ConfirmDialog({
           {error}
         </p>
       ) : (
-        <span className="sr-only">Подтвердите действие</span>
+        <span className="sr-only">{tr('Confirm the action')}</span>
       )}
     </Dialog>
   );

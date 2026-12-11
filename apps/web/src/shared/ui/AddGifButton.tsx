@@ -10,6 +10,7 @@ import {
 import { useDebounce } from '@/shared/lib/useDebounce';
 import { resolveOverlayLayer } from '@/shared/lib/overlayLayer';
 import SkeletonBone from './SkeletonBone';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AddGifButtonProps {
   isOpen: boolean;
@@ -180,7 +181,7 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="GIF picker"
+      aria-label={l10n('GIF picker')}
       data-modal-owner={buttonRef.current?.closest<HTMLElement>('[data-modal-id]')?.dataset.modalId}
       className={`shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(147,51,234,0.2)] bg-[#0e1017]/95 rounded-2xl overflow-hidden border border-white/15 animate-popIn p-3 w-[320px] max-w-[calc(100vw-24px)] backdrop-blur-3xl backdrop-saturate-150 ${
         usePortal
@@ -196,7 +197,7 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
         </span>
         <button
           type="button"
-          aria-label="Close GIF picker"
+          aria-label={l10n('Close GIF picker')}
           onClick={onToggle}
           className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
         >
@@ -206,8 +207,8 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
       <label className="flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2 mb-3 text-gray-400">
         <Search size={16} />
         <input
-          aria-label="Search GIFs"
-          placeholder="Search GIFs"
+          aria-label={l10n('Search GIFs')}
+          placeholder={l10n('Search GIFs')}
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -217,7 +218,7 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
       <div className="max-h-64 min-h-40 overflow-y-auto custom-scrollbar" aria-busy={loading}>
         {!configured ? (
           <p className="px-3 py-8 text-center text-sm text-gray-400">
-            GIF search is not available yet.
+            {l10n('GIF search is not available yet.')}
           </p>
         ) : (
           <>
@@ -248,23 +249,23 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
             </div>
             {loading && (
               <span role="status" className="sr-only">
-                Loading GIFs...
+                {l10n('Loading GIFs...')}
               </span>
             )}
             {error ? (
               <div role="alert" className="p-4 text-center text-sm text-gray-300">
-                <p>GIFs could not load.</p>
+                <p>{l10n('GIFs could not load.')}</p>
                 <button
                   type="button"
                   onClick={() => setRetry((value) => value + 1)}
                   className="mt-2 rounded-lg px-3 py-2 bg-white/10 hover:bg-white/15"
                 >
-                  Retry GIFs
+                  {l10n('Retry GIFs')}
                 </button>
               </div>
             ) : !loading && gifs.length === 0 ? (
               <p className="py-8 text-center text-sm text-gray-400">
-                No GIFs found. Try another search.
+                {l10n('No GIFs found. Try another search.')}
               </p>
             ) : null}
             {!loading && !error && page.hasMore && (
@@ -275,7 +276,7 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
                   setPage((previous) => ({ ...previous, offset: previous.nextOffset }))
                 }
               >
-                Load more GIFs
+                {l10n('Load more GIFs')}
               </button>
             )}
           </>
@@ -285,7 +286,7 @@ export const AddGifButton: React.FC<AddGifButtonProps> = ({
         <div className="mt-3 border-t border-white/10 pt-3 flex justify-center">
           <img
             src="/attribution/powered-by-giphy-dark.png"
-            alt="Powered by GIPHY"
+            alt={l10n('Powered by GIPHY')}
             width={200}
             height={26}
             className="h-[26px] w-[200px] max-w-full object-contain"

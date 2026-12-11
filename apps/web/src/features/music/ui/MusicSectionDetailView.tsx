@@ -10,6 +10,7 @@ import { TrackActionMenu } from './TrackActionMenu';
 import type { MusicPlaylist, MusicRecentlyPlayedItem } from '../model/types';
 import { isSameTrackId } from '@/shared/lib/spotifyUrl';
 import { detectGenre } from '../model/useMusicHubStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MusicSectionDetailViewProps {
   sectionId: string;
@@ -142,7 +143,7 @@ export const MusicSectionDetailView: React.FC<MusicSectionDetailViewProps> = ({
         <button
           type="button"
           onClick={() => navigate('/music')}
-          aria-label="Back to home"
+          aria-label={l10n('Back to home')}
           className="w-10 h-10 rounded-full bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 border border-black/10 dark:bg-white/5 dark:hover:bg-white/10 dark:text-gray-300 dark:hover:text-white dark:border-white/10 flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
           <ArrowLeft size={20} />
@@ -150,10 +151,10 @@ export const MusicSectionDetailView: React.FC<MusicSectionDetailViewProps> = ({
 
         <div>
           <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-            Recently Played
+            {l10n('Recently Played')}
           </h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Recently played playlists and tracks on our platform
+            {l10n('Recently played playlists and tracks on our platform')}
           </p>
         </div>
       </div>
@@ -164,17 +165,17 @@ export const MusicSectionDetailView: React.FC<MusicSectionDetailViewProps> = ({
             <Clock size={30} />
           </div>
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1.5">
-            Listening history is empty
+            {l10n('Listening history is empty')}
           </h2>
           <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mb-6">
-            Playlists and tracks will appear here when you play them.
+            {l10n('Playlists and tracks will appear here when you play them.')}
           </p>
           <button
             type="button"
             onClick={() => navigate('/music')}
             className="px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold transition-all shadow-lg shadow-purple-600/30 hover:scale-105 active:scale-95 cursor-pointer"
           >
-            Explore catalog
+            {l10n('Explore catalog')}
           </button>
         </div>
       ) : (

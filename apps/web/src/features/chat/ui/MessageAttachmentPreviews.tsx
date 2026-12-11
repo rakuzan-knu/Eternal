@@ -5,6 +5,7 @@ import { EyeOff, Play, VolumeX } from 'lucide-react';
 import { AttachmentView } from '../../../entities/chat/model/types';
 import SkeletonBone from '@/shared/ui/SkeletonBone';
 import { isVideoAttachment, formatVideoTime } from '../lib/chatMediaUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export function MediaAttachment({
   attachment,
@@ -175,14 +176,14 @@ export function MediaAttachment({
               setSpoilerRevealed(true);
             }}
             className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0e0f18]/95 border border-white/10 cursor-pointer hover:bg-[#141522] transition-all select-none group/spoiler w-full h-full"
-            title="Click to reveal spoiler"
+            title={l10n('Click to reveal spoiler')}
           >
             <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#181926]/95 border border-white/20 text-white text-xs font-semibold shadow-2xl group-hover/spoiler:scale-105 group-hover/spoiler:border-purple-400/50 group-hover/spoiler:text-purple-200 transition-all">
               <EyeOff size={14} className="text-purple-400" />
-              <span>Spoiler</span>
+              <span>{l10n('Spoiler')}</span>
             </div>
             <span className="text-[10px] text-gray-400 mt-1 opacity-0 group-hover/spoiler:opacity-100 transition-opacity">
-              Click to view
+              {l10n('Click to view')}
             </span>
           </button>
         )}
@@ -246,7 +247,7 @@ export function MediaAttachment({
 
       {hasError && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/70 text-white/80 p-4 text-center z-10">
-          <p className="text-xs font-medium mb-2 text-gray-300">Failed to load media</p>
+          <p className="text-xs font-medium mb-2 text-gray-300">{l10n('Failed to load media')}</p>
           <button
             type="button"
             onClick={(e) => {
@@ -256,7 +257,7 @@ export function MediaAttachment({
             }}
             className="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-medium transition-colors cursor-pointer"
           >
-            Retry
+            {l10n('Retry')}
           </button>
         </div>
       )}
@@ -274,21 +275,21 @@ export function MediaAttachment({
           title={isGifPlaying ? 'Click to pause GIF' : 'Click to play GIF'}
         >
           {!isGifPlaying && <Play size={9} className="fill-white" />}
-          <span>GIF</span>
+          <span>{l10n('GIF')}</span>
         </button>
       )}
 
       {!isSpoilerRevealed && (
         <div
           className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0e0f18]/95 border border-white/10 cursor-pointer hover:bg-[#141522] transition-all select-none group/spoiler"
-          title="Click to reveal spoiler"
+          title={l10n('Click to reveal spoiler')}
         >
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#181926]/95 border border-white/20 text-white text-xs font-semibold shadow-2xl group-hover/spoiler:scale-105 group-hover/spoiler:border-purple-400/50 group-hover/spoiler:text-purple-200 transition-all">
             <EyeOff size={14} className="text-purple-400" />
-            <span>Spoiler</span>
+            <span>{l10n('Spoiler')}</span>
           </div>
           <span className="text-[10px] text-gray-400 mt-1 opacity-0 group-hover/spoiler:opacity-100 transition-opacity">
-            Click to view
+            {l10n('Click to view')}
           </span>
         </div>
       )}

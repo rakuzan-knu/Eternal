@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -36,8 +37,10 @@ import {
   setPiPLastCenter,
   getPiPLastCenter,
 } from '@/features/chat/lib/webrtc/callPiPTransition';
+import { l10n } from '@/shared/lib/i18n';
 
 export const SpotifyBottomDock: React.FC = () => {
+  const jamOn = useFeatureEnabled('jam');
   const {
     isLight,
     liquidGradient,
@@ -330,7 +333,7 @@ export const SpotifyBottomDock: React.FC = () => {
           transition={{ type: 'spring', stiffness: 420, damping: 30 }}
           onClick={() => setDockMinimized(false)}
           className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 select-none cursor-pointer group"
-          title="Expand player"
+          title={l10n('Expand player')}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
@@ -384,7 +387,7 @@ export const SpotifyBottomDock: React.FC = () => {
             >
               <ChevronUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
               {isPlaying ? (
-                <div className="flex items-end gap-[2px] h-2.5 shrink-0" title="Playing">
+                <div className="flex items-end gap-[2px] h-2.5 shrink-0" title={l10n('Playing')}>
                   <span
                     className={`w-[2px] h-2.5 rounded-full animate-equalizerBar ${
                       isSoundCloud ? 'bg-[#FF5500]' : 'bg-[#1DB954]'
@@ -405,7 +408,10 @@ export const SpotifyBottomDock: React.FC = () => {
                   />
                 </div>
               ) : (
-                <span className="w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0" title="Paused" />
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0"
+                  title={l10n('Paused')}
+                />
               )}
             </div>
 
@@ -446,8 +452,8 @@ export const SpotifyBottomDock: React.FC = () => {
                   ? 'text-gray-500 hover:text-gray-900 hover:bg-black/5'
                   : 'text-gray-400 hover:text-white hover:bg-white/10'
               } transition-colors shrink-0 cursor-pointer`}
-              title="Close player"
-              aria-label="Close player"
+              title={l10n('Close player')}
+              aria-label={l10n('Close player')}
             >
               <X className="w-2.5 h-2.5" />
             </button>
@@ -490,12 +496,12 @@ export const SpotifyBottomDock: React.FC = () => {
                   reauthorizeSpotify();
                 }}
                 className="absolute -top-11 left-1/2 -translate-x-1/2 bg-[#1DB954]/25 hover:bg-[#1DB954]/35 text-white text-[11px] font-medium px-3.5 py-1.5 rounded-full shadow-[0_12px_28px_rgba(0,0,0,0.6)] backdrop-blur-2xl border border-[#1DB954]/40 flex items-center gap-2 cursor-pointer z-30 transition-all select-none whitespace-nowrap group/perm hover:scale-105"
-                title="Click to grant Spotify Web Playback SDK permission to play audio"
+                title={l10n('Click to grant Spotify Web Playback SDK permission to play audio')}
               >
                 <span className="w-2 h-2 rounded-full bg-[#1DB954] animate-ping shrink-0" />
-                <span className="text-gray-200">Spotify Premium:</span>
+                <span className="text-gray-200">{l10n('Spotify Premium:')}</span>
                 <span className="font-bold text-[#1DB954] group-hover/perm:underline flex items-center gap-1">
-                  Confirm audio access in 1 click →
+                  {l10n('Confirm audio access in 1 click →')}
                 </span>
               </div>
             )}
@@ -522,8 +528,8 @@ export const SpotifyBottomDock: React.FC = () => {
                     ? 'bg-white/90 hover:bg-white text-gray-700 hover:text-gray-950 border border-black/10 shadow-sm'
                     : 'bg-white/[0.08] hover:bg-white/[0.18] text-gray-300 hover:text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.6)]'
                 } backdrop-blur-xl flex items-center justify-center transition-all cursor-pointer group`}
-                title="Minimize player"
-                aria-label="Minimize player"
+                title={l10n('Minimize player')}
+                aria-label={l10n('Minimize player')}
               >
                 <Minus className="w-3 h-3 group-hover:scale-110 transition-transform" />
               </button>
@@ -540,8 +546,8 @@ export const SpotifyBottomDock: React.FC = () => {
                     ? 'bg-white/90 hover:bg-white text-gray-700 hover:text-gray-950 border border-black/10 shadow-sm'
                     : 'bg-white/[0.08] hover:bg-white/[0.18] text-gray-300 hover:text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.6)]'
                 } backdrop-blur-xl flex items-center justify-center transition-all cursor-pointer group`}
-                title="Close player"
-                aria-label="Close player"
+                title={l10n('Close player')}
+                aria-label={l10n('Close player')}
               >
                 <X className="w-3 h-3 group-hover:scale-110 transition-transform" />
               </button>
@@ -645,10 +651,10 @@ export const SpotifyBottomDock: React.FC = () => {
                   exit={{ opacity: 0, y: -4, scale: 0.95 }}
                   onClick={handleLocalResume}
                   className="mb-1.5 px-3 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[10px] font-bold flex items-center gap-1.5 shadow-[0_0_12px_rgba(245,158,11,0.25)] transition-all cursor-pointer active:scale-95"
-                  title="Click to sync with host"
+                  title={l10n('Click to sync with host')}
                 >
                   <Play size={10} className="fill-amber-300" />
-                  <span>You are behind live audio — Click Play to catch up</span>
+                  <span>{l10n('You are behind live audio — Click Play to catch up')}</span>
                 </motion.button>
               )}
 
@@ -657,13 +663,14 @@ export const SpotifyBottomDock: React.FC = () => {
                 <div className="mb-1 px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-medium flex items-center gap-1.5 shadow-[0_0_8px_rgba(168,85,247,0.2)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
                   <span className="truncate max-w-[200px]">
-                    Synced with @{hostUsername || 'host'}
+                    {l10n('Synced with @')}
+                    {hostUsername || 'host'}
                   </span>
                   <button
                     type="button"
                     onClick={leaveJam}
                     className="ml-1 p-0.5 rounded-full hover:bg-white/20 text-gray-400 hover:text-white transition-colors cursor-pointer"
-                    title="Leave Jam"
+                    title={l10n('Leave Jam')}
                   >
                     <X size={10} />
                   </button>
@@ -976,7 +983,7 @@ export const SpotifyBottomDock: React.FC = () => {
                       ? 'text-gray-500 hover:text-gray-900 hover:bg-black/5'
                       : 'text-gray-400 hover:text-white hover:bg-white/10'
                 }`}
-                title="Lyrics (Karaoke)"
+                title={l10n('Lyrics (Karaoke)')}
               >
                 <Mic2 className="w-4 h-4" />
               </button>
@@ -996,7 +1003,7 @@ export const SpotifyBottomDock: React.FC = () => {
                         ? 'text-gray-500 hover:text-gray-900 hover:bg-black/5'
                         : 'text-gray-400 hover:text-white hover:bg-white/10'
                   }`}
-                  title="Playback queue"
+                  title={l10n('Playback queue')}
                 >
                   <ListMusic className="w-4 h-4" />
                 </button>
@@ -1123,7 +1130,7 @@ export const SpotifyBottomDock: React.FC = () => {
                 </button>
 
                 {/* Liquid Glass Jam Popover */}
-                <JamRoomPopover align="right" />
+                {jamOn && <JamRoomPopover align="right" />}
               </div>
 
               {/* Dynamic Branding Badge: SoundCloud vs Spotify */}
@@ -1133,10 +1140,10 @@ export const SpotifyBottomDock: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-[#FF5500]/15 hover:bg-[#FF5500]/25 text-[#FF5500] text-[10.5px] font-bold border border-[#FF5500]/30 transition-all cursor-pointer shadow-xs ml-1"
-                  title="Listen on SoundCloud"
+                  title={l10n('Listen on SoundCloud')}
                 >
                   <SoundCloudBrandIcon size={13} />
-                  <span className="hidden xl:inline">SoundCloud</span>
+                  <span className="hidden xl:inline">{l10n('SoundCloud')}</span>
                 </a>
               ) : (
                 <a
@@ -1144,17 +1151,17 @@ export const SpotifyBottomDock: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 text-[#1DB954] text-[10.5px] font-bold border border-[#1DB954]/30 transition-all cursor-pointer shadow-xs ml-1"
-                  title="Listen on Spotify"
+                  title={l10n('Listen on Spotify')}
                 >
                   <SpotifyBrandIcon size={13} />
-                  <span className="hidden xl:inline">Spotify</span>
+                  <span className="hidden xl:inline">{l10n('Spotify')}</span>
                 </a>
               )}
             </div>
           </div>
 
           {/* Autoplay Rejection Recovery Banner */}
-          <JamAutoplayBanner />
+          {jamOn && <JamAutoplayBanner />}
         </motion.div>
       )}
     </AnimatePresence>

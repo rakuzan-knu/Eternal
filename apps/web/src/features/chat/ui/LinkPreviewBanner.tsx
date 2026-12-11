@@ -2,6 +2,7 @@ import React from 'react';
 import { X, Globe, Music2 } from 'lucide-react';
 import { YoutubeIcon, GithubIcon } from '@/entities/opengraph';
 import type { LinkEmbedData } from '@/entities/opengraph/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface LinkPreviewBannerProps {
   data: LinkEmbedData;
@@ -53,7 +54,7 @@ export const LinkPreviewBanner: React.FC<LinkPreviewBannerProps> = ({ data, onDi
       {/* Info: Title & Domain */}
       <div className="flex-1 min-w-0 flex flex-col justify-center">
         <span className="text-[10px] font-semibold text-purple-400 uppercase tracking-wider truncate">
-          Link · {data.siteName || hostname}
+          {l10n('Link ·')} {data.siteName || hostname}
         </span>
         <span className="text-xs font-bold text-white truncate drop-shadow-sm">{title}</span>
       </div>
@@ -66,7 +67,7 @@ export const LinkPreviewBanner: React.FC<LinkPreviewBannerProps> = ({ data, onDi
           onDismiss();
         }}
         className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-gray-400 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-        title="Dismiss link preview"
+        title={l10n('Dismiss link preview')}
       >
         <X size={12} />
       </button>

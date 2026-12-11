@@ -29,6 +29,7 @@ import {
 import { requestPushNotificationPermission } from '@/shared/lib/browserPushNotifications';
 import Avatar from '@/shared/ui/Avatar';
 import ScreenLocationMonitor from './ScreenLocationMonitor';
+import { l10n } from '@/shared/lib/i18n';
 
 const Toggle = ({ checked, onChange }: { checked: boolean; onChange: () => void }) => (
   <button
@@ -129,7 +130,7 @@ export default function NotificationsTab() {
 
   const previewAvatar = (
     <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 font-semibold text-white shadow-md">
-      CB
+      {l10n('CB')}
     </div>
   );
 
@@ -146,12 +147,14 @@ export default function NotificationsTab() {
       <section>
         <div className="flex items-center justify-between px-1 mb-2">
           <h3 className="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            Do Not Disturb
+            {l10n('Do Not Disturb')}
           </h3>
           {isDndActive && (
             <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1">
               <Moon size={12} />
-              <span>Paused until {formatDndTime(dndUntil!)}</span>
+              <span>
+                {l10n('Paused until')} {formatDndTime(dndUntil!)}
+              </span>
             </span>
           )}
         </div>
@@ -169,7 +172,7 @@ export default function NotificationsTab() {
               </span>
               <div>
                 <h4 className="text-sm font-medium text-gray-950 dark:text-white">
-                  Quick pause alerts
+                  {l10n('Quick pause alerts')}
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
                   {isDndActive
@@ -186,7 +189,7 @@ export default function NotificationsTab() {
                 className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-950 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-all shadow-sm cursor-pointer"
               >
                 <Play size={12} fill="currentColor" />
-                <span>Resume</span>
+                <span>{l10n('Resume')}</span>
               </button>
             )}
           </div>
@@ -221,7 +224,7 @@ export default function NotificationsTab() {
       {/* Global Settings */}
       <section>
         <h3 className="px-1 mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Global settings
+          {l10n('Global settings')}
         </h3>
         <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] divide-y divide-black/5 dark:divide-white/5 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3.5">
@@ -231,10 +234,10 @@ export default function NotificationsTab() {
               </span>
               <div>
                 <h4 className="text-sm font-medium text-gray-950 dark:text-white">
-                  Enable notifications
+                  {l10n('Enable notifications')}
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  Receive push notifications on site
+                  {l10n('Receive push notifications on site')}
                 </p>
               </div>
             </div>
@@ -251,8 +254,12 @@ export default function NotificationsTab() {
                 )}
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Audio signals</h4>
-                <p className="text-xs text-gray-600 dark:text-gray-400">Play sound notifications</p>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Audio signals')}
+                </h4>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  {l10n('Play sound notifications')}
+                </p>
               </div>
             </div>
             <Toggle checked={allowSound} onChange={() => setAllowSound(!allowSound)} />
@@ -264,7 +271,7 @@ export default function NotificationsTab() {
       <section>
         <div className="flex items-center justify-between px-1 mb-2">
           <h3 className="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            Volume
+            {l10n('Volume')}
           </h3>
           <span className="text-xs font-semibold text-gray-950 dark:text-white">{volume}%</span>
         </div>
@@ -299,7 +306,7 @@ export default function NotificationsTab() {
       {/* Live Preview Card */}
       <section>
         <h3 className="px-1 mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Push Message Preview
+          {l10n('Push Message Preview')}
         </h3>
         <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-black/40 p-4 backdrop-blur-md shadow-2xl">
           {/* Toast Card Mock */}
@@ -338,7 +345,7 @@ export default function NotificationsTab() {
               >
                 {showName && <Check size={10} strokeWidth={3} />}
               </span>
-              <span>Name</span>
+              <span>{l10n('Name')}</span>
             </button>
 
             <button
@@ -366,7 +373,7 @@ export default function NotificationsTab() {
               >
                 {showText && <Check size={10} strokeWidth={3} />}
               </span>
-              <span>Text</span>
+              <span>{l10n('Text')}</span>
             </button>
           </div>
         </div>
@@ -375,7 +382,7 @@ export default function NotificationsTab() {
       {/* Notifications for Chats */}
       <section>
         <h3 className="px-1 mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Notifications for chats
+          {l10n('Notifications for chats')}
         </h3>
         <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] divide-y divide-black/5 dark:divide-white/5 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3.5">
@@ -384,8 +391,12 @@ export default function NotificationsTab() {
                 <User size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Private chats</h4>
-                <p className="text-xs text-gray-600 dark:text-gray-400">Direct 1-on-1 messages</p>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Private chats')}
+                </h4>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  {l10n('Direct 1-on-1 messages')}
+                </p>
               </div>
             </div>
             <Toggle checked={privateChats} onChange={() => setPrivateChats(!privateChats)} />
@@ -397,8 +408,12 @@ export default function NotificationsTab() {
                 <Users size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Groups</h4>
-                <p className="text-xs text-gray-600 dark:text-gray-400">Group chat messages</p>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Groups')}
+                </h4>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  {l10n('Group chat messages')}
+                </p>
               </div>
             </div>
             <Toggle checked={groups} onChange={() => setGroups(!groups)} />
@@ -410,9 +425,11 @@ export default function NotificationsTab() {
                 <Heart size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Reactions</h4>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Reactions')}
+                </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  Reactions to your messages
+                  {l10n('Reactions to your messages')}
                 </p>
               </div>
             </div>
@@ -424,7 +441,7 @@ export default function NotificationsTab() {
       {/* Notifications for Posts & Activity */}
       <section>
         <h3 className="px-1 mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Activity notifications
+          {l10n('Activity notifications')}
         </h3>
         <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] divide-y divide-black/5 dark:divide-white/5 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3.5">
@@ -433,9 +450,11 @@ export default function NotificationsTab() {
                 <Heart size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Likes</h4>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Likes')}
+                </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  When someone likes your posts
+                  {l10n('When someone likes your posts')}
                 </p>
               </div>
             </div>
@@ -448,9 +467,11 @@ export default function NotificationsTab() {
                 <MessageSquare size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Comments</h4>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Comments')}
+                </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  When someone comments on your posts
+                  {l10n('When someone comments on your posts')}
                 </p>
               </div>
             </div>
@@ -463,9 +484,11 @@ export default function NotificationsTab() {
                 <Repeat size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Reposts</h4>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Reposts')}
+                </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  When someone reposts your publications
+                  {l10n('When someone reposts your publications')}
                 </p>
               </div>
             </div>
@@ -478,9 +501,11 @@ export default function NotificationsTab() {
                 <UserPlus size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Followers</h4>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Followers')}
+                </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  When someone subscribes or sends a follow request
+                  {l10n('When someone subscribes or sends a follow request')}
                 </p>
               </div>
             </div>
@@ -493,9 +518,11 @@ export default function NotificationsTab() {
                 <AtSign size={17} className="text-gray-950 dark:text-white" />
               </span>
               <div>
-                <h4 className="text-sm font-medium text-gray-950 dark:text-white">Mentions</h4>
+                <h4 className="text-sm font-medium text-gray-950 dark:text-white">
+                  {l10n('Mentions')}
+                </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  When someone mentions you in a post or comment
+                  {l10n('When someone mentions you in a post or comment')}
                 </p>
               </div>
             </div>
@@ -512,7 +539,7 @@ export default function NotificationsTab() {
                   System & Verified
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  Verification badges, milestones, and system updates
+                  {l10n('Verification badges, milestones, and system updates')}
                 </p>
               </div>
             </div>
@@ -535,7 +562,7 @@ export default function NotificationsTab() {
               </span>
               <div className="text-left">
                 <h4 className="text-sm font-medium text-gray-950 dark:text-white flex items-center gap-2">
-                  <span>Muted Accounts</span>
+                  <span>{l10n('Muted Accounts')}</span>
                   {mutedActorIds.length > 0 && (
                     <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-black/10 dark:bg-white/20 text-gray-950 dark:text-white border border-black/20 dark:border-white/30">
                       {mutedActorIds.length}
@@ -543,7 +570,7 @@ export default function NotificationsTab() {
                   )}
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  Manage accounts whose notifications you muted
+                  {l10n('Manage accounts whose notifications you muted')}
                 </p>
               </div>
             </div>
@@ -556,8 +583,9 @@ export default function NotificationsTab() {
             <div className="border-t border-black/5 dark:border-white/5 p-4 divide-y divide-black/5 dark:divide-white/5">
               {mutedActors.length === 0 && mutedActorIds.length === 0 ? (
                 <div className="py-4 text-center text-xs text-gray-500 dark:text-gray-400">
-                  No muted accounts. When you mute notifications from an author, they will appear
-                  here.
+                  {l10n(
+                    'No muted accounts. When you mute notifications from an author, they will appear here.',
+                  )}
                 </div>
               ) : (
                 (mutedActors.length > 0
@@ -593,7 +621,7 @@ export default function NotificationsTab() {
                       onClick={() => unmuteAuthor(actor.id)}
                       className="px-3 py-1 text-xs font-semibold rounded-lg bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-gray-950 dark:text-white border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
                     >
-                      Unmute
+                      {l10n('Unmute')}
                     </button>
                   </div>
                 ))

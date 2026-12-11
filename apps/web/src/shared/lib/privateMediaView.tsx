@@ -2,6 +2,7 @@ import { useState, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '@/shared/model/useAuthStore';
 import { isPrivateMedia, resolveMediaUrl } from './privateMedia';
+import { l10n } from '@/shared/lib/i18n';
 
 export function ResolvedMediaUrl({
   url,
@@ -36,7 +37,7 @@ function PrivateMediaUrl({ url, children }: { url: string; children: (url: strin
   if (media.isError || mediaFailed)
     return (
       <span role="alert" className="inline-flex items-center gap-2 p-2 text-xs">
-        Private attachment unavailable.
+        {l10n('Private attachment unavailable.')}
         <button
           type="button"
           className="cursor-pointer underline focus-visible:outline-2"
@@ -48,14 +49,14 @@ function PrivateMediaUrl({ url, children }: { url: string; children: (url: strin
             void media.refetch();
           }}
         >
-          Retry attachment
+          {l10n('Retry attachment')}
         </button>
       </span>
     );
   if (!media.data)
     return (
       <span role="status" className="inline-block p-2 text-xs">
-        Loading private attachment…
+        {l10n('Loading private attachment…')}
       </span>
     );
   return (

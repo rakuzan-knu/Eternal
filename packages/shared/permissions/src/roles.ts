@@ -1,7 +1,20 @@
-export const PLATFORM_ROLES = ['owner', 'admin', 'moderator', 'junior_moderator'] as const;
+export const PLATFORM_ROLES = [
+  'owner',
+  'admin',
+  'security',
+  'moderator',
+  'junior_moderator',
+  'investor',
+] as const;
 export type PlatformRole = (typeof PLATFORM_ROLES)[number];
 
-export const GRANTABLE_PLATFORM_ROLES = ['admin', 'moderator', 'junior_moderator'] as const;
+export const GRANTABLE_PLATFORM_ROLES = [
+  'admin',
+  'security',
+  'moderator',
+  'junior_moderator',
+  'investor',
+] as const;
 export type GrantablePlatformRole = (typeof GRANTABLE_PLATFORM_ROLES)[number];
 
 export const SCOPED_ROLES = ['community_moderator'] as const;
@@ -15,8 +28,10 @@ export type RoleOrUser = PlatformRole | 'user';
 
 export const ROLE_RANK: Readonly<Record<RoleOrUser, number>> = {
   user: 0,
+  investor: 5,
   junior_moderator: 10,
   moderator: 20,
+  security: 25,
   admin: 30,
   owner: 40,
 };

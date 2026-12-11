@@ -32,6 +32,7 @@ import { Select, SelectOption } from '@/shared/ui/Select';
 import { Slider } from '@/shared/ui/Slider';
 import { VoiceSoundsSection } from './VoiceSoundsSection';
 import { VoiceAdvancedSection } from './VoiceAdvancedSection';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface VoiceVideoTabProps {
   onNavigateToNotifications?: () => void;
@@ -577,9 +578,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
       <section id="sec-voice" className="flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-bold text-gray-950 dark:text-white">Voice</h3>
+            <h3 className="text-xl font-bold text-gray-950 dark:text-white">{l10n('Voice')}</h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Configure your microphone, speakers, and audio levels
+              {l10n('Configure your microphone, speakers, and audio levels')}
             </p>
           </div>
 
@@ -590,7 +591,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1.5 hover:bg-amber-500/25 transition cursor-pointer"
             >
               <AlertCircle size={13} />
-              <span>Allow Device Access</span>
+              <span>{l10n('Allow Device Access')}</span>
             </button>
           )}
         </div>
@@ -600,22 +601,22 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
           {/* Column: Microphone */}
           <div className="space-y-3">
             <label className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">
-              Microphone
+              {l10n('Microphone')}
             </label>
             <Select
               value={selectedAudioInput}
               onChange={setSelectedAudioInput}
               options={audioInputOptions}
               icon={<Mic size={16} />}
-              placeholder="Default Microphone"
-              aria-label="Input device"
+              placeholder={l10n('Default Microphone')}
+              aria-label={l10n('Input device')}
             />
 
             {/* Microphone Volume Slider */}
             <div className="pt-2 space-y-1">
               <div className="flex justify-between items-center text-xs">
                 <span className="font-semibold text-gray-800 dark:text-gray-200">
-                  Microphone Volume
+                  {l10n('Microphone Volume')}
                 </span>
                 <span className="font-mono font-bold text-gray-900 dark:text-gray-300">
                   {inputVolume}%
@@ -628,7 +629,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 step={1}
                 onChange={setInputVolume}
                 formatTooltip={(val) => `${val}%`}
-                aria-label="Microphone volume"
+                aria-label={l10n('Microphone volume')}
               />
             </div>
           </div>
@@ -636,22 +637,22 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
           {/* Column: Speaker */}
           <div className="space-y-3">
             <label className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">
-              Speaker
+              {l10n('Speaker')}
             </label>
             <Select
               value={selectedAudioOutput}
               onChange={setSelectedAudioOutput}
               options={audioOutputOptions}
               icon={<Headphones size={16} />}
-              placeholder="Default Speaker"
-              aria-label="Output device"
+              placeholder={l10n('Default Speaker')}
+              aria-label={l10n('Output device')}
             />
 
             {/* Speaker Volume Slider */}
             <div className="pt-2 space-y-1">
               <div className="flex justify-between items-center text-xs">
                 <span className="font-semibold text-gray-800 dark:text-gray-200">
-                  Speaker Volume
+                  {l10n('Speaker Volume')}
                 </span>
                 <span className="font-mono font-bold text-gray-900 dark:text-gray-300">
                   {outputVolume}%
@@ -664,7 +665,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 step={1}
                 onChange={setOutputVolume}
                 formatTooltip={(val) => `${val}%`}
-                aria-label="Speaker volume"
+                aria-label={l10n('Speaker volume')}
               />
             </div>
           </div>
@@ -674,9 +675,11 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
         <div className="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.02] border border-black/10 dark:border-white/[0.07] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col">
-              <span className="font-bold text-sm text-gray-950 dark:text-white">Mic Test</span>
+              <span className="font-bold text-sm text-gray-950 dark:text-white">
+                {l10n('Mic Test')}
+              </span>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Say something to check your microphone sensitivity and audio quality.
+                {l10n('Say something to check your microphone sensitivity and audio quality.')}
               </p>
             </div>
 
@@ -693,12 +696,12 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               {isMicTesting ? (
                 <>
                   <MicOff size={15} />
-                  <span>Stop Test</span>
+                  <span>{l10n('Stop Test')}</span>
                 </>
               ) : (
                 <>
                   <Mic size={15} />
-                  <span>Test Mic</span>
+                  <span>{l10n('Test Mic')}</span>
                 </>
               )}
             </button>
@@ -730,9 +733,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               })}
             </div>
             <div className="flex justify-between text-[10px] text-gray-500 font-mono">
-              <span>LOW</span>
-              <span>GOOD</span>
-              <span>CLIPPING</span>
+              <span>{l10n('LOW')}</span>
+              <span>{l10n('GOOD')}</span>
+              <span>{l10n('CLIPPING')}</span>
             </div>
           </div>
 
@@ -742,10 +745,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <Headphones size={15} className="text-gray-500" />
               <div className="flex flex-col">
                 <span className="text-xs font-medium text-gray-900 dark:text-gray-200">
-                  Hear your voice during test (Monitoring)
+                  {l10n('Hear your voice during test (Monitoring)')}
                 </span>
                 <span className="text-[11px] text-gray-500">
-                  Headphones recommended to avoid echo
+                  {l10n('Headphones recommended to avoid echo')}
                 </span>
               </div>
             </div>
@@ -778,7 +781,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
         {/* 1.3 INPUT PROFILE */}
         <div className="space-y-4 pt-2">
           <label className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">
-            Input Profile
+            {l10n('Input Profile')}
           </label>
 
           <div className="space-y-3.5">
@@ -802,10 +805,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-white transition-colors">
-                  Voice Isolation
+                  {l10n('Voice Isolation')}
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                  Only your clear voice: removes background noise
+                  {l10n('Only your clear voice: removes background noise')}
                 </span>
               </div>
             </div>
@@ -830,10 +833,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-white transition-colors">
-                  Studio
+                  {l10n('Studio')}
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                  Clean sound: raw open microphone without processing
+                  {l10n('Clean sound: raw open microphone without processing')}
                 </span>
               </div>
             </div>
@@ -858,10 +861,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-white transition-colors">
-                  Custom
+                  {l10n('Custom')}
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                  Advanced mode: configure all audio controls and toggles
+                  {l10n('Advanced mode: configure all audio controls and toggles')}
                 </span>
               </div>
             </div>
@@ -880,10 +883,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between">
                 <div className="flex flex-col pr-4">
                   <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                    Automatically determine input sensitivity
+                    {l10n('Automatically determine input sensitivity')}
                   </span>
                   <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                    Controls your microphone sound sensitivity.
+                    {l10n('Controls your microphone sound sensitivity.')}
                   </span>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -916,7 +919,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               ) : (
                 <div className="space-y-1 pt-1 animate-fadeIn">
                   <div className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                    Noise Gate Threshold
+                    {l10n('Noise Gate Threshold')}
                   </div>
 
                   <Slider
@@ -926,7 +929,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                     step={1}
                     onChange={setSensitivityThreshold}
                     formatTooltip={(val) => `${val} dB`}
-                    aria-label="Noise Gate Threshold"
+                    aria-label={l10n('Noise Gate Threshold')}
                     customTrackBackground={
                       <div className="relative w-full h-full bg-black/15 dark:bg-white/10 rounded-full overflow-hidden">
                         {/* Noise cutoff zone */}
@@ -961,8 +964,8 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                   />
 
                   <div className="flex justify-between text-[11px] text-gray-500 font-mono pt-0.5">
-                    <span>-80 dB</span>
-                    <span>-20 dB</span>
+                    <span>{l10n('-80 dB')}</span>
+                    <span>{l10n('-20 dB')}</span>
                   </div>
                 </div>
               )}
@@ -973,10 +976,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex flex-col pr-4">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-1.5">
                   <Sparkles size={14} className="text-cyan-400" />
-                  <span>Noise Suppression</span>
+                  <span>{l10n('Noise Suppression')}</span>
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  RNNoise AI filter or standard WebRTC suppression.
+                  {l10n('RNNoise AI filter or standard WebRTC suppression.')}
                 </span>
               </div>
               <div className="min-w-[190px] shrink-0">
@@ -992,10 +995,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
             <div className="flex items-center justify-between py-2">
               <div className="flex flex-col pr-4">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Echo Cancellation
+                  {l10n('Echo Cancellation')}
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Eliminates acoustic feedback when using speakers without headphones.
+                  {l10n('Eliminates acoustic feedback when using speakers without headphones.')}
                 </span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1026,10 +1029,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
             <div className="flex items-center justify-between py-2">
               <div className="flex flex-col pr-4">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Push to Talk
+                  {l10n('Push to Talk')}
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Microphone only transmits audio while holding the assigned key
+                  {l10n('Microphone only transmits audio while holding the assigned key')}
                 </span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1062,10 +1065,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold text-gray-900 dark:text-gray-100">
-                      Push to Talk Shortcut
+                      {l10n('Push to Talk Shortcut')}
                     </span>
                     <span className="text-[11px] text-gray-500">
-                      Assign a shortcut key to activate Push to Talk.
+                      {l10n('Assign a shortcut key to activate Push to Talk.')}
                     </span>
                   </div>
 
@@ -1090,7 +1093,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 {/* Push to talk release delay */}
                 <div className="space-y-1 pt-2">
                   <div className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                    Push to Talk Release Delay
+                    {l10n('Push to Talk Release Delay')}
                   </div>
                   <Slider
                     value={pttReleaseTailMs}
@@ -1101,7 +1104,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                     formatTooltip={(val) =>
                       val < 1000 ? `${val} ms` : `${(val / 1000).toFixed(2)} s`
                     }
-                    aria-label="Push to Talk Release Delay"
+                    aria-label={l10n('Push to Talk Release Delay')}
                   />
                 </div>
               </div>
@@ -1116,10 +1119,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
             <div className="flex items-center justify-between py-2">
               <div className="flex flex-col pr-4">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Push to Talk
+                  {l10n('Push to Talk')}
                 </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Microphone only transmits audio while holding the assigned key
+                  {l10n('Microphone only transmits audio while holding the assigned key')}
                 </span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1152,10 +1155,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold text-gray-900 dark:text-gray-100">
-                      Push to Talk Shortcut
+                      {l10n('Push to Talk Shortcut')}
                     </span>
                     <span className="text-[11px] text-gray-500">
-                      Assign a shortcut key to activate Push to Talk.
+                      {l10n('Assign a shortcut key to activate Push to Talk.')}
                     </span>
                   </div>
 
@@ -1180,7 +1183,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 {/* Push to talk release delay */}
                 <div className="space-y-1 pt-2">
                   <div className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                    Push to Talk Release Delay
+                    {l10n('Push to Talk Release Delay')}
                   </div>
                   <Slider
                     value={pttReleaseTailMs}
@@ -1191,7 +1194,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                     formatTooltip={(val) =>
                       val < 1000 ? `${val} ms` : `${(val / 1000).toFixed(2)} s`
                     }
-                    aria-label="Push to Talk Release Delay"
+                    aria-label={l10n('Push to Talk Release Delay')}
                   />
                 </div>
               </div>
@@ -1236,10 +1239,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    Automatic Gain Control
+                    {l10n('Automatic Gain Control')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    Balances whisper and loud speech volume
+                    {l10n('Balances whisper and loud speech volume')}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1270,10 +1273,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    Room Reverb Suppression
+                    {l10n('Room Reverb Suppression')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    Suppresses echoes in rooms with bare walls and high ceilings
+                    {l10n('Suppresses echoes in rooms with bare walls and high ceilings')}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1304,10 +1307,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    Disable System Audio Processing
+                    {l10n('Disable System Audio Processing')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    For external studio audio interfaces and mixer boards
+                    {l10n('For external studio audio interfaces and mixer boards')}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1338,10 +1341,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    Attenuation / Ducking
+                    {l10n('Attenuation / Ducking')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    Automatically lowers volume of other apps when someone is speaking
+                    {l10n('Automatically lowers volume of other apps when someone is speaking')}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1371,7 +1374,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               {duckingEnabled && (
                 <div className="space-y-1.5 pl-3 py-1.5 border-l-2 border-black/10 dark:border-white/10 animate-fadeIn">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-gray-700 dark:text-gray-300">Attenuation Strength</span>
+                    <span className="text-gray-700 dark:text-gray-300">
+                      {l10n('Attenuation Strength')}
+                    </span>
                     <span className="font-mono font-bold text-gray-900 dark:text-gray-100">
                       {duckingStrength}%
                     </span>
@@ -1391,10 +1396,12 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    3D Spatial Audio
+                    {l10n('3D Spatial Audio')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    Positions participants' voices in stereo field (left/right) in headphones
+                    {l10n(
+                      "Positions participants' voices in stereo field (left/right) in headphones",
+                    )}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1427,10 +1434,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                     <div>
                       <span className="text-xs font-semibold text-gray-900 dark:text-gray-200 flex items-center gap-1.5">
                         <Compass size={13} className="text-violet-400" />
-                        <span>Dynamic Head Tracking</span>
+                        <span>{l10n('Dynamic Head Tracking')}</span>
                       </span>
                       <p className="text-[11px] text-gray-500">
-                        MediaPipe HRTF head orientation tracking via camera
+                        {l10n('MediaPipe HRTF head orientation tracking via camera')}
                       </p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1452,11 +1459,17 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                   </div>
                   {isHeadTrackingEnabled && (
                     <div className="flex items-center justify-between text-[11px] font-mono bg-black/5 dark:bg-black/40 px-3 py-1.5 rounded-xl border border-black/5 dark:border-white/5">
-                      <span className="text-gray-500">Head orientation:</span>
+                      <span className="text-gray-500">{l10n('Head orientation:')}</span>
                       <div className="flex gap-2.5">
-                        <span className="text-indigo-400">Yaw: {headAngles?.yaw || 0}°</span>
-                        <span className="text-emerald-400">Pitch: {headAngles?.pitch || 0}°</span>
-                        <span className="text-amber-400">Roll: {headAngles?.roll || 0}°</span>
+                        <span className="text-indigo-400">
+                          {l10n('Yaw:')} {headAngles?.yaw || 0}°
+                        </span>
+                        <span className="text-emerald-400">
+                          {l10n('Pitch:')} {headAngles?.pitch || 0}°
+                        </span>
+                        <span className="text-amber-400">
+                          {l10n('Roll:')} {headAngles?.roll || 0}°
+                        </span>
                       </div>
                     </div>
                   )}
@@ -1468,7 +1481,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200 flex items-center gap-1.5">
                     <Mic2 size={13} className="text-amber-400" />
-                    <span>Voice FX Modifier</span>
+                    <span>{l10n('Voice FX Modifier')}</span>
                   </span>
                   <span className="text-xs font-mono font-semibold text-gray-500 capitalize">
                     {voiceFX === 'none' ? 'Clean' : voiceFX}
@@ -1512,10 +1525,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    No Audio Input Warning
+                    {l10n('No Audio Input Warning')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    Show a warning when no audio is detected from your microphone
+                    {l10n('Show a warning when no audio is detected from your microphone')}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1546,10 +1559,12 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-xs font-semibold text-gray-900 dark:text-gray-200">
-                    Muted Speaking Warning
+                    {l10n('Muted Speaking Warning')}
                   </span>
                   <p className="text-[11px] text-gray-500">
-                    Show a warning when speech is detected while your hardware mic is muted
+                    {l10n(
+                      'Show a warning when speech is detected while your hardware mic is muted',
+                    )}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1585,9 +1600,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
       {/* ==================================================================== */}
       <section id="sec-video" className="flex flex-col gap-6 pt-2">
         <div>
-          <h3 className="text-xl font-bold text-gray-950 dark:text-white">Video</h3>
+          <h3 className="text-xl font-bold text-gray-950 dark:text-white">{l10n('Video')}</h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            Configure camera, video preview, and virtual background
+            {l10n('Configure camera, video preview, and virtual background')}
           </p>
         </div>
 
@@ -1595,21 +1610,21 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
           <div className="space-y-2">
             <label className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">
-              Camera
+              {l10n('Camera')}
             </label>
             <Select
               value={selectedVideoInput}
               onChange={setSelectedVideoInput}
               options={videoInputOptions}
               icon={<Video size={16} />}
-              placeholder="Default Camera"
-              aria-label="Camera"
+              placeholder={l10n('Default Camera')}
+              aria-label={l10n('Camera')}
             />
           </div>
 
           <div className="flex items-center justify-between h-[42px] px-0.5">
             <span className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">
-              Mirror Video Preview
+              {l10n('Mirror Video Preview')}
             </span>
             <label className="relative inline-flex items-center cursor-pointer shrink-0">
               <input
@@ -1654,7 +1669,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               onClick={stopVideoPreview}
               className="absolute bottom-3 right-3 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-lg active:scale-95 cursor-pointer z-10"
             >
-              Stop Video Preview
+              {l10n('Stop Video Preview')}
             </button>
           ) : (
             <div className="flex flex-col items-center justify-center gap-3 p-6 text-center">
@@ -1663,11 +1678,12 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               </div>
               <div>
                 <h4 className="font-bold text-sm text-gray-900 dark:text-gray-100">
-                  Video preview is disabled
+                  {l10n('Video preview is disabled')}
                 </h4>
                 <p className="text-xs text-gray-500 max-w-sm mt-0.5">
-                  Make sure you are clearly visible and have the right virtual background selected
-                  before joining.
+                  {l10n(
+                    'Make sure you are clearly visible and have the right virtual background selected before joining.',
+                  )}
                 </p>
               </div>
               <button
@@ -1676,7 +1692,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 style={{ backgroundColor: accentColor, color: textOnAccent }}
                 className="mt-2 px-5 py-2.5 rounded-xl text-xs font-bold shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
-                Test Video
+                {l10n('Test Video')}
               </button>
             </div>
           )}
@@ -1685,7 +1701,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
         {/* Virtual Background */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider">
-            Virtual Background
+            {l10n('Virtual Background')}
           </h4>
 
           {/* 4-column Background Grid */}
@@ -1709,7 +1725,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 size={28}
                 className="text-gray-400 group-hover:text-gray-200 transition-colors mb-1.5"
               />
-              <span className="text-xs font-semibold text-gray-200">None</span>
+              <span className="text-xs font-semibold text-gray-200">{l10n('None')}</span>
             </button>
 
             {/* 2. BLUR */}
@@ -1742,7 +1758,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                     className="text-amber-300 absolute -top-1 -right-2 drop-shadow-xs"
                   />
                 </div>
-                <span className="text-xs font-semibold text-white drop-shadow-md">Blur</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Blur')}
+                </span>
               </div>
             </button>
 
@@ -1769,25 +1787,29 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <>
                   <img
                     src={customBackgroundUrl}
-                    alt="Custom Background"
+                    alt={l10n('Custom Background')}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors flex flex-col items-center justify-center p-2 z-1">
                     <ImagePlus size={22} className="text-white drop-shadow-md mb-1" />
-                    <span className="text-xs font-semibold text-white drop-shadow-md">Custom</span>
+                    <span className="text-xs font-semibold text-white drop-shadow-md">
+                      {l10n('Custom')}
+                    </span>
                   </div>
                 </>
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-[#5865F2] via-[#7c3aed] to-[#d946ef] flex flex-col items-center justify-center p-3">
                   <ImagePlus size={24} className="text-white drop-shadow-md mb-1" />
-                  <span className="text-xs font-semibold text-white drop-shadow-md">Custom</span>
+                  <span className="text-xs font-semibold text-white drop-shadow-md">
+                    {l10n('Custom')}
+                  </span>
                 </div>
               )}
 
               {/* Quick upload button */}
               <button
                 type="button"
-                title="Upload image"
+                title={l10n('Upload image')}
                 onClick={(e) => {
                   e.stopPropagation();
                   fileInputRef.current?.click();
@@ -1849,7 +1871,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <Play size={10} className="fill-white ml-0.5" />
               </div>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
-                <span className="text-xs font-semibold text-white drop-shadow-md">Neon Smoke</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Neon Smoke')}
+                </span>
               </div>
             </button>
 
@@ -1967,7 +1991,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <Play size={10} className="fill-white ml-0.5" />
               </div>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
-                <span className="text-xs font-semibold text-white drop-shadow-md">Retrowave</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Retrowave')}
+                </span>
               </div>
             </button>
 
@@ -2018,7 +2044,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               </div>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
                 <span className="text-xs font-semibold text-white drop-shadow-md">
-                  Northern Lights
+                  {l10n('Northern Lights')}
                 </span>
               </div>
             </button>
@@ -2063,7 +2089,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <rect x="124" y="48" width="4" height="4" fill="#ec4899" opacity="0.8" />
               </svg>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
-                <span className="text-xs font-semibold text-white drop-shadow-md">Cyber City</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Cyber City')}
+                </span>
               </div>
             </button>
 
@@ -2132,7 +2160,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <circle cx="140" cy="19" r="1.5" fill="#fef08a" />
               </svg>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
-                <span className="text-xs font-semibold text-white drop-shadow-md">Office</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Office')}
+                </span>
               </div>
             </button>
 
@@ -2174,7 +2204,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <path d="M160,0 Q130,18 110,6 Q135,28 160,40 Z" fill="#022c22" />
               </svg>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
-                <span className="text-xs font-semibold text-white drop-shadow-md">Nature</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Nature')}
+                </span>
               </div>
             </button>
 
@@ -2222,7 +2254,9 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 />
               </svg>
               <div className="absolute inset-x-0 bottom-0 py-1.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
-                <span className="text-xs font-semibold text-white drop-shadow-md">Space</span>
+                <span className="text-xs font-semibold text-white drop-shadow-md">
+                  {l10n('Space')}
+                </span>
               </div>
             </button>
 
@@ -2253,7 +2287,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                 <img src={bg.url} alt={bg.name} className="w-full h-full object-cover" />
                 <button
                   type="button"
-                  title="Delete background"
+                  title={l10n('Delete background')}
                   onClick={(e) => {
                     e.stopPropagation();
                     removeCustomBackground(bg.id);
@@ -2284,10 +2318,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
         <div className="p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/10 dark:border-white/[0.08] flex items-center justify-between">
           <div>
             <span className="text-sm font-semibold text-gray-950 dark:text-white">
-              Always show video preview
+              {l10n('Always show video preview')}
             </span>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Show video preview each time before turning on your camera in a call
+              {l10n('Show video preview each time before turning on your camera in a call')}
             </p>
           </div>
 
@@ -2321,10 +2355,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
             <div>
               <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-1.5">
                 <Layers size={15} className="text-cyan-400" />
-                <span>Preferred Video Codec</span>
+                <span>{l10n('Preferred Video Codec')}</span>
               </span>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Prioritize codec via SDP munging without requiring an SFU server
+                {l10n('Prioritize codec via SDP munging without requiring an SFU server')}
               </p>
             </div>
             <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300">
@@ -2371,10 +2405,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
             <div>
               <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-1.5">
                 <Zap size={15} className="text-amber-400" />
-                <span>WebGPU AI Super-Resolution</span>
+                <span>{l10n('WebGPU AI Super-Resolution')}</span>
               </span>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                GPU video upscaling and enhancement for incoming participants
+                {l10n('GPU video upscaling and enhancement for incoming participants')}
               </p>
             </div>
             <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300">
@@ -2420,7 +2454,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
           <div>
             <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-1.5">
               <Cpu size={15} className="text-emerald-400" />
-              <span>WebCodecs Hardware Pipeline</span>
+              <span>{l10n('WebCodecs Hardware Pipeline')}</span>
             </span>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               Direct GPU hardware encoding with ultra-low latency (&lt;5ms)
@@ -2450,9 +2484,11 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
       {/* ==================================================================== */}
       <section id="sec-screen-share" className="flex flex-col gap-6 pt-2">
         <div>
-          <h3 className="text-xl font-bold text-gray-950 dark:text-white">Screen Share</h3>
+          <h3 className="text-xl font-bold text-gray-950 dark:text-white">
+            {l10n('Screen Share')}
+          </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            Stream preview, audio capture, and viewer options
+            {l10n('Stream preview, audio capture, and viewer options')}
           </p>
         </div>
 
@@ -2460,10 +2496,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
         <div className="flex items-center justify-between py-1">
           <div>
             <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-              Show Stream Preview
+              {l10n('Show Stream Preview')}
             </span>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Show viewers a stream preview before they join.
+              {l10n('Show viewers a stream preview before they join.')}
             </p>
           </div>
 
@@ -2506,7 +2542,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               </span>
               {!showAdvancedStream && (
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Stream Attenuation, Ducking Strength, and more
+                  {l10n('Stream Attenuation, Ducking Strength, and more')}
                 </p>
               )}
             </div>
@@ -2524,10 +2560,10 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="flex items-center justify-between py-1">
                 <div>
                   <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                    Stream Attenuation
+                    {l10n('Stream Attenuation')}
                   </span>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                    Automatically lower stream volume when people are speaking.
+                    {l10n('Automatically lower stream volume when people are speaking.')}
                   </p>
                 </div>
 
@@ -2559,7 +2595,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
               <div className="space-y-2 pt-1">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-semibold text-gray-900 dark:text-gray-100">
-                    Stream Attenuation Strength
+                    {l10n('Stream Attenuation Strength')}
                   </span>
                   <span className="font-mono font-bold" style={{ color: accentColor }}>
                     {duckingStrength}%
@@ -2572,7 +2608,7 @@ export default function VoiceVideoTab({ onNavigateToNotifications }: VoiceVideoT
                   step={5}
                   onChange={setDuckingStrength}
                   formatTooltip={(val) => `${val}%`}
-                  aria-label="Stream Attenuation Strength"
+                  aria-label={l10n('Stream Attenuation Strength')}
                 />
               </div>
             </div>

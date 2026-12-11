@@ -33,6 +33,7 @@ import {
   ShieldCheck,
   Quote,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const WellbeingHubPage: React.FC = () => {
   const navigate = useNavigate();
@@ -430,7 +431,7 @@ export const WellbeingHubPage: React.FC = () => {
             <div className="space-y-2 pr-12 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 <Globe2 className="w-3.5 h-3.5" />
-                <span>24/7 Crisis Directory</span>
+                <span>{l10n('24/7 Crisis Directory')}</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight">
                 {data.globalSupportModal.title}
@@ -500,23 +501,31 @@ export const WellbeingHubPage: React.FC = () => {
                 Adolescent Psychology & Gaming
               </span>
               <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                Promoting Well-Being Through Online Communities
+                {l10n('Promoting Well-Being Through Online Communities')}
               </h3>
             </div>
 
             <div className="space-y-4 text-left text-sm sm:text-base text-neutral-300 leading-relaxed bg-[#181335] p-6 rounded-2xl border border-white/10">
               <p>
-                Our ongoing clinical study in collaboration with youth developmental psychologists
-                evaluates how peer support channels, cooperative gaming, and digital boundary
-                features alleviate social isolation in young adults.
+                {l10n(
+                  'Our ongoing clinical study in collaboration with youth developmental psychologists evaluates how peer support channels, cooperative gaming, and digital boundary features alleviate social isolation in young adults.',
+                )}
               </p>
-              <h4 className="font-bold text-white pt-2">Key Research Takeaways:</h4>
+              <h4 className="font-bold text-white pt-2">{l10n('Key Research Takeaways:')}</h4>
               <ul className="list-disc list-inside space-y-2 text-neutral-300 text-sm">
-                <li>Co-op play reduces cortisol stress levels by up to 24% after school/work.</li>
                 <li>
-                  Voice channels with trusted friends improve emotional regulation and resilience.
+                  {l10n(
+                    'Co-op play reduces cortisol stress levels by up to 24% after school/work.',
+                  )}
                 </li>
-                <li>Clear status controls and do-not-disturb modes mitigate digital fatigue.</li>
+                <li>
+                  {l10n(
+                    'Voice channels with trusted friends improve emotional regulation and resilience.',
+                  )}
+                </li>
+                <li>
+                  {l10n('Clear status controls and do-not-disturb modes mitigate digital fatigue.')}
+                </li>
               </ul>
             </div>
 
@@ -526,7 +535,7 @@ export const WellbeingHubPage: React.FC = () => {
                 onClick={() => setIsResearchModalOpen(false)}
                 className="px-8 py-3 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-sm transition-all cursor-pointer"
               >
-                Close
+                {l10n('Close')}
               </button>
             </div>
           </div>
@@ -568,7 +577,7 @@ export const WellbeingHubPage: React.FC = () => {
                 onClick={() => setActiveArticle(null)}
                 className="px-8 py-3 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-sm transition-all cursor-pointer"
               >
-                Close
+                {l10n('Close')}
               </button>
             </div>
           </div>

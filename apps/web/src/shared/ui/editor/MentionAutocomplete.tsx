@@ -5,6 +5,7 @@ import Avatar from '@/shared/ui/Avatar';
 import { Nameplate } from '@/shared/ui/Nameplate';
 import { apiClient as api } from '@/shared/api/httpClient';
 import type { AvatarDecorationDto, NameplateDto } from '@social-network/shared-contracts';
+import { l10n } from '@/shared/lib/i18n';
 
 interface UserOption {
   id: string;
@@ -207,7 +208,7 @@ function MentionAutocompletePopup({
                     </span>
                     {user.isVerified && (
                       <span
-                        title="Verified Profile"
+                        title={l10n('Verified Profile')}
                         className="w-3.5 h-3.5 inline-flex items-center justify-center shrink-0"
                       >
                         <svg viewBox="0 0 24 24" fill="#0095F6" className="w-full h-full">
@@ -241,7 +242,7 @@ function MentionAutocompletePopup({
                 <div className="flex items-center justify-between min-w-0 flex-1 gap-2">
                   <span className="font-semibold text-xs text-white truncate">#{hash.tag}</span>
                   <span className="text-[11px] text-gray-400 font-medium shrink-0">
-                    {formatCount(hash.count)} posts
+                    {formatCount(hash.count)} {l10n('posts')}
                   </span>
                 </div>
               </button>

@@ -34,6 +34,10 @@ export const PERMISSIONS = [
   'audit.read',
   'audit.export',
   'dashboard.read',
+  'business.read',
+  'security.read',
+  'security.sessions.read',
+  'security.sessions.revoke',
   'announcement.write',
   'community.message.delete',
   'community.member.restrict',
@@ -87,12 +91,38 @@ const ADMIN: readonly Permission[] = [
   'roles.grant',
   'audit.export',
   'dashboard.read',
+  'business.read',
+  'security.read',
+  'security.sessions.read',
+  'security.sessions.revoke',
   'announcement.write',
 ];
+
+/** Read-only business metrics: no user data, no actions. */
+const INVESTOR: readonly Permission[] = ['business.read'];
+
+/** Security engineer: sees staff access, sessions and audit; can sign accounts out. No moderation, no roles. */
+const SECURITY: readonly Permission[] = [
+  'security.read',
+  'security.sessions.read',
+  'security.sessions.revoke',
+  'audit.read',
+  'audit.export',
+  'roles.read',
+  'user.read',
+  'flags.read',
+];
+
+/** Permissions an admin may switch off for an individual grant. Only removes, never adds. */
+export function grantablePermissionsFor(role: PlatformRole): readonly Permission[] {
+  return role === 'owner' ? [] : PLATFORM_ROLE_PERMISSIONS[role];
+}
 
 const OWNER: readonly Permission[] = [...PERMISSIONS];
 
 export const PLATFORM_ROLE_PERMISSIONS: Readonly<Record<PlatformRole, readonly Permission[]>> = {
+  investor: INVESTOR,
+  security: SECURITY,
   junior_moderator: JUNIOR_MODERATOR,
   moderator: MODERATOR,
   admin: ADMIN,

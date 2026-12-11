@@ -7,6 +7,7 @@ import { useMusicHubStore } from '../model/useMusicHubStore';
 import { TrackActionMenu } from './TrackActionMenu';
 import type { MusicRecentlyPlayedItem } from '../model/types';
 import { isSameTrackId } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MusicHistoryDrawerProps {
   isOpen: boolean;
@@ -149,17 +150,17 @@ export const MusicHistoryDrawer: React.FC<MusicHistoryDrawerProps> = ({ isOpen, 
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-gray-900 dark:text-white">
-                      Recently Played
+                      {l10n('Recently Played')}
                     </h3>
                     <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                      Your recent listening history
+                      {l10n('Your recent listening history')}
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close history"
+                  aria-label={l10n('Close history')}
                   className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-black/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X size={18} />
@@ -174,10 +175,10 @@ export const MusicHistoryDrawer: React.FC<MusicHistoryDrawerProps> = ({ isOpen, 
                       <Music size={24} className="opacity-60" />
                     </div>
                     <p className="text-xs font-semibold text-gray-900 dark:text-white">
-                      History is currently empty
+                      {l10n('History is currently empty')}
                     </p>
                     <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1 max-w-[200px]">
-                      Play a track and it will appear here
+                      {l10n('Play a track and it will appear here')}
                     </p>
                   </div>
                 ) : (
@@ -249,11 +250,11 @@ export const MusicHistoryDrawer: React.FC<MusicHistoryDrawerProps> = ({ isOpen, 
                               <span className="opacity-40">•</span>
                               {isSoundCloud ? (
                                 <span className="text-[#FF5500] text-[9px] font-semibold tracking-wide">
-                                  SC
+                                  {l10n('SC')}
                                 </span>
                               ) : (
                                 <span className="text-[#1DB954] text-[9px] font-semibold tracking-wide">
-                                  Spotify
+                                  {l10n('Spotify')}
                                 </span>
                               )}
                             </p>
@@ -269,7 +270,7 @@ export const MusicHistoryDrawer: React.FC<MusicHistoryDrawerProps> = ({ isOpen, 
                           <button
                             type="button"
                             onClick={(e) => handleMoreClick(e, item)}
-                            aria-label="Actions"
+                            aria-label={l10n('Actions')}
                             className="p-1 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-black/10 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                           >
                             <MoreHorizontal size={14} />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Plus, Trash2, BarChart2 } from 'lucide-react';
 import { useThemeStore, isCurrentThemeLight } from '@/shared/model/useThemeStore';
 import { useLiquidGlassTheme } from '@/shared/lib/useLiquidGlassTheme';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PollComposerProps {
   onClose: () => void;
@@ -68,7 +69,7 @@ export default function PollComposer({ onClose, onCreatePoll }: PollComposerProp
           <h3
             className={`text-sm font-bold tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}
           >
-            Create poll
+            {l10n('Create poll')}
           </h3>
         </div>
         <button
@@ -87,7 +88,7 @@ export default function PollComposer({ onClose, onCreatePoll }: PollComposerProp
       <input
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
-        placeholder="Ask a question..."
+        placeholder={l10n('Ask a question...')}
         autoFocus
         className={`w-full h-10 px-3.5 mb-3 rounded-xl text-sm transition-colors focus:outline-none focus:border-purple-400/50 ${
           isLight
@@ -118,7 +119,7 @@ export default function PollComposer({ onClose, onCreatePoll }: PollComposerProp
                     ? 'text-gray-400 hover:bg-black/10 hover:text-red-500'
                     : 'text-gray-400 hover:bg-white/10 hover:text-red-400'
                 }`}
-                title="Remove option"
+                title={l10n('Remove option')}
               >
                 <Trash2 size={14} />
               </button>
@@ -133,7 +134,7 @@ export default function PollComposer({ onClose, onCreatePoll }: PollComposerProp
           onClick={addOption}
           className="flex items-center gap-1.5 text-xs font-semibold text-purple-500 hover:text-purple-400 dark:text-purple-400 dark:hover:text-purple-300 mb-4 transition-colors active:scale-95 px-1 cursor-pointer"
         >
-          <Plus size={14} /> Add option
+          <Plus size={14} /> {l10n('Add option')}
         </button>
       )}
 
@@ -142,7 +143,7 @@ export default function PollComposer({ onClose, onCreatePoll }: PollComposerProp
         disabled={!canCreate}
         className="w-full py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 disabled:from-white/10 disabled:to-white/10 disabled:text-gray-500 text-white transition-all active:scale-[0.98] shadow-lg shadow-purple-500/25 disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
       >
-        Create poll
+        {l10n('Create poll')}
       </button>
     </form>
   );

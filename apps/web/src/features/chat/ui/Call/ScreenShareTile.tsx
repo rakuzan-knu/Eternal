@@ -12,6 +12,7 @@ import {
   Minimize2,
 } from 'lucide-react';
 import { VideoLoader } from './VideoLoader';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ScreenShareTileProps {
   stream: MediaStream | null;
@@ -228,11 +229,11 @@ export function ScreenShareTile({
     >
       <div className="absolute top-3 left-3 flex items-center z-30 pointer-events-none drop-shadow-md">
         <div className="bg-zinc-800/90 backdrop-blur-md px-2.5 py-0.5 rounded-l-md border-y border-l border-zinc-700/60 text-[10px] font-bold text-zinc-200 tracking-wider">
-          1080P 60 FPS
+          {l10n('1080P 60 FPS')}
         </div>
         <div className="bg-rose-600/95 backdrop-blur-md px-2.5 py-0.5 rounded-r-md border-y border-r border-rose-500/50 text-[10px] font-extrabold text-white tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(225,29,72,0.4)]">
           <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-          <span>LIVE</span>
+          <span>{l10n('LIVE')}</span>
         </div>
       </div>
 
@@ -257,7 +258,7 @@ export function ScreenShareTile({
                 setIsMenuOpen(!isMenuOpen);
                 setIsSubmenuOpen(false);
               }}
-              title="Stream settings"
+              title={l10n('Stream settings')}
               className="p-1.5 rounded-lg bg-black/60 hover:bg-black/90 text-zinc-300 hover:text-white backdrop-blur-md border border-white/10 transition-colors"
             >
               <MoreHorizontal size={15} />
@@ -276,7 +277,7 @@ export function ScreenShareTile({
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-rose-400 hover:bg-rose-500/20 hover:text-rose-300 rounded-lg transition-colors font-medium text-left"
                 >
                   <XCircle size={15} />
-                  <span>Stop Stream</span>
+                  <span>{l10n('Stop Stream')}</span>
                 </button>
 
                 {/* 2. Change Source */}
@@ -289,7 +290,7 @@ export function ScreenShareTile({
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-zinc-200 hover:bg-white/10 rounded-lg transition-colors font-medium text-left"
                 >
                   <RefreshCw size={15} />
-                  <span>Change Source</span>
+                  <span>{l10n('Change Source')}</span>
                 </button>
 
                 {/* 3. Stream in PiP / New Window */}
@@ -299,7 +300,7 @@ export function ScreenShareTile({
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-zinc-200 hover:bg-white/10 rounded-lg transition-colors font-medium text-left"
                 >
                   <ExternalLink size={15} />
-                  <span>Stream in Separate Window</span>
+                  <span>{l10n('Stream in Separate Window')}</span>
                 </button>
 
                 <div className="h-px bg-white/10 my-1" />
@@ -315,7 +316,7 @@ export function ScreenShareTile({
                     onClick={() => setIsSubmenuOpen(!isSubmenuOpen)}
                     className="w-full flex items-center justify-between px-3 py-2 text-zinc-200 hover:bg-white/10 rounded-lg transition-colors font-medium text-left"
                   >
-                    <span>Other Settings</span>
+                    <span>{l10n('Other Settings')}</span>
                     <ChevronRight size={14} className="text-zinc-400" />
                   </button>
 
@@ -328,7 +329,7 @@ export function ScreenShareTile({
                         onClick={() => setIsPreviewOpen(!isPreviewOpen)}
                         className="w-full flex items-center justify-between px-3 py-2 text-zinc-200 hover:bg-white/10 rounded-lg transition-colors font-medium text-left"
                       >
-                        <span>Show My Screen</span>
+                        <span>{l10n('Show My Screen')}</span>
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                             isPreviewOpen
@@ -347,7 +348,7 @@ export function ScreenShareTile({
                         className="w-full flex items-center justify-between px-3 py-2 text-zinc-200 hover:bg-white/10 rounded-lg transition-colors font-medium text-left"
                       >
                         <span className="pr-2 leading-tight">
-                          Pause preview when app is minimized
+                          {l10n('Pause preview when app is minimized')}
                         </span>
                         <div
                           className={`w-4 h-4 rounded border shrink-0 flex items-center justify-center transition-colors ${
@@ -373,7 +374,7 @@ export function ScreenShareTile({
                         className="w-full flex items-center gap-2 px-3 py-2 text-rose-400 hover:bg-rose-500/20 rounded-lg transition-colors font-medium text-left"
                       >
                         <AlertCircle size={14} />
-                        <span>Report an issue</span>
+                        <span>{l10n('Report an issue')}</span>
                       </button>
                     </div>
                   )}
@@ -440,18 +441,18 @@ export function ScreenShareTile({
         <div
           onClick={() => setIsPreviewOpen(true)}
           className="w-full h-full flex flex-col items-center justify-center text-center p-6 cursor-pointer select-none bg-zinc-950 transition-all duration-300 hover:bg-zinc-900/80 group/placeholder"
-          title="Click to enable preview"
+          title={l10n('Click to enable preview')}
         >
           <div className="transform transition-transform duration-200 group-hover/placeholder:scale-105">
             <h3 className="text-base sm:text-lg font-bold text-white mb-1 tracking-wide">
-              Your stream is still running!
+              {l10n('Your stream is still running!')}
             </h3>
             <p className="text-xs sm:text-sm text-zinc-400 max-w-sm mx-auto">
-              We paused the preview to save resources.
+              {l10n('We paused the preview to save resources.')}
             </p>
           </div>
           <span className="mt-3 text-[11px] text-indigo-400 font-medium opacity-0 group-hover/placeholder:opacity-100 transition-opacity">
-            Click anywhere to resume preview
+            {l10n('Click anywhere to resume preview')}
           </span>
         </div>
       )}

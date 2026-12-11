@@ -16,6 +16,7 @@ import { useFollowMutation } from '@/features/follow/model/useFollowMutation';
 import { chatApi } from '@/entities/chat';
 import { useUIStore } from '@/shared/model/useUIStore';
 import { VerifiedCheckmark } from '@/entities/profile/ui/VerifiedCheckmark';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MiniProfileData {
   id: string;
@@ -300,7 +301,7 @@ export function MiniProfileHoverCard({
               {profile?.banner ? (
                 <img
                   src={profile.banner}
-                  alt="Banner"
+                  alt={l10n('Banner')}
                   className={`w-full h-full object-cover filter blur-xl ${
                     profile?.profileTheme?.primary && profile?.profileTheme?.accent
                       ? 'opacity-20 scale-110'
@@ -313,7 +314,7 @@ export function MiniProfileHoverCard({
               ) : profile?.avatar ? (
                 <img
                   src={profile.avatar}
-                  alt="Ambient"
+                  alt={l10n('Ambient')}
                   className={`w-full h-full object-cover filter blur-2xl ${
                     profile?.profileTheme?.primary && profile?.profileTheme?.accent
                       ? 'opacity-15 scale-125'
@@ -337,8 +338,8 @@ export function MiniProfileHoverCard({
             <ProfileEffect effect={profile?.activeProfileEffect} priority />
             <div className="relative z-10 p-4 sm:p-5 flex flex-col gap-3.5">
               {isProfileLoading ? (
-                <div role="status" aria-label="Loading profile" className="space-y-4">
-                  <span className="sr-only">Loading profile...</span>
+                <div role="status" aria-label={l10n('Loading profile')} className="space-y-4">
+                  <span className="sr-only">{l10n('Loading profile...')}</span>
                   <div className="flex items-center gap-3.5">
                     <SkeletonBone className="h-14 w-14 shrink-0 rounded-full" />
                     <div className="flex-1 space-y-2">
@@ -419,19 +420,23 @@ export function MiniProfileHoverCard({
                       <span className="font-extrabold text-sm text-white tracking-tight drop-shadow-sm">
                         {formatCount(profile.postsCount ?? recentPosts.length)}
                       </span>
-                      <span className="text-[11px] text-white/70 font-medium">posts</span>
+                      <span className="text-[11px] text-white/70 font-medium">{l10n('posts')}</span>
                     </div>
                     <div className="flex flex-col items-center border-x border-white/15">
                       <span className="font-extrabold text-sm text-white tracking-tight drop-shadow-sm">
                         {formatCount(profile.followersCount)}
                       </span>
-                      <span className="text-[11px] text-white/70 font-medium">followers</span>
+                      <span className="text-[11px] text-white/70 font-medium">
+                        {l10n('followers')}
+                      </span>
                     </div>
                     <div className="flex flex-col items-center">
                       <span className="font-extrabold text-sm text-white tracking-tight drop-shadow-sm">
                         {formatCount(profile.followingCount)}
                       </span>
-                      <span className="text-[11px] text-white/70 font-medium">following</span>
+                      <span className="text-[11px] text-white/70 font-medium">
+                        {l10n('following')}
+                      </span>
                     </div>
                   </div>
 
@@ -439,10 +444,10 @@ export function MiniProfileHoverCard({
                   {isPostsLoading ? (
                     <div
                       role="status"
-                      aria-label="Loading recent posts"
+                      aria-label={l10n('Loading recent posts')}
                       className="grid grid-cols-3 gap-1.5"
                     >
-                      <span className="sr-only">Loading recent posts...</span>
+                      <span className="sr-only">{l10n('Loading recent posts...')}</span>
                       {Array.from({ length: 3 }, (_, index) => (
                         <SkeletonBone key={index} className="aspect-square rounded-xl" />
                       ))}
@@ -528,7 +533,7 @@ export function MiniProfileHoverCard({
                         className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-xs shadow-lg shadow-blue-500/25 border border-white/15 active:scale-95 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer disabled:opacity-50 select-none whitespace-nowrap"
                       >
                         <Send size={13} className="fill-white" />
-                        <span>Message</span>
+                        <span>{l10n('Message')}</span>
                       </button>
 
                       {/* Follow / Following / Friends Button */}
@@ -560,7 +565,9 @@ export function MiniProfileHoverCard({
                   )}
                 </>
               ) : (
-                <div className="text-xs text-gray-400 py-6 text-center">User not found</div>
+                <div className="text-xs text-gray-400 py-6 text-center">
+                  {l10n('User not found')}
+                </div>
               )}
             </div>
           </div>,

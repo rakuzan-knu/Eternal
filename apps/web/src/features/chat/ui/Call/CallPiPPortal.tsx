@@ -22,6 +22,7 @@ import {
   AudioSettingsPopover,
   CameraSettingsPopover,
 } from './CallDevicePopovers';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CallPiPPortalProps {
   pipWindow: Window;
@@ -122,7 +123,7 @@ export function CallPiPPortal({
                 window.focus();
               } catch {}
             }}
-            title="Focus main window"
+            title={l10n('Focus main window')}
             className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <MessageSquare size={16} />
@@ -170,7 +171,7 @@ export function CallPiPPortal({
                   e.stopPropagation();
                   setActivePopover((prev) => (prev === 'mic' ? null : 'mic'));
                 }}
-                title="Microphone settings"
+                title={l10n('Microphone settings')}
                 className={`h-10 sm:h-11 px-1.5 flex items-center justify-center transition-colors cursor-pointer ${
                   isMuted
                     ? 'hover:bg-rose-500/20 text-rose-400'
@@ -222,7 +223,7 @@ export function CallPiPPortal({
                     e.stopPropagation();
                     setActivePopover((prev) => (prev === 'audio' ? null : 'audio'));
                   }}
-                  title="Audio settings"
+                  title={l10n('Audio settings')}
                   className={`h-10 sm:h-11 px-1.5 flex items-center justify-center transition-colors cursor-pointer ${
                     isDeafened
                       ? 'hover:bg-rose-500/20 text-rose-400'
@@ -273,7 +274,7 @@ export function CallPiPPortal({
                   e.stopPropagation();
                   setActivePopover((prev) => (prev === 'camera' ? null : 'camera'));
                 }}
-                title="Camera settings"
+                title={l10n('Camera settings')}
                 className={`h-10 sm:h-11 px-1.5 flex items-center justify-center transition-colors cursor-pointer ${
                   !isVideoOff
                     ? 'hover:bg-emerald-500/20 text-emerald-400'
@@ -318,7 +319,7 @@ export function CallPiPPortal({
               onEndCall();
               onClose();
             }}
-            title="End call"
+            title={l10n('End call')}
             className="w-11 h-10 sm:w-12 sm:h-11 flex items-center justify-center rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/30 transition-all active:scale-95 cursor-pointer ml-1"
           >
             <PhoneOff size={18} />
@@ -331,11 +332,11 @@ export function CallPiPPortal({
           <button
             type="button"
             onClick={onClose}
-            title="Return to main window (Pop In)"
+            title={l10n('Return to main window (Pop In)')}
             className="px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#7059f6] hover:text-white text-zinc-200 text-xs font-semibold flex items-center gap-1.5 border border-white/10 transition-all cursor-pointer shadow-md active:scale-95"
           >
             <SquareArrowDownLeft size={15} />
-            <span className="hidden sm:inline">Return</span>
+            <span className="hidden sm:inline">{l10n('Return')}</span>
           </button>
 
           {/* Fullscreen Button */}

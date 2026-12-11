@@ -26,6 +26,7 @@ import { useMediaDetailModalStore } from '@/entities/showcase/model/useMediaDeta
 import { chatApi } from '@/features/chat/api/chatApi';
 import { useChatDraftsStore } from '@/features/chat/model/useChatDraftsStore';
 import { sanitizeImageUrl, sanitizeExternalUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ShowcaseWishlistWidgetProps {
   showcase: ProfileShowcaseDto;
@@ -146,7 +147,7 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
             type="button"
             onClick={() => onEditClick?.(activeCategory)}
             className="p-1.5 rounded-xl bg-white/4 hover:bg-white/8 text-gray-400 hover:text-white transition-colors cursor-pointer"
-            title="Edit Wishlist"
+            title={l10n('Edit Wishlist')}
           >
             <Edit3 size={13} />
           </button>
@@ -165,7 +166,7 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
           }`}
         >
           <Gamepad2 size={13} />
-          <span>Games</span>
+          <span>{l10n('Games')}</span>
         </button>
 
         <button
@@ -178,7 +179,7 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
           }`}
         >
           <Tv size={13} />
-          <span>Anime</span>
+          <span>{l10n('Anime')}</span>
         </button>
 
         <button
@@ -191,7 +192,7 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
           }`}
         >
           <Film size={13} />
-          <span>Cinema</span>
+          <span>{l10n('Cinema')}</span>
         </button>
       </div>
 
@@ -300,11 +301,12 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
                     <div className="flex items-center gap-1.5 truncate">
                       <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
                       <span className="truncate">
-                        You've already completed {item.title}! Share thoughts
+                        {l10n("You've already completed")} {item.title}
+                        {l10n('! Share thoughts')}
                       </span>
                     </div>
                     <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-500/30 shrink-0">
-                      Chat 💬
+                      {l10n('Chat 💬')}
                     </span>
                   </button>
                 )}
@@ -377,7 +379,7 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
       {currentCategoryItems.length === 0 && (
         <div className="py-6 flex flex-col items-center justify-center gap-2 text-center text-gray-500">
           <Bookmark size={20} className="text-gray-600" />
-          <span className="text-xs">No wishlist items in this category</span>
+          <span className="text-xs">{l10n('No wishlist items in this category')}</span>
           {isOwner && onAddMediaClick && (
             <button
               type="button"
@@ -385,7 +387,7 @@ export const ShowcaseWishlistWidget: React.FC<ShowcaseWishlistWidgetProps> = ({
               className="mt-1 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition-colors cursor-pointer"
             >
               <Plus size={13} />
-              <span>Add to Wishlist</span>
+              <span>{l10n('Add to Wishlist')}</span>
             </button>
           )}
         </div>

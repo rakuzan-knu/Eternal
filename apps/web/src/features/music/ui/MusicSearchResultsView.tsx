@@ -20,6 +20,7 @@ import { isPlaylistSearchDiscoverable } from '../model/types';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { isSoundCloudUrl } from '@/shared/lib/urlSecurity';
 import { isSameTrackId } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 export type SearchCategory = 'all' | 'tracks' | 'playlists';
 
@@ -755,14 +756,17 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
       <div className="flex items-center justify-between mb-3">
         <div>
           <h2 className="text-2xl font-black text-gray-900 dark:text-white tracking-tight">
-            Search Results
+            {l10n('Search Results')}
           </h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">For "{query}"</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            {l10n('For "')}
+            {query}"
+          </p>
         </div>
         {(isLoading || isLoadingPlaylists) && (
           <div className="flex items-center gap-2 text-xs text-purple-600 dark:text-purple-400">
             <Loader2 size={16} className="animate-spin" />
-            <span>Searching...</span>
+            <span>{l10n('Searching...')}</span>
           </div>
         )}
       </div>
@@ -778,7 +782,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
               : 'bg-black/5 text-gray-600 hover:text-gray-950 hover:bg-black/10 dark:bg-white/10 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/15'
           }`}
         >
-          All
+          {l10n('All')}
         </button>
 
         <button
@@ -790,7 +794,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
               : 'bg-black/5 text-gray-600 hover:text-gray-950 hover:bg-black/10 dark:bg-white/10 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/15'
           }`}
         >
-          Songs
+          {l10n('Songs')}
         </button>
 
         <button
@@ -802,7 +806,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
               : 'bg-black/5 text-gray-600 hover:text-gray-950 hover:bg-black/10 dark:bg-white/10 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/15'
           }`}
         >
-          Playlists
+          {l10n('Playlists')}
         </button>
       </div>
 
@@ -813,9 +817,11 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
             size={40}
             className="mx-auto mb-3 opacity-40 text-purple-600 dark:text-purple-400"
           />
-          <p className="text-base font-bold text-gray-900 dark:text-white">No results found</p>
+          <p className="text-base font-bold text-gray-900 dark:text-white">
+            {l10n('No results found')}
+          </p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-            Try adjusting your search query or switching sources in the search bar.
+            {l10n('Try adjusting your search query or switching sources in the search bar.')}
           </p>
         </div>
       )}
@@ -827,14 +833,15 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
           {results.length > 0 && (
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Songs</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{l10n('Songs')}</h3>
                 {results.length > 5 && (
                   <button
                     type="button"
                     onClick={() => setSearchCategory('tracks')}
                     className="text-xs font-bold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:underline transition-colors cursor-pointer"
                   >
-                    Show all ({results.length})
+                    {l10n('Show all (')}
+                    {results.length})
                   </button>
                 )}
               </div>
@@ -922,29 +929,29 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                             {source === 'all' &&
                               (isSoundCloud ? (
                                 <span
-                                  title="SoundCloud"
+                                  title={l10n('SoundCloud')}
                                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#FF5500]/15 text-[#FF7733] border border-[#FF5500]/30 shrink-0"
                                 >
                                   <SoundCloudBrandIcon
                                     size={12}
                                     className="shrink-0 inline-block align-middle"
                                   />
-                                  <span className="leading-none">SoundCloud</span>
+                                  <span className="leading-none">{l10n('SoundCloud')}</span>
                                 </span>
                               ) : isSpotify ? (
                                 <span
-                                  title="Spotify"
+                                  title={l10n('Spotify')}
                                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#1DB954]/15 text-[#1ED760] border border-[#1DB954]/30 shrink-0"
                                 >
                                   <SpotifyBrandIcon size={12} className="shrink-0" />
-                                  <span className="leading-none">Spotify</span>
+                                  <span className="leading-none">{l10n('Spotify')}</span>
                                 </span>
                               ) : null)}
                           </div>
                           {/* Label: Song • Artist */}
                           <p className="text-xs text-gray-500 dark:text-gray-400 truncate flex items-center gap-1.5 mt-0.5">
                             <span className="text-gray-700 dark:text-gray-300 font-medium">
-                              Song
+                              {l10n('Song')}
                             </span>
                             <span className="text-gray-400 dark:text-gray-600">•</span>
                             <span className="truncate">{track.artist}</span>
@@ -974,7 +981,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                           type="button"
                           data-menu-trigger="true"
                           onClick={(e) => handleTrackThreeDots(e, track)}
-                          title="More actions"
+                          title={l10n('More actions')}
                           className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all cursor-pointer"
                         >
                           <MoreHorizontal size={16} />
@@ -995,14 +1002,17 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
           {matchingPlaylists.length > 0 && (
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Playlists</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {l10n('Playlists')}
+                </h3>
                 {matchingPlaylists.length > 6 && (
                   <button
                     type="button"
                     onClick={() => setSearchCategory('playlists')}
                     className="text-xs font-bold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:underline transition-colors cursor-pointer"
                   >
-                    Show all ({matchingPlaylists.length})
+                    {l10n('Show all (')}
+                    {matchingPlaylists.length})
                   </button>
                 )}
               </div>
@@ -1025,7 +1035,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                               className="shrink-0 inline-block align-middle"
                             />
                             <span className="text-[10px] font-bold text-[#FF7733] leading-none">
-                              SoundCloud
+                              {l10n('SoundCloud')}
                             </span>
                           </div>
                         ) : playlist.source === 'spotify' || playlist.id.startsWith('sp-pl-') ? (
@@ -1035,7 +1045,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                               className="shrink-0 inline-block align-middle"
                             />
                             <span className="text-[10px] font-bold text-[#1ED760] leading-none">
-                              Spotify
+                              {l10n('Spotify')}
                             </span>
                           </div>
                         ) : null)}
@@ -1081,7 +1091,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
 
                     {/* Label: Playlist • Creator */}
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 truncate">
-                      Playlist •{' '}
+                      {l10n('Playlist •')}{' '}
                       <span className="text-gray-700 dark:text-gray-300 font-medium">
                         {playlist.creator}
                       </span>
@@ -1113,17 +1123,17 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
             <thead>
               <tr className="border-b border-black/10 dark:border-white/10 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                 <th className="py-2.5 px-3 text-center">#</th>
-                <th className="py-2.5 px-3">Title</th>
-                {visibleColumns.album && <th className="py-2.5 px-3">Album</th>}
+                <th className="py-2.5 px-3">{l10n('Title')}</th>
+                {visibleColumns.album && <th className="py-2.5 px-3">{l10n('Album')}</th>}
                 {visibleColumns.duration && (
-                  <th className="py-2.5 px-3 text-right" aria-label="Duration">
+                  <th className="py-2.5 px-3 text-right" aria-label={l10n('Duration')}>
                     <div className="flex items-center justify-end gap-2 relative">
                       <Clock size={14} />
                       <button
                         ref={columnsBtnRef}
                         type="button"
                         onClick={() => setIsColumnsMenuOpen((prev) => !prev)}
-                        aria-label="Configure columns"
+                        aria-label={l10n('Configure columns')}
                         className={`p-1 rounded hover:text-gray-900 hover:bg-black/5 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer ${
                           isColumnsMenuOpen
                             ? 'text-purple-600 dark:text-purple-400 bg-black/5 dark:bg-white/10'
@@ -1140,7 +1150,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                           className="absolute right-0 top-8 z-30 w-44 rounded-xl glass-modal backdrop-blur-2xl border border-black/10 dark:border-white/10 shadow-2xl p-2 text-gray-900 dark:text-white select-none animate-fadeIn text-left normal-case"
                         >
                           <div className="px-2 py-1 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                            Columns
+                            {l10n('Columns')}
                           </div>
 
                           {/* Album checkbox */}
@@ -1152,7 +1162,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                               <span className="text-gray-400 dark:text-gray-500 font-mono text-[10px]">
                                 ::::
                               </span>
-                              <span>Album</span>
+                              <span>{l10n('Album')}</span>
                             </div>
                             <input
                               type="checkbox"
@@ -1173,7 +1183,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                               <span className="text-gray-400 dark:text-gray-500 font-mono text-[10px]">
                                 ::::
                               </span>
-                              <span>Duration</span>
+                              <span>{l10n('Duration')}</span>
                             </div>
                             <input
                               type="checkbox"
@@ -1281,27 +1291,27 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                               track.id.startsWith('sc-') ||
                               track.id.startsWith('soundcloud-') ? (
                                 <span
-                                  title="SoundCloud"
+                                  title={l10n('SoundCloud')}
                                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#FF5500]/15 text-[#FF7733] border border-[#FF5500]/30 shrink-0"
                                 >
                                   <SoundCloudBrandIcon
                                     size={12}
                                     className="shrink-0 inline-block align-middle"
                                   />
-                                  <span className="leading-none">SoundCloud</span>
+                                  <span className="leading-none">{l10n('SoundCloud')}</span>
                                 </span>
                               ) : track.source === 'spotify' ||
                                 track.id.startsWith('sp-') ||
                                 track.id.startsWith('spotify-') ? (
                                 <span
-                                  title="Spotify"
+                                  title={l10n('Spotify')}
                                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#1DB954]/15 text-[#1ED760] border border-[#1DB954]/30 shrink-0"
                                 >
                                   <SpotifyBrandIcon
                                     size={12}
                                     className="shrink-0 inline-block align-middle"
                                   />
-                                  <span className="leading-none">Spotify</span>
+                                  <span className="leading-none">{l10n('Spotify')}</span>
                                 </span>
                               ) : null)}
                           </div>
@@ -1347,7 +1357,7 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                             type="button"
                             data-menu-trigger="true"
                             onClick={(e) => handleTrackThreeDots(e, track)}
-                            title="More actions"
+                            title={l10n('More actions')}
                             className="p-1 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                           >
                             <MoreHorizontal size={15} />
@@ -1380,10 +1390,10 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                       size={14}
                       className="animate-spin text-purple-600 dark:text-purple-400"
                     />
-                    <span>Loading more tracks...</span>
+                    <span>{l10n('Loading more tracks...')}</span>
                   </>
                 ) : (
-                  <span>Load more tracks</span>
+                  <span>{l10n('Load more tracks')}</span>
                 )}
               </button>
             </div>
@@ -1411,14 +1421,14 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
                         className="shrink-0 inline-block align-middle"
                       />
                       <span className="text-[10px] font-bold text-[#FF7733] leading-none">
-                        SoundCloud
+                        {l10n('SoundCloud')}
                       </span>
                     </div>
                   ) : playlist.source === 'spotify' || playlist.id.startsWith('sp-pl-') ? (
                     <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full backdrop-blur-md bg-black/80 border border-[#1DB954]/30 flex items-center gap-1.5 shadow-md pointer-events-none">
                       <SpotifyBrandIcon size={12} className="shrink-0 inline-block align-middle" />
                       <span className="text-[10px] font-bold text-[#1ED760] leading-none">
-                        Spotify
+                        {l10n('Spotify')}
                       </span>
                     </div>
                   ) : null)}
@@ -1464,13 +1474,13 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
 
               {/* Subtitle: "By [Creator]" */}
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 truncate">
-                By{' '}
+                {l10n('By')}{' '}
                 <span className="text-gray-700 dark:text-gray-300 font-medium">
                   {playlist.creator}
                 </span>
                 {(playlist as any).trackCount ? (
                   <span className="text-gray-400 dark:text-gray-500 ml-1">
-                    ({(playlist as any).trackCount} tracks)
+                    ({(playlist as any).trackCount} {l10n('tracks)')}
                   </span>
                 ) : null}
               </p>
@@ -1491,10 +1501,10 @@ export const MusicSearchResultsView: React.FC<MusicSearchResultsViewProps> = ({
             {isLoadingMorePlaylists ? (
               <>
                 <Loader2 size={14} className="animate-spin text-purple-600 dark:text-purple-400" />
-                <span>Loading more playlists...</span>
+                <span>{l10n('Loading more playlists...')}</span>
               </>
             ) : (
-              <span>Load more playlists</span>
+              <span>{l10n('Load more playlists')}</span>
             )}
           </button>
         </div>

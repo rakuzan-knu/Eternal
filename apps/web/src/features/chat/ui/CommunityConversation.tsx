@@ -4,6 +4,7 @@ import { chatApi } from '@/entities/chat';
 import { queryKeys } from '@/shared/api/queryKeys';
 import { useUIStore } from '@/shared/model/useUIStore';
 import ChatThread from './ChatThread';
+import { l10n } from '@/shared/lib/i18n';
 
 /** Only mount after the owning page has resolved active channel membership. */
 export function CommunityConversation({
@@ -39,19 +40,19 @@ export function CommunityConversation({
   if (conversation.isPending)
     return (
       <div className="community-workspace-state" role="status">
-        Loading conversation…
+        {l10n('Loading conversation…')}
       </div>
     );
   if (conversation.isError || !valid)
     return (
       <div className="community-workspace-state" role="alert">
-        <h2>Conversation unavailable</h2>
-        <p>Your access may have changed. Your other channels are still available.</p>
+        <h2>{l10n('Conversation unavailable')}</h2>
+        <p>{l10n('Your access may have changed. Your other channels are still available.')}</p>
         <button className="community-action" onClick={() => void conversation.refetch()}>
-          Try again
+          {l10n('Try again')}
         </button>
         <button className="community-action" onClick={onClose}>
-          Back to channels
+          {l10n('Back to channels')}
         </button>
       </div>
     );

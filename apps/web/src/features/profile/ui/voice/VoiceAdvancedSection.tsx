@@ -20,6 +20,7 @@ import { useVoiceVideoSettingsStore } from '@/features/chat/model/useVoiceVideoS
 import { useSoundSettingsStore } from '@/features/chat/model/useSoundSettingsStore';
 import { useThemeStore } from '@/shared/model/useThemeStore';
 import { useCallStore } from '@/features/chat/model/callStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export const VoiceAdvancedSection: React.FC = () => {
   const accentColor = useThemeStore((s) => s.accentColor) || '#5865F2';
@@ -77,9 +78,11 @@ export const VoiceAdvancedSection: React.FC = () => {
       className="flex flex-col gap-6 pt-6 border-t border-black/10 dark:border-white/[0.06]"
     >
       <div>
-        <h3 className="text-xl font-bold text-gray-950 dark:text-white">Advanced</h3>
+        <h3 className="text-xl font-bold text-gray-950 dark:text-white">{l10n('Advanced')}</h3>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-          Advanced encryption, network topology, hardware optimization, and accessibility settings
+          {l10n(
+            'Advanced encryption, network topology, hardware optimization, and accessibility settings',
+          )}
         </p>
       </div>
 
@@ -95,12 +98,13 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="flex items-center gap-2">
               <EyeOff size={16} className="text-purple-400 shrink-0" />
               <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                Ghost Mode (ZKP Anonymous Call)
+                {l10n('Ghost Mode (ZKP Anonymous Call)')}
               </span>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-              Schnorr Non-Interactive Zero-Knowledge Proof. Proves account authenticity and
-              reputation without disclosing ID, phone number, or IP address.
+              {l10n(
+                'Schnorr Non-Interactive Zero-Knowledge Proof. Proves account authenticity and reputation without disclosing ID, phone number, or IP address.',
+              )}
             </p>
           </div>
 
@@ -134,12 +138,13 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="flex items-center gap-2">
               <Compass size={16} className="text-emerald-400 shrink-0" />
               <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                Traveler / Eco Mode
+                {l10n('Traveler / Eco Mode')}
               </span>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-              Reduces bandwidth usage by over 80%: caps Opus audio stream to 12 kbps, pauses
-              incoming video decoding, and saves battery life.
+              {l10n(
+                'Reduces bandwidth usage by over 80%: caps Opus audio stream to 12 kbps, pauses incoming video decoding, and saves battery life.',
+              )}
             </p>
           </div>
 
@@ -178,8 +183,9 @@ export const VoiceAdvancedSection: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                Adaptive GCC delay gradient estimation instead of static RTT throttling. Prevents
-                video collapse at 600+ ms latency and smooths Starlink jitter spikes.
+                {l10n(
+                  'Adaptive GCC delay gradient estimation instead of static RTT throttling. Prevents video collapse at 600+ ms latency and smooths Starlink jitter spikes.',
+                )}
               </p>
             </div>
 
@@ -211,7 +217,7 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 text-[11px] font-mono mt-1">
               <div>
                 <span className="text-gray-500 dark:text-gray-400 block text-[10px]">
-                  Baseline RTT:
+                  {l10n('Baseline RTT:')}
                 </span>
                 <span className="font-semibold text-sky-500 dark:text-sky-400">
                   {networkStats?.baselineRtt !== undefined ? `${networkStats.baselineRtt}ms` : '—'}
@@ -219,7 +225,7 @@ export const VoiceAdvancedSection: React.FC = () => {
               </div>
               <div>
                 <span className="text-gray-500 dark:text-gray-400 block text-[10px]">
-                  Delay Gradient:
+                  {l10n('Delay Gradient:')}
                 </span>
                 <span className="font-semibold text-emerald-500 dark:text-emerald-400">
                   {networkStats?.delayGradient !== undefined
@@ -229,7 +235,7 @@ export const VoiceAdvancedSection: React.FC = () => {
               </div>
               <div>
                 <span className="text-gray-500 dark:text-gray-400 block text-[10px]">
-                  Link Type:
+                  {l10n('Link Type:')}
                 </span>
                 <span className="font-semibold text-indigo-500 dark:text-indigo-400">
                   {networkStats?.isSatellite ? 'Satellite (NTN)' : 'Terrestrial'}
@@ -256,8 +262,9 @@ export const VoiceAdvancedSection: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-              Pulsing screen edge highlight and device vibration for incoming calls for
-              hard-of-hearing users.
+              {l10n(
+                'Pulsing screen edge highlight and device vibration for incoming calls for hard-of-hearing users.',
+              )}
             </p>
           </div>
 
@@ -291,12 +298,13 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="flex items-center gap-2">
               <Sparkles size={16} className="text-cyan-400 shrink-0" />
               <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                Synesthetic Speech Visualizer
+                {l10n('Synesthetic Speech Visualizer')}
               </span>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-              Tonal color halo around speaker video visualizing voice pitch and amplitude without
-              subtitles.
+              {l10n(
+                'Tonal color halo around speaker video visualizing voice pitch and amplitude without subtitles.',
+              )}
             </p>
           </div>
 
@@ -330,12 +338,13 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="flex items-center gap-2">
               <Mic2 size={16} className="text-violet-400 shrink-0" />
               <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                Hands-Free Voice Commands
+                {l10n('Hands-Free Voice Commands')}
               </span>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-              Speech recognition for call controls ("Mute mic", "Enable camera", "End call") without
-              pressing keys.
+              {l10n(
+                'Speech recognition for call controls ("Mute mic", "Enable camera", "End call") without pressing keys.',
+              )}
             </p>
           </div>
 
@@ -376,12 +385,13 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="flex items-center gap-2">
               <Layers size={16} className="text-emerald-400 shrink-0" />
               <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                Video Grid Virtualization (WebGL Grid)
+                {l10n('Video Grid Virtualization (WebGL Grid)')}
               </span>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-              Combines video streams into a unified WebGL Canvas draw call, preventing decoder
-              overload and FPS drops in group calls.
+              {l10n(
+                'Combines video streams into a unified WebGL Canvas draw call, preventing decoder overload and FPS drops in group calls.',
+              )}
             </p>
           </div>
 
@@ -427,11 +437,12 @@ export const VoiceAdvancedSection: React.FC = () => {
           >
             <div className="pr-4 min-w-0">
               <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                Show Diagnostics Settings
+                {l10n('Show Diagnostics Settings')}
               </span>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                Settings for technical diagnostic information, debug log telemetry, E2EE
-                verification, and network stress tests.
+                {l10n(
+                  'Settings for technical diagnostic information, debug log telemetry, E2EE verification, and network stress tests.',
+                )}
               </p>
             </div>
 
@@ -462,7 +473,7 @@ export const VoiceAdvancedSection: React.FC = () => {
               }}
             >
               <span className="text-sm font-semibold text-gray-950 dark:text-white">
-                Hide Diagnostics Settings
+                {l10n('Hide Diagnostics Settings')}
               </span>
               <button
                 type="button"
@@ -480,10 +491,10 @@ export const VoiceAdvancedSection: React.FC = () => {
             <div className="flex items-center justify-between py-2 border-t border-black/[0.06] dark:border-white/[0.06]">
               <div className="pr-4 min-w-0">
                 <span className="text-sm font-semibold text-gray-950 dark:text-white block">
-                  Stream Information Overlay
+                  {l10n('Stream Information Overlay')}
                 </span>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                  Display stream information on video hover
+                  {l10n('Display stream information on video hover')}
                 </p>
               </div>
 
@@ -520,31 +531,33 @@ export const VoiceAdvancedSection: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-1 text-[11px] text-emerald-500 dark:text-emerald-400 font-mono">
                   <ShieldCheck size={13} />
-                  <span>SAS: {sasCode || '—'}</span>
+                  <span>
+                    {l10n('SAS:')} {sasCode || '—'}
+                  </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-4 gap-2 text-center text-[11px]">
                 <div className="bg-white/80 dark:bg-black/40 rounded-xl p-2 border border-black/5 dark:border-white/5 shadow-2xs">
-                  <div className="text-gray-400 text-[10px]">Bitrate</div>
+                  <div className="text-gray-400 text-[10px]">{l10n('Bitrate')}</div>
                   <div className="font-semibold text-gray-900 dark:text-white font-mono">
                     {networkStats ? `${networkStats.bitrate}k` : 'Auto'}
                   </div>
                 </div>
                 <div className="bg-white/80 dark:bg-black/40 rounded-xl p-2 border border-black/5 dark:border-white/5 shadow-2xs">
-                  <div className="text-gray-400 text-[10px]">Loss</div>
+                  <div className="text-gray-400 text-[10px]">{l10n('Loss')}</div>
                   <div className="font-semibold text-emerald-500 dark:text-emerald-400 font-mono">
                     {networkStats ? `${networkStats.packetLoss}%` : '0%'}
                   </div>
                 </div>
                 <div className="bg-white/80 dark:bg-black/40 rounded-xl p-2 border border-black/5 dark:border-white/5 shadow-2xs">
-                  <div className="text-gray-400 text-[10px]">RTT</div>
+                  <div className="text-gray-400 text-[10px]">{l10n('RTT')}</div>
                   <div className="font-semibold text-gray-900 dark:text-white font-mono">
                     {networkStats ? `${networkStats.rtt}ms` : '<30ms'}
                   </div>
                 </div>
                 <div className="bg-white/80 dark:bg-black/40 rounded-xl p-2 border border-black/5 dark:border-white/5 shadow-2xs">
-                  <div className="text-gray-400 text-[10px]">Jitter</div>
+                  <div className="text-gray-400 text-[10px]">{l10n('Jitter')}</div>
                   <div className="font-semibold text-gray-900 dark:text-white font-mono">
                     {networkStats ? `${networkStats.jitter}ms` : '<5ms'}
                   </div>
@@ -552,7 +565,7 @@ export const VoiceAdvancedSection: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 pt-1 border-t border-black/5 dark:border-white/5">
-                <span>NAT Topology:</span>
+                <span>{l10n('NAT Topology:')}</span>
                 <span
                   className={
                     isPeerRelayActive
@@ -567,7 +580,7 @@ export const VoiceAdvancedSection: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 pt-1 border-t border-black/5 dark:border-white/5">
-                <span>Signaling Transport:</span>
+                <span>{l10n('Signaling Transport:')}</span>
                 <span
                   className={
                     transportProtocol === 'quic'
@@ -596,12 +609,12 @@ export const VoiceAdvancedSection: React.FC = () => {
                       </span>
                       {chaosConfig.preset !== 'clean' && (
                         <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/40 animate-pulse">
-                          Active Chaos
+                          {l10n('Active Chaos')}
                         </span>
                       )}
                     </div>
                     <p className="text-[10px] text-rose-500/80 dark:text-rose-200/70">
-                      Network stress testing and connection instability simulation
+                      {l10n('Network stress testing and connection instability simulation')}
                     </p>
                   </div>
                 </div>
@@ -612,7 +625,7 @@ export const VoiceAdvancedSection: React.FC = () => {
                     onClick={() => setChaosPreset('clean')}
                     className="px-2 py-1 rounded-lg text-[10px] bg-black/5 hover:bg-black/10 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-700 dark:text-gray-300 transition-colors border border-black/10 dark:border-white/10 cursor-pointer"
                   >
-                    Reset
+                    {l10n('Reset')}
                   </button>
                 )}
               </div>
@@ -649,7 +662,7 @@ export const VoiceAdvancedSection: React.FC = () => {
                   <div className="flex justify-between text-[11px] text-gray-600 dark:text-gray-300">
                     <span className="flex items-center gap-1">
                       <AlertTriangle size={12} className="text-amber-500" />
-                      <span>Packet Loss Simulation</span>
+                      <span>{l10n('Packet Loss Simulation')}</span>
                     </span>
                     <span className="font-semibold text-rose-500 dark:text-rose-400 font-mono">
                       {Math.round(chaosConfig.packetLossRatio * 100)}%
@@ -674,9 +687,10 @@ export const VoiceAdvancedSection: React.FC = () => {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <div className="flex justify-between text-[11px] text-gray-600 dark:text-gray-300">
-                      <span>Latency (RTT)</span>
+                      <span>{l10n('Latency (RTT)')}</span>
                       <span className="font-semibold text-amber-500 font-mono">
-                        {chaosConfig.rttDelayMs}ms
+                        {chaosConfig.rttDelayMs}
+                        {l10n('ms')}
                       </span>
                     </div>
                     <input
@@ -697,9 +711,10 @@ export const VoiceAdvancedSection: React.FC = () => {
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-[11px] text-gray-600 dark:text-gray-300">
-                      <span>Jitter</span>
+                      <span>{l10n('Jitter')}</span>
                       <span className="font-semibold text-amber-500 font-mono">
-                        ±{chaosConfig.jitterMs}ms
+                        ±{chaosConfig.jitterMs}
+                        {l10n('ms')}
                       </span>
                     </div>
                     <input
@@ -722,7 +737,7 @@ export const VoiceAdvancedSection: React.FC = () => {
                 {/* Bandwidth Throttle */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-[11px] text-gray-600 dark:text-gray-300">
-                    <span>Bandwidth Limit</span>
+                    <span>{l10n('Bandwidth Limit')}</span>
                     <span className="font-semibold text-indigo-500 dark:text-indigo-400 font-mono">
                       {chaosConfig.bandwidthLimitKbps === 0
                         ? 'No limit'
@@ -761,10 +776,10 @@ export const VoiceAdvancedSection: React.FC = () => {
                     />
                     <div>
                       <div className="text-[11px] font-medium text-gray-950 dark:text-white">
-                        Network Flapping Mode
+                        {l10n('Network Flapping Mode')}
                       </div>
                       <div className="text-[9px] text-gray-500 dark:text-gray-400">
-                        Drop peer connection every 5 seconds
+                        {l10n('Drop peer connection every 5 seconds')}
                       </div>
                     </div>
                   </div>
@@ -807,7 +822,7 @@ export const VoiceAdvancedSection: React.FC = () => {
           onClick={() => setIsResetConfirmOpen(true)}
           className="shrink-0 text-[#f23f43] hover:text-[#fa5252] bg-black/5 hover:bg-black/10 dark:bg-[#2b2d31] dark:hover:bg-[#35373c] border border-black/10 dark:border-white/5 px-4 py-2 text-xs font-semibold rounded-xl transition active:scale-95 shadow-xs cursor-pointer"
         >
-          Reset
+          {l10n('Reset')}
         </button>
       </div>
 
@@ -828,14 +843,15 @@ export const VoiceAdvancedSection: React.FC = () => {
                 <AlertTriangle size={20} />
               </div>
               <div className="flex flex-col">
-                <h4 className="text-base font-bold">Reset Settings?</h4>
-                <p className="text-xs text-gray-400 mt-0.5">Voice, video, and sounds</p>
+                <h4 className="text-base font-bold">{l10n('Reset Settings?')}</h4>
+                <p className="text-xs text-gray-400 mt-0.5">{l10n('Voice, video, and sounds')}</p>
               </div>
             </div>
 
             <p className="text-xs text-gray-300 leading-relaxed">
-              Are you sure you want to reset all voice, video, and sound settings? All sliders,
-              toggles, and volume levels will revert to their original defaults.
+              {l10n(
+                'Are you sure you want to reset all voice, video, and sound settings? All sliders, toggles, and volume levels will revert to their original defaults.',
+              )}
             </p>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/[0.06]">
@@ -844,14 +860,14 @@ export const VoiceAdvancedSection: React.FC = () => {
                 onClick={() => setIsResetConfirmOpen(false)}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-white/10 transition cursor-pointer"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmReset}
                 className="bg-[#da373c] hover:bg-[#c02e33] active:bg-[#a6262b] text-white px-5 py-2 rounded-xl text-xs font-bold transition shadow-lg cursor-pointer"
               >
-                Reset
+                {l10n('Reset')}
               </button>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { CONTRIBUTOR_TIERS, getContributorTierByCount } from '@/entities/profile
 import ContributorTierBadge from '@/entities/profile/ui/ContributorTierBadge';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useGitHubPRCount } from '@/entities/profile/model/useGitHubPRCount';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ContributorBadgeModalProps {
   isOpen: boolean;
@@ -69,14 +70,15 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
           <div className="flex flex-col items-center gap-2 max-w-lg">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
               <Award size={14} className="text-emerald-400" />
-              Contributor Badge System
+              {l10n('Contributor Badge System')}
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Contributor Profile Badges
+              {l10n('Contributor Profile Badges')}
             </h2>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              Earn evolving badges by merging Pull Requests into our repository or submitting
-              verified useful bug reports to the team.
+              {l10n(
+                'Earn evolving badges by merging Pull Requests into our repository or submitting verified useful bug reports to the team.',
+              )}
             </p>
           </div>
 
@@ -86,7 +88,9 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
                 <GitPullRequest size={20} />
               </div>
               <div className="text-left">
-                <span className="text-xs text-gray-400 font-medium block">Merged PRs</span>
+                <span className="text-xs text-gray-400 font-medium block">
+                  {l10n('Merged PRs')}
+                </span>
                 <span className="text-lg font-bold text-white">{currentPRs}</span>
               </div>
             </div>
@@ -96,7 +100,9 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
                 <ShieldCheck size={20} />
               </div>
               <div className="text-left">
-                <span className="text-xs text-gray-400 font-medium block">Useful Reports</span>
+                <span className="text-xs text-gray-400 font-medium block">
+                  {l10n('Useful Reports')}
+                </span>
                 <span className="text-lg font-bold text-white">{currentReports}</span>
               </div>
             </div>
@@ -106,7 +112,9 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
                 <Award size={20} />
               </div>
               <div className="text-left">
-                <span className="text-xs text-gray-400 font-medium block">Total Contributions</span>
+                <span className="text-xs text-gray-400 font-medium block">
+                  {l10n('Total Contributions')}
+                </span>
                 <span className="text-lg font-bold text-cyan-300">{totalContributions}</span>
               </div>
             </div>
@@ -116,9 +124,9 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
             <div className="w-full flex flex-col gap-1.5 text-left">
               <div className="flex justify-between text-xs text-gray-400 font-medium">
                 <span>
-                  Next Level: <strong className="text-white">{nextTier.name}</strong> (
-                  {nextTier.countRequired} contribution{nextTier.countRequired > 1 ? 's' : ''}{' '}
-                  required)
+                  {l10n('Next Level:')} <strong className="text-white">{nextTier.name}</strong> (
+                  {nextTier.countRequired} {l10n('contribution')}
+                  {nextTier.countRequired > 1 ? 's' : ''} {l10n('required)')}
                 </span>
                 <span className="text-emerald-400 font-bold">{Math.round(progressPercent)}%</span>
               </div>
@@ -146,7 +154,7 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
                 >
                   {isActiveLevel && (
                     <div className="absolute -top-2.5 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md flex items-center gap-1">
-                      <Check size={10} /> Active
+                      <Check size={10} /> {l10n('Active')}
                     </div>
                   )}
 
@@ -165,8 +173,9 @@ export const ContributorBadgeModal: React.FC<ContributorBadgeModalProps> = ({
 
           <div className="w-full pt-4 border-t border-white/[0.08] text-xs text-gray-400 text-center">
             <span>
-              Contributions are automatically synced when a pull request is merged into main or a
-              bug report is verified.
+              {l10n(
+                'Contributions are automatically synced when a pull request is merged into main or a bug report is verified.',
+              )}
             </span>
           </div>
         </div>

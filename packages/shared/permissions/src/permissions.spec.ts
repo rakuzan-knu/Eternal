@@ -133,3 +133,45 @@ describe('restriction limits', () => {
     expect(restrictionExpiresAt('permanent', now)).toBeNull();
   });
 });
+
+describe('per-grant denied permissions', () => {
+  it('removes only the denied permissions of that grant', () => {
+    const result = resolvePermissions([
+      {
+        role: 'admin',
+        scopeType: null,
+        scopeId: null,
+        expiresAt: null,
+        denied: ['roles.grant', 'flags.write'],
+      },
+    ]);
+    expect(result.permissions).not.toContain('roles.grant');
+    expect(result.permissions).not.toContain('flags.write');
+    expect(result.permissions).toContain('user.ban.permanent');
+  });
+
+  it('cannot add permissions and never touches owners', () => {
+    const result = resolvePermissions(
+      [
+        {
+          role: 'investor',
+          scopeType: null,
+          scopeId: null,
+          expiresAt: null,
+          denied: ['business.read'],
+        },
+      ],
+      { isOwner: true },
+    );
+    expect(result.permissions).toContain('business.read');
+  });
+
+  it('gives the security role read access without moderation', () => {
+    const result = resolvePermissions([
+      { role: 'security', scopeType: null, scopeId: null, expiresAt: null },
+    ]);
+    expect(result.permissions).toContain('security.sessions.read');
+    expect(result.permissions).not.toContain('user.ban.temp');
+    expect(result.permissions).not.toContain('roles.grant');
+  });
+});

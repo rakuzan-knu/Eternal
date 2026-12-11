@@ -5,6 +5,7 @@ import { useAccountsStore } from '@/shared/model/useAccountsStore';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { MenuItem } from './MenuItem';
 import { HoverFlyout } from './HoverFlyout';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AccountSwitcherMenuItemProps {
   onSwitchAccount: (id: string) => void;
@@ -22,12 +23,12 @@ export function AccountSwitcherMenuItem({
   return (
     <HoverFlyout
       trigger={({ toggle }) => (
-        <MenuItem icon={Users} label="Change account" hasChevron onClick={toggle} />
+        <MenuItem icon={Users} label={l10n('Change account')} hasChevron onClick={toggle} />
       )}
     >
       <div className="flex flex-col gap-1 p-1">
         <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 select-none">
-          Accounts
+          {l10n('Accounts')}
         </div>
 
         <div className="flex flex-col gap-1 max-h-56 overflow-y-auto pr-1">
@@ -78,7 +79,7 @@ export function AccountSwitcherMenuItem({
           onClick={onOpenManageAccounts}
           className="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
         >
-          Manage accounts
+          {l10n('Manage accounts')}
         </button>
       </div>
     </HoverFlyout>

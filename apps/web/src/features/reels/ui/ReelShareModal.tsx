@@ -4,6 +4,7 @@ import Modal from '@/shared/ui/Modal';
 import type { ReelItem } from '../api/reelsApi';
 import { useRecordReelShare } from '../api/reelsApi';
 import { ReelSendFriendsModal, type ReelDirectMessageSender } from './ReelSendFriendsModal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReelShareModalProps {
   reel: ReelItem;
@@ -257,7 +258,7 @@ export const ReelShareModal: React.FC<ReelShareModalProps> = ({
   return (
     <Modal
       onClose={onClose}
-      aria-label="Share"
+      aria-label={l10n('Share')}
       className="relative w-[calc(100%-2rem)] max-w-lg glass-modal border border-black/10 dark:border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 animate-in zoom-in-95 duration-200 backdrop-blur-md text-gray-900 dark:text-white"
     >
       {(requestClose) => (
@@ -276,12 +277,12 @@ export const ReelShareModal: React.FC<ReelShareModalProps> = ({
           <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
             <div className="w-8" />
             <h3 className="text-gray-900 dark:text-white font-bold text-base sm:text-lg tracking-wide text-center">
-              Share
+              {l10n('Share')}
             </h3>
             <button
               onClick={requestClose}
               className="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-950 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Close"
+              aria-label={l10n('Close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -289,8 +290,9 @@ export const ReelShareModal: React.FC<ReelShareModalProps> = ({
 
           {showRepostHint && (
             <p role="status" className="text-sm text-gray-600 dark:text-zinc-300">
-              Reposting to your feed is not available yet. Choose Send to Friends to share this
-              reel.
+              {l10n(
+                'Reposting to your feed is not available yet. Choose Send to Friends to share this reel.',
+              )}
             </p>
           )}
 

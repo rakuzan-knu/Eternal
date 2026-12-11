@@ -21,6 +21,7 @@
       "@shared/*": ["../../packages/shared/*/src/index.ts"],
       "@shared/contracts": ["../../packages/shared/contracts/src/index.ts"],
       "@social-network/shared-features": ["../../packages/shared/features/src/index.ts"],
+      "@social-network/shared-i18n": ["../../packages/shared/i18n/src/index.ts"],
       "@social-network/shared-permissions": ["../../packages/shared/permissions/src/index.ts"],
       "@social-network/*": ["../../packages/*/src/index.ts", "../../packages/shared/*/src/index.ts"]
     },

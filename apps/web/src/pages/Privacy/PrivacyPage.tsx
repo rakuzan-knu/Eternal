@@ -7,6 +7,7 @@ import { SEOHead } from '../../shared/seo';
 import { ShieldCheck, Database, Cpu, Eye, KeyRound, Mail } from 'lucide-react';
 import { useLanguageStore } from '../../shared/lib/language/languageStore';
 import { getLegalTranslation } from './data/privacyTranslations';
+import { l10n } from '@/shared/lib/i18n';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   ShieldCheck: <ShieldCheck className="w-5 h-5 text-purple-400" />,
@@ -218,7 +219,7 @@ export const PrivacyPage: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-xs font-black tracking-widest text-purple-400 uppercase">
-                      Section {section.number}
+                      {l10n('Section')} {section.number}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
                       {section.title}

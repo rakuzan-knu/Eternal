@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useChatActivityMap } from '../model/useChatActivityMap';
 import type { DayActivityItem } from '../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ChatDatePickerProps {
   conversationId: string;
@@ -387,7 +388,7 @@ export default function ChatDatePicker({
                 setViewMode('roller');
               }}
               className="flex items-center gap-1.5 px-2 py-1 -ml-1 rounded-lg text-sm font-bold text-white hover:bg-white/10 hover:text-purple-300 transition group cursor-pointer"
-              title="Click to select month and year"
+              title={l10n('Click to select month and year')}
             >
               <span>
                 {MONTH_NAMES[currentMonth - 1]} {currentYear}
@@ -403,7 +404,7 @@ export default function ChatDatePicker({
                 type="button"
                 onClick={handlePrevMonth}
                 className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition active:scale-95 cursor-pointer"
-                title="Previous month"
+                title={l10n('Previous month')}
               >
                 <ChevronLeft size={16} />
               </button>
@@ -411,7 +412,7 @@ export default function ChatDatePicker({
                 type="button"
                 onClick={handleNextMonth}
                 className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition active:scale-95 cursor-pointer"
-                title="Next month"
+                title={l10n('Next month')}
               >
                 <ChevronRight size={16} />
               </button>
@@ -537,14 +538,14 @@ export default function ChatDatePicker({
               onClick={handleJumpToToday}
               className="text-xs font-medium text-purple-400 hover:text-purple-300 transition cursor-pointer"
             >
-              Jump to Today
+              {l10n('Jump to Today')}
             </button>
             <button
               type="button"
               onClick={onClose}
               className="text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer"
             >
-              Close
+              {l10n('Close')}
             </button>
           </div>
         </>
@@ -610,7 +611,7 @@ export default function ChatDatePicker({
               onClick={() => setViewMode('calendar')}
               className="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-white/5 transition cursor-pointer"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="button"
@@ -621,7 +622,7 @@ export default function ChatDatePicker({
               }}
               className="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white shadow-lg shadow-purple-600/30 transition cursor-pointer"
             >
-              Show
+              {l10n('Show')}
             </button>
           </div>
         </div>

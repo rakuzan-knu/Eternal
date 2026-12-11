@@ -75,9 +75,13 @@ import { USER_KEY } from '@/shared/api/queryKeys';
 import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { userApi } from '@/entities/profile/api/userApi';
 import { ConfigureIntegrationModal } from '@/features/profile/ui/integrations/ConfigureIntegrationModal';
-import { PLATFORMS_LIST, type PlatformConfig } from '@/features/profile/ui/integrations/platforms';
+import {
+  useEnabledPlatforms,
+  type PlatformConfig,
+} from '@/features/profile/ui/integrations/platforms';
 import { UnlinkConfirmationModal } from '@/features/profile/ui/integrations/UnlinkConfirmationModal';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ShowcaseQuickEditorProps {
   isOpen: boolean;
@@ -195,6 +199,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
   initialTab = 'media',
   initialMediaType = ShowcaseMediaType.GAME,
 }) => {
+  const enabledPlatforms = useEnabledPlatforms();
   const [activeTab, setActiveTab] = useState<
     'media' | 'spotlight' | 'meta' | 'activity' | 'privacy' | 'anthem' | 'wishlist'
   >(initialTab);
@@ -933,7 +938,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
               style={{ backgroundColor: accentColor, color: accentColor }}
             />
             <h3 className="text-lg font-bold text-white tracking-wide">
-              Customize Profile Showcase
+              {l10n('Customize Profile Showcase')}
             </h3>
           </div>
 
@@ -961,7 +966,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Gamepad2 size={13} />
-            <span>Top 5 Board</span>
+            <span>{l10n('Top 5 Board')}</span>
           </button>
 
           <button
@@ -974,7 +979,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Bookmark size={13} className="text-indigo-400" />
-            <span>Wishlist Backlog</span>
+            <span>{l10n('Wishlist Backlog')}</span>
           </button>
 
           <button
@@ -987,7 +992,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Music2 size={13} className="text-emerald-400" />
-            <span>Profile Anthem</span>
+            <span>{l10n('Profile Anthem')}</span>
           </button>
 
           <button
@@ -1000,7 +1005,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Flame size={13} className="text-amber-400" />
-            <span>Favorite</span>
+            <span>{l10n('Favorite')}</span>
           </button>
 
           <button
@@ -1013,7 +1018,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Sparkles size={13} />
-            <span>Personal Information</span>
+            <span>{l10n('Personal Information')}</span>
           </button>
 
           <button
@@ -1026,7 +1031,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Globe size={13} />
-            <span>Accounts</span>
+            <span>{l10n('Accounts')}</span>
           </button>
 
           <button
@@ -1039,7 +1044,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             }`}
           >
             <Lock size={13} />
-            <span>Privacy</span>
+            <span>{l10n('Privacy')}</span>
           </button>
         </div>
 
@@ -1052,14 +1057,14 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="flex flex-col gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                      <Music2 size={14} /> Active Profile Anthem
+                      <Music2 size={14} /> {l10n('Active Profile Anthem')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setAnthemTrack(null)}
                       className="text-xs text-red-400 hover:underline cursor-pointer"
                     >
-                      Remove Anthem
+                      {l10n('Remove Anthem')}
                     </button>
                   </div>
 
@@ -1100,14 +1105,14 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                           <>
                             <SoundCloudBrandIcon size={14} />
                             <span className="text-[10px] text-orange-400 font-semibold">
-                              SoundCloud Verified Track
+                              {l10n('SoundCloud Verified Track')}
                             </span>
                           </>
                         ) : (
                           <>
                             <SpotifyBrandIcon size={13} />
                             <span className="text-[10px] text-emerald-400 font-semibold">
-                              Spotify Verified Track
+                              {l10n('Spotify Verified Track')}
                             </span>
                           </>
                         )}
@@ -1117,7 +1122,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 </div>
               ) : (
                 <div className="text-xs text-gray-400 p-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/10 text-center">
-                  No anthem selected. Search for any song below to pin it to your profile.
+                  {l10n('No anthem selected. Search for any song below to pin it to your profile.')}
                 </div>
               )}
 
@@ -1130,7 +1135,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   {isTrackSearchActive && isTrackSearchPending && (
                     <span className="text-[10px] text-indigo-400 font-semibold flex items-center gap-1">
                       <Loader2 size={11} className="animate-spin text-emerald-400" />
-                      <span>Searching...</span>
+                      <span>{l10n('Searching...')}</span>
                     </span>
                   )}
                 </div>
@@ -1144,7 +1149,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     type="text"
                     value={trackSearchQuery}
                     onChange={(e) => setTrackSearchQuery(e.target.value)}
-                    placeholder="Search tracks on Spotify & SoundCloud..."
+                    placeholder={l10n('Search tracks on Spotify & SoundCloud...')}
                     className="w-full bg-white/[0.04] border border-white/[0.08] focus:border-indigo-500 rounded-xl pl-9 pr-14 py-2.5 text-xs text-white placeholder-gray-500 outline-none transition-colors"
                   />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
@@ -1156,7 +1161,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         type="button"
                         onClick={() => setTrackSearchQuery('')}
                         className="p-1 text-gray-400 hover:text-white rounded-md hover:bg-white/10 transition-colors cursor-pointer"
-                        title="Clear search"
+                        title={l10n('Clear search')}
                       >
                         <X size={13} />
                       </button>
@@ -1173,12 +1178,12 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   ) : (
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-300">
                       <Flame size={13} className="text-amber-400 fill-amber-400" />
-                      <span>Top 10 Most Streamed Tracks:</span>
+                      <span>{l10n('Top 10 Most Streamed Tracks:')}</span>
                     </div>
                   )}
                   {isTrackSearchActive && (
                     <span className="text-[10px] text-gray-500 shrink-0">
-                      {trackResults.length} tracks
+                      {trackResults.length} {l10n('tracks')}
                     </span>
                   )}
                 </div>
@@ -1187,7 +1192,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 {isTrackSearchActive && isTrackSearchPending && trackResults.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-8 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center gap-2">
                     <Loader2 size={18} className="animate-spin text-emerald-400" />
-                    <span className="text-xs text-gray-300">Searching tracks in catalog...</span>
+                    <span className="text-xs text-gray-300">
+                      {l10n('Searching tracks in catalog...')}
+                    </span>
                     <span className="text-[11px] text-gray-500">
                       Loading songs from Spotify & SoundCloud
                     </span>
@@ -1195,16 +1202,18 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 ) : isTrackSearchActive && !isTrackSearchPending && trackResults.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-7 px-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/10 text-center gap-1">
                     <span className="text-xs font-semibold text-gray-300">
-                      No tracks found in catalog
+                      {l10n('No tracks found in catalog')}
                     </span>
                     <span className="text-[11px] text-gray-500">
-                      Try entering a different song title, artist name, or track URL
+                      {l10n('Try entering a different song title, artist name, or track URL')}
                     </span>
                   </div>
                 ) : !isTrackSearchActive && isSearchingTracks && trackResults.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-8 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center gap-2">
                     <Loader2 size={18} className="animate-spin text-emerald-400" />
-                    <span className="text-xs text-gray-300">Loading Top 10 tracks...</span>
+                    <span className="text-xs text-gray-300">
+                      {l10n('Loading Top 10 tracks...')}
+                    </span>
                   </div>
                 ) : trackResults.length > 0 ? (
                   <div className="flex flex-col gap-2 max-h-56 overflow-y-auto custom-scrollbar p-1">
@@ -1314,12 +1323,12 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                                 {track.source === 'soundcloud' || track.id?.startsWith('sc-') ? (
                                   <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-[#FF5500]/20 text-[#FF5500] border border-[#FF5500]/30 leading-tight flex items-center gap-1">
                                     <SoundCloudBrandIcon size={10} />
-                                    <span>SoundCloud</span>
+                                    <span>{l10n('SoundCloud')}</span>
                                   </span>
                                 ) : (
                                   <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-[#1DB954]/20 text-[#1DB954] border border-[#1DB954]/30 leading-tight flex items-center gap-1">
                                     <SpotifyBrandIcon size={10} />
-                                    <span>Spotify</span>
+                                    <span>{l10n('Spotify')}</span>
                                   </span>
                                 )}
                               </div>
@@ -1329,7 +1338,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                           {isSelected ? (
                             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shrink-0">
                               <Check size={12} className="stroke-[2.5]" />
-                              <span>Selected</span>
+                              <span>{l10n('Selected')}</span>
                             </div>
                           ) : (
                             <button
@@ -1340,7 +1349,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               }}
                               className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] text-gray-300 hover:text-white border border-white/10 text-xs font-semibold transition-all cursor-pointer shrink-0"
                             >
-                              Select
+                              {l10n('Select')}
                             </button>
                           )}
                         </div>
@@ -1367,7 +1376,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   }`}
                 >
                   <Gamepad2 size={14} />
-                  <span>Games</span>
+                  <span>{l10n('Games')}</span>
                 </button>
                 <button
                   type="button"
@@ -1379,7 +1388,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   }`}
                 >
                   <Tv size={14} />
-                  <span>Anime</span>
+                  <span>{l10n('Anime')}</span>
                 </button>
                 <button
                   type="button"
@@ -1391,14 +1400,17 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   }`}
                 >
                   <Film size={14} />
-                  <span>Cinema</span>
+                  <span>{l10n('Cinema')}</span>
                 </button>
               </div>
 
               {/* Current Wishlist Items */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs text-gray-400 font-semibold">
-                  <span>Planned Titles ({currentCategoryWishlist.length}/5):</span>
+                  <span>
+                    {l10n('Planned Titles (')}
+                    {currentCategoryWishlist.length}/5):
+                  </span>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -1429,7 +1441,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               onChange={(e) =>
                                 handleUpdateWishlistComment(item.title, e.target.value)
                               }
-                              placeholder="Add note (e.g. Play on stream, Waiting for patch)..."
+                              placeholder={l10n(
+                                'Add note (e.g. Play on stream, Waiting for patch)...',
+                              )}
                               maxLength={100}
                               className="bg-transparent border-none text-[11px] text-gray-400 placeholder-gray-600 outline-none p-0"
                             />
@@ -1488,7 +1502,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
 
                   {currentCategoryWishlist.length === 0 && (
                     <div className="text-xs text-gray-500 text-center py-4">
-                      No backlog items in this category. Search below to add up to 5 titles.
+                      {l10n(
+                        'No backlog items in this category. Search below to add up to 5 titles.',
+                      )}
                     </div>
                   )}
                 </div>
@@ -1578,7 +1594,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         )}
                       </div>
                       <span className="text-xs font-bold text-white tracking-wide">
-                        Showcase Slots
+                        {l10n('Showcase Slots')}
                       </span>
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
@@ -1688,7 +1704,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               disabled={slotIdx === 0}
                               onClick={() => handleMoveMedia(slotIdx, 'up')}
                               className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/[0.08] disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer transition-colors"
-                              title="Move Up"
+                              title={l10n('Move Up')}
                             >
                               <MoveUp size={12} />
                             </button>
@@ -1698,7 +1714,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               disabled={slotIdx === currentCategoryMedia.length - 1}
                               onClick={() => handleMoveMedia(slotIdx, 'down')}
                               className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/[0.08] disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer transition-colors"
-                              title="Move Down"
+                              title={l10n('Move Down')}
                             >
                               <MoveDown size={12} />
                             </button>
@@ -1707,7 +1723,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               type="button"
                               onClick={() => handleRemoveMediaItem(item.title, item.type)}
                               className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors"
-                              title="Remove from Showcase"
+                              title={l10n('Remove from Showcase')}
                             >
                               <Trash2 size={12} />
                             </button>
@@ -1730,10 +1746,11 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         </div>
                         <div className="flex flex-col min-w-0">
                           <span className="text-xs font-semibold text-gray-400">
-                            Slot #{slotIdx + 1} Available
+                            {l10n('Slot #')}
+                            {slotIdx + 1} {l10n('Available')}
                           </span>
                           <span className="text-[10px] text-gray-500">
-                            Choose from the catalog on the right
+                            {l10n('Choose from the catalog on the right')}
                           </span>
                         </div>
                       </div>
@@ -1875,7 +1892,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                                 <div className="absolute inset-0 bg-indigo-600/35 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                   <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow-md flex items-center gap-1">
                                     <Plus size={13} />
-                                    <span>Add</span>
+                                    <span>{l10n('Add')}</span>
                                   </span>
                                 </div>
                               )}
@@ -1901,14 +1918,15 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         <>
                           <Search size={24} className="text-gray-500 opacity-60" />
                           <p className="font-semibold text-gray-300">
-                            No titles found matching "{searchQuery}"
+                            {l10n('No titles found matching "')}
+                            {searchQuery}"
                           </p>
                           <button
                             type="button"
                             onClick={() => setSearchQuery('')}
                             className="text-indigo-400 hover:underline text-xs cursor-pointer mt-1"
                           >
-                            Clear search filter
+                            {l10n('Clear search filter')}
                           </button>
                         </>
                       ) : currentCategoryMedia.length >= 5 ? (
@@ -1917,14 +1935,16 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                             <Check size={20} />
                           </div>
                           <p className="font-bold text-gray-200">
-                            All 5 slots are currently filled!
+                            {l10n('All 5 slots are currently filled!')}
                           </p>
                           <p className="text-[11px] text-gray-400 max-w-xs">
-                            Remove an item from the left panel if you want to add a different title.
+                            {l10n(
+                              'Remove an item from the left panel if you want to add a different title.',
+                            )}
                           </p>
                         </>
                       ) : (
-                        <p className="text-gray-500">Loading catalog titles...</p>
+                        <p className="text-gray-500">{l10n('Loading catalog titles...')}</p>
                       )}
                     </div>
                   )}
@@ -1940,14 +1960,14 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="flex flex-col gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                      <Flame size={14} /> Active Favorite Card
+                      <Flame size={14} /> {l10n('Active Favorite Card')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSpotlightMedia(null)}
                       className="text-xs text-red-400 hover:underline cursor-pointer"
                     >
-                      Remove Favorite
+                      {l10n('Remove Favorite')}
                     </button>
                   </div>
 
@@ -1979,7 +1999,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                             subtitle: e.target.value,
                           })
                         }
-                        placeholder="Custom subtitle / role (e.g. Pos 1 Carry)"
+                        placeholder={l10n('Custom subtitle / role (e.g. Pos 1 Carry)')}
                         maxLength={60}
                         className="bg-white/[0.04] border border-white/[0.08] rounded-lg px-2.5 py-1 text-xs text-white outline-none"
                       />
@@ -1994,7 +2014,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                             customBannerUrl: sanitized || null,
                           });
                         }}
-                        placeholder="Custom cover art / GIF (URL)..."
+                        placeholder={l10n('Custom cover art / GIF (URL)...')}
                         className="bg-white/[0.04] border border-white/[0.08] rounded-lg px-2.5 py-1 text-[11px] text-gray-200 outline-none placeholder-gray-500"
                       />
                     </div>
@@ -2032,7 +2052,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         value={customTagInput}
                         onChange={(e) => setCustomTagInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleAddCustomSpotlightTag()}
-                        placeholder="Add custom tag (e.g. 2000+ hours)..."
+                        placeholder={l10n('Add custom tag (e.g. 2000+ hours)...')}
                         maxLength={20}
                         className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none"
                       />
@@ -2041,7 +2061,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         onClick={handleAddCustomSpotlightTag}
                         className="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-xs font-bold cursor-pointer"
                       >
-                        Add Tag
+                        {l10n('Add Tag')}
                       </button>
                     </div>
                   </div>
@@ -2049,7 +2069,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
               ) : (
                 <div className="flex flex-col gap-3">
                   <span className="text-xs text-gray-400">
-                    Search and pick a main title for your Spotlight hero card:
+                    {l10n('Search and pick a main title for your Spotlight hero card:')}
                   </span>
                   <div className="relative">
                     <Search
@@ -2060,7 +2080,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search title to set as favorite..."
+                      placeholder={l10n('Search title to set as favorite...')}
                       className="w-full bg-white/[0.04] border border-white/[0.08] focus:border-amber-500 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-gray-500 outline-none transition-colors"
                     />
                   </div>
@@ -2109,7 +2129,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-white block">Relationship Status</span>
+                    <span className="text-xs font-bold text-white block">
+                      {l10n('Relationship Status')}
+                    </span>
                     <span className="text-[10px] text-gray-500">
                       Facebook-style relationship state & anniversary
                     </span>
@@ -2118,30 +2140,32 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-semibold text-gray-300">State</label>
+                    <label className="text-[11px] font-semibold text-gray-300">
+                      {l10n('State')}
+                    </label>
                     <select
                       value={relationshipStatus}
                       onChange={(e) => setRelationshipStatus(e.target.value)}
                       className="bg-[#18181b] border border-white/[0.1] rounded-xl px-3 py-2 text-xs text-white outline-none cursor-pointer focus:border-indigo-500 transition-colors"
                     >
-                      <option value="">Not specified</option>
-                      <option value="single">Without steam</option>
-                      <option value="in_relationship">In a relationship</option>
-                      <option value="engaged">Engaged</option>
-                      <option value="married">Married</option>
-                      <option value="civil_marriage">In a civil marriage</option>
-                      <option value="shared_accommodation">Shared accommodation</option>
-                      <option value="open_relationship">In an open relationship</option>
-                      <option value="complicated">Everything is complicated.</option>
-                      <option value="separated">They broke up.</option>
-                      <option value="divorced">Divorced</option>
-                      <option value="widowed">Widower/widow</option>
+                      <option value="">{l10n('Not specified')}</option>
+                      <option value="single">{l10n('Without steam')}</option>
+                      <option value="in_relationship">{l10n('In a relationship')}</option>
+                      <option value="engaged">{l10n('Engaged')}</option>
+                      <option value="married">{l10n('Married')}</option>
+                      <option value="civil_marriage">{l10n('In a civil marriage')}</option>
+                      <option value="shared_accommodation">{l10n('Shared accommodation')}</option>
+                      <option value="open_relationship">{l10n('In an open relationship')}</option>
+                      <option value="complicated">{l10n('Everything is complicated.')}</option>
+                      <option value="separated">{l10n('They broke up.')}</option>
+                      <option value="divorced">{l10n('Divorced')}</option>
+                      <option value="widowed">{l10n('Widower/widow')}</option>
                     </select>
                   </div>
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[11px] font-semibold text-gray-300">
-                      Partner (optional)
+                      {l10n('Partner (optional)')}
                     </label>
                     <input
                       type="text"
@@ -2150,7 +2174,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         setPartner(e.target.value);
                         if (!e.target.value.trim()) setPartnerUserId(null);
                       }}
-                      placeholder="e.g. @username or Name"
+                      placeholder={l10n('e.g. @username or Name')}
                       maxLength={50}
                       className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-indigo-500 transition-colors"
                     />
@@ -2162,7 +2186,8 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   <div className="flex flex-col gap-1.5 pt-1 border-t border-white/[0.05]">
                     <div className="flex items-center justify-between">
                       <label className="text-[11px] font-semibold text-gray-300 flex items-center gap-1.5">
-                        <Calendar size={12} className="text-rose-400" /> Since (Anniversary Date)
+                        <Calendar size={12} className="text-rose-400" />{' '}
+                        {l10n('Since (Anniversary Date)')}
                       </label>
                       {relationshipSince && formatRelationshipDuration(relationshipSince) && (
                         <span className="text-[10px] text-rose-300 font-medium bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
@@ -2188,9 +2213,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     <MapPin size={14} />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-white block">Places</span>
+                    <span className="text-xs font-bold text-white block">{l10n('Places')}</span>
                     <span className="text-[10px] text-gray-500">
-                      Current residence and hometown
+                      {l10n('Current residence and hometown')}
                     </span>
                   </div>
                 </div>
@@ -2198,13 +2223,13 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[11px] font-semibold text-gray-300 flex items-center gap-1.5">
-                      <MapPin size={12} className="text-red-400" /> Lives in
+                      <MapPin size={12} className="text-red-400" /> {l10n('Lives in')}
                     </label>
                     <input
                       type="text"
                       value={livesIn}
                       onChange={(e) => setLivesIn(e.target.value)}
-                      placeholder="e.g. Cherkasy, Ukraine"
+                      placeholder={l10n('e.g. Cherkasy, Ukraine')}
                       maxLength={60}
                       className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-indigo-500 transition-colors"
                     />
@@ -2212,13 +2237,13 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[11px] font-semibold text-gray-300 flex items-center gap-1.5">
-                      <Home size={12} className="text-amber-400" /> Originally from
+                      <Home size={12} className="text-amber-400" /> {l10n('Originally from')}
                     </label>
                     <input
                       type="text"
                       value={hometown}
                       onChange={(e) => setHometown(e.target.value)}
-                      placeholder="e.g. Bratislava, Slovakia"
+                      placeholder={l10n('e.g. Bratislava, Slovakia')}
                       maxLength={60}
                       className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-indigo-500 transition-colors"
                     />
@@ -2235,7 +2260,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   <div>
                     <span className="text-xs font-bold text-white block">Work & Education</span>
                     <span className="text-[10px] text-gray-500">
-                      Career, workplace, and education hubs
+                      {l10n('Career, workplace, and education hubs')}
                     </span>
                   </div>
                 </div>
@@ -2245,24 +2270,25 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   <div className="flex flex-col gap-2 p-3 rounded-xl bg-white/[0.01] border border-white/[0.05]">
                     <div className="flex flex-col gap-1">
                       <label className="text-[11px] font-semibold text-gray-300 flex items-center gap-1.5">
-                        <Briefcase size={12} className="text-blue-400" /> Works at (Company)
+                        <Briefcase size={12} className="text-blue-400" />{' '}
+                        {l10n('Works at (Company)')}
                       </label>
                       <input
                         type="text"
                         value={workplace}
                         onChange={(e) => setWorkplace(e.target.value)}
-                        placeholder="e.g. Google, Valve"
+                        placeholder={l10n('e.g. Google, Valve')}
                         maxLength={70}
                         className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-500 transition-colors"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <label className="text-[10px] text-gray-400">Position / Role</label>
+                      <label className="text-[10px] text-gray-400">{l10n('Position / Role')}</label>
                       <input
                         type="text"
                         value={workplaceRole}
                         onChange={(e) => setWorkplaceRole(e.target.value)}
-                        placeholder="e.g. Lead Designer"
+                        placeholder={l10n('e.g. Lead Designer')}
                         maxLength={50}
                         className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-500 transition-colors"
                       />
@@ -2289,14 +2315,14 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   <div className="flex flex-col gap-2 p-3 rounded-xl bg-white/[0.01] border border-white/[0.05]">
                     <div className="flex flex-col gap-1">
                       <label className="text-[11px] font-semibold text-gray-300 flex items-center gap-1.5">
-                        <GraduationCap size={12} className="text-indigo-400" /> Studied at (School /
-                        University)
+                        <GraduationCap size={12} className="text-indigo-400" />{' '}
+                        {l10n('Studied at (School / University)')}
                       </label>
                       <input
                         type="text"
                         value={education}
                         onChange={(e) => setEducation(e.target.value)}
-                        placeholder="e.g. MIT, Stanford"
+                        placeholder={l10n('e.g. MIT, Stanford')}
                         maxLength={70}
                         className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-500 transition-colors"
                       />
@@ -2329,9 +2355,11 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                       <Languages size={14} />
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-white block">Languages</span>
+                      <span className="text-xs font-bold text-white block">
+                        {l10n('Languages')}
+                      </span>
                       <span className="text-[10px] text-gray-500">
-                        Languages you speak (up to 10)
+                        {l10n('Languages you speak (up to 10)')}
                       </span>
                     </div>
                   </div>
@@ -2345,7 +2373,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="min-h-[44px] p-2 rounded-xl bg-black/40 border border-white/[0.08] flex flex-wrap items-center gap-1.5">
                   {languagesList.length === 0 ? (
                     <span className="text-xs text-gray-500 italic px-1">
-                      No languages added yet. Click suggestions below or type your language.
+                      {l10n(
+                        'No languages added yet. Click suggestions below or type your language.',
+                      )}
                     </span>
                   ) : (
                     languagesList.map((lang) => (
@@ -2381,7 +2411,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                           handleAddLanguage(newLanguageInput);
                         }
                       }}
-                      placeholder="Type a language (e.g. English, Ukrainian, German)..."
+                      placeholder={l10n('Type a language (e.g. English, Ukrainian, German)...')}
                       maxLength={40}
                       className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-500 transition-colors flex-1"
                     />
@@ -2392,7 +2422,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                       className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1"
                     >
                       <Plus size={13} />
-                      <span>Add</span>
+                      <span>{l10n('Add')}</span>
                     </button>
                   </div>
                 )}
@@ -2400,7 +2430,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 {/* Quick Add Suggestions */}
                 {languagesList.length < 10 && (
                   <div className="flex flex-wrap items-center gap-1 pt-1">
-                    <span className="text-[10px] text-gray-500 mr-1">Popular:</span>
+                    <span className="text-[10px] text-gray-500 mr-1">{l10n('Popular:')}</span>
                     {POPULAR_LANGUAGES.filter(
                       (p) => !languagesList.some((l) => l.toLowerCase() === p.toLowerCase()),
                     )
@@ -2428,9 +2458,11 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                       <Users size={14} />
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-white block">Family Members</span>
+                      <span className="text-xs font-bold text-white block">
+                        {l10n('Family Members')}
+                      </span>
                       <span className="text-[10px] text-gray-500">
-                        Add relatives with platform profile links
+                        {l10n('Add relatives with platform profile links')}
                       </span>
                     </div>
                   </div>
@@ -2442,7 +2474,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                       className="px-2.5 py-1 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/30 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <Plus size={12} />
-                      <span>Add Member</span>
+                      <span>{l10n('Add Member')}</span>
                     </button>
                   )}
                 </div>
@@ -2450,19 +2482,21 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 {/* Add Member Form */}
                 {isAddingFamily && (
                   <div className="p-3.5 rounded-2xl bg-black/50 border border-teal-500/30 flex flex-col gap-3 animate-fadeIn">
-                    <span className="text-xs font-bold text-white">Add Family Relation:</span>
+                    <span className="text-xs font-bold text-white">
+                      {l10n('Add Family Relation:')}
+                    </span>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {/* Search user on platform */}
                       <div className="relative flex flex-col gap-1">
                         <label className="text-[10px] text-gray-400">
-                          Search user on platform (@username):
+                          {l10n('Search user on platform (@username):')}
                         </label>
                         <input
                           type="text"
                           value={familySearchQuery}
                           onChange={(e) => setFamilySearchQuery(e.target.value)}
-                          placeholder="Type @username or name..."
+                          placeholder={l10n('Type @username or name...')}
                           className="bg-white/[0.04] border border-white/[0.1] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-teal-500 transition-colors"
                         />
 
@@ -2503,7 +2537,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
 
                       {/* Relationship Role */}
                       <div className="flex flex-col gap-1">
-                        <label className="text-[10px] text-gray-400">Relationship Role:</label>
+                        <label className="text-[10px] text-gray-400">
+                          {l10n('Relationship Role:')}
+                        </label>
                         <select
                           value={familyRole}
                           onChange={(e) => setFamilyRole(e.target.value)}
@@ -2521,13 +2557,13 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     {/* Or Manual Name Input */}
                     <div className="flex flex-col gap-1">
                       <label className="text-[10px] text-gray-400">
-                        Or enter relative's name manually (if not on platform):
+                        {l10n("Or enter relative's name manually (if not on platform):")}
                       </label>
                       <input
                         type="text"
                         value={familyCustomName}
                         onChange={(e) => setFamilyCustomName(e.target.value)}
-                        placeholder="e.g. Maryna Mykhaylenko"
+                        placeholder={l10n('e.g. Maryna Mykhaylenko')}
                         maxLength={50}
                         className="bg-white/[0.04] border border-white/[0.1] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-teal-500 transition-colors"
                       />
@@ -2544,7 +2580,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         }}
                         className="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-medium text-gray-300 transition-colors cursor-pointer"
                       >
-                        Cancel
+                        {l10n('Cancel')}
                       </button>
                       <button
                         type="button"
@@ -2552,7 +2588,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         disabled={!familyCustomName.trim() && !familySearchQuery.trim()}
                         className="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-white transition-colors cursor-pointer"
                       >
-                        Save Relation
+                        {l10n('Save Relation')}
                       </button>
                     </div>
                   </div>
@@ -2562,7 +2598,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="flex flex-col gap-1.5">
                   {familyMembers.length === 0 ? (
                     <span className="text-xs text-gray-500 italic p-1">
-                      No family members added yet.
+                      {l10n('No family members added yet.')}
                     </span>
                   ) : (
                     familyMembers.map((member) => (
@@ -2594,7 +2630,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               )}
                               {member.isConfirmed === false && (
                                 <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium">
-                                  Pending
+                                  {l10n('Pending')}
                                 </span>
                               )}
                             </div>
@@ -2606,7 +2642,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                           type="button"
                           onClick={() => handleRemoveFamilyMember(member.id)}
                           className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          title="Remove member"
+                          title={l10n('Remove member')}
                         >
                           <Trash2 size={13} />
                         </button>
@@ -2625,7 +2661,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                   <div>
                     <span className="text-xs font-bold text-white block">Identity & Timezone</span>
                     <span className="text-[10px] text-gray-500">
-                      Gender, pronouns, and timezone region
+                      {l10n('Gender, pronouns, and timezone region')}
                     </span>
                   </div>
                 </div>
@@ -2633,7 +2669,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   {/* Gender Selector */}
                   <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-white/[0.01] border border-white/[0.05]">
-                    <label className="text-xs font-semibold text-gray-300">Gender:</label>
+                    <label className="text-xs font-semibold text-gray-300">{l10n('Gender:')}</label>
                     <div className="flex items-center gap-2">
                       {['Male', 'Female', 'Custom'].map((g) => (
                         <button
@@ -2655,7 +2691,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         type="text"
                         value={customGenderInput}
                         onChange={(e) => setCustomGenderInput(e.target.value)}
-                        placeholder="e.g. Non-binary, Genderqueer"
+                        placeholder={l10n('e.g. Non-binary, Genderqueer')}
                         maxLength={40}
                         className="mt-1 bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-500 transition-colors"
                       />
@@ -2664,13 +2700,15 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
 
                   {/* Custom Pronouns */}
                   <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-white/[0.01] border border-white/[0.05]">
-                    <label className="text-xs font-semibold text-gray-300">Custom Pronouns:</label>
+                    <label className="text-xs font-semibold text-gray-300">
+                      {l10n('Custom Pronouns:')}
+                    </label>
                     <input
                       type="text"
                       value={pronouns}
                       onChange={(e) => setPronouns(e.target.value)}
                       maxLength={20}
-                      placeholder="e.g. he/him, they/them"
+                      placeholder={l10n('e.g. he/him, they/them')}
                       className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-500 transition-colors"
                     />
                   </div>
@@ -2678,7 +2716,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
 
                 {/* Timezone Region */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-gray-300">Timezone Region:</label>
+                  <label className="text-xs font-semibold text-gray-300">
+                    {l10n('Timezone Region:')}
+                  </label>
                   <select
                     value={timezone}
                     onChange={(e) => setTimezone(e.target.value)}
@@ -2697,10 +2737,10 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
               <div className="flex flex-col gap-4 pt-2 border-t border-white/[0.06]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-gray-200 uppercase tracking-wider">
-                    Display Toggles:
+                    {l10n('Display Toggles:')}
                   </span>
                   <span className="text-[10px] text-gray-400">
-                    Toggle profile visibility in 1 click
+                    {l10n('Toggle profile visibility in 1 click')}
                   </span>
                 </div>
 
@@ -2713,32 +2753,32 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     <DiscordToggle
                       checked={showBirthdate}
                       onChange={setShowBirthdate}
-                      label="Show Birthdate"
-                      description="Displays birth day & month"
+                      label={l10n('Show Birthdate')}
+                      description={l10n('Displays birth day & month')}
                     />
                     <DiscordToggle
                       checked={showAge}
                       onChange={setShowAge}
-                      label="Show Age"
-                      description="Calculates age in years"
+                      label={l10n('Show Age')}
+                      description={l10n('Calculates age in years')}
                     />
                     <DiscordToggle
                       checked={showZodiac}
                       onChange={setShowZodiac}
-                      label="Show Zodiac Sign"
-                      description="Astrological sign from birthdate"
+                      label={l10n('Show Zodiac Sign')}
+                      description={l10n('Astrological sign from birthdate')}
                     />
                     <DiscordToggle
                       checked={showGender}
                       onChange={setShowGender}
-                      label="Show Gender"
-                      description="Displays gender tag"
+                      label={l10n('Show Gender')}
+                      description={l10n('Displays gender tag')}
                     />
                     <DiscordToggle
                       checked={showPronouns}
                       onChange={setShowPronouns}
-                      label="Show Pronouns"
-                      description="Displays custom pronouns"
+                      label={l10n('Show Pronouns')}
+                      description={l10n('Displays custom pronouns')}
                     />
                   </div>
                 </div>
@@ -2752,20 +2792,20 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     <DiscordToggle
                       checked={showRelationship}
                       onChange={setShowRelationship}
-                      label="Show Relationship"
-                      description="Displays status & anniversary"
+                      label={l10n('Show Relationship')}
+                      description={l10n('Displays status & anniversary')}
                     />
                     <DiscordToggle
                       checked={showLivesIn}
                       onChange={setShowLivesIn}
-                      label="Show Current City"
-                      description="Displays 'Lives in' location"
+                      label={l10n('Show Current City')}
+                      description={l10n("Displays 'Lives in' location")}
                     />
                     <DiscordToggle
                       checked={showHometown}
                       onChange={setShowHometown}
-                      label="Show Hometown"
-                      description="Displays 'Originally from'"
+                      label={l10n('Show Hometown')}
+                      description={l10n("Displays 'Originally from'")}
                     />
                   </div>
                 </div>
@@ -2779,26 +2819,26 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     <DiscordToggle
                       checked={showWorkplace}
                       onChange={setShowWorkplace}
-                      label="Show Workplace"
-                      description="Displays 'Works at' information"
+                      label={l10n('Show Workplace')}
+                      description={l10n("Displays 'Works at' information")}
                     />
                     <DiscordToggle
                       checked={showEducation}
                       onChange={setShowEducation}
-                      label="Show Education"
-                      description="Displays 'Studied at' school"
+                      label={l10n('Show Education')}
+                      description={l10n("Displays 'Studied at' school")}
                     />
                     <DiscordToggle
                       checked={showLanguages}
                       onChange={setShowLanguages}
-                      label="Show Languages"
-                      description="Displays spoken languages list"
+                      label={l10n('Show Languages')}
+                      description={l10n('Displays spoken languages list')}
                     />
                     <DiscordToggle
                       checked={showFamily}
                       onChange={setShowFamily}
-                      label="Show Family Members"
-                      description="Displays linked family relatives"
+                      label={l10n('Show Family Members')}
+                      description={l10n('Displays linked family relatives')}
                     />
                   </div>
                 </div>
@@ -2812,8 +2852,8 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     <DiscordToggle
                       checked={showTimezone}
                       onChange={setShowTimezone}
-                      label="Show Local Clock"
-                      description="Live ticking clock with Slack-style context"
+                      label={l10n('Show Local Clock')}
+                      description={l10n('Live ticking clock with Slack-style context')}
                     />
                   </div>
                 </div>
@@ -2826,11 +2866,11 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             (() => {
               const connectedAccountsMap =
                 (showcase?.connectedAccounts as Record<string, any> | undefined) || {};
-              const connectedPlatforms = PLATFORMS_LIST.filter((p) => {
+              const connectedPlatforms = enabledPlatforms.filter((p) => {
                 if (p.id === 'github' && currentUser?.githubUsername) return true;
                 return Boolean(connectedAccountsMap[p.id]);
               });
-              const availablePlatforms = PLATFORMS_LIST.filter((p) => {
+              const availablePlatforms = enabledPlatforms.filter((p) => {
                 if (p.id === 'github' && currentUser?.githubUsername) return false;
                 return !connectedAccountsMap[p.id];
               });
@@ -2841,10 +2881,13 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                     <div className="w-12 h-12 rounded-2xl bg-[#5865F2]/10 border border-[#5865F2]/30 flex items-center justify-center text-[#5865F2] mb-3 shadow-[0_0_20px_rgba(88,101,242,0.2)]">
                       <Globe size={24} />
                     </div>
-                    <h4 className="text-sm font-bold text-white mb-1">No Connected Integrations</h4>
+                    <h4 className="text-sm font-bold text-white mb-1">
+                      {l10n('No Connected Integrations')}
+                    </h4>
                     <p className="text-xs text-gray-400 max-w-sm mb-4 leading-relaxed">
-                      Connect and authenticate your Steam, Spotify, YouTube, Twitch, Roblox, or
-                      GitHub accounts to showcase real-time stats and profile cards.
+                      {l10n(
+                        'Connect and authenticate your Steam, Spotify, YouTube, Twitch, Roblox, or GitHub accounts to showcase real-time stats and profile cards.',
+                      )}
                     </p>
                     <button
                       type="button"
@@ -2854,7 +2897,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                       }}
                       className="px-5 py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] shadow-[0_4px_16px_rgba(88,101,242,0.35)] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 hover:scale-102 active:scale-98"
                     >
-                      <span>Connect Integrations</span>
+                      <span>{l10n('Connect Integrations')}</span>
                     </button>
                   </div>
                 );
@@ -2864,7 +2907,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">
-                      Connected Accounts:
+                      {l10n('Connected Accounts:')}
                     </span>
                   </div>
 
@@ -2915,13 +2958,13 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                               onClick={() => handleOpenPlatformModal(p)}
                               className="bg-white/[0.06] hover:bg-white/[0.12] text-white px-3 py-1.5 rounded-xl border border-white/[0.08] transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
                             >
-                              Configure
+                              {l10n('Configure')}
                             </button>
                             <button
                               type="button"
                               onClick={() => setUnlinkTarget({ id: p.id, name: p.name })}
                               className="bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer shadow-sm"
-                              title="Disconnect platform"
+                              title={l10n('Disconnect platform')}
                             >
                               <Trash2 size={12} />
                             </button>
@@ -2943,7 +2986,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                         className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] hover:border-white/20 text-xs font-semibold text-white transition-all cursor-pointer shadow-sm flex items-center gap-2 hover:scale-102 active:scale-98"
                       >
                         <Plus size={14} className="text-indigo-400 font-bold" />
-                        <span>Connect More Platforms</span>
+                        <span>{l10n('Connect More Platforms')}</span>
                       </button>
                     </div>
                   )}
@@ -2955,7 +2998,9 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
           {activeTab === 'privacy' && (
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-bold text-gray-300">Accent Glow Theme Color:</label>
+                <label className="text-xs font-bold text-gray-300">
+                  {l10n('Accent Glow Theme Color:')}
+                </label>
                 <div className="flex items-center gap-2 flex-wrap">
                   {ACCENT_COLORS.map((color) => {
                     const isSelected = accentColor.toLowerCase() === color.toLowerCase();
@@ -3006,7 +3051,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                             value={accentColor}
                             onChange={(e) => setAccentColor(e.target.value)}
                             className="absolute inset-0 opacity-0 cursor-pointer w-full h-full p-0 border-0"
-                            aria-label="Custom RGB color picker"
+                            aria-label={l10n('Custom RGB color picker')}
                           />
                           {isCustom ? (
                             <Check
@@ -3029,11 +3074,13 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
               {/* Granular 3-tier Privacy Dropdowns */}
               <div className="flex flex-col gap-2.5 pt-3 border-t border-white/[0.06]">
                 <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">
-                  Granular Privacy Tiers:
+                  {l10n('Granular Privacy Tiers:')}
                 </span>
 
                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/10 transition-colors">
-                  <span className="text-xs text-gray-200">Personal Information Visibility</span>
+                  <span className="text-xs text-gray-200">
+                    {l10n('Personal Information Visibility')}
+                  </span>
                   <CustomPrivacySelect
                     value={privacyMeta}
                     onChange={setPrivacyMeta}
@@ -3060,7 +3107,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
                 </div>
 
                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/10 transition-colors">
-                  <span className="text-xs text-gray-200">Connected Accounts Strip</span>
+                  <span className="text-xs text-gray-200">{l10n('Connected Accounts Strip')}</span>
                   <CustomPrivacySelect
                     value={privacyLinks}
                     onChange={setPrivacyLinks}
@@ -3079,7 +3126,7 @@ export const ShowcaseQuickEditor: React.FC<ShowcaseQuickEditorProps> = ({
             onClick={onClose}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white transition-colors cursor-pointer"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
           <button
             type="button"

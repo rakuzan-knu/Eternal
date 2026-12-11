@@ -19,6 +19,7 @@ import { useMediaDevices } from '../../model/useMediaDevices';
 import { useCallStore } from '../../model/callStore';
 import { useUIStore } from '@/shared/model/useUIStore';
 import { Slider } from '@/shared/ui/Slider';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * Real-time microphone audio sensitivity level hook.
@@ -294,7 +295,7 @@ export function MicrophoneSettingsPopover({
             }`}
           >
             <div className="min-w-0 pr-2">
-              <div className="text-sm font-semibold text-white">Input Device</div>
+              <div className="text-sm font-semibold text-white">{l10n('Input Device')}</div>
               <div className="text-xs text-zinc-400 truncate mt-0.5">{currentInputDeviceLabel}</div>
             </div>
             <ChevronRight
@@ -314,10 +315,10 @@ export function MicrophoneSettingsPopover({
             >
               <div className="space-y-1">
                 <div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-                  Input Devices
+                  {l10n('Input Devices')}
                 </div>
                 {audioInputs.length === 0 ? (
-                  <div className="px-2 py-2 text-xs text-zinc-500">No devices found</div>
+                  <div className="px-2 py-2 text-xs text-zinc-500">{l10n('No devices found')}</div>
                 ) : (
                   audioInputs.map((device: MediaDeviceInfo, idx: number) => {
                     const isSelected =
@@ -373,7 +374,7 @@ export function MicrophoneSettingsPopover({
             }`}
           >
             <div className="min-w-0 pr-2">
-              <div className="text-sm font-semibold text-white">Input Profile</div>
+              <div className="text-sm font-semibold text-white">{l10n('Input Profile')}</div>
               <div className="text-xs text-zinc-400 truncate mt-0.5">
                 {profileLabels[inputProfile] || 'Studio'}
               </div>
@@ -395,7 +396,7 @@ export function MicrophoneSettingsPopover({
             >
               <div className="space-y-1">
                 <div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-                  Input Profile
+                  {l10n('Input Profile')}
                 </div>
                 {(['studio', 'isolation', 'custom'] as InputProfileType[]).map((prof) => {
                   const isSelected = inputProfile === prof;
@@ -445,7 +446,7 @@ export function MicrophoneSettingsPopover({
             }`}
           >
             <div className="min-w-0 pr-2">
-              <div className="text-sm font-semibold text-white">Output Device</div>
+              <div className="text-sm font-semibold text-white">{l10n('Output Device')}</div>
               <div className="text-xs text-zinc-400 truncate mt-0.5">
                 {currentOutputDeviceLabel}
               </div>
@@ -467,10 +468,10 @@ export function MicrophoneSettingsPopover({
             >
               <div className="space-y-1">
                 <div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-                  Output Devices
+                  {l10n('Output Devices')}
                 </div>
                 {audioOutputs.length === 0 ? (
-                  <div className="px-2 py-2 text-xs text-zinc-500">No devices found</div>
+                  <div className="px-2 py-2 text-xs text-zinc-500">{l10n('No devices found')}</div>
                 ) : (
                   audioOutputs.map((device: MediaDeviceInfo, idx: number) => {
                     const isSelected =
@@ -518,7 +519,7 @@ export function MicrophoneSettingsPopover({
         {/* Row 4: Microphone Volume Slider */}
         <div className="px-2 py-1">
           <div className="flex justify-between items-center text-xs font-semibold text-zinc-300 mb-1">
-            <span>Microphone Volume</span>
+            <span>{l10n('Microphone Volume')}</span>
             <span className="font-mono text-zinc-400">{inputVolume}%</span>
           </div>
           <Slider
@@ -528,13 +529,15 @@ export function MicrophoneSettingsPopover({
             step={1}
             onChange={(val) => setInputVolume(val)}
             formatTooltip={(val) => `${val}%`}
-            aria-label="Microphone Volume"
+            aria-label={l10n('Microphone Volume')}
           />
         </div>
 
         {/* Row 5: Input Sensitivity Equalizer (22 pill bars) */}
         <div className="px-2 pt-2 pb-1.5">
-          <div className="text-xs font-semibold text-zinc-300 mb-2">Input Sensitivity</div>
+          <div className="text-xs font-semibold text-zinc-300 mb-2">
+            {l10n('Input Sensitivity')}
+          </div>
           <div className="flex items-center gap-[3.5px] h-4 w-full">
             {Array.from({ length: 22 }).map((_, i) => {
               const threshold = (i / 22) * 100;
@@ -554,7 +557,7 @@ export function MicrophoneSettingsPopover({
         {/* Row 6: Sound Volume Slider */}
         <div className="px-2 py-1 mt-1">
           <div className="flex justify-between items-center text-xs font-semibold text-zinc-300 mb-1">
-            <span>Sound Volume</span>
+            <span>{l10n('Sound Volume')}</span>
             <span className="font-mono text-zinc-400">{outputVolume}%</span>
           </div>
           <Slider
@@ -564,7 +567,7 @@ export function MicrophoneSettingsPopover({
             step={1}
             onChange={(val) => setOutputVolume(val)}
             formatTooltip={(val) => `${val}%`}
-            aria-label="Sound Volume"
+            aria-label={l10n('Sound Volume')}
           />
         </div>
 
@@ -575,7 +578,9 @@ export function MicrophoneSettingsPopover({
           onClick={() => onToggleDeafen?.()}
           className="w-full flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer group"
         >
-          <span className="text-xs font-semibold text-zinc-300 group-hover:text-white">Deafen</span>
+          <span className="text-xs font-semibold text-zinc-300 group-hover:text-white">
+            {l10n('Deafen')}
+          </span>
           <div
             className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
               isDeafened
@@ -597,7 +602,7 @@ export function MicrophoneSettingsPopover({
           className="w-full flex items-center gap-2.5 px-2.5 py-2 mt-1 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer group"
         >
           <Settings size={16} className="text-zinc-400 group-hover:text-white" />
-          <span>Voice Settings</span>
+          <span>{l10n('Voice Settings')}</span>
         </button>
       </div>
     </div>
@@ -707,7 +712,7 @@ export function AudioSettingsPopover({ isOpen, onClose }: AudioSettingsPopoverPr
             }`}
           >
             <div className="min-w-0 pr-2">
-              <div className="text-sm font-semibold text-white">Output Device</div>
+              <div className="text-sm font-semibold text-white">{l10n('Output Device')}</div>
               <div className="text-xs text-zinc-400 truncate mt-0.5">{currentDeviceLabel}</div>
             </div>
             <ChevronRight
@@ -726,10 +731,10 @@ export function AudioSettingsPopover({ isOpen, onClose }: AudioSettingsPopoverPr
               className="absolute left-full top-0 ml-1 max-sm:left-0 max-sm:top-full max-sm:mt-1 max-sm:ml-0 w-72 sm:w-80 p-2 bg-[#111214]/98 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-[0_12px_48px_rgba(0,0,0,0.9)] text-white max-h-80 overflow-y-auto animate-in fade-in slide-in-from-left-2 duration-150 z-50 before:absolute before:-left-2 before:top-0 before:bottom-0 before:w-2"
             >
               <div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-                Output Devices
+                {l10n('Output Devices')}
               </div>
               {audioOutputs.length === 0 ? (
-                <div className="px-2 py-2 text-xs text-zinc-500">No devices found</div>
+                <div className="px-2 py-2 text-xs text-zinc-500">{l10n('No devices found')}</div>
               ) : (
                 audioOutputs.map((device: MediaDeviceInfo, idx: number) => {
                   const isSelected =
@@ -775,7 +780,7 @@ export function AudioSettingsPopover({ isOpen, onClose }: AudioSettingsPopoverPr
         {/* Output Volume Slider */}
         <div className="px-2 py-1">
           <div className="flex justify-between items-center text-xs font-semibold text-zinc-300 mb-1">
-            <span>Sound Volume</span>
+            <span>{l10n('Sound Volume')}</span>
             <span className="font-mono text-zinc-400">{outputVolume}%</span>
           </div>
           <Slider
@@ -785,7 +790,7 @@ export function AudioSettingsPopover({ isOpen, onClose }: AudioSettingsPopoverPr
             step={1}
             onChange={(val) => setOutputVolume(val)}
             formatTooltip={(val) => `${val}%`}
-            aria-label="Sound Volume"
+            aria-label={l10n('Sound Volume')}
           />
         </div>
 
@@ -801,7 +806,7 @@ export function AudioSettingsPopover({ isOpen, onClose }: AudioSettingsPopoverPr
           className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
         >
           <Settings size={16} className="text-zinc-400 group-hover:text-white" />
-          <span>Voice Settings</span>
+          <span>{l10n('Voice Settings')}</span>
         </button>
       </div>
     </div>
@@ -913,7 +918,7 @@ export function CameraSettingsPopover({
             }`}
           >
             <div className="min-w-0 pr-2">
-              <div className="text-sm font-semibold text-white">Camera</div>
+              <div className="text-sm font-semibold text-white">{l10n('Camera')}</div>
               <div className="text-xs text-zinc-400 truncate mt-0.5">{currentDeviceLabel}</div>
             </div>
             <ChevronRight
@@ -932,10 +937,10 @@ export function CameraSettingsPopover({
               className="absolute left-full top-0 ml-1 max-sm:left-0 max-sm:top-full max-sm:mt-1 max-sm:ml-0 w-72 sm:w-80 p-2 bg-[#111214]/98 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-[0_12px_48px_rgba(0,0,0,0.9)] text-white max-h-80 overflow-y-auto animate-in fade-in slide-in-from-left-2 duration-150 z-50 before:absolute before:-left-2 before:top-0 before:bottom-0 before:w-2"
             >
               <div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-                Cameras
+                {l10n('Cameras')}
               </div>
               {videoInputs.length === 0 ? (
-                <div className="px-2 py-2 text-xs text-zinc-500">No cameras found</div>
+                <div className="px-2 py-2 text-xs text-zinc-500">{l10n('No cameras found')}</div>
               ) : (
                 videoInputs.map((device: MediaDeviceInfo, idx: number) => {
                   const isSelected =
@@ -989,7 +994,7 @@ export function CameraSettingsPopover({
             className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <Eye size={16} className="text-zinc-400 group-hover:text-white" />
-            <span>Camera Preview</span>
+            <span>{l10n('Camera Preview')}</span>
           </button>
         )}
 
@@ -1003,7 +1008,7 @@ export function CameraSettingsPopover({
           className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
         >
           <Settings size={16} className="text-zinc-400 group-hover:text-white" />
-          <span>Video Settings</span>
+          <span>{l10n('Video Settings')}</span>
         </button>
       </div>
     </div>
@@ -1083,7 +1088,7 @@ export function CameraPreviewModal({ isOpen, onClose }: CameraPreviewModalProps)
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Camera Preview"
+      aria-label={l10n('Camera Preview')}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-150 select-none"
     >
       <div className="relative w-full max-w-lg bg-[#111214] rounded-2xl border border-white/15 shadow-2xl overflow-hidden p-5 flex flex-col gap-4">
@@ -1091,12 +1096,12 @@ export function CameraPreviewModal({ isOpen, onClose }: CameraPreviewModalProps)
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-white">
             <Camera size={18} className="text-emerald-400" />
-            <h3 className="text-base font-bold">Camera Preview</h3>
+            <h3 className="text-base font-bold">{l10n('Camera Preview')}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close preview"
+            aria-label={l10n('Close preview')}
             className="p-1 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X size={18} />
@@ -1124,7 +1129,7 @@ export function CameraPreviewModal({ isOpen, onClose }: CameraPreviewModalProps)
             onClick={onClose}
             className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-600/25 active:scale-95 cursor-pointer"
           >
-            Done
+            {l10n('Done')}
           </button>
         </div>
       </div>

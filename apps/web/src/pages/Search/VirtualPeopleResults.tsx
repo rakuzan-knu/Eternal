@@ -10,6 +10,7 @@ import StyledDisplayName from '@/shared/ui/StyledDisplayName';
 import { Nameplate } from '@/shared/ui/Nameplate';
 import { FollowButton } from '@/features/follow/ui/FollowButton';
 import { VerifiedCheckmark } from '@/entities/profile/ui/VerifiedCheckmark';
+import { l10n } from '@/shared/lib/i18n';
 
 interface Person {
   id: string;
@@ -82,7 +83,7 @@ export function VirtualPeopleResults<T extends Person>({
             />
           </div>
           <span className="text-xs text-gray-400 truncate">
-            @{user.username} · {(user.followersCount ?? 0).toLocaleString()} followers
+            @{user.username} · {(user.followersCount ?? 0).toLocaleString()} {l10n('followers')}
           </span>
           {user.bio && <span className="text-xs text-gray-300 mt-1 line-clamp-1">{user.bio}</span>}
         </div>
@@ -100,7 +101,7 @@ export function VirtualPeopleResults<T extends Person>({
     <div
       ref={container}
       role="list"
-      aria-label="People"
+      aria-label={l10n('People')}
       style={
         users.length > 20
           ? { position: 'relative', height: virtualizer.getTotalSize(), overflowAnchor: 'none' }

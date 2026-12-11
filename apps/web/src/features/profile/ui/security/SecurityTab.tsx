@@ -8,6 +8,7 @@ import SessionsPanel from './SessionsPanel';
 import RestrictedAccountsPanel from '@/features/chat/ui/RestrictedAccountsPanel';
 import { useSessions } from '../../model/useSessions';
 import { useBlockedUsers } from '@/features/chat/model/useBlockedUsers';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SecurityTabProps {
   renderBlockedAccountsPanel?: (props: { onClose: () => void }) => React.ReactNode;
@@ -26,8 +27,8 @@ export default function SecurityTab({ renderBlockedAccountsPanel }: SecurityTabP
     <div className="animate-fadeIn">
       <SettingsRow
         icon={<KeyRound size={17} />}
-        title="Change password"
-        subtitle="Update your password for account login."
+        title={l10n('Change password')}
+        subtitle={l10n('Update your password for account login.')}
         onClick={() => setChangePwOpen(true)}
       />
 
@@ -37,16 +38,16 @@ export default function SecurityTab({ renderBlockedAccountsPanel }: SecurityTabP
 
       <SettingsRow
         icon={<ShieldBan size={17} />}
-        title="Blocked users"
-        subtitle="People who cannot message you or see your activity."
+        title={l10n('Blocked users')}
+        subtitle={l10n('People who cannot message you or see your activity.')}
         value={blockedCount}
         onClick={() => setBlockedOpen(true)}
       />
 
       <SettingsRow
         icon={<MonitorSmartphone size={17} />}
-        title="Active sessions"
-        subtitle="Devices where you are logged in."
+        title={l10n('Active sessions')}
+        subtitle={l10n('Devices where you are logged in.')}
         value={sessions?.length}
         onClick={() => setSessionsOpen(true)}
         last

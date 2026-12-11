@@ -44,6 +44,7 @@ import {
 import { ProfileFramePreview } from './ui/ProfileFramePreview';
 import { NameplatePreview } from './ui/NameplatePreview';
 import { ProfileEffectPreview } from './ui/ProfileEffectPreview';
+import { l10n } from '@/shared/lib/i18n';
 
 function getPseudoRandomHash(str: string): number {
   let hash = 0x811c9dc5;
@@ -741,7 +742,9 @@ export default function ShopPage() {
               ? 'Shop • Eternal'
               : `${browseTitle} • Eternal Shop`
         }
-        description="Eternal Customization Shop: Avatar decorations, profile frames, animated effects and bundles."
+        description={l10n(
+          'Eternal Customization Shop: Avatar decorations, profile frames, animated effects and bundles.',
+        )}
       />
 
       <MessengerSidebar />
@@ -768,10 +771,10 @@ export default function ShopPage() {
           <div className="max-w-7xl mx-auto">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-purple-500/20 bg-purple-500/5 px-4 py-3 text-gray-700 dark:text-gray-300">
               <p className="text-sm font-semibold">
-                Preview the collection · Sales are not open yet
+                {l10n('Preview the collection · Sales are not open yet')}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Try on designs, save favorites, and use items you already own.
+                {l10n('Try on designs, save favorites, and use items you already own.')}
               </p>
             </div>
             {isWishlist ? (
@@ -785,10 +788,13 @@ export default function ShopPage() {
                         (isLight ? 'text-zinc-900' : 'text-white')
                       }
                     >
-                      Wishlist ({wishlistItems.length})
+                      {l10n('Wishlist (')}
+                      {wishlistItems.length})
                     </h1>
                     <p className={'text-xs mt-1 ' + (isLight ? 'text-zinc-500' : 'text-white/60')}>
-                      Items you saved for later. View details or send them as gifts to friends.
+                      {l10n(
+                        'Items you saved for later. View details or send them as gifts to friends.',
+                      )}
                     </p>
                   </div>
 
@@ -799,7 +805,7 @@ export default function ShopPage() {
                         onClick={clearWishlist}
                         className="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center gap-1.5 bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.14] border-black/10 dark:border-white/10 text-gray-800 dark:text-white/90 backdrop-blur-xl shadow-xs"
                       >
-                        <span>Clear Wishlist</span>
+                        <span>{l10n('Clear Wishlist')}</span>
                       </button>
                     </div>
                   )}
@@ -822,18 +828,19 @@ export default function ShopPage() {
                         'text-lg font-bold mb-1.5 ' + (isLight ? 'text-zinc-900' : 'text-white')
                       }
                     >
-                      Your Wishlist is empty
+                      {l10n('Your Wishlist is empty')}
                     </h2>
                     <p className="text-xs max-w-md mb-6 leading-relaxed">
-                      Explore exclusive avatar decorations, profile frames, and effects. Click the
-                      heart icon on any item to save it here!
+                      {l10n(
+                        'Explore exclusive avatar decorations, profile frames, and effects. Click the heart icon on any item to save it here!',
+                      )}
                     </p>
                     <button
                       type="button"
                       onClick={() => handleSelectCategory('featured')}
                       className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#5865f2] hover:bg-[#4752c4] active:scale-[0.98] shadow-lg shadow-indigo-500/25 transition-all cursor-pointer"
                     >
-                      Explore Shop
+                      {l10n('Explore Shop')}
                     </button>
                   </div>
                 ) : (
@@ -860,10 +867,12 @@ export default function ShopPage() {
                         (isLight ? 'text-zinc-900' : 'text-white')
                       }
                     >
-                      Find your style
+                      {l10n('Find your style')}
                     </h1>
                     <p className={'text-xs mt-1 ' + (isLight ? 'text-zinc-500' : 'text-white/50')}>
-                      A curated collection of exclusive frames, profile effects, and bundles
+                      {l10n(
+                        'A curated collection of exclusive frames, profile effects, and bundles',
+                      )}
                     </p>
                   </div>
 
@@ -876,7 +885,7 @@ export default function ShopPage() {
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.14] border-black/10 dark:border-white/10 text-gray-800 dark:text-white backdrop-blur-xl shadow-xs"
                     >
                       <Shuffle size={13} />
-                      <span>Shuffle!</span>
+                      <span>{l10n('Shuffle!')}</span>
                     </button>
                   </div>
                 </div>
@@ -887,13 +896,13 @@ export default function ShopPage() {
                     role="alert"
                     className="p-4 mb-6 rounded-xl border border-red-500/30 bg-red-950/20 text-red-200 text-sm"
                   >
-                    <p>Failed to load collection.</p>
+                    <p>{l10n('Failed to load collection.')}</p>
                     <button
                       type="button"
                       className="mt-2 text-xs underline font-semibold cursor-pointer"
                       onClick={() => void catalog.refetch()}
                     >
-                      Retry
+                      {l10n('Retry')}
                     </button>
                   </div>
                 )}
@@ -906,7 +915,7 @@ export default function ShopPage() {
                       'py-12 text-center text-sm ' + (isLight ? 'text-zinc-500' : 'text-white/60')
                     }
                   >
-                    Loading collection…
+                    {l10n('Loading collection…')}
                   </div>
                 )}
 
@@ -983,17 +992,17 @@ export default function ShopPage() {
                     {!filteredBrowseItems.length ? (
                       <div className="py-24 text-center rounded-2xl glass-card border border-black/10 dark:border-white/10 p-8 text-gray-600 dark:text-white/70 shadow-2xl backdrop-blur-2xl">
                         <p className="text-base font-semibold mb-1">
-                          No products match your filters
+                          {l10n('No products match your filters')}
                         </p>
                         <p className="text-xs mb-4">
-                          Try clearing some filters or searching for something else.
+                          {l10n('Try clearing some filters or searching for something else.')}
                         </p>
                         <button
                           type="button"
                           onClick={handleClearAllFilters}
                           className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#8b5cf6] hover:bg-[#7c3aed] text-white shadow-md shadow-purple-500/25 transition-all cursor-pointer"
                         >
-                          Clear all filters
+                          {l10n('Clear all filters')}
                         </button>
                       </div>
                     ) : (

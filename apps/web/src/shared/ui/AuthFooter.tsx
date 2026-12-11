@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { l10n } from '@/shared/lib/i18n';
 
 export const AuthFooter: React.FC = () => {
   const links = [
@@ -18,7 +19,7 @@ export const AuthFooter: React.FC = () => {
           </Link>
         ))}
       </div>
-      <p className="text-xs text-neutral-600">Eternal © 2026</p>
+      <p className="text-xs text-neutral-600">{l10n('Eternal © 2026')}</p>
     </footer>
   );
 };

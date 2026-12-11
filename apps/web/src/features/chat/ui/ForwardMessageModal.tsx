@@ -13,6 +13,7 @@ import { chatApi } from '../api/chatApi';
 import type { ConversationView } from '../../../entities/chat/model/types';
 import type { ChatThemeConfig } from '../model/chatTheme';
 import { conversationFolderQuery } from '../lib/conversationPageFilters';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ForwardMessageModalProps {
   messageCount?: number;
@@ -209,7 +210,7 @@ export default function ForwardMessageModal({
               type="button"
               onClick={close}
               className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
-              title="Close"
+              title={l10n('Close')}
             >
               <X size={18} />
             </button>
@@ -243,7 +244,7 @@ export default function ForwardMessageModal({
               <Search size={16} className="text-gray-400 mr-2.5 flex-shrink-0" />
               <input
                 type="text"
-                placeholder="Search"
+                placeholder={l10n('Search')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -321,10 +322,10 @@ export default function ForwardMessageModal({
                     </div>
                     <div className="flex flex-col text-left min-w-0">
                       <span className="text-sm font-semibold text-white leading-tight truncate">
-                        Saved Messages
+                        {l10n('Saved Messages')}
                       </span>
                       <span className="text-xs text-gray-400 leading-tight mt-0.5 truncate">
-                        forward here to save
+                        {l10n('forward here to save')}
                       </span>
                     </div>
                   </div>
@@ -421,7 +422,7 @@ export default function ForwardMessageModal({
               </button>
             )}
             {filteredConversations.length === 0 && (
-              <div className="py-8 text-center text-xs text-gray-400">No chats found</div>
+              <div className="py-8 text-center text-xs text-gray-400">{l10n('No chats found')}</div>
             )}
           </div>
 
@@ -473,7 +474,7 @@ export default function ForwardMessageModal({
               }}
               className="w-full py-3 rounded-full text-sm font-bold text-white transition-all active:scale-[0.98] shadow-lg disabled:bg-white/10 disabled:text-gray-500 disabled:shadow-none cursor-pointer"
             >
-              Forward {selected.size > 0 ? `(${selected.size})` : ''}
+              {l10n('Forward')} {selected.size > 0 ? `(${selected.size})` : ''}
             </button>
           </div>
         </div>

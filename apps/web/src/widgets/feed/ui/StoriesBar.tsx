@@ -7,6 +7,7 @@ import { useStoryViewerStore } from '@/features/stories/model/useStoryViewerStor
 import Avatar from '@/shared/ui/Avatar';
 import SkeletonBone from '@/shared/ui/SkeletonBone';
 import type { UserStoriesGroup } from '@/features/stories/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 export function StoriesBar() {
   const { data: currentUser } = useCurrentUser();
@@ -70,7 +71,7 @@ export function StoriesBar() {
     return (
       <div
         role="status"
-        aria-label="Loading stories"
+        aria-label={l10n('Loading stories')}
         className="glass-card w-full border border-white/5 rounded-3xl p-3.5 flex items-center gap-4 overflow-hidden"
       >
         {Array.from({ length: 6 }).map((_, i) => (
@@ -87,20 +88,20 @@ export function StoriesBar() {
     return (
       <div
         role="region"
-        aria-label="Stories"
+        aria-label={l10n('Stories')}
         className="flex min-w-0 flex-wrap items-center justify-between gap-3 px-1 py-2"
       >
         <span className="text-sm text-gray-500 dark:text-gray-400">
-          Share a moment with your followers
+          {l10n('Share a moment with your followers')}
         </span>
         <button
           type="button"
           onClick={() => openEditor()}
-          aria-label="Add story"
+          aria-label={l10n('Add story')}
           className="shrink-0 flex min-h-10 items-center gap-2 rounded-full border border-white/10 px-4 text-sm font-semibold text-gray-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-current"
         >
           <Plus size={16} aria-hidden="true" />
-          Add story
+          {l10n('Add story')}
         </button>
       </div>
     );
@@ -109,7 +110,7 @@ export function StoriesBar() {
   return (
     <div
       role="region"
-      aria-label="Stories"
+      aria-label={l10n('Stories')}
       className="glass-card relative w-full border border-white/5 rounded-3xl p-3.5 shadow-xl select-none group/bar transition-colors duration-200"
     >
       {isError && (
@@ -117,14 +118,14 @@ export function StoriesBar() {
           role="alert"
           className="mb-3 flex flex-wrap items-center gap-3 text-sm text-gray-700 dark:text-gray-300"
         >
-          <p>Stories could not load</p>
+          <p>{l10n('Stories could not load')}</p>
           <button
             type="button"
             onClick={() => void refetch()}
             disabled={isFetching}
             className="rounded-xl bg-purple-600 px-3 py-2 text-white disabled:opacity-50"
           >
-            Retry stories
+            {l10n('Retry stories')}
           </button>
         </div>
       )}
@@ -133,7 +134,7 @@ export function StoriesBar() {
         <button
           type="button"
           onClick={() => handleScroll('left')}
-          aria-label="Scroll left"
+          aria-label={l10n('Scroll left')}
           className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#16161a]/90 backdrop-blur-md border border-white/15 text-white flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all"
         >
           <ChevronLeft size={18} />
@@ -145,7 +146,7 @@ export function StoriesBar() {
         <button
           type="button"
           onClick={() => handleScroll('right')}
-          aria-label="Scroll right"
+          aria-label={l10n('Scroll right')}
           className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#16161a]/90 backdrop-blur-md border border-white/15 text-white flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all"
         >
           <ChevronRight size={18} />
@@ -200,8 +201,8 @@ export function StoriesBar() {
             <button
               type="button"
               onClick={() => openEditor()}
-              aria-label="Create story"
-              title="Create story"
+              aria-label={l10n('Create story')}
+              title={l10n('Create story')}
               className={`absolute bottom-0 right-0 w-6 h-6 rounded-full flex items-center justify-center border-2 border-[#121216] shadow-md transition-all duration-200 hover:scale-115 active:scale-90 cursor-pointer z-10 ${
                 hasOwnStories
                   ? 'bg-purple-600 text-white hover:bg-purple-500'
@@ -265,7 +266,7 @@ export function StoriesBar() {
                 {isCloseFriendStory && (
                   <div
                     className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 text-black rounded-full border-2 border-[#121216] flex items-center justify-center text-[9px] font-black shadow-sm"
-                    title="Close Friends Story"
+                    title={l10n('Close Friends Story')}
                   >
                     ★
                   </div>

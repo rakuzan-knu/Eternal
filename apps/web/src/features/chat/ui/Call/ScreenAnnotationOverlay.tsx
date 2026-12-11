@@ -5,6 +5,7 @@ import {
   type AnnotationTool,
   ANNOTATION_COLORS,
 } from '../../lib/webrtc/screenAnnotationEngine';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ScreenAnnotationOverlayProps {
   dataChannel?: RTCDataChannel | null;
@@ -143,13 +144,13 @@ export function ScreenAnnotationOverlay({
       {/* Floating Glassmorphic Annotation Toolbar */}
       {isActive && (
         <aside
-          aria-label="Screen Annotation Toolbar"
+          aria-label={l10n('Screen Annotation Toolbar')}
           className="absolute top-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 p-1.5 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-white/10 shadow-2xl animate-fadeIn"
         >
           {/* Laser Pointer */}
           <button
             onClick={() => setTool('laser')}
-            title="Laser pointer (temporary glow)"
+            title={l10n('Laser pointer (temporary glow)')}
             className={`p-2 rounded-xl transition-all ${
               tool === 'laser'
                 ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/30'
@@ -162,7 +163,7 @@ export function ScreenAnnotationOverlay({
           {/* Pen */}
           <button
             onClick={() => setTool('pen')}
-            title="Freehand pen"
+            title={l10n('Freehand pen')}
             className={`p-2 rounded-xl transition-all ${
               tool === 'pen'
                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
@@ -175,7 +176,7 @@ export function ScreenAnnotationOverlay({
           {/* Arrow */}
           <button
             onClick={() => setTool('arrow')}
-            title="Arrow pointer"
+            title={l10n('Arrow pointer')}
             className={`p-2 rounded-xl transition-all ${
               tool === 'arrow'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
@@ -209,7 +210,7 @@ export function ScreenAnnotationOverlay({
           {/* Clear */}
           <button
             onClick={handleClear}
-            title="Clear all drawings"
+            title={l10n('Clear all drawings')}
             className="p-2 rounded-xl text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
           >
             <Trash2 size={16} />
@@ -218,7 +219,7 @@ export function ScreenAnnotationOverlay({
           {/* Close Toolbar */}
           <button
             onClick={onClose}
-            title="Close drawing mode"
+            title={l10n('Close drawing mode')}
             className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
           >
             <X size={16} />

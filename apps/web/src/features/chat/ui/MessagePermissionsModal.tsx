@@ -7,6 +7,7 @@ import {
   DEFAULT_MEMBER_PERMISSIONS,
   togglePermission as bitwiseToggle,
 } from '@/shared/lib/permissions';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MessagePermissionsModalProps {
   onClose: () => void;
@@ -74,7 +75,9 @@ export default function MessagePermissionsModal({
               <div className="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
                 <ShieldCheck size={16} />
               </div>
-              <h3 className="text-base font-bold text-white tracking-tight">Message Permissions</h3>
+              <h3 className="text-base font-bold text-white tracking-tight">
+                {l10n('Message Permissions')}
+              </h3>
             </div>
             <button
               type="button"
@@ -116,14 +119,14 @@ export default function MessagePermissionsModal({
               onClick={close}
               className="px-4 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white transition-colors"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="button"
               onClick={handleSave}
               className="px-5 py-2 rounded-full text-sm font-semibold bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white shadow-lg shadow-purple-500/20 transition-all active:scale-95"
             >
-              Save
+              {l10n('Save')}
             </button>
           </div>
         </div>

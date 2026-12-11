@@ -3,6 +3,7 @@ import { MediaImage, MediaVideo } from '@/shared/lib/privateMediaView';
 import { X, Layers } from 'lucide-react';
 
 import { MessageView } from '../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PinnedMessagesBarProps {
   pinnedMessages: MessageView[];
@@ -128,7 +129,7 @@ export default function PinnedMessagesBar({
               e.stopPropagation();
               onUnpin(currentMsg.id);
             }}
-            title="Unpin message"
+            title={l10n('Unpin message')}
             className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors active:scale-95 cursor-pointer"
           >
             <X size={15} />
@@ -140,7 +141,7 @@ export default function PinnedMessagesBar({
               e.stopPropagation();
               onOpenAllPinned();
             }}
-            title="View all pinned messages"
+            title={l10n('View all pinned messages')}
             className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-300 hover:bg-purple-500/25 hover:text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer"
           >
             <Layers size={13} />

@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * 3D Isometric Teen Collaboration Roundtable Scene for Hero Banner
@@ -805,7 +806,7 @@ export const BostonChildrensLogo: React.FC<{ className?: string }> = ({
           Boston Children&apos;s
         </span>
         <span className="text-sm sm:text-base font-semibold text-neutral-300 tracking-normal mt-0.5">
-          Digital Wellness Lab
+          {l10n('Digital Wellness Lab')}
         </span>
       </div>
     </div>
@@ -820,7 +821,7 @@ export const ThornNoFiltrLogo: React.FC<{ className?: string }> = ({
 }) => {
   return (
     <div
-      aria-label="NŌFILTR THORN"
+      aria-label={l10n('NŌFILTR THORN')}
       className={`flex items-center gap-4 sm:gap-6 select-none ${className}`}
     >
       {/* NŌFILTR */}
@@ -834,7 +835,9 @@ export const ThornNoFiltrLogo: React.FC<{ className?: string }> = ({
           {/* Top Line over O */}
           <div className="absolute -top-1.5 w-4 h-0.5 bg-white rounded-full" />
         </div>
-        <span className="text-2xl sm:text-3xl font-black tracking-wider text-white">FILTR</span>
+        <span className="text-2xl sm:text-3xl font-black tracking-wider text-white">
+          {l10n('FILTR')}
+        </span>
       </div>
 
       {/* Vertical Divider */}
@@ -843,7 +846,7 @@ export const ThornNoFiltrLogo: React.FC<{ className?: string }> = ({
       {/* THORN */}
       <div className="flex items-center gap-1.5">
         <span className="text-2xl sm:text-3xl font-extrabold tracking-widest text-[#fb923c]">
-          THORN
+          {l10n('THORN')}
         </span>
         {/* Thorn Sprout / Flame Accent */}
         <span className="text-xl sm:text-2xl font-black text-[#fb923c] rotate-12">1</span>
@@ -863,11 +866,11 @@ export const ThinkYoungLogo: React.FC<{ className?: string }> = ({ className = '
         className="text-3xl sm:text-4xl text-white font-medium italic tracking-wide"
         style={{ fontFamily: 'Georgia, serif' }}
       >
-        Think
+        {l10n('Think')}
       </span>
       {/* Modern sans "Young" */}
       <span className="text-3xl sm:text-4xl text-neutral-200 font-light tracking-tight ml-1 font-sans">
-        Young
+        {l10n('Young')}
       </span>
     </div>
   );

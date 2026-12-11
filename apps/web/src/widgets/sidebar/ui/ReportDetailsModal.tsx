@@ -4,6 +4,7 @@ import Modal from '@/shared/ui/Modal';
 import { Select } from '@/shared/ui/Select';
 import { reportApi } from '../api/reportApi';
 import { useLanguageStore } from '@/shared/lib/language/languageStore';
+import { l10n } from '@/shared/lib/i18n';
 
 const AREA_OPTIONS = ['Home', 'Profile', 'Messanger', 'Feed', 'Other'];
 
@@ -43,18 +44,20 @@ export function ReportDetailsModal({ onClose, onBack }: ReportDetailsModalProps)
         {(close) => (
           <div className="glass-modal border border-black/10 dark:border-white/10 rounded-3xl shadow-2xl backdrop-blur-2xl p-5 text-gray-950 dark:text-white">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-gray-950 dark:text-white">Problem report</h2>
+              <h2 className="text-lg font-bold text-gray-950 dark:text-white">
+                {l10n('Problem report')}
+              </h2>
               <button
                 type="button"
                 onClick={close}
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors active:scale-90"
-                aria-label="Close"
+                aria-label={l10n('Close')}
               >
                 <XIcon size={16} />
               </button>
             </div>
             <p className="text-sm text-gray-700 dark:text-gray-300 py-6 text-center">
-              Thank you! Report sent.
+              {l10n('Thank you! Report sent.')}
             </p>
           </div>
         )}
@@ -72,17 +75,19 @@ export function ReportDetailsModal({ onClose, onBack }: ReportDetailsModalProps)
                 type="button"
                 onClick={onBack}
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors active:scale-90"
-                aria-label="Go back"
+                aria-label={l10n('Go back')}
               >
                 <ArrowLeft size={16} />
               </button>
-              <h2 className="text-lg font-bold text-gray-950 dark:text-white">Report details</h2>
+              <h2 className="text-lg font-bold text-gray-950 dark:text-white">
+                {l10n('Report details')}
+              </h2>
             </div>
             <button
               type="button"
               onClick={close}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors active:scale-90"
-              aria-label="Close"
+              aria-label={l10n('Close')}
             >
               <XIcon size={16} />
             </button>
@@ -94,21 +99,23 @@ export function ReportDetailsModal({ onClose, onBack }: ReportDetailsModalProps)
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Explain what exactly isn't working."
+                placeholder={l10n("Explain what exactly isn't working.")}
                 className="w-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/10 dark:border-white/10 rounded-xl px-4 py-2.5 text-gray-950 dark:text-white placeholder:text-gray-500 text-sm focus:outline-none focus:border-purple-500 transition resize-none"
               />
               <p className="text-xs text-gray-500 mt-1">
-                You can also insert an image directly here.
+                {l10n('You can also insert an image directly here.')}
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">Section</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1.5">
+                {l10n('Section')}
+              </label>
               <Select value={area} onChange={setArea} options={AREA_OPTIONS} />
             </div>
 
             <div>
-              <p className="text-xs font-medium text-gray-400 mb-1.5">Applications</p>
+              <p className="text-xs font-medium text-gray-400 mb-1.5">{l10n('Applications')}</p>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -133,7 +140,7 @@ export function ReportDetailsModal({ onClose, onBack }: ReportDetailsModalProps)
                   onClick={() => fileInputRef.current?.click()}
                   className="w-full flex items-center gap-2 bg-black/[0.04] dark:bg-white/[0.06] border border-black/10 dark:border-white/10 hover:border-neutral-500 rounded-xl px-4 py-2.5 text-sm text-gray-600 dark:text-gray-400 transition-colors"
                 >
-                  <Upload size={14} /> Upload a screenshot or video
+                  <Upload size={14} /> {l10n('Upload a screenshot or video')}
                 </button>
               )}
             </div>

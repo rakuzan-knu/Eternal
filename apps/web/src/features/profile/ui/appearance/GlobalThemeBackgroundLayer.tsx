@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useThemeStore, rehydrateWallpaperBlob } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export function GlobalThemeBackgroundLayer() {
   const location = useLocation();
@@ -94,7 +95,7 @@ export function GlobalThemeBackgroundLayer() {
           ) : (
             <img
               src={wallpaper.url}
-              alt="App Background"
+              alt={l10n('App Background')}
               onLoad={handleMediaSuccess}
               onError={handleMediaError}
               className="w-full h-full object-cover"

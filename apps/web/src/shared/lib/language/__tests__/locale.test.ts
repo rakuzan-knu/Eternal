@@ -13,6 +13,6 @@ describe('Selected interface locale', () => {
     useLanguageStore.setState({ currentLanguage: 'Українська' });
     expect(formatRelativeTime(new Date(Date.now() - 2 * 60_000))).toBe('2 хвилини');
     expect(getLanguageName('uk', 'en-US')).toBe('Ukrainian');
-    expect(getLocale()).toBe('uk-UA');
+    expect(getLocale()).toBe('uk');
   });
 });

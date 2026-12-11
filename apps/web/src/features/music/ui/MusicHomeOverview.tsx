@@ -14,6 +14,7 @@ import { PlaylistActionMenu } from './PlaylistActionMenu';
 import { TrackActionMenu } from './TrackActionMenu';
 import type { MusicPlaylist, MusicRecentlyPlayedItem } from '../model/types';
 import { isSameTrackId } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 interface TopGridItem {
   id: string;
@@ -431,7 +432,7 @@ export const MusicHomeOverview: React.FC = () => {
               : 'bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/5 dark:hover:bg-white/10 dark:text-gray-300 dark:hover:text-white'
           }`}
         >
-          All
+          {l10n('All')}
         </button>
         <button
           type="button"
@@ -442,7 +443,7 @@ export const MusicHomeOverview: React.FC = () => {
               : 'bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/5 dark:hover:bg-white/10 dark:text-gray-300 dark:hover:text-white'
           }`}
         >
-          Music
+          {l10n('Music')}
         </button>
         <button
           type="button"
@@ -453,7 +454,7 @@ export const MusicHomeOverview: React.FC = () => {
               : 'bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/5 dark:hover:bg-white/10 dark:text-gray-300 dark:hover:text-white'
           }`}
         >
-          Podcasts
+          {l10n('Podcasts')}
         </button>
       </div>
 
@@ -464,18 +465,19 @@ export const MusicHomeOverview: React.FC = () => {
             <Mic2 size={32} />
           </div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-            Podcasts Coming Soon
+            {l10n('Podcasts Coming Soon')}
           </h2>
           <p className="text-sm text-gray-600 dark:text-gray-400 max-w-sm">
-            We're adding support for podcasts and audio shows. Return to the music section to listen
-            to your favorite tracks.
+            {l10n(
+              "We're adding support for podcasts and audio shows. Return to the music section to listen to your favorite tracks.",
+            )}
           </p>
           <button
             type="button"
             onClick={() => setHomeCategory('music')}
             className="mt-6 px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold transition-all shadow-lg shadow-purple-600/30"
           >
-            Listen to Music
+            {l10n('Listen to Music')}
           </button>
         </div>
       )}
@@ -570,14 +572,14 @@ export const MusicHomeOverview: React.FC = () => {
             <div className="mb-10">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
-                  Recently Played
+                  {l10n('Recently Played')}
                 </h2>
                 <button
                   type="button"
                   onClick={() => navigate('/music/section/0JQ5DAnM3wGh0gz1MXnukz')}
                   className="text-xs font-bold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
                 >
-                  Show all
+                  {l10n('Show all')}
                 </button>
               </div>
 
@@ -714,7 +716,7 @@ export const MusicHomeOverview: React.FC = () => {
                 {recsSupertitle}
               </span>
               <h2 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight mt-0.5">
-                Recommendations for Today
+                {l10n('Recommendations for Today')}
               </h2>
             </div>
 
@@ -786,7 +788,7 @@ export const MusicHomeOverview: React.FC = () => {
             <div className="flex items-center gap-2 mb-4">
               <Flame size={18} className="text-purple-600 dark:text-purple-400" />
               <h2 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
-                Popular Playlists
+                {l10n('Popular Playlists')}
               </h2>
             </div>
 

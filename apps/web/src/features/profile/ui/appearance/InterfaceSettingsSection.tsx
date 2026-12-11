@@ -2,6 +2,7 @@ import React from 'react';
 import { Layout, Check, RectangleHorizontal, Square } from 'lucide-react';
 import { useThemeStore, type SpotifyDockStyle } from '@/shared/model/useThemeStore';
 import { playPresetSelectSound } from '@/shared/lib/themeSoundFx';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DockStyleOption {
   id: SpotifyDockStyle;
@@ -43,10 +44,10 @@ export function InterfaceSettingsSection() {
         <div className="flex flex-col">
           <h3 className="text-xl font-bold flex items-center gap-2 text-gray-950 dark:text-white">
             <Layout size={20} className="text-indigo-600 dark:text-indigo-400" />
-            Interface Settings
+            {l10n('Interface Settings')}
           </h3>
           <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            Configure player appearance and dock presentation
+            {l10n('Configure player appearance and dock presentation')}
           </span>
         </div>
       </div>
@@ -54,7 +55,7 @@ export function InterfaceSettingsSection() {
       {/* Symmetrical Minimalist Selection Cards */}
       <div className="flex flex-col gap-2.5">
         <span className="text-xs font-semibold text-gray-800 dark:text-gray-300 uppercase tracking-wider">
-          Player Presentation
+          {l10n('Player Presentation')}
         </span>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

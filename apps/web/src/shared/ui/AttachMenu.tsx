@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Plus, Image as ImageIcon, Paperclip, BarChart2 } from 'lucide-react';
 import { useThemeStore, isCurrentThemeLight } from '@/shared/model/useThemeStore';
 import { useLiquidGlassTheme } from '@/shared/lib/useLiquidGlassTheme';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AttachMenuProps {
   isGroup: boolean;
@@ -233,7 +234,7 @@ export default function AttachMenu({
                   isLight ? 'text-gray-500 bg-black/5' : 'text-gray-400 bg-white/5'
                 }`}
               >
-                Restricted
+                {l10n('Restricted')}
               </span>
             )}
           </button>
@@ -271,8 +272,8 @@ export default function AttachMenu({
         type="button"
         onClick={handleToggle}
         disabled={disabled}
-        title="Attach"
-        aria-label="Attach"
+        title={l10n('Attach')}
+        aria-label={l10n('Attach')}
         className={`flex-shrink-0 flex items-center justify-center rounded-full transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer ${
           buttonClassName || 'w-10 h-10'
         } ${

@@ -7,6 +7,7 @@ import { useConversations } from '../model/useConversations';
 import ArchivePasswordGate from './ArchivePasswordGate';
 import ArchivedList from './ArchivedList';
 import ArchivedThreadPane from './ArchivedThreadPane';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ArchivedChatsModalProps {
   onClose: () => void;
@@ -69,10 +70,12 @@ export default function ArchivedChatsModal({ onClose }: ArchivedChatsModalProps)
                 <Lock size={22} className="text-white" />
               </div>
               <div className="min-w-0">
-                <h2 className="truncate text-base font-bold text-white">Archived chats</h2>
+                <h2 className="truncate text-base font-bold text-white">
+                  {l10n('Archived chats')}
+                </h2>
                 <p className="flex items-center gap-1.5 truncate text-[12px] text-gray-400">
                   <ShieldCheck size={13} className="flex-shrink-0 text-emerald-400" />
-                  End-to-end encryption · Only you
+                  {l10n('End-to-end encryption · Only you')}
                 </p>
               </div>
             </div>
@@ -87,7 +90,7 @@ export default function ArchivedChatsModal({ onClose }: ArchivedChatsModalProps)
                   className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[13px] font-medium text-gray-200 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <KeyRound size={14} />
-                  Password
+                  {l10n('Password')}
                 </button>
               )}
               <button
@@ -100,7 +103,7 @@ export default function ArchivedChatsModal({ onClose }: ArchivedChatsModalProps)
               </button>
               <button
                 onClick={close}
-                aria-label="Close"
+                aria-label={l10n('Close')}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white active:scale-90"
               >
                 <X size={16} />

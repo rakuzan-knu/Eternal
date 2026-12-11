@@ -5,6 +5,7 @@ import { audioCoordinator } from '@/shared/lib/audioCoordinator';
 import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 
 import { StoryMusicCustomizerModal } from './StoryMusicCustomizerModal';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface StoryMusicTrack {
   id: string;
@@ -327,7 +328,7 @@ export const StoryMusicSearchModal: React.FC<StoryMusicSearchModalProps> = ({
           <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
               <Music size={18} className="text-purple-400" />
-              <h2 className="text-base font-bold tracking-tight">Music for Story</h2>
+              <h2 className="text-base font-bold tracking-tight">{l10n('Music for Story')}</h2>
             </div>
             <button
               type="button"
@@ -347,7 +348,7 @@ export const StoryMusicSearchModal: React.FC<StoryMusicSearchModalProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search music on SoundCloud..."
+                placeholder={l10n('Search music on SoundCloud...')}
                 className="w-full bg-transparent text-xs text-white placeholder-gray-400 focus:outline-none"
               />
               {query && (
@@ -388,12 +389,12 @@ export const StoryMusicSearchModal: React.FC<StoryMusicSearchModalProps> = ({
             {isLoading ? (
               <div className="flex flex-col items-center justify-center h-48 gap-3 text-gray-400">
                 <Loader2 size={24} className="animate-spin text-purple-400" />
-                <span className="text-xs font-medium">Searching tracks...</span>
+                <span className="text-xs font-medium">{l10n('Searching tracks...')}</span>
               </div>
             ) : tracks.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-48 gap-2 text-gray-400">
                 <Music size={32} className="opacity-40" />
-                <span className="text-xs font-medium">No tracks found</span>
+                <span className="text-xs font-medium">{l10n('No tracks found')}</span>
               </div>
             ) : (
               tracks.map((track) => {
@@ -413,7 +414,7 @@ export const StoryMusicSearchModal: React.FC<StoryMusicSearchModalProps> = ({
                         ? 'bg-purple-900/30 border border-purple-500/50 shadow-[0_0_20px_rgba(168,85,247,0.25)]'
                         : 'hover:bg-white/10 border border-transparent'
                     }`}
-                    title="Click to preview. Click Add to select"
+                    title={l10n('Click to preview. Click Add to select')}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       {/* Album Art with Interactive Play/Pause/Loader Indicator */}
@@ -470,12 +471,12 @@ export const StoryMusicSearchModal: React.FC<StoryMusicSearchModalProps> = ({
                           </span>
                           {isLoadingThis && (
                             <span className="text-[10px] font-medium text-purple-400 animate-pulse shrink-0">
-                              • Loading...
+                              {l10n('• Loading...')}
                             </span>
                           )}
                           {isPlaying && (
                             <span className="text-[10px] font-bold text-purple-400 animate-pulse tracking-wide shrink-0">
-                              • Playing
+                              {l10n('• Playing')}
                             </span>
                           )}
                         </div>
@@ -495,7 +496,7 @@ export const StoryMusicSearchModal: React.FC<StoryMusicSearchModalProps> = ({
                         }}
                         className="px-3.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white shadow-md hover:shadow-purple-500/40 text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0"
                       >
-                        Add
+                        {l10n('Add')}
                       </button>
                     </div>
                   </div>

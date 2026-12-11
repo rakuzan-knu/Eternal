@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSettingsPanelHost } from './SettingsPanelHost';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SlideOverPanelProps {
   title: string;
@@ -48,7 +49,7 @@ export default function SlideOverPanel({
         <button
           type="button"
           onClick={requestClose}
-          aria-label="Back"
+          aria-label={l10n('Back')}
           className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-950 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors active:scale-90 cursor-pointer"
         >
           <ArrowLeft size={18} className="text-gray-950 dark:text-white" />

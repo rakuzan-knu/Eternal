@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Lock, Eye, EyeOff, ShieldCheck, Loader2 } from 'lucide-react';
 import Modal from '@/shared/ui/Modal';
 import { useDevicePasswordStore } from '../../model/useDevicePasswordStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SetupModalProps {
   onClose: () => void;
@@ -55,10 +56,13 @@ export default function DevicePasswordSetupModal({ onClose }: SetupModalProps) {
             <div className="w-14 h-14 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center mb-4 text-gray-950 dark:text-white">
               <Lock size={26} className="text-gray-950 dark:text-white" />
             </div>
-            <h2 className="text-lg font-bold text-gray-950 dark:text-white">Device passcode</h2>
+            <h2 className="text-lg font-bold text-gray-950 dark:text-white">
+              {l10n('Device passcode')}
+            </h2>
             <p className="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-              Require a passcode to open the app on this device. Stored only here, secured with Web
-              Crypto.
+              {l10n(
+                'Require a passcode to open the app on this device. Stored only here, secured with Web Crypto.',
+              )}
             </p>
           </div>
 
@@ -73,7 +77,7 @@ export default function DevicePasswordSetupModal({ onClose }: SetupModalProps) {
                   setPasswordValue(e.target.value);
                   setError(null);
                 }}
-                placeholder="Passcode"
+                placeholder={l10n('Passcode')}
                 className={inputCls}
               />
               <button
@@ -93,7 +97,7 @@ export default function DevicePasswordSetupModal({ onClose }: SetupModalProps) {
                 setConfirm(e.target.value);
                 setError(null);
               }}
-              placeholder="Confirm passcode"
+              placeholder={l10n('Confirm passcode')}
               className={inputCls}
             />
           </div>
@@ -112,7 +116,7 @@ export default function DevicePasswordSetupModal({ onClose }: SetupModalProps) {
 
           <p className="flex items-center justify-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400 mt-5">
             <ShieldCheck size={13} />
-            Stored only on this device
+            {l10n('Stored only on this device')}
           </p>
         </form>
       )}

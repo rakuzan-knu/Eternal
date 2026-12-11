@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bell, BellOff, ShieldQuestion, ShieldAlert, Ban, Flag } from 'lucide-react';
 import { ExpandableSection, SectionButton } from './SectionButton';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PrivacySupportSectionProps {
   isOpen: boolean;
@@ -28,7 +29,7 @@ export default function PrivacySupportSection({
   onOpenReport,
 }: PrivacySupportSectionProps) {
   return (
-    <ExpandableSection label="Privacy and support" isOpen={isOpen} onToggle={onToggle}>
+    <ExpandableSection label={l10n('Privacy and support')} isOpen={isOpen} onToggle={onToggle}>
       <SectionButton
         icon={isMuted ? <Bell size={17} /> : <BellOff size={17} />}
         label={isMuted ? 'Unmute notifications' : 'Mute notifications'}
@@ -36,14 +37,18 @@ export default function PrivacySupportSection({
       />
       <SectionButton
         icon={<ShieldQuestion size={17} />}
-        label="Message permissions"
+        label={l10n('Message permissions')}
         onClick={onOpenPermissions}
       />
-      <SectionButton icon={<ShieldAlert size={17} />} label="Restrict" onClick={onOpenRestrict} />
+      <SectionButton
+        icon={<ShieldAlert size={17} />}
+        label={l10n('Restrict')}
+        onClick={onOpenRestrict}
+      />
       {!isGroup && otherUserId && (
         <SectionButton
           icon={<Ban size={17} />}
-          label="Block"
+          label={l10n('Block')}
           danger
           onClick={() => onBlock(otherUserId)}
         />
@@ -51,7 +56,7 @@ export default function PrivacySupportSection({
       {!isGroup && otherUserId && (
         <SectionButton
           icon={<Flag size={17} />}
-          label="Report"
+          label={l10n('Report')}
           sublabel="Leave feedback and report this conversation"
           danger
           onClick={onOpenReport}

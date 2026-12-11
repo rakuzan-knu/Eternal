@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, ChevronRight } from 'lucide-react';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import { postsApi } from '../api/postsApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReportPostModalProps {
   postId: string | number;
@@ -74,18 +75,18 @@ export function ReportPostModal({ postId, isOpen, onClose }: ReportPostModalProp
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={l10n('Close')}
             className="absolute left-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
-          <h3 className="text-base font-bold text-white">Complaint</h3>
+          <h3 className="text-base font-bold text-white">{l10n('Complaint')}</h3>
         </div>
 
         {/* Content */}
         <div className="p-5 overflow-y-auto custom-scrollbar">
           <h4 className="text-sm font-semibold text-white mb-3">
-            Why are you complaining about this post?
+            {l10n('Why are you complaining about this post?')}
           </h4>
 
           <div className="divide-y divide-white/5">

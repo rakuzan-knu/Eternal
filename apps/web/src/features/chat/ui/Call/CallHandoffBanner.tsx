@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRightLeft, Loader2, Smartphone, X } from 'lucide-react';
 import { useCallHandoff } from '../../model/useCallHandoff';
+import { l10n } from '@/shared/lib/i18n';
 
 export function CallHandoffBanner() {
   const { remoteCall, isTransferring, transferError, requestHandoff, dismissHandoff } =
@@ -26,10 +27,11 @@ export function CallHandoffBanner() {
         </div>
         <div className="min-w-0">
           <p className="text-xs font-semibold truncate text-white">
-            Active call on your other device
+            {l10n('Active call on your other device')}
           </p>
           <p className="text-[11px] text-emerald-300/80 truncate">
-            {remoteCall.type === 'video' ? 'Video call' : 'Audio call'} · One-click instant transfer
+            {remoteCall.type === 'video' ? 'Video call' : 'Audio call'}{' '}
+            {l10n('· One-click instant transfer')}
           </p>
         </div>
       </div>
@@ -46,14 +48,14 @@ export function CallHandoffBanner() {
           ) : (
             <ArrowRightLeft size={13} />
           )}
-          <span>Transfer Here</span>
+          <span>{l10n('Transfer Here')}</span>
         </button>
 
         <button
           type="button"
           onClick={dismissHandoff}
           className="p-1 text-zinc-400 hover:text-white rounded-lg transition"
-          title="Dismiss"
+          title={l10n('Dismiss')}
         >
           <X size={14} />
         </button>

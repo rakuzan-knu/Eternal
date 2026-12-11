@@ -16,6 +16,7 @@ import {
 import { useJamStore } from '@/features/music/model/useJamStore';
 import { useJamSession } from '@/features/music/model/useJamSession';
 import { useLiquidGlassTheme } from '@/shared/lib/useLiquidGlassTheme';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface JamRoomPopoverProps {
   align?: 'center' | 'right';
@@ -174,7 +175,7 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                     isLight ? 'text-gray-950' : 'text-white'
                   }`}
                 >
-                  Listen Together
+                  {l10n('Listen Together')}
                 </span>
                 <span
                   className={`text-[10px] flex items-center gap-1.5 font-medium ${
@@ -184,12 +185,12 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                   {roomStatus === 'reconnecting' ? (
                     <span className="text-amber-600 dark:text-amber-400 flex items-center gap-1">
                       <WifiOff size={10} className="animate-spin" />
-                      Host reconnecting...
+                      {l10n('Host reconnecting...')}
                     </span>
                   ) : (
                     <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                      Live • {sortedListeners.length} members
+                      {l10n('Live •')} {sortedListeners.length} {l10n('members')}
                     </span>
                   )}
                 </span>
@@ -204,7 +205,7 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                   ? 'text-gray-600 hover:text-gray-950 hover:bg-black/8'
                   : 'text-gray-400 hover:text-white hover:bg-white/10'
               } transition-colors cursor-pointer`}
-              title="Close"
+              title={l10n('Close')}
             >
               <X size={15} className="shrink-0" />
             </button>
@@ -235,14 +236,14 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                 <h4
                   className={`text-sm font-bold mb-1 ${isLight ? 'text-gray-950' : 'text-white'}`}
                 >
-                  Start a Jam Room
+                  {l10n('Start a Jam Room')}
                 </h4>
                 <p
                   className={`text-xs mb-4 max-w-[240px] ${
                     isLight ? 'text-gray-600' : 'text-gray-400'
                   }`}
                 >
-                  Listen to music in sync with friends in real time!
+                  {l10n('Listen to music in sync with friends in real time!')}
                 </p>
                 <button
                   type="button"
@@ -250,7 +251,7 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                   className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-900/40 transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Radio size={14} />
-                  <span>Start Jam</span>
+                  <span>{l10n('Start Jam')}</span>
                 </button>
               </div>
             ) : (
@@ -275,13 +276,13 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                           isLight ? 'text-gray-900' : 'text-gray-200'
                         }`}
                       >
-                        Mode: {queuePolicy === 'open_queue' ? 'Party' : 'DJ'}
+                        {l10n('Mode:')} {queuePolicy === 'open_queue' ? 'Party' : 'DJ'}
                       </span>
                     </div>
 
                     {isHost && (
                       <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
-                        You are the host
+                        {l10n('You are the host')}
                       </span>
                     )}
                   </div>
@@ -308,7 +309,7 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                           isLight ? 'text-gray-800' : 'text-gray-300'
                         }`}
                       >
-                        Allow friends to add tracks
+                        {l10n('Allow friends to add tracks')}
                       </span>
                       <button
                         type="button"
@@ -322,7 +323,7 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                               ? 'bg-black/20'
                               : 'bg-white/20'
                         }`}
-                        title="Toggle queue mode"
+                        title={l10n('Toggle queue mode')}
                       >
                         <motion.div
                           layout
@@ -351,12 +352,12 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                       size={14}
                       className="text-purple-500 dark:text-purple-400 group-hover/invite:scale-110 transition-transform"
                     />
-                    <span>Copy Invite Link</span>
+                    <span>{l10n('Copy Invite Link')}</span>
                   </div>
                   {copied ? (
                     <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
                       <Check size={13} />
-                      <span>Copied!</span>
+                      <span>{l10n('Copied!')}</span>
                     </div>
                   ) : (
                     <Copy
@@ -378,7 +379,8 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                         isLight ? 'text-gray-600' : 'text-gray-400'
                       }`}
                     >
-                      Jam Room Members ({sortedListeners.length})
+                      {l10n('Jam Room Members (')}
+                      {sortedListeners.length})
                     </span>
                   </div>
 
@@ -431,7 +433,7 @@ export const JamRoomPopover: React.FC<JamRoomPopoverProps> = ({ align = 'right' 
                                   className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-500 border-2 ${
                                     isLight ? 'border-white' : 'border-[#161720]'
                                   } flex items-center justify-center text-black shadow-md z-10 pointer-events-none`}
-                                  title="Host"
+                                  title={l10n('Host')}
                                 >
                                   <Crown size={9} className="fill-black text-black" />
                                 </div>

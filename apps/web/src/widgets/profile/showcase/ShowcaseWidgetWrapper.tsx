@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Reorder, useDragControls } from 'framer-motion';
 import { GripVertical, Trash2 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ShowcaseWidgetWrapperProps {
   widgetId: string;
@@ -103,7 +104,7 @@ export const ShowcaseWidgetWrapper: React.FC<ShowcaseWidgetWrapperProps> = ({
               ? 'opacity-100 scale-105 pointer-events-auto'
               : 'opacity-0 pointer-events-none group-hover/widget:opacity-100 group-hover/widget:pointer-events-auto'
           }`}
-          aria-label="Widget controls"
+          aria-label={l10n('Widget controls')}
           title=""
         >
           <GripVertical size={14} className="text-gray-300" />
@@ -117,10 +118,10 @@ export const ShowcaseWidgetWrapper: React.FC<ShowcaseWidgetWrapperProps> = ({
           >
             <div className="relative flex flex-col items-center justify-center p-2 rounded-xl bg-[#111214] border border-white/[0.12] shadow-[0_12px_32px_rgba(0,0,0,0.8)] text-center">
               <span className="text-[11px] font-bold text-gray-100 leading-tight">
-                Click and drag to rearrange
+                {l10n('Click and drag to rearrange')}
               </span>
               <span className="text-[10px] font-medium text-gray-400 leading-tight mt-0.5">
-                Click to configure
+                {l10n('Click to configure')}
               </span>
               {/* Tooltip Arrow */}
               <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#111214] border-r border-b border-white/[0.12] rotate-45" />
@@ -146,7 +147,7 @@ export const ShowcaseWidgetWrapper: React.FC<ShowcaseWidgetWrapperProps> = ({
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/15 transition-all cursor-pointer text-left"
               >
                 <Trash2 size={14} className="text-rose-400" />
-                <span>Remove widget</span>
+                <span>{l10n('Remove widget')}</span>
               </button>
             </div>
           </div>

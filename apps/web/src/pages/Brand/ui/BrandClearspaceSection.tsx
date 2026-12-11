@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BrandClearspaceSection: React.FC<{
   heading: string;
@@ -44,7 +45,7 @@ export const BrandClearspaceSection: React.FC<{
                 E
               </div>
               <span className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-                Eternal
+                {l10n('Eternal')}
               </span>
             </div>
           </div>

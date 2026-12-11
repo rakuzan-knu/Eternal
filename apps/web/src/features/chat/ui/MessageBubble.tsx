@@ -45,6 +45,7 @@ import {
   getThemeTextStyle,
 } from '../lib/themeUtils';
 import { isVideoAttachment, isImageAttachment } from '../lib/chatMediaUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MessageBubbleProps {
   readOnly?: boolean;
@@ -265,7 +266,7 @@ export default function MessageBubble({
     return (
       <div className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'} px-4 py-0.5`}>
         <p className="text-xs italic text-gray-500 bg-white/5 border border-white/5 px-3 py-1 rounded-xl">
-          This message was deleted
+          {l10n('This message was deleted')}
         </p>
       </div>
     );
@@ -310,7 +311,7 @@ export default function MessageBubble({
               }}
               className="text-sky-400 hover:text-sky-300 font-medium hover:underline ml-1 cursor-pointer transition-colors"
             >
-              Edit group
+              {l10n('Edit group')}
             </button>
           </span>
           <span className="text-[10px] text-gray-500 ml-1.5 shrink-0">{timeString}</span>
@@ -382,10 +383,10 @@ export default function MessageBubble({
         onRetry?.(message.id);
       }}
       className="text-red-400 hover:text-red-300 transition-colors inline-flex items-center gap-0.5 cursor-pointer"
-      title="Failed to send. Click to retry"
+      title={l10n('Failed to send. Click to retry')}
     >
       <AlertCircle size={12} className="stroke-[2.2]" />
-      <span className="text-[10px] underline font-medium">Retry</span>
+      <span className="text-[10px] underline font-medium">{l10n('Retry')}</span>
     </button>
   ) : isSending ? (
     <Clock size={11} className="animate-spin opacity-70" style={{ color: contrast?.statusColor }} />
@@ -622,7 +623,7 @@ export default function MessageBubble({
                 type="button"
                 onClick={() => setPickerOpen((v) => !v)}
                 className="w-6 h-6 flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
-                title="React"
+                title={l10n('React')}
               >
                 <Smile size={14} className="shrink-0 stroke-[2]" />
               </button>
@@ -631,7 +632,7 @@ export default function MessageBubble({
                 disabled={readOnly}
                 onClick={() => onReply(message)}
                 className="w-6 h-6 flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
-                title="Reply"
+                title={l10n('Reply')}
               >
                 <Reply size={14} className="shrink-0 stroke-[2]" />
               </button>
@@ -647,7 +648,7 @@ export default function MessageBubble({
                   setMenuOpen((v) => !v);
                 }}
                 className="w-6 h-6 flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
-                title="More actions"
+                title={l10n('More actions')}
               >
                 <MoreHorizontal size={14} className="shrink-0 stroke-[2]" />
               </button>
@@ -867,7 +868,7 @@ export default function MessageBubble({
                         !contrast ? 'text-white/80' : ''
                       }`}
                     >
-                      Forwarded from
+                      {l10n('Forwarded from')}
                     </p>
                     <div className="flex items-center gap-1.5 mt-1">
                       <Avatar
@@ -913,7 +914,7 @@ export default function MessageBubble({
                           : 'bg-black/25 hover:bg-black/40 border border-white/8'
                         : 'border-l-2'
                     }`}
-                    title="Jump to original message"
+                    title={l10n('Jump to original message')}
                   >
                     {/* Left colored vertical bar */}
                     {!contrast && (
@@ -928,7 +929,7 @@ export default function MessageBubble({
                     {isReplyMedia && replyThumbnail && (
                       <MediaImage
                         src={replyThumbnail}
-                        alt="Attachment preview"
+                        alt={l10n('Attachment preview')}
                         className="w-9 h-9 rounded-md object-cover shrink-0 mr-2.5 bg-black/40 border border-white/10"
                         onError={(e) => {
                           (e.currentTarget as HTMLElement).style.display = 'none';
@@ -1058,13 +1059,13 @@ export default function MessageBubble({
                       {isE2ee && (
                         <span
                           className="inline-flex items-center text-emerald-400 opacity-90 mr-0.5"
-                          title="End-to-End Encrypted (AES-GCM-256)"
+                          title={l10n('End-to-End Encrypted (AES-GCM-256)')}
                         >
                           <Lock size={10} className="stroke-[2.5]" />
                         </span>
                       )}
                       {message.isEdited && (
-                        <span className="text-[10px] opacity-75 font-normal">edited</span>
+                        <span className="text-[10px] opacity-75 font-normal">{l10n('edited')}</span>
                       )}
                       <span className="text-[11px] font-normal tracking-tight">
                         {formatMessageTime(message.createdAt)}

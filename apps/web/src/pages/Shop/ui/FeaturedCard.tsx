@@ -8,6 +8,7 @@ import Tooltip from '@/shared/ui/Tooltip';
 import { ProfileFramePreview } from './ProfileFramePreview';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
 import { useWishlistStore } from '../model/useWishlistStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface FeaturedCardProps {
   item: FeaturedShopItem | UnifiedShopItem;
@@ -443,7 +444,7 @@ export function FeaturedCard({
                 }}
                 className="flex-1 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] shadow-md shadow-purple-500/25 transition-all text-center flex items-center justify-center truncate cursor-pointer"
               >
-                Buy for {priceFormatted}
+                {l10n('Buy for')} {priceFormatted}
               </button>
             ) : !active ? (
               <button
@@ -464,12 +465,12 @@ export function FeaturedCard({
                 className="flex-1 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white/50 bg-white/10 border border-white/5 cursor-not-allowed text-center flex items-center justify-center gap-1.5 truncate"
               >
                 <Check size={16} strokeWidth={3} className="shrink-0 text-white/60" />
-                <span>Equipped</span>
+                <span>{l10n('Equipped')}</span>
               </button>
             )}
 
             {/* Gift button: ALWAYS rendered beside action button as in Discord */}
-            <Tooltip label="Send a gift" position="top">
+            <Tooltip label={l10n('Send a gift')} position="top">
               <button
                 type="button"
                 onClick={(e) => {
@@ -477,7 +478,7 @@ export function FeaturedCard({
                   if (onSendGift) onSendGift();
                   else onClick();
                 }}
-                aria-label="Send a gift"
+                aria-label={l10n('Send a gift')}
                 className="p-2 rounded-xl text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] shadow-md shadow-purple-500/25 transition-all shrink-0 flex items-center justify-center cursor-pointer"
               >
                 <Gift size={16} />

@@ -43,6 +43,7 @@ import type {
   NameplateDto,
   DisplayNameStyleDto,
 } from '@social-network/shared-contracts';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SearchUserItem {
   id: string;
@@ -518,7 +519,9 @@ export default function SearchPage() {
     <div className="w-full flex flex-col gap-6 animate-fadeInOverlay pb-16">
       <SEOHead
         title={searchTerm ? `Search "${searchTerm}" • Eternal` : 'Explore & Search • Eternal'}
-        description="Search creators, hashtags, stories, and popular community discussions across Eternal."
+        description={l10n(
+          'Search creators, hashtags, stories, and popular community discussions across Eternal.',
+        )}
         canonical="/search"
         noindex={Boolean(searchTerm)}
       />
@@ -532,7 +535,7 @@ export default function SearchPage() {
               setSearchTerm('');
             }}
             className="p-2.5 rounded-full hover:bg-white/[0.08] text-gray-300 hover:text-white transition-colors cursor-pointer"
-            title="Go back"
+            title={l10n('Go back')}
           >
             <ArrowLeft size={20} />
           </button>
@@ -543,18 +546,18 @@ export default function SearchPage() {
           <input
             ref={inputRef}
             type="text"
-            aria-label="Search users, hashtags and posts"
+            aria-label={l10n('Search users, hashtags and posts')}
             value={searchTerm}
             maxLength={256}
             onChange={(e) => setSearchTerm(e.target.value)}
             onFocus={() => setIsFocused(true)}
-            placeholder="Search users, #hashtags, posts..."
+            placeholder={l10n('Search users, #hashtags, posts...')}
             className="w-full glass-card border border-white/10 focus:border-purple-500/50 text-white placeholder-gray-500 rounded-full py-3 pl-12 pr-10 text-sm focus:outline-none transition-all shadow-inner"
           />
           {searchTerm && (
             <button
               type="button"
-              aria-label="Clear search"
+              aria-label={l10n('Clear search')}
               onClick={() => {
                 setSearchTerm('');
                 inputRef.current?.focus();
@@ -602,7 +605,7 @@ export default function SearchPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-gray-400" />
-                <span className="text-white font-bold text-sm">Recent</span>
+                <span className="text-white font-bold text-sm">{l10n('Recent')}</span>
               </div>
               {recentSearches.length > 0 && (
                 <button
@@ -610,13 +613,15 @@ export default function SearchPage() {
                   onClick={clearAllRecent}
                   className="text-purple-400 hover:text-purple-300 text-xs font-semibold cursor-pointer transition-colors"
                 >
-                  Clear all
+                  {l10n('Clear all')}
                 </button>
               )}
             </div>
 
             {recentSearches.length === 0 ? (
-              <div className="py-6 text-center text-xs text-gray-500">No recent searches</div>
+              <div className="py-6 text-center text-xs text-gray-500">
+                {l10n('No recent searches')}
+              </div>
             ) : (
               <div className="divide-y divide-white/[0.03]">
                 {recentSearches.map((u) => (
@@ -648,7 +653,8 @@ export default function SearchPage() {
                           />
                         </div>
                         <span className="text-xs text-gray-400 truncate">
-                          {u.displayName || u.username} · {formatCount(u.followersCount)} followers
+                          {u.displayName || u.username} · {formatCount(u.followersCount)}{' '}
+                          {l10n('followers')}
                         </span>
                       </div>
                     </div>
@@ -670,7 +676,7 @@ export default function SearchPage() {
             <div className="flex flex-col gap-3 pt-5 border-t border-white/[0.06]">
               <div className="flex items-center gap-2">
                 <Flame size={16} className="text-amber-400" />
-                <span className="text-white font-bold text-sm">Trending Hashtags</span>
+                <span className="text-white font-bold text-sm">{l10n('Trending Hashtags')}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {trendingHashtags.map((h: HashtagItem) => (
@@ -694,7 +700,7 @@ export default function SearchPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <TrendingUp size={16} className="text-purple-400" />
-                  <span className="text-white font-bold text-sm">Suggested for you</span>
+                  <span className="text-white font-bold text-sm">{l10n('Suggested for you')}</span>
                 </div>
               </div>
               <div className="flex flex-col divide-y divide-white/[0.03]">
@@ -727,7 +733,7 @@ export default function SearchPage() {
                           />
                         </div>
                         <span className="text-xs text-gray-400 truncate">
-                          @{u.username} · {formatCount(u.followersCount)} followers
+                          @{u.username} · {formatCount(u.followersCount)} {l10n('followers')}
                         </span>
                       </div>
                     </div>
@@ -759,9 +765,11 @@ export default function SearchPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Sparkles size={16} className="text-purple-400" />
-                      <span className="text-white font-bold text-sm">Top by followers</span>
+                      <span className="text-white font-bold text-sm">
+                        {l10n('Top by followers')}
+                      </span>
                     </div>
-                    <span className="text-gray-400 text-xs font-medium">Top 5</span>
+                    <span className="text-gray-400 text-xs font-medium">{l10n('Top 5')}</span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
@@ -806,7 +814,7 @@ export default function SearchPage() {
               {/* Explore Media Grid */}
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-white font-bold text-base">Explore Media</span>
+                  <span className="text-white font-bold text-base">{l10n('Explore Media')}</span>
                   <span className="text-gray-400 text-xs font-medium">Trending clips & photos</span>
                 </div>
 
@@ -817,9 +825,11 @@ export default function SearchPage() {
                     <div className="w-12 h-12 rounded-full bg-white/[0.04] flex items-center justify-center text-gray-400 mb-3">
                       <Film size={22} />
                     </div>
-                    <p className="text-sm font-semibold text-white">No explore posts yet</p>
+                    <p className="text-sm font-semibold text-white">
+                      {l10n('No explore posts yet')}
+                    </p>
                     <p className="text-xs text-gray-500 mt-1 max-w-xs">
-                      Be the first to share photos and videos with the community!
+                      {l10n('Be the first to share photos and videos with the community!')}
                     </p>
                   </div>
                 ) : (
@@ -847,13 +857,14 @@ export default function SearchPage() {
                   {searchUsers.length > 0 && (
                     <div className="glass-card border border-white/10 rounded-3xl p-5 shadow-2xl flex flex-col gap-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-white font-bold text-sm">People</span>
+                        <span className="text-white font-bold text-sm">{l10n('People')}</span>
                         <button
                           type="button"
                           onClick={() => setActiveTab('People')}
                           className="text-xs text-purple-400 hover:text-purple-300 font-semibold cursor-pointer"
                         >
-                          See all ({searchUsers.length})
+                          {l10n('See all (')}
+                          {searchUsers.length})
                         </button>
                       </div>
                       <div className="divide-y divide-white/[0.03]">
@@ -886,7 +897,8 @@ export default function SearchPage() {
                                   />
                                 </div>
                                 <span className="text-xs text-gray-400 truncate">
-                                  @{u.username} · {formatCount(u.followersCount)} followers
+                                  @{u.username} · {formatCount(u.followersCount)}{' '}
+                                  {l10n('followers')}
                                 </span>
                               </div>
                             </div>
@@ -906,7 +918,7 @@ export default function SearchPage() {
                   {/* Matching Hashtags Preview */}
                   {searchHashtags.length > 0 && (
                     <div className="flex flex-col gap-2">
-                      <span className="text-white font-bold text-sm">Hashtags</span>
+                      <span className="text-white font-bold text-sm">{l10n('Hashtags')}</span>
                       <div className="flex flex-wrap gap-2">
                         {searchHashtags.map((h: HashtagItem) => (
                           <button
@@ -917,7 +929,7 @@ export default function SearchPage() {
                           >
                             <span>#{h.tag}</span>
                             <span className="text-gray-400 font-normal">
-                              · {formatCount(h.count)} posts
+                              · {formatCount(h.count)} {l10n('posts')}
                             </span>
                           </button>
                         ))}
@@ -928,12 +940,12 @@ export default function SearchPage() {
                   {/* Matching Media Grid */}
                   {isLoadingExplore ? (
                     <div className="flex flex-col gap-3">
-                      <span className="text-white font-bold text-sm">Media</span>
+                      <span className="text-white font-bold text-sm">{l10n('Media')}</span>
                       <GridMediaSkeleton count={6} />
                     </div>
                   ) : mediaPosts.length > 0 ? (
                     <div className="flex flex-col gap-3">
-                      <span className="text-white font-bold text-sm">Media</span>
+                      <span className="text-white font-bold text-sm">{l10n('Media')}</span>
                       <div className="grid grid-cols-3 gap-2 md:gap-3">
                         {mediaPosts.slice(0, 6).map((post) => (
                           <GridMediaCard
@@ -949,7 +961,7 @@ export default function SearchPage() {
                   {/* Matching Posts Feed */}
                   {isLoadingPosts ? (
                     <div className="flex flex-col gap-4">
-                      <span className="text-white font-bold text-sm">Posts</span>
+                      <span className="text-white font-bold text-sm">{l10n('Posts')}</span>
                       <div className="space-y-4">
                         {[1, 2].map((i) => (
                           <div
@@ -961,7 +973,7 @@ export default function SearchPage() {
                     </div>
                   ) : matchingPosts.length > 0 ? (
                     <div className="flex flex-col gap-4">
-                      <span className="text-white font-bold text-sm">Posts</span>
+                      <span className="text-white font-bold text-sm">{l10n('Posts')}</span>
                       <div className="flex flex-col gap-4">
                         {matchingPosts.map((post) => (
                           <React.Suspense key={post.id} fallback={null}>
@@ -979,8 +991,11 @@ export default function SearchPage() {
                     mediaPosts.length === 0 &&
                     matchingPosts.length === 0 && (
                       <div className="text-center py-16 text-gray-400 text-sm">
-                        <p>No results found for "{debouncedTerm}"</p>
-                        <p className="mt-2">Try another name, hashtag or keyword.</p>
+                        <p>
+                          {l10n('No results found for "')}
+                          {debouncedTerm}"
+                        </p>
+                        <p className="mt-2">{l10n('Try another name, hashtag or keyword.')}</p>
                         <button
                           type="button"
                           onClick={() => {
@@ -990,7 +1005,7 @@ export default function SearchPage() {
                           }}
                           className="mt-4 rounded-full px-4 py-2 text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
                         >
-                          Clear search
+                          {l10n('Clear search')}
                         </button>
                       </div>
                     )}
@@ -1001,8 +1016,12 @@ export default function SearchPage() {
               {activeTab === 'People' && (
                 <div className="glass-card border border-white/10 rounded-3xl p-5 shadow-2xl flex flex-col gap-3">
                   {isLoadingUsers ? (
-                    <div role="status" aria-label="Searching people" className="space-y-4 py-3">
-                      <span className="sr-only">Searching people...</span>
+                    <div
+                      role="status"
+                      aria-label={l10n('Searching people')}
+                      className="space-y-4 py-3"
+                    >
+                      <span className="sr-only">{l10n('Searching people...')}</span>
                       {Array.from({ length: 5 }, (_, index) => (
                         <div key={index} className="flex items-center gap-3">
                           <SkeletonBone className="h-11 w-11 shrink-0 rounded-full" />
@@ -1016,18 +1035,19 @@ export default function SearchPage() {
                     </div>
                   ) : isUsersError ? (
                     <div role="alert" className="text-center py-12 text-gray-300 text-sm">
-                      <p>People search could not load</p>
+                      <p>{l10n('People search could not load')}</p>
                       <button
                         type="button"
                         onClick={() => void refetchUsers()}
                         className="mt-3 rounded-xl bg-purple-600 px-4 py-2 text-white"
                       >
-                        Retry people search
+                        {l10n('Retry people search')}
                       </button>
                     </div>
                   ) : searchUsers.length === 0 ? (
                     <div className="text-center py-12 text-gray-400 text-sm">
-                      No users found matching "{debouncedTerm}"
+                      {l10n('No users found matching "')}
+                      {debouncedTerm}"
                     </div>
                   ) : (
                     <VirtualPeopleResults
@@ -1053,7 +1073,8 @@ export default function SearchPage() {
                     </div>
                   ) : matchingPosts.length === 0 ? (
                     <div className="text-center py-12 text-gray-400 text-sm glass-card border border-white/10 rounded-3xl p-6">
-                      No posts found matching "{debouncedTerm}"
+                      {l10n('No posts found matching "')}
+                      {debouncedTerm}"
                     </div>
                   ) : (
                     matchingPosts.map((post) => (
@@ -1070,7 +1091,8 @@ export default function SearchPage() {
                 <div className="glass-card border border-white/10 rounded-3xl p-5 shadow-2xl flex flex-col gap-2">
                   {searchHashtags.length === 0 ? (
                     <div className="text-center py-12 text-gray-400 text-sm">
-                      No hashtags found matching "#{cleanSearchTerm}"
+                      {l10n('No hashtags found matching "#')}
+                      {cleanSearchTerm}"
                     </div>
                   ) : (
                     <div className="divide-y divide-white/[0.03]">
@@ -1089,7 +1111,7 @@ export default function SearchPage() {
                                 #{h.tag}
                               </span>
                               <span className="text-xs text-gray-400">
-                                {formatCount(h.count)} posts
+                                {formatCount(h.count)} {l10n('posts')}
                               </span>
                             </div>
                           </div>
@@ -1106,7 +1128,8 @@ export default function SearchPage() {
                   <GridMediaSkeleton count={9} />
                 ) : mediaPosts.length === 0 ? (
                   <div className="col-span-3 text-center py-12 text-gray-400 text-sm glass-card border border-white/10 rounded-3xl p-6">
-                    No media found matching "{debouncedTerm}"
+                    {l10n('No media found matching "')}
+                    {debouncedTerm}"
                   </div>
                 ) : (
                   <div className="grid grid-cols-3 gap-2 md:gap-3">

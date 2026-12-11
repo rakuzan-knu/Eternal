@@ -19,6 +19,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import { resolveOverlayLayer } from '@/shared/lib/overlayLayer';
 import { useHiddenPostsStore } from '../../../shared/model/useHiddenPostsStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PostMenuProps {
   postId: string | number;
@@ -242,7 +243,7 @@ export function PostMenu({
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="More options"
+        aria-label={l10n('More options')}
         aria-expanded={open}
         aria-haspopup="menu"
         className="text-gray-500 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all cursor-pointer"
@@ -255,7 +256,7 @@ export function PostMenu({
           <div
             ref={menuRef}
             role="menu"
-            aria-label="Post actions"
+            aria-label={l10n('Post actions')}
             data-modal-owner={
               buttonRef.current?.closest<HTMLElement>('[data-modal-id]')?.dataset.modalId
             }

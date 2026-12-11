@@ -9,6 +9,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useAccountsStore } from '@/shared/model/useAccountsStore';
 import { useUIStore } from '@/shared/model/useUIStore';
 import { useDeleteAccount } from '../../model/useDeleteAccount';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DeleteAccountModalProps {
   onClose: () => void;
@@ -88,7 +89,7 @@ export default function DeleteAccountModal({ onClose }: DeleteAccountModalProps)
           <button
             type="button"
             onClick={requestClose}
-            aria-label="Close"
+            aria-label={l10n('Close')}
             className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors active:scale-90 cursor-pointer"
           >
             <X size={16} />
@@ -98,9 +99,11 @@ export default function DeleteAccountModal({ onClose }: DeleteAccountModalProps)
             <div className="w-14 h-14 rounded-2xl bg-red-500/10 dark:bg-red-500/15 border border-red-500/20 flex items-center justify-center mb-3 text-red-500 shadow-xs">
               <Trash2 size={26} />
             </div>
-            <h2 className="text-xl font-bold text-gray-950 dark:text-white">Delete Account</h2>
+            <h2 className="text-xl font-bold text-gray-950 dark:text-white">
+              {l10n('Delete Account')}
+            </h2>
             <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-              Are you sure you want to permanently delete your account?
+              {l10n('Are you sure you want to permanently delete your account?')}
             </p>
           </div>
 
@@ -111,15 +114,16 @@ export default function DeleteAccountModal({ onClose }: DeleteAccountModalProps)
             />
             <div>
               <p className="font-semibold text-red-600 dark:text-red-300 mb-1">
-                This action cannot be undone.
+                {l10n('This action cannot be undone.')}
               </p>
               <p>
-                All of your profile data, messages, posts, comments, and media will be permanently
-                deleted. Your username{' '}
+                {l10n(
+                  'All of your profile data, messages, posts, comments, and media will be permanently deleted. Your username',
+                )}{' '}
                 <span className="font-mono text-red-600 dark:text-red-300 font-bold">
                   @{currentUser?.username || 'user'}
                 </span>{' '}
-                will become available to others.
+                {l10n('will become available to others.')}
               </p>
             </div>
           </div>
@@ -127,7 +131,7 @@ export default function DeleteAccountModal({ onClose }: DeleteAccountModalProps)
           <div className="space-y-4 mb-5">
             <div>
               <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                Confirm your password
+                {l10n('Confirm your password')}
               </label>
               <div className="relative">
                 <input
@@ -139,7 +143,7 @@ export default function DeleteAccountModal({ onClose }: DeleteAccountModalProps)
                     setPassword(e.target.value);
                     setError(null);
                   }}
-                  placeholder="Enter your password"
+                  placeholder={l10n('Enter your password')}
                   className={inputCls}
                 />
                 <button
@@ -166,7 +170,7 @@ export default function DeleteAccountModal({ onClose }: DeleteAccountModalProps)
               onClick={requestClose}
               className="flex-1 h-11 rounded-2xl text-xs sm:text-sm font-semibold bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300 transition-all active:scale-[0.98] cursor-pointer"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="submit"

@@ -29,6 +29,7 @@ import {
   ChevronRight,
   ExternalLink,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const TeenCharterPage: React.FC = () => {
   const { currentLanguage } = useLanguageStore();
@@ -104,7 +105,7 @@ export const TeenCharterPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-white flex flex-col font-sans selection:bg-purple-500 selection:text-white relative">
       <SEOHead
-        title="Teen Charter • Principles for Young Creators on Eternal"
+        title={l10n('Teen Charter • Principles for Young Creators on Eternal')}
         description={data.hero.subtitle}
         canonical="/safety/teen-charter"
         structuredData={{
@@ -469,7 +470,7 @@ export const TeenCharterPage: React.FC = () => {
             <button
               type="button"
               onClick={prevSlide}
-              aria-label="Previous partner slide"
+              aria-label={l10n('Previous partner slide')}
               className="hidden md:flex absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all shadow-xl z-20 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -479,7 +480,7 @@ export const TeenCharterPage: React.FC = () => {
             <button
               type="button"
               onClick={nextSlide}
-              aria-label="Next partner slide"
+              aria-label={l10n('Next partner slide')}
               className="hidden md:flex absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 backdrop-blur-md items-center justify-center text-white transition-all shadow-xl z-20 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -524,7 +525,7 @@ export const TeenCharterPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={prevSlide}
-                  aria-label="Previous partner slide"
+                  aria-label={l10n('Previous partner slide')}
                   className="md:hidden p-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 text-white transition-all flex items-center justify-center cursor-pointer"
                 >
                   <ChevronLeft size={16} />
@@ -551,7 +552,7 @@ export const TeenCharterPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={nextSlide}
-                  aria-label="Next partner slide"
+                  aria-label={l10n('Next partner slide')}
                   className="md:hidden p-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 text-white transition-all flex items-center justify-center cursor-pointer"
                 >
                   <ChevronRight size={16} />
@@ -560,7 +561,7 @@ export const TeenCharterPage: React.FC = () => {
 
               {/* Mobile Gesture Hint */}
               <span className="md:hidden text-[10px] text-neutral-400 font-medium tracking-wide select-none">
-                ← Swipe left/right →
+                {l10n('← Swipe left/right →')}
               </span>
             </div>
           </div>

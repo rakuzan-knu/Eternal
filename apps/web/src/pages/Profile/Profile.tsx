@@ -23,6 +23,7 @@ import { isReservedUsername } from '@/features/profile/model/profileSchema';
 import { SEOHead } from '@/shared/seo';
 import { storiesApi } from '@/features/stories/api/storiesApi';
 import { useStoryViewerStore } from '@/features/stories/model/useStoryViewerStore';
+import { l10n } from '@/shared/lib/i18n';
 
 const UserReelsView = React.lazy(() =>
   import('@/features/reels').then((m) => ({ default: m.UserReelsView })),
@@ -38,7 +39,7 @@ const ProfileShowcaseSidebar = React.lazy(() =>
 
 function SkeletonProfileHeader() {
   return (
-    <div className="w-full" role="status" aria-label="Loading profile">
+    <div className="w-full" role="status" aria-label={l10n('Loading profile')}>
       <SkeletonBone className="h-44 w-full" />
       <div className="px-6 pb-6 relative">
         <SkeletonBone className="absolute -top-16 left-6 w-28 h-28 rounded-full border-4 border-[#0b0b0c]" />
@@ -222,15 +223,15 @@ export default function ProfilePage() {
   if (isReserved) {
     return (
       <div className="w-full min-h-112.5 flex flex-col items-center justify-center bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] animate-fadeIn">
-        <h3 className="text-lg font-bold text-white mb-2">Page Not Found</h3>
+        <h3 className="text-lg font-bold text-white mb-2">{l10n('Page Not Found')}</h3>
         <p className="text-xs text-gray-500 max-w-xs mb-6">
-          The requested system page or profile does not exist.
+          {l10n('The requested system page or profile does not exist.')}
         </p>
         <Link
           to="/"
           className="flex items-center gap-2 bg-white/7 hover:bg-white/12 border border-white/8 text-white font-medium text-xs px-5 py-3 rounded-xl transition-all duration-200"
         >
-          Return to Feed
+          {l10n('Return to Feed')}
         </Link>
       </div>
     );
@@ -252,8 +253,8 @@ export default function ProfilePage() {
     return (
       <div className="w-full min-h-112.5 flex flex-col items-center justify-center bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] animate-fadeIn">
         <SEOHead
-          title="Profile Not Found • Eternal"
-          description="The requested user profile does not exist or has been removed."
+          title={l10n('Profile Not Found • Eternal')}
+          description={l10n('The requested user profile does not exist or has been removed.')}
           noindex={true}
         />
         <div className="relative mb-6 flex items-center justify-center">
@@ -277,17 +278,17 @@ export default function ProfilePage() {
         </div>
 
         <h3 className="text-base font-medium text-red-400/90 tracking-wide mb-1">
-          Failed to load profile. Please try again later.
+          {l10n('Failed to load profile. Please try again later.')}
         </h3>
         <p className="text-xs text-gray-500 max-w-xs mb-6">
-          The server connection was lost or the requested user profile does not exist.
+          {l10n('The server connection was lost or the requested user profile does not exist.')}
         </p>
 
         <Link
           to="/"
           className="flex items-center gap-2 bg-white/7 hover:bg-white/12 border border-white/8 text-white font-medium text-xs px-5 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg"
         >
-          Return to Feed
+          {l10n('Return to Feed')}
         </Link>
       </div>
     );
@@ -418,7 +419,7 @@ export default function ProfilePage() {
                   <SavedReelsView key={user.id} userId={user.id} />
                 </React.Suspense>
               )}
-              <section aria-label="Saved post collections">
+              <section aria-label={l10n('Saved post collections')}>
                 <SavedPostsView userId={user.id} />
               </section>
             </div>

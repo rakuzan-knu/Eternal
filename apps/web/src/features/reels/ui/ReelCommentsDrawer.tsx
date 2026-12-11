@@ -4,6 +4,7 @@ import { useReelComments, useAddReelComment } from '../api/reelsApi';
 import { Link } from 'react-router-dom';
 import Avatar from '@/shared/ui/Avatar';
 import StyledDisplayName from '@/shared/ui/StyledDisplayName';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReelCommentsDrawerProps {
   reelId: string;
@@ -59,7 +60,7 @@ export const ReelCommentsDrawer: React.FC<ReelCommentsDrawerProps> = ({
           <div className="flex items-center gap-2">
             <MessageCircle className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
             <h3 className="font-semibold text-gray-900 dark:text-white text-base">
-              Comments{' '}
+              {l10n('Comments')}{' '}
               {!isLoading && !isError && Boolean(comments?.length) && (
                 <span className="text-gray-500 dark:text-zinc-400 text-sm font-normal">
                   ({Math.max(commentsCount, comments?.length ?? 0)})
@@ -70,7 +71,7 @@ export const ReelCommentsDrawer: React.FC<ReelCommentsDrawerProps> = ({
           <button
             onClick={onClose}
             className="p-1 rounded-full text-gray-500 hover:text-gray-950 dark:text-zinc-400 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-            aria-label="Close comments"
+            aria-label={l10n('Close comments')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -81,7 +82,7 @@ export const ReelCommentsDrawer: React.FC<ReelCommentsDrawerProps> = ({
           {isLoading ? (
             <div
               role="status"
-              aria-label="Loading comments"
+              aria-label={l10n('Loading comments')}
               className="flex justify-center items-center h-32"
             >
               <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
@@ -91,21 +92,23 @@ export const ReelCommentsDrawer: React.FC<ReelCommentsDrawerProps> = ({
               role="alert"
               className="flex flex-col items-center justify-center h-48 gap-3 text-gray-700 dark:text-zinc-300 text-sm"
             >
-              <p>Comments could not load</p>
+              <p>{l10n('Comments could not load')}</p>
               <button
                 type="button"
                 onClick={() => void refetch()}
                 disabled={isFetching}
                 className="rounded-xl bg-indigo-600 px-4 py-2 text-white disabled:opacity-50"
               >
-                Retry comments
+                {l10n('Retry comments')}
               </button>
             </div>
           ) : !comments || comments.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-48 text-gray-500 dark:text-zinc-400 text-sm">
               <MessageCircle className="w-10 h-10 mb-2 stroke-1 text-gray-400 dark:text-zinc-600" />
               <p>{commentsCount > 0 ? 'No comments to display.' : 'No comments yet.'}</p>
-              <p className="text-xs text-gray-400 dark:text-zinc-500">Share your thoughts below.</p>
+              <p className="text-xs text-gray-400 dark:text-zinc-500">
+                {l10n('Share your thoughts below.')}
+              </p>
             </div>
           ) : (
             comments.map((comment) => (
@@ -159,7 +162,7 @@ export const ReelCommentsDrawer: React.FC<ReelCommentsDrawerProps> = ({
             role="alert"
             className="px-4 py-2 text-sm text-red-700 dark:text-red-300"
           >
-            Your comment was not sent. Your draft is saved here; try sending again.
+            {l10n('Your comment was not sent. Your draft is saved here; try sending again.')}
           </p>
         )}
         <form
@@ -170,11 +173,11 @@ export const ReelCommentsDrawer: React.FC<ReelCommentsDrawerProps> = ({
         >
           <input
             type="text"
-            placeholder="Add a comment..."
+            placeholder={l10n('Add a comment...')}
             value={content}
             onChange={(e) => setContent(e.target.value)}
             maxLength={1000}
-            aria-label="Comment"
+            aria-label={l10n('Comment')}
             aria-describedby={addCommentMutation.isError ? 'reel-comment-error' : undefined}
             className="flex-1 min-w-0 bg-black/5 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 rounded-full px-4 py-2 text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
           />

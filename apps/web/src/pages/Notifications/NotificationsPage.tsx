@@ -45,6 +45,7 @@ import { useNotificationRealtime } from '@/entities/notification/model/useNotifi
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useMusicHubStore } from '@/features/music/model/useMusicHubStore';
 import { SEOHead } from '@/shared/seo';
+import { l10n } from '@/shared/lib/i18n';
 
 function formatRelativeTime(dateString: string): string {
   const date = new Date(dateString);
@@ -217,7 +218,7 @@ function NotificationRowMenu({
           }
         }}
         className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-150 cursor-pointer"
-        title="Options"
+        title={l10n('Options')}
       >
         <MoreHorizontal size={17} />
       </button>
@@ -249,7 +250,7 @@ function NotificationRowMenu({
               className="flex items-center gap-2.5 w-full px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-500/10 rounded-xl transition-colors cursor-pointer"
             >
               <Trash2 size={15} />
-              <span>Delete this notification</span>
+              <span>{l10n('Delete this notification')}</span>
             </button>
             {actorId && onMuteAuthor && (
               <button
@@ -262,7 +263,7 @@ function NotificationRowMenu({
                 className="flex items-center gap-2.5 w-full px-3 py-2 text-xs font-medium text-purple-300 hover:bg-purple-500/10 rounded-xl transition-colors cursor-pointer"
               >
                 <BellOff size={15} />
-                <span>Do not send notifications from this author</span>
+                <span>{l10n('Do not send notifications from this author')}</span>
               </button>
             )}
           </div>,
@@ -421,14 +422,16 @@ export function NotificationsPage() {
   return (
     <div className="w-full max-w-2xl mx-auto space-y-5 animate-fadeIn pb-12">
       <SEOHead
-        title="Notifications • Eternal"
-        description="Stay updated with your latest mentions, likes, comments, and community interactions on Eternal."
+        title={l10n('Notifications • Eternal')}
+        description={l10n(
+          'Stay updated with your latest mentions, likes, comments, and community interactions on Eternal.',
+        )}
         noindex={true}
       />
       {/* Header */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-white tracking-tight">Notifications</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">{l10n('Notifications')}</h1>
           {unreadCounts.total > 0 && (
             <span
               className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"
@@ -438,7 +441,7 @@ export function NotificationsPage() {
                 borderColor: 'color-mix(in srgb, var(--app-accent-color) 35%, transparent)',
               }}
             >
-              {unreadCounts.total} new
+              {unreadCounts.total} {l10n('new')}
             </span>
           )}
         </div>
@@ -449,18 +452,18 @@ export function NotificationsPage() {
               onClick={() => markAllMutation.mutate(activeFilter)}
               disabled={markAllMutation.isPending}
               className="glass-card flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-300 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer"
-              title="Mark all as read"
+              title={l10n('Mark all as read')}
             >
               <CheckCheck size={14} style={{ color: 'var(--app-accent-color)' }} />
-              <span>Mark all read</span>
+              <span>{l10n('Mark all read')}</span>
             </button>
           )}
 
           <button
             onClick={handleOpenSettings}
             className="glass-card p-2 rounded-xl text-gray-400 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer"
-            title="Notification Settings"
-            aria-label="Notification Settings"
+            title={l10n('Notification Settings')}
+            aria-label={l10n('Notification Settings')}
           >
             <Settings size={18} />
           </button>
@@ -525,18 +528,24 @@ export function NotificationsPage() {
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/5 bg-white/[0.02]">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
-              Recent
+              {l10n('Recent')}
             </span>
           </div>
           {allItems.length > 0 && (
-            <span className="text-xs text-gray-500">{allItems.length} total</span>
+            <span className="text-xs text-gray-500">
+              {allItems.length} {l10n('total')}
+            </span>
           )}
         </div>
 
         {/* Loading State */}
         {isLoading ? (
-          <div role="status" aria-label="Loading notifications" className="divide-y divide-white/5">
-            <span className="sr-only">Loading notifications...</span>
+          <div
+            role="status"
+            aria-label={l10n('Loading notifications')}
+            className="divide-y divide-white/5"
+          >
+            <span className="sr-only">{l10n('Loading notifications...')}</span>
             {Array.from({ length: 6 }, (_, index) => (
               <div key={index} className="flex items-center gap-3 px-5 py-4">
                 <SkeletonBone className="h-10 w-10 shrink-0 rounded-full" />
@@ -553,14 +562,14 @@ export function NotificationsPage() {
             role="alert"
             className="flex flex-col items-center justify-center py-16 text-gray-300 gap-3 text-sm"
           >
-            <p>Notifications could not load</p>
+            <p>{l10n('Notifications could not load')}</p>
             <button
               type="button"
               onClick={() => void refetch()}
               disabled={isFetching}
               className="rounded-xl bg-purple-600 px-4 py-2 text-white disabled:opacity-50"
             >
-              Retry notifications
+              {l10n('Retry notifications')}
             </button>
           </div>
         ) : allItems.length === 0 ? (
@@ -576,7 +585,9 @@ export function NotificationsPage() {
             >
               <Bell size={22} />
             </div>
-            <h3 className="text-sm font-semibold text-white mb-1">No notifications yet</h3>
+            <h3 className="text-sm font-semibold text-white mb-1">
+              {l10n('No notifications yet')}
+            </h3>
             <p className="text-xs text-gray-500 max-w-xs">
               When someone likes, comments, mentions you, or follows your profile, you&apos;ll see
               it here.
@@ -674,7 +685,8 @@ export function NotificationsPage() {
                         </span>{' '}
                         {item.extraCount > 0 && (
                           <span className="text-gray-400 font-medium">
-                            and {item.extraCount} other{item.extraCount > 1 ? 's' : ''}{' '}
+                            {l10n('and')} {item.extraCount} {l10n('other')}
+                            {item.extraCount > 1 ? 's' : ''}{' '}
                           </span>
                         )}
                         <span className="text-gray-400">
@@ -768,12 +780,12 @@ export function NotificationsPage() {
                           );
                         }}
                         className="w-11 h-11 rounded-lg overflow-hidden border border-white/10 bg-[#282828] flex items-center justify-center shrink-0 cursor-pointer hover:border-purple-500/50 transition-colors shadow-sm"
-                        title="Go to playlist"
+                        title={l10n('Go to playlist')}
                       >
                         {(item as any).metadata?.playlistCover ? (
                           <img
                             src={(item as any).metadata.playlistCover}
-                            alt="Playlist"
+                            alt={l10n('Playlist')}
                             className="w-full h-full object-cover"
                           />
                         ) : (
@@ -795,7 +807,7 @@ export function NotificationsPage() {
                           }
                         }}
                         className="w-10 h-14 rounded-lg overflow-hidden border border-purple-500/30 bg-zinc-900 flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition-all duration-200 relative group/story flex-shrink-0"
-                        title="View story"
+                        title={l10n('View story')}
                       >
                         {item.story.mediaUrl?.startsWith('color:') ? (
                           <div
@@ -803,7 +815,7 @@ export function NotificationsPage() {
                             style={{ background: item.story.mediaUrl.replace('color:', '') }}
                           >
                             <span className="text-[9px] font-bold text-white drop-shadow">
-                              Story
+                              {l10n('Story')}
                             </span>
                           </div>
                         ) : item.story.mediaType === 'VIDEO' ? (
@@ -823,12 +835,12 @@ export function NotificationsPage() {
                         ) : item.story.mediaUrl ? (
                           <img
                             src={item.story.mediaUrl}
-                            alt="Story"
+                            alt={l10n('Story')}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <div className="w-full h-full bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center">
-                            <span className="text-[9px] font-bold text-white">Story</span>
+                            <span className="text-[9px] font-bold text-white">{l10n('Story')}</span>
                           </div>
                         )}
                         <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-lg pointer-events-none" />
@@ -848,7 +860,7 @@ export function NotificationsPage() {
                         {item.post.mediaUrl ? (
                           <img
                             src={item.post.mediaUrl}
-                            alt="Preview"
+                            alt={l10n('Preview')}
                             className="w-full h-full object-cover"
                           />
                         ) : (
@@ -918,7 +930,7 @@ export function NotificationsPage() {
                 ) : (
                   <Layers size={12} />
                 )}
-                <span>Load more</span>
+                <span>{l10n('Load more')}</span>
               </button>
             )}
           </div>

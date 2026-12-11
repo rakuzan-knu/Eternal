@@ -1,4 +1,5 @@
 import SkeletonBone from '@/shared/ui/SkeletonBone';
+import { l10n } from '@/shared/lib/i18n';
 
 export function SkeletonMessage({
   own = false,
@@ -22,7 +23,7 @@ export function SkeletonMessage({
 
 export function OlderMessagesSkeleton() {
   return (
-    <div className="pb-2" role="status" aria-label="Loading older messages">
+    <div className="pb-2" role="status" aria-label={l10n('Loading older messages')}>
       <SkeletonMessage />
       <SkeletonMessage own />
     </div>
@@ -31,7 +32,11 @@ export function OlderMessagesSkeleton() {
 
 export function MessageThreadSkeleton() {
   return (
-    <div className="flex flex-col justify-end gap-1" role="status" aria-label="Loading messages">
+    <div
+      className="flex flex-col justify-end gap-1"
+      role="status"
+      aria-label={l10n('Loading messages')}
+    >
       <div className="flex items-center gap-3 px-4 my-3">
         <div className="flex-1 h-px bg-white/5" />
         <SkeletonBone className="h-3 w-16 rounded-md" />

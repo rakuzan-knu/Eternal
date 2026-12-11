@@ -7,6 +7,7 @@ import { chatApi, useUserBlockStatus } from '@/entities/chat';
 
 import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FollowButtonProps {
   authorId: string;
@@ -224,7 +225,7 @@ export function FollowButton({
               className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.08] rounded-xl transition-colors cursor-pointer"
             >
               <MessageSquare size={13} className="text-blue-500 dark:text-blue-400" />
-              <span>Send message</span>
+              <span>{l10n('Send message')}</span>
             </button>
             <button
               type="button"
@@ -232,7 +233,7 @@ export function FollowButton({
               className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-500/10 rounded-xl transition-colors cursor-pointer border-t border-black/5 dark:border-white/[0.05]"
             >
               <UserMinus size={13} className="text-rose-500 dark:text-rose-400" />
-              <span>Unfriend</span>
+              <span>{l10n('Unfriend')}</span>
             </button>
           </div>,
           document.body,

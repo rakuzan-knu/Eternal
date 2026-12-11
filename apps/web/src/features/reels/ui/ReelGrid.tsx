@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Film, Play } from 'lucide-react';
 import { BlurHashImage } from '@/shared/ui/BlurHashImage';
 import type { ReelItem } from '@/entities/reel';
+import { l10n } from '@/shared/lib/i18n';
 
 export function ReelGrid({ reels }: { reels: ReelItem[] }) {
   return (
@@ -34,7 +35,8 @@ export function ReelGrid({ reels }: { reels: ReelItem[] }) {
               {reel.caption || `@${reel.author.username}`}
             </p>
             <span className="flex items-center gap-1.5 text-xs text-white/80">
-              <Play size={13} aria-hidden="true" /> {reel.viewsCount.toLocaleString()} views
+              <Play size={13} aria-hidden="true" /> {reel.viewsCount.toLocaleString()}{' '}
+              {l10n('views')}
             </span>
           </div>
         </Link>

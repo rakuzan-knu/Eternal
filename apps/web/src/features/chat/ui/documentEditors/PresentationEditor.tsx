@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import { PresentationSlide } from '../../lib/documentParsers';
 import { exportPresentationToPptx } from '../../lib/documentExporters';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface EditorSlideState {
   slideNumber: number;
@@ -997,20 +998,20 @@ export default function PresentationEditor({
             type="button"
             onClick={handleAddSlide}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer"
-            title="New slide"
+            title={l10n('New slide')}
           >
             <Plus size={14} />
-            <span>New Slide</span>
+            <span>{l10n('New Slide')}</span>
           </button>
 
           <button
             type="button"
             onClick={handleDuplicateSlide}
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 text-xs font-medium transition-all cursor-pointer"
-            title="Duplicate active slide"
+            title={l10n('Duplicate active slide')}
           >
             <Copy size={13} />
-            <span>Duplicate</span>
+            <span>{l10n('Duplicate')}</span>
           </button>
 
           <button
@@ -1018,7 +1019,7 @@ export default function PresentationEditor({
             disabled={slides.length <= 1}
             onClick={handleDeleteSlide}
             className="p-1.5 rounded-lg hover:bg-rose-500/20 text-rose-400 disabled:opacity-40 transition-colors cursor-pointer"
-            title="Delete slide"
+            title={l10n('Delete slide')}
           >
             <Trash2 size={15} />
           </button>
@@ -1037,10 +1038,10 @@ export default function PresentationEditor({
                       ? 'bg-orange-500 text-white shadow-xs'
                       : 'text-gray-300 hover:text-white'
                   }`}
-                  title="1:1 Exact PowerPoint Render"
+                  title={l10n('1:1 Exact PowerPoint Render')}
                 >
                   <Eye size={13} />
-                  <span>1:1 Original</span>
+                  <span>{l10n('1:1 Original')}</span>
                 </button>
                 <button
                   type="button"
@@ -1050,10 +1051,10 @@ export default function PresentationEditor({
                       ? 'bg-orange-500 text-white shadow-xs'
                       : 'text-gray-300 hover:text-white'
                   }`}
-                  title="Content editing mode"
+                  title={l10n('Content editing mode')}
                 >
                   <Sparkles size={13} />
-                  <span>Edit</span>
+                  <span>{l10n('Edit')}</span>
                 </button>
               </div>
               <div className="w-px h-5 bg-white/15 mx-1" />
@@ -1069,7 +1070,7 @@ export default function PresentationEditor({
                 setIsLayoutMenuOpen((prev) => !prev);
               }}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 text-xs font-medium transition-all cursor-pointer"
-              title="Change slide layout"
+              title={l10n('Change slide layout')}
             >
               <Layout size={14} className="text-orange-400" />
               <span className="capitalize">
@@ -1097,7 +1098,7 @@ export default function PresentationEditor({
                   }`}
                 >
                   <Sparkles size={14} />
-                  <span>Title Slide</span>
+                  <span>{l10n('Title Slide')}</span>
                 </button>
                 <button
                   type="button"
@@ -1121,7 +1122,7 @@ export default function PresentationEditor({
                   }`}
                 >
                   <TableIcon size={14} />
-                  <span>Table</span>
+                  <span>{l10n('Table')}</span>
                 </button>
                 <button
                   type="button"
@@ -1133,7 +1134,7 @@ export default function PresentationEditor({
                   }`}
                 >
                   <BarChart2 size={14} />
-                  <span>Chart</span>
+                  <span>{l10n('Chart')}</span>
                 </button>
               </div>
             )}
@@ -1144,7 +1145,7 @@ export default function PresentationEditor({
             type="button"
             onClick={() => setGlobalAspectRatio((prev) => (prev === '16:9' ? '4:3' : '16:9'))}
             className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 text-xs font-semibold transition-all cursor-pointer"
-            title="Toggle slide aspect ratio"
+            title={l10n('Toggle slide aspect ratio')}
           >
             <span>{globalAspectRatio}</span>
           </button>
@@ -1162,7 +1163,7 @@ export default function PresentationEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
               isBold ? 'bg-white/20 text-white font-bold ring-1 ring-white/30' : ''
             }`}
-            title="Bold (Ctrl+B)"
+            title={l10n('Bold (Ctrl+B)')}
           >
             <Bold size={15} />
           </button>
@@ -1177,7 +1178,7 @@ export default function PresentationEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
               isItalic ? 'bg-white/20 text-white ring-1 ring-white/30' : ''
             }`}
-            title="Italic (Ctrl+I)"
+            title={l10n('Italic (Ctrl+I)')}
           >
             <Italic size={15} />
           </button>
@@ -1192,7 +1193,7 @@ export default function PresentationEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
               isUnderline ? 'bg-white/20 text-white ring-1 ring-white/30' : ''
             }`}
-            title="Underline (Ctrl+U)"
+            title={l10n('Underline (Ctrl+U)')}
           >
             <Underline size={15} />
           </button>
@@ -1205,7 +1206,7 @@ export default function PresentationEditor({
               className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
                 currentSlide.isBulleted ? 'bg-orange-500/20 text-orange-400' : ''
               }`}
-              title="Bullet list"
+              title={l10n('Bullet list')}
             >
               <List size={15} />
             </button>
@@ -1227,7 +1228,7 @@ export default function PresentationEditor({
               className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                 isColorPickerOpen ? 'bg-white/20 text-white' : ''
               }`}
-              title="Font color"
+              title={l10n('Font color')}
             >
               <Palette size={15} />
               <div
@@ -1241,7 +1242,7 @@ export default function PresentationEditor({
                 className="absolute top-full left-0 mt-2 p-3 rounded-2xl shadow-2xl z-50 flex flex-col gap-2 min-w-[250px] bg-[#1a1c29]/95 border border-white/20 backdrop-blur-2xl select-none"
               >
                 {/* Header */}
-                <div className="text-xs font-semibold text-gray-200 px-1">Font color</div>
+                <div className="text-xs font-semibold text-gray-200 px-1">{l10n('Font color')}</div>
 
                 {/* Auto Color Button */}
                 <button
@@ -1251,13 +1252,13 @@ export default function PresentationEditor({
                   className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-white/10 text-xs text-gray-200 transition-colors cursor-pointer w-full text-left"
                 >
                   <span className="w-4 h-4 rounded-xs bg-black border border-white/40 shrink-0" />
-                  <span>Auto</span>
+                  <span>{l10n('Auto')}</span>
                 </button>
 
                 {/* Theme Colors Palette */}
                 <div className="border-t border-white/10 pt-1.5">
                   <div className="text-[10px] text-gray-400 font-medium mb-1.5 px-1">
-                    High contrast only
+                    {l10n('High contrast only')}
                   </div>
                   {/* Base Colors */}
                   <div className="grid grid-cols-10 gap-1 mb-1">
@@ -1294,7 +1295,7 @@ export default function PresentationEditor({
                 {/* Standard Colors */}
                 <div className="border-t border-white/10 pt-1.5">
                   <div className="text-[10px] text-gray-400 font-medium mb-1 px-1">
-                    Standard colors
+                    {l10n('Standard colors')}
                   </div>
                   <div className="grid grid-cols-10 gap-1">
                     {OFFICE_STANDARD_COLORS.map((c) => (
@@ -1323,7 +1324,7 @@ export default function PresentationEditor({
                     className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-white/10 text-xs text-gray-200 w-full transition-colors cursor-pointer text-left"
                   >
                     <Palette size={14} className="text-purple-400 shrink-0" />
-                    <span>More colors...</span>
+                    <span>{l10n('More colors...')}</span>
                   </button>
                 </div>
               </div>
@@ -1343,7 +1344,7 @@ export default function PresentationEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
               align === 'left' ? 'bg-white/20 text-white font-bold ring-1 ring-white/30' : ''
             }`}
-            title="Align left"
+            title={l10n('Align left')}
           >
             <AlignLeft size={15} />
           </button>
@@ -1357,7 +1358,7 @@ export default function PresentationEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
               align === 'center' ? 'bg-white/20 text-white font-bold ring-1 ring-white/30' : ''
             }`}
-            title="Center"
+            title={l10n('Center')}
           >
             <AlignCenter size={15} />
           </button>
@@ -1371,7 +1372,7 @@ export default function PresentationEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer ${
               align === 'right' ? 'bg-white/20 text-white font-bold ring-1 ring-white/30' : ''
             }`}
-            title="Align right"
+            title={l10n('Align right')}
           >
             <AlignRight size={15} />
           </button>
@@ -1382,10 +1383,10 @@ export default function PresentationEditor({
               type="button"
               onClick={handleAddParagraph}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 text-xs font-medium transition-all cursor-pointer ml-1"
-              title="Add text bullet"
+              title={l10n('Add text bullet')}
             >
               <Plus size={13} />
-              <span>Item</span>
+              <span>{l10n('Item')}</span>
             </button>
           )}
 
@@ -1396,19 +1397,19 @@ export default function PresentationEditor({
                 type="button"
                 onClick={handleAddTableRow}
                 className="flex items-center gap-1 px-2 py-1 rounded bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 text-xs font-medium cursor-pointer"
-                title="Add table row"
+                title={l10n('Add table row')}
               >
                 <Plus size={12} />
-                <span>+ Row</span>
+                <span>{l10n('+ Row')}</span>
               </button>
               <button
                 type="button"
                 onClick={handleAddTableCol}
                 className="flex items-center gap-1 px-2 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 text-xs font-medium cursor-pointer"
-                title="Add table column"
+                title={l10n('Add table column')}
               >
                 <Plus size={12} />
-                <span>+ Column</span>
+                <span>{l10n('+ Column')}</span>
               </button>
             </div>
           )}
@@ -1424,7 +1425,7 @@ export default function PresentationEditor({
                     ? 'bg-orange-500 text-white'
                     : 'text-gray-300 hover:text-white'
                 }`}
-                title="Bar chart"
+                title={l10n('Bar chart')}
               >
                 <BarChart2 size={13} />
               </button>
@@ -1436,7 +1437,7 @@ export default function PresentationEditor({
                     ? 'bg-orange-500 text-white'
                     : 'text-gray-300 hover:text-white'
                 }`}
-                title="Line chart"
+                title={l10n('Line chart')}
               >
                 <TrendingUp size={13} />
               </button>
@@ -1448,7 +1449,7 @@ export default function PresentationEditor({
                     ? 'bg-orange-500 text-white'
                     : 'text-gray-300 hover:text-white'
                 }`}
-                title="Pie chart"
+                title={l10n('Pie chart')}
               >
                 <PieIcon size={13} />
               </button>
@@ -1463,10 +1464,10 @@ export default function PresentationEditor({
             type="button"
             onClick={() => setIsPresentationMode(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-600 text-white text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer border border-indigo-400/30"
-            title="Fullscreen slideshow (F5)"
+            title={l10n('Fullscreen slideshow (F5)')}
           >
             <Monitor size={14} />
-            <span className="hidden sm:inline">Slideshow</span>
+            <span className="hidden sm:inline">{l10n('Slideshow')}</span>
           </button>
 
           {onSave && (
@@ -1479,7 +1480,7 @@ export default function PresentationEditor({
                   ? 'bg-emerald-600 hover:bg-emerald-500'
                   : 'bg-purple-600 hover:bg-purple-500'
               }`}
-              title="Save presentation"
+              title={l10n('Save presentation')}
             >
               {isSaving ? (
                 <Loader2 size={14} className="animate-spin" />
@@ -1498,10 +1499,10 @@ export default function PresentationEditor({
               disabled={isSaving}
               onClick={() => handleExport('send')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white text-xs font-semibold shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
-              title="Send to chat"
+              title={l10n('Send to chat')}
             >
               <Send size={13} />
-              <span>Send</span>
+              <span>{l10n('Send')}</span>
             </button>
           )}
         </div>
@@ -1511,7 +1512,7 @@ export default function PresentationEditor({
       {isSavedRecently && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600/95 text-white text-xs font-semibold shadow-2xl backdrop-blur-md animate-fadeIn border border-emerald-400/40">
           <Check size={16} className="text-white" />
-          <span>Presentation saved successfully</span>
+          <span>{l10n('Presentation saved successfully')}</span>
         </div>
       )}
 
@@ -1650,7 +1651,7 @@ export default function PresentationEditor({
                           handleUpdateTitle(val);
                           setIsModified(true);
                         }}
-                        placeholder="Enter slide title..."
+                        placeholder={l10n('Enter slide title...')}
                         className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 border-b border-gray-300/60 pb-3 bg-transparent w-full"
                       />
 
@@ -1666,7 +1667,7 @@ export default function PresentationEditor({
                                     handleUpdateParagraph(pIdx, val);
                                     setIsModified(true);
                                   }}
-                                  placeholder="Enter subtitle or text..."
+                                  placeholder={l10n('Enter subtitle or text...')}
                                   className="text-base sm:text-lg text-gray-700 leading-relaxed font-normal"
                                 />
                               </div>
@@ -1677,7 +1678,7 @@ export default function PresentationEditor({
                                   setIsModified(true);
                                 }}
                                 className="opacity-0 group-hover/item:opacity-100 p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-xs transition-all cursor-pointer shrink-0 mt-0.5"
-                                title="Delete paragraph"
+                                title={l10n('Delete paragraph')}
                               >
                                 <Trash2 size={16} />
                               </button>
@@ -1690,7 +1691,7 @@ export default function PresentationEditor({
                               handleUpdateSubtitle(val);
                               setIsModified(true);
                             }}
-                            placeholder="Enter subtitle..."
+                            placeholder={l10n('Enter subtitle...')}
                             className="text-lg sm:text-xl text-gray-600 leading-relaxed font-normal"
                           />
                         )}
@@ -1707,7 +1708,7 @@ export default function PresentationEditor({
                           handleUpdateTitle(val);
                           setIsModified(true);
                         }}
-                        placeholder="Enter slide title..."
+                        placeholder={l10n('Enter slide title...')}
                         className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 border-b border-gray-200/80 pb-2 mb-2 bg-transparent w-full"
                       />
 
@@ -1725,7 +1726,7 @@ export default function PresentationEditor({
                                   handleUpdateParagraph(pIdx, val);
                                   setIsModified(true);
                                 }}
-                                placeholder="Enter text..."
+                                placeholder={l10n('Enter text...')}
                                 className="text-base sm:text-lg text-gray-800 leading-relaxed"
                               />
                             </div>
@@ -1736,7 +1737,7 @@ export default function PresentationEditor({
                                 setIsModified(true);
                               }}
                               className="opacity-0 group-hover/item:opacity-100 p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-xs transition-all cursor-pointer shrink-0 mt-0.5"
-                              title="Delete bullet"
+                              title={l10n('Delete bullet')}
                             >
                               <Trash2 size={16} />
                             </button>
@@ -1755,7 +1756,7 @@ export default function PresentationEditor({
                           handleUpdateTitle(val);
                           setIsModified(true);
                         }}
-                        placeholder="Enter table title..."
+                        placeholder={l10n('Enter table title...')}
                         className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 border-b border-gray-200/80 pb-2 mb-1 bg-transparent w-full"
                       />
 
@@ -1806,7 +1807,7 @@ export default function PresentationEditor({
                                     type="button"
                                     onClick={() => handleDeleteTableRow(rowIdx)}
                                     className="p-1 rounded hover:bg-rose-100 text-rose-500 cursor-pointer"
-                                    title="Delete row"
+                                    title={l10n('Delete row')}
                                   >
                                     <Trash2 size={12} />
                                   </button>
@@ -1828,7 +1829,7 @@ export default function PresentationEditor({
                           handleUpdateTitle(val);
                           setIsModified(true);
                         }}
-                        placeholder="Enter chart title..."
+                        placeholder={l10n('Enter chart title...')}
                         className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 border-b border-gray-200/80 pb-2 mb-1 bg-transparent w-full"
                       />
 
@@ -2053,7 +2054,7 @@ export default function PresentationEditor({
                 onPageChange?.(prev + 1);
               }}
               className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center disabled:opacity-20 transition-all cursor-pointer shadow active:scale-95 z-20"
-              title="Previous slide"
+              title={l10n('Previous slide')}
             >
               <ChevronLeft size={18} />
             </button>
@@ -2066,7 +2067,7 @@ export default function PresentationEditor({
                 onPageChange?.(next + 1);
               }}
               className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center disabled:opacity-20 transition-all cursor-pointer shadow active:scale-95 z-20"
-              title="Next slide"
+              title={l10n('Next slide')}
             >
               <ChevronRight size={18} />
             </button>
@@ -2074,7 +2075,7 @@ export default function PresentationEditor({
 
           {/* Speaker Notes */}
           <div className="w-full mt-3 p-2.5 bg-[#161722]/80 border border-white/10 rounded-xl text-xs text-gray-400 presentation-stage-footer">
-            <span className="font-semibold text-gray-300 block mb-1">Slide Notes:</span>
+            <span className="font-semibold text-gray-300 block mb-1">{l10n('Slide Notes:')}</span>
             <input
               type="text"
               value={currentSlide?.notes || ''}
@@ -2086,7 +2087,7 @@ export default function PresentationEditor({
                   return next;
                 });
               }}
-              placeholder="Add presenter notes..."
+              placeholder={l10n('Add presenter notes...')}
               className="w-full bg-transparent text-gray-300 placeholder-gray-600 outline-none text-xs"
             />
           </div>
@@ -2288,7 +2289,7 @@ export default function PresentationEditor({
             )}
 
             <div className="absolute right-6 bottom-4 text-xs font-bold text-gray-500 bg-white/80 px-2.5 py-1 rounded-md">
-              Slide {activeSlideIndex + 1} of {slides.length}
+              {l10n('Slide')} {activeSlideIndex + 1} {l10n('of')} {slides.length}
             </div>
           </div>
 
@@ -2308,7 +2309,7 @@ export default function PresentationEditor({
                 onPageChange?.(prev + 1);
               }}
               className="p-1.5 rounded-full hover:bg-white/20 text-white disabled:opacity-30 cursor-pointer"
-              title="Previous (Arrow Left)"
+              title={l10n('Previous (Arrow Left)')}
             >
               <ChevronLeft size={18} />
             </button>
@@ -2326,7 +2327,7 @@ export default function PresentationEditor({
                 onPageChange?.(next + 1);
               }}
               className="p-1.5 rounded-full hover:bg-white/20 text-white disabled:opacity-30 cursor-pointer"
-              title="Next (Arrow Right / Space)"
+              title={l10n('Next (Arrow Right / Space)')}
             >
               <ChevronRight size={18} />
             </button>
@@ -2337,10 +2338,10 @@ export default function PresentationEditor({
               type="button"
               onClick={() => setIsPresentationMode(false)}
               className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-medium cursor-pointer"
-              title="Exit slideshow (Escape)"
+              title={l10n('Exit slideshow (Escape)')}
             >
               <X size={14} />
-              <span>Close</span>
+              <span>{l10n('Close')}</span>
             </button>
           </div>
         </div>
@@ -2360,12 +2361,12 @@ export default function PresentationEditor({
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-sm font-bold text-gray-100">Custom Colors</h3>
+              <h3 className="text-sm font-bold text-gray-100">{l10n('Custom Colors')}</h3>
               <button
                 type="button"
                 onClick={() => setIsCustomColorModalOpen(false)}
                 className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-                title="Close"
+                title={l10n('Close')}
               >
                 <X size={16} />
               </button>
@@ -2450,7 +2451,7 @@ export default function PresentationEditor({
             {/* Hex & RGB inputs */}
             <div className="grid grid-cols-4 gap-2 text-xs">
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] text-gray-400 font-medium">Hex</label>
+                <label className="text-[10px] text-gray-400 font-medium">{l10n('Hex')}</label>
                 <input
                   type="text"
                   value={customHex}
@@ -2467,7 +2468,7 @@ export default function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] text-gray-400 font-medium">Red</label>
+                <label className="text-[10px] text-gray-400 font-medium">{l10n('Red')}</label>
                 <input
                   type="number"
                   min="0"
@@ -2483,7 +2484,7 @@ export default function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] text-gray-400 font-medium">Green</label>
+                <label className="text-[10px] text-gray-400 font-medium">{l10n('Green')}</label>
                 <input
                   type="number"
                   min="0"
@@ -2499,7 +2500,7 @@ export default function PresentationEditor({
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] text-gray-400 font-medium">Blue</label>
+                <label className="text-[10px] text-gray-400 font-medium">{l10n('Blue')}</label>
                 <input
                   type="number"
                   min="0"
@@ -2523,14 +2524,14 @@ export default function PresentationEditor({
                 onClick={() => setIsCustomColorModalOpen(false)}
                 className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-gray-200 transition-colors cursor-pointer"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyColor(`#${customHex}`)}
                 className="px-5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 transition-all cursor-pointer"
               >
-                OK
+                {l10n('OK')}
               </button>
             </div>
           </div>

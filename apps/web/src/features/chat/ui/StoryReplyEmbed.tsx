@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Clock, Play, Sparkles } from 'lucide-react';
 import type { AttachmentView } from '../../../entities/chat/model/types';
 import { storiesApi, useStoryViewerStore } from '@/entities/story';
+import { l10n } from '@/shared/lib/i18n';
 
 interface StoryReplyEmbedProps {
   attachment?:
@@ -157,12 +158,12 @@ export const StoryReplyEmbed: React.FC<StoryReplyEmbedProps> = ({ attachment, cr
         <div className="flex flex-col min-w-0 pr-1">
           <div className="flex items-center gap-1.5">
             <span className="text-[12px] font-bold text-purple-300 tracking-tight">
-              Reply to story
+              {l10n('Reply to story')}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-purple-400/40" />
           </div>
           <span className="text-[11px] text-gray-400 font-normal leading-snug mt-0.5">
-            Story is unavailable or has expired
+            {l10n('Story is unavailable or has expired')}
           </span>
         </div>
       </div>
@@ -173,7 +174,7 @@ export const StoryReplyEmbed: React.FC<StoryReplyEmbedProps> = ({ attachment, cr
     <div
       onClick={handleOpenStory}
       className="mb-2.5 p-2 rounded-2xl bg-[#14141e]/95 border border-purple-500/25 flex items-center gap-2.5 shadow-[0_4px_16px_rgba(139,92,246,0.15),inset_0_1px_0_rgba(255,255,255,0.06)] group/story hover:border-purple-500/50 hover:bg-[#1c1c2b] transition-all cursor-pointer select-none"
-      title="Click to view story"
+      title={l10n('Click to view story')}
     >
       <div className="relative w-10 h-14 rounded-xl overflow-hidden bg-purple-950/60 border border-white/15 shrink-0 flex items-center justify-center">
         {attachment.type === 'VIDEO' ? (
@@ -193,7 +194,7 @@ export const StoryReplyEmbed: React.FC<StoryReplyEmbedProps> = ({ attachment, cr
           <div className="relative w-full h-full">
             <img
               src={effectiveUrl}
-              alt="Story Preview"
+              alt={l10n('Story Preview')}
               className="w-full h-full object-cover group-hover/story:scale-105 transition-transform duration-300"
               onError={() => setHasError(true)}
             />
@@ -220,12 +221,12 @@ export const StoryReplyEmbed: React.FC<StoryReplyEmbedProps> = ({ attachment, cr
       <div className="flex flex-col min-w-0 pr-1">
         <div className="flex items-center gap-1">
           <span className="text-[12px] font-bold text-purple-300 group-hover/story:text-purple-200 transition-colors">
-            Reply to story
+            {l10n('Reply to story')}
           </span>
           <Sparkles size={11} className="text-purple-400 shrink-0" />
         </div>
         <span className="text-[11px] text-gray-400 group-hover/story:text-gray-300 line-clamp-1">
-          Click to view
+          {l10n('Click to view')}
         </span>
       </div>
     </div>

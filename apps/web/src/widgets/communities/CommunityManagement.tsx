@@ -26,6 +26,7 @@ import {
 } from '@/features/communities';
 import { CommunityChannelMemberPicker } from './CommunityChannelMemberPicker';
 import { communityButton, communityInput } from './communityStyles';
+import { l10n } from '@/shared/lib/i18n';
 
 const surface =
   'w-full max-w-xl max-h-[85dvh] overflow-y-auto rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 p-5 sm:p-7 shadow-2xl text-gray-900 dark:text-white space-y-5';
@@ -132,7 +133,7 @@ export function CommunityCreateDialog({
             </div>
             <button
               type="button"
-              aria-label="Close creation"
+              aria-label={l10n('Close creation')}
               onClick={close}
               disabled={mutation.isPending}
               className={communityButton}
@@ -142,7 +143,7 @@ export function CommunityCreateDialog({
           </div>
           {discard ? (
             <div className="space-y-3">
-              <p>Discard this channel draft?</p>
+              <p>{l10n('Discard this channel draft?')}</p>
               <div className="flex justify-end gap-3">
                 <button
                   autoFocus
@@ -150,10 +151,10 @@ export function CommunityCreateDialog({
                   className={communityButton}
                   onClick={() => setDiscard(false)}
                 >
-                  Keep editing
+                  {l10n('Keep editing')}
                 </button>
                 <button type="button" className={communityButton} onClick={onClose}>
-                  Discard changes
+                  {l10n('Discard changes')}
                 </button>
               </div>
             </div>
@@ -161,7 +162,7 @@ export function CommunityCreateDialog({
             <>
               <div className="space-y-2">
                 <label htmlFor={nameId} className="text-sm font-semibold">
-                  Name
+                  {l10n('Name')}
                 </label>
                 <input
                   id={nameId}
@@ -179,7 +180,7 @@ export function CommunityCreateDialog({
               </div>
               {communityId && (
                 <fieldset disabled={mutation.isPending} className="space-y-3">
-                  <legend className="text-sm font-semibold mb-2">Channel access</legend>
+                  <legend className="text-sm font-semibold mb-2">{l10n('Channel access')}</legend>
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -187,7 +188,7 @@ export function CommunityCreateDialog({
                       onChange={(event) => setPrivate(event.target.checked)}
                       className="size-4 accent-purple-600"
                     />
-                    Private channel
+                    {l10n('Private channel')}
                   </label>
                   {isPrivate && (
                     <CommunityChannelMemberPicker
@@ -201,7 +202,8 @@ export function CommunityCreateDialog({
               )}
               <div className="space-y-2">
                 <label htmlFor={descriptionId} className="text-sm font-semibold">
-                  Description <span className="font-normal text-gray-500">(optional)</span>
+                  {l10n('Description')}{' '}
+                  <span className="font-normal text-gray-500">{l10n('(optional)')}</span>
                 </label>
                 <textarea
                   id={descriptionId}
@@ -225,7 +227,7 @@ export function CommunityCreateDialog({
                   onClick={close}
                   className={communityButton}
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="submit"
@@ -279,33 +281,33 @@ function InviteDirectShare({ url, name }: { url: string; name: string }) {
   return (
     <div className="space-y-3 pt-4 border-t border-black/10 dark:border-white/10">
       <label className="block text-sm font-semibold">
-        Send in a direct message
+        {l10n('Send in a direct message')}
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search username"
+          placeholder={l10n('Search username')}
           className={`${communityInput} mt-2`}
         />
       </label>
       {query.length >= 2 && results.isPending && (
         <p role="status" className="text-sm text-gray-500">
-          Finding people…
+          {l10n('Finding people…')}
         </p>
       )}
       {results.isError && (
         <div role="alert" className="text-sm text-red-500">
-          People could not be loaded.{' '}
+          {l10n('People could not be loaded.')}{' '}
           <button
             type="button"
             className="underline cursor-pointer"
             onClick={() => void results.refetch()}
           >
-            Try again
+            {l10n('Try again')}
           </button>
         </div>
       )}
       {query.length >= 2 && results.isSuccess && results.data.length === 0 && (
-        <p className="text-sm text-gray-500">No people found. Try another username.</p>
+        <p className="text-sm text-gray-500">{l10n('No people found. Try another username.')}</p>
       )}
       <div className="max-h-48 overflow-y-auto space-y-2">
         {results.data
@@ -336,7 +338,7 @@ function InviteDirectShare({ url, name }: { url: string; name: string }) {
       </div>
       {send.isError && (
         <p role="alert" className="text-sm text-red-500">
-          Invitation was not sent. Choose the recipient again to retry.
+          {l10n('Invitation was not sent. Choose the recipient again to retry.')}
         </p>
       )}
     </div>
@@ -384,15 +386,15 @@ export function CommunityInviteDialog({
           <div className="flex justify-between gap-4 items-start">
             <div>
               <h2 id={titleId} className="text-xl font-bold">
-                Invite to {community.name}
+                {l10n('Invite to')} {community.name}
               </h2>
               <p className="mt-2 text-sm text-gray-500">
-                Anyone with an active link can join. Revoking it stops future joins.
+                {l10n('Anyone with an active link can join. Revoking it stops future joins.')}
               </p>
             </div>
             <button
               type="button"
-              aria-label="Close invitations"
+              aria-label={l10n('Close invitations')}
               onClick={close}
               className={communityButton}
             >
@@ -422,10 +424,10 @@ export function CommunityInviteDialog({
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-sm font-semibold block mb-2" id={`${titleId}-expiry`}>
-                  Expires after
+                  {l10n('Expires after')}
                 </label>
                 <Select
-                  aria-label="Invitation expiry"
+                  aria-label={l10n('Invitation expiry')}
                   value={days}
                   onChange={setDays}
                   options={[
@@ -436,7 +438,7 @@ export function CommunityInviteDialog({
                 />
               </div>
               <label className="text-sm font-semibold">
-                Maximum joins (optional)
+                {l10n('Maximum joins (optional)')}
                 <input
                   type="number"
                   min={1}
@@ -444,7 +446,7 @@ export function CommunityInviteDialog({
                   value={maxUses}
                   onChange={(event) => setMaxUses(event.target.value)}
                   className={`${communityInput} mt-2`}
-                  placeholder="No limit"
+                  placeholder={l10n('No limit')}
                 />
               </label>
             </div>
@@ -453,7 +455,7 @@ export function CommunityInviteDialog({
                 Number(maxUses) < 1 ||
                 Number(maxUses) > 10000) && (
                 <p role="alert" className="text-sm text-red-500">
-                  Choose a whole number from 1 to 10,000.
+                  {l10n('Choose a whole number from 1 to 10,000.')}
                 </p>
               )}
             <button type="submit" disabled={create.isPending} className={communityButton}>
@@ -462,14 +464,14 @@ export function CommunityInviteDialog({
             </button>
             {create.isError && (
               <p role="alert" className="text-sm text-red-500">
-                Invitation could not be created. Try again.
+                {l10n('Invitation could not be created. Try again.')}
               </p>
             )}
           </form>
           {created && (
             <div className="space-y-3 rounded-2xl border border-purple-500/25 bg-purple-500/5 p-4">
               <label className="text-sm font-semibold">
-                Invitation link
+                {l10n('Invitation link')}
                 <input
                   className={`${communityInput} mt-2`}
                   readOnly
@@ -478,8 +480,8 @@ export function CommunityInviteDialog({
                 />
               </label>
               <p className="text-xs text-gray-500">
-                Expires {new Date(created.expiresAt).toLocaleString(locale)}. The link is only shown
-                here after creation.
+                {l10n('Expires')} {new Date(created.expiresAt).toLocaleString(locale)}
+                {l10n('. The link is only shown here after creation.')}
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -508,7 +510,7 @@ export function CommunityInviteDialog({
                     }
                   >
                     <Share2 size={16} />
-                    Share…
+                    {l10n('Share…')}
                   </button>
                 )}
                 <a
@@ -517,7 +519,7 @@ export function CommunityInviteDialog({
                   rel="noopener noreferrer"
                   href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Join ${community.name}`)}`}
                 >
-                  Telegram
+                  {l10n('Telegram')}
                 </a>
                 <a
                   className={communityButton}
@@ -525,7 +527,7 @@ export function CommunityInviteDialog({
                   rel="noopener noreferrer"
                   href={`https://wa.me/?text=${encodeURIComponent(`Join ${community.name} ${url}`)}`}
                 >
-                  WhatsApp
+                  {l10n('WhatsApp')}
                 </a>
                 <a
                   className={communityButton}
@@ -533,39 +535,41 @@ export function CommunityInviteDialog({
                   rel="noopener noreferrer"
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
                 >
-                  Facebook
+                  {l10n('Facebook')}
                 </a>
               </div>
               {copyState === 'copied' && (
                 <p role="status" className="text-sm text-purple-500">
-                  Link copied.
+                  {l10n('Link copied.')}
                 </p>
               )}
               {copyState === 'error' && (
                 <p role="alert" className="text-sm text-red-500">
-                  Could not share automatically. Select and copy the invitation link above.
+                  {l10n(
+                    'Could not share automatically. Select and copy the invitation link above.',
+                  )}
                 </p>
               )}
               <InviteDirectShare url={url} name={community.name} />
             </div>
           )}
           <div className="space-y-3 border-t border-black/10 dark:border-white/10 pt-4">
-            <h3 className="font-semibold">Invitation history</h3>
+            <h3 className="font-semibold">{l10n('Invitation history')}</h3>
             {invites.isPending && (
               <p role="status" className="text-sm text-gray-500">
-                Loading invitations…
+                {l10n('Loading invitations…')}
               </p>
             )}
             {invites.isError && (
               <p role="alert" className="text-sm text-red-500">
-                Invitations could not be loaded.{' '}
+                {l10n('Invitations could not be loaded.')}{' '}
                 <button className="underline cursor-pointer" onClick={() => void invites.refetch()}>
-                  Try again
+                  {l10n('Try again')}
                 </button>
               </p>
             )}
             {invites.data?.data.length === 0 && (
-              <p className="text-sm text-gray-500">No invitations created yet.</p>
+              <p className="text-sm text-gray-500">{l10n('No invitations created yet.')}</p>
             )}
             {invites.data?.data.map((invite) => (
               <div
@@ -580,10 +584,10 @@ export function CommunityInviteDialog({
                         ? 'Expired'
                         : 'Invitation'}{' '}
                     · {invite.useCount}
-                    {invite.maxUses ? ` / ${invite.maxUses}` : ''} joins
+                    {invite.maxUses ? ` / ${invite.maxUses}` : ''} {l10n('joins')}
                   </p>
                   <p className="text-xs text-gray-500">
-                    Expires {new Date(invite.expiresAt).toLocaleString(locale)}
+                    {l10n('Expires')} {new Date(invite.expiresAt).toLocaleString(locale)}
                   </p>
                 </div>
                 <button
@@ -598,18 +602,18 @@ export function CommunityInviteDialog({
                     });
                   }}
                 >
-                  Revoke link
+                  {l10n('Revoke link')}
                 </button>
               </div>
             ))}
             {(inviteCursors.length > 1 || invites.data?.nextCursor) && (
-              <nav aria-label="Invitation pages" className="flex gap-3">
+              <nav aria-label={l10n('Invitation pages')} className="flex gap-3">
                 <button
                   className={communityButton}
                   disabled={inviteCursors.length === 1 || invites.isFetching}
                   onClick={() => setInviteCursors((old) => old.slice(0, -1))}
                 >
-                  Previous invitations
+                  {l10n('Previous invitations')}
                 </button>
                 <button
                   className={communityButton}
@@ -619,13 +623,13 @@ export function CommunityInviteDialog({
                     if (next) setInviteCursors((old) => [...old, next]);
                   }}
                 >
-                  Next invitations
+                  {l10n('Next invitations')}
                 </button>
               </nav>
             )}
             {revoke.isError && (
               <p role="alert" className="text-sm text-red-500">
-                The link was not revoked. Try again.
+                {l10n('The link was not revoked. Try again.')}
               </p>
             )}
           </div>
@@ -689,24 +693,24 @@ export function CommunityMembers({
     leave: 'Leave community',
   };
   return (
-    <section aria-label="Community members" className="space-y-4">
+    <section aria-label={l10n('Community members')} className="space-y-4">
       <div className="flex justify-between items-center gap-3">
         <h2 className="text-lg font-bold flex items-center gap-2">
           <Users size={19} />
-          Members
+          {l10n('Members')}
         </h2>
         {role !== 'OWNER' && (
           <button
             className={communityButton}
             onClick={() => setAction({ userId: myId ?? '', name: 'this community', type: 'leave' })}
           >
-            Leave community
+            {l10n('Leave community')}
           </button>
         )}
       </div>
       {role === 'OWNER' && (
         <p className="text-sm text-gray-500">
-          Transfer ownership to an active member before leaving or deleting your account.
+          {l10n('Transfer ownership to an active member before leaving or deleting your account.')}
         </p>
       )}
       {role !== 'MEMBER' && (
@@ -719,7 +723,7 @@ export function CommunityMembers({
               setCursors([undefined]);
             }}
           >
-            Active members
+            {l10n('Active members')}
           </button>
           <button
             className={communityButton}
@@ -729,7 +733,7 @@ export function CommunityMembers({
               setCursors([undefined]);
             }}
           >
-            Banned accounts
+            {l10n('Banned accounts')}
           </button>
         </div>
       )}
@@ -738,12 +742,12 @@ export function CommunityMembers({
           {showBans ? 'No banned accounts.' : 'No members on this page.'}
         </p>
       )}
-      {members.isPending && <p role="status">Loading members…</p>}
+      {members.isPending && <p role="status">{l10n('Loading members…')}</p>}
       {members.isError && (
         <p role="alert">
-          Members could not be loaded.{' '}
+          {l10n('Members could not be loaded.')}{' '}
           <button className={communityButton} onClick={() => void members.refetch()}>
-            Try again
+            {l10n('Try again')}
           </button>
         </p>
       )}
@@ -781,7 +785,7 @@ export function CommunityMembers({
                       setAction({ userId: member.userId, name: member.username, type: 'unban' })
                     }
                   >
-                    Remove ban
+                    {l10n('Remove ban')}
                   </button>
                 ) : (
                   member.state === 'ACTIVE' && (
@@ -811,7 +815,7 @@ export function CommunityMembers({
                               })
                             }
                           >
-                            Transfer ownership
+                            {l10n('Transfer ownership')}
                           </button>
                         </>
                       )}
@@ -821,7 +825,7 @@ export function CommunityMembers({
                           setAction({ userId: member.userId, name: member.username, type: 'kick' })
                         }
                       >
-                        Remove
+                        {l10n('Remove')}
                       </button>
                       <button
                         className={communityButton}
@@ -829,7 +833,7 @@ export function CommunityMembers({
                           setAction({ userId: member.userId, name: member.username, type: 'ban' })
                         }
                       >
-                        Ban
+                        {l10n('Ban')}
                       </button>
                     </>
                   )
@@ -839,13 +843,13 @@ export function CommunityMembers({
         </div>
       ))}
       {(cursors.length > 1 || members.data?.nextCursor) && (
-        <nav aria-label="Member pages" className="flex gap-3">
+        <nav aria-label={l10n('Member pages')} className="flex gap-3">
           <button
             className={communityButton}
             disabled={cursors.length === 1 || members.isFetching}
             onClick={() => setCursors((old) => old.slice(0, -1))}
           >
-            Previous members
+            {l10n('Previous members')}
           </button>
           <button
             className={communityButton}
@@ -855,7 +859,7 @@ export function CommunityMembers({
               if (next) setCursors((old) => [...old, next]);
             }}
           >
-            Next members
+            {l10n('Next members')}
           </button>
         </nav>
       )}
@@ -883,7 +887,7 @@ export function CommunityMembers({
               </p>
               {mutation.isError && (
                 <p role="alert" className="text-red-500 text-sm">
-                  Could not update this member. No success has been confirmed. Try again.
+                  {l10n('Could not update this member. No success has been confirmed. Try again.')}
                 </p>
               )}
               <div className="flex gap-3 justify-end">
@@ -893,7 +897,7 @@ export function CommunityMembers({
                   disabled={mutation.isPending}
                   onClick={() => setAction(null)}
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   className={`${communityButton} bg-purple-600 text-white`}

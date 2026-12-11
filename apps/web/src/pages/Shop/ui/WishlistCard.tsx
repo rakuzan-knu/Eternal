@@ -9,6 +9,7 @@ import { ProfileFramePreview } from './ProfileFramePreview';
 import Tooltip from '@/shared/ui/Tooltip';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
 import { useWishlistStore } from '../model/useWishlistStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface WishlistCardProps {
   item: UnifiedShopItem | FeaturedShopItem;
@@ -226,7 +227,7 @@ export function WishlistCard({ item, avatarUrl, onClick }: WishlistCardProps) {
           }}
           className="w-full py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#5865f2] hover:bg-[#4752c4] active:scale-[0.98] shadow-lg shadow-indigo-500/30 transition-all text-center cursor-pointer"
         >
-          View Details
+          {l10n('View Details')}
         </button>
       </div>
     </div>

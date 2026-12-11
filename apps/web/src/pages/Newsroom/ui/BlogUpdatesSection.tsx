@@ -1,6 +1,7 @@
 import React from 'react';
 import { Heart, MessageCircle, Repeat2, Bookmark, Crown, CheckCheck } from 'lucide-react';
 import { BlogUpdateItem } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * 1:1 Clean Minimalist Blog Visual Previews
@@ -41,10 +42,10 @@ const BlogTopicMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
             <div className="flex-1 flex flex-col justify-between py-0.5">
               <div className="flex flex-col gap-1.5">
                 <div className="self-start rounded-xl bg-white/10 px-2 py-1 text-[9px] text-neutral-200">
-                  Messenger is live! 💬
+                  {l10n('Messenger is live! 💬')}
                 </div>
                 <div className="self-end rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-2 py-1 text-[9px] text-white flex items-center gap-1">
-                  <span>WebSockets 0ms</span>
+                  <span>{l10n('WebSockets 0ms')}</span>
                   <CheckCheck size={10} />
                 </div>
               </div>
@@ -68,21 +69,23 @@ const BlogTopicMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
-                  <span className="text-[10px] font-bold text-white">Eternal Platform</span>
+                  <span className="text-[10px] font-bold text-white">
+                    {l10n('Eternal Platform')}
+                  </span>
                   <span className="w-2.5 h-2.5 rounded-full bg-cyan-500 flex items-center justify-center text-[6px] text-black font-black">
                     ✓
                   </span>
                 </div>
-                <span className="text-[8px] text-cyan-300/80">@eternal • 10m</span>
+                <span className="text-[8px] text-cyan-300/80">{l10n('@eternal • 10m')}</span>
               </div>
             </div>
 
             {/* Post Content Snippet */}
             <div className="rounded-lg bg-cyan-950/40 border border-cyan-500/20 p-2 flex items-center justify-between">
               <span className="text-[9px] text-neutral-200 font-medium">
-                Infinite Feed Algorithm 🚀
+                {l10n('Infinite Feed Algorithm 🚀')}
               </span>
-              <span className="text-[8px] text-cyan-400 font-mono">120 FPS</span>
+              <span className="text-[8px] text-cyan-400 font-mono">{l10n('120 FPS')}</span>
             </div>
 
             {/* Metric Action Icons */}
@@ -115,7 +118,7 @@ const BlogTopicMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
             </div>
 
             <span className="relative z-10 text-xs font-black text-white tracking-widest uppercase">
-              ETERNAL GENESIS
+              {l10n('ETERNAL GENESIS')}
             </span>
             <span className="relative z-10 text-[9px] text-amber-300 font-mono mt-0.5">
               Origin & Vision 2026

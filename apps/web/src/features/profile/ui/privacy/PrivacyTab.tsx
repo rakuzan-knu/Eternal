@@ -11,6 +11,7 @@ import PrivacyDimensionRow from './PrivacyDimensionRow';
 import PrivacySettingPanel from './PrivacySettingPanel';
 import FollowRequestsPanel from './FollowRequestsPanel';
 import { RequestDataPackageModal } from './RequestDataPackageModal';
+import { l10n } from '@/shared/lib/i18n';
 
 const DIMENSIONS: { dimension: PrivacyDimension; title: string }[] = [
   { dimension: 'LAST_SEEN', title: 'Last Seen' },
@@ -48,7 +49,9 @@ export default function PrivacyTab() {
         <div className="flex items-start gap-3 px-4 py-3.5 rounded-2xl border border-red-500/20 bg-red-500/[0.06]">
           <AlertTriangle size={17} className="text-red-400 flex-shrink-0 mt-0.5" />
           <div className="min-w-0">
-            <p className="text-sm font-medium text-red-300">Failed to load privacy settings</p>
+            <p className="text-sm font-medium text-red-300">
+              {l10n('Failed to load privacy settings')}
+            </p>
             <p className="mt-0.5 text-xs text-red-400/70 break-all">
               {(error as Error)?.message ?? 'Unknown error'}
             </p>
@@ -66,7 +69,7 @@ export default function PrivacyTab() {
             <UserCheck size={17} />
           </span>
           <span className="flex-1 text-left text-sm font-medium text-gray-950 dark:text-white">
-            Follow Requests
+            {l10n('Follow Requests')}
           </span>
           {pendingCount > 0 && (
             <span className="flex-shrink-0 min-w-[22px] h-[22px] px-1.5 flex items-center justify-center rounded-full bg-gray-950 text-white dark:bg-white dark:text-black text-xs font-bold animate-popIn">
@@ -82,7 +85,7 @@ export default function PrivacyTab() {
 
       <section>
         <h3 className="px-1 mb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Who can see you and contact you
+          {l10n('Who can see you and contact you')}
         </h3>
         <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] overflow-hidden">
           {DIMENSIONS.map((d, i) => (

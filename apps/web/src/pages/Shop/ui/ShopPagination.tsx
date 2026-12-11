@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ShopPaginationProps {
   currentPage: number;
@@ -52,7 +53,7 @@ export function ShopPagination({ currentPage, totalPages, onPageChange }: ShopPa
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={l10n('Pagination')}
       className="flex items-center justify-center gap-1 sm:gap-2 mt-10 select-none"
     >
       {/* Previous button */}
@@ -70,7 +71,7 @@ export function ShopPagination({ currentPage, totalPages, onPageChange }: ShopPa
         }
       >
         <ChevronLeft size={16} />
-        <span>Previous</span>
+        <span>{l10n('Previous')}</span>
       </button>
 
       {/* Page numbers */}
@@ -126,7 +127,7 @@ export function ShopPagination({ currentPage, totalPages, onPageChange }: ShopPa
               : 'text-white/70 hover:text-white hover:bg-white/10')
         }
       >
-        <span>Next</span>
+        <span>{l10n('Next')}</span>
         <ChevronRight size={16} />
       </button>
     </nav>

@@ -7,6 +7,7 @@ import { useUnblockUser } from '../model/useConversationMutations';
 import BlockUserModal from './BlockUserModal';
 
 import type { UserSnapshot } from '../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface RestrictedAccountsPanelProps {
   onClose: () => void;
@@ -19,7 +20,7 @@ export default function RestrictedAccountsPanel({ onClose }: RestrictedAccountsP
   const unblockUser = useUnblockUser();
 
   return (
-    <SlideOverPanel title="Restricted accounts" onClose={onClose}>
+    <SlideOverPanel title={l10n('Restricted accounts')} onClose={onClose}>
       <button
         type="button"
         onClick={() => setBlockModalOpen(true)}
@@ -28,11 +29,11 @@ export default function RestrictedAccountsPanel({ onClose }: RestrictedAccountsP
         <span className="w-10 h-10 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-950 dark:text-white">
           <UserPlus size={18} />
         </span>
-        Block someone new
+        {l10n('Block someone new')}
       </button>
 
       <div className="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-        Blocked accounts
+        {l10n('Blocked accounts')}
       </div>
 
       {isLoading ? (
@@ -44,7 +45,9 @@ export default function RestrictedAccountsPanel({ onClose }: RestrictedAccountsP
           <span className="w-12 h-12 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-400 dark:text-gray-500 mb-3">
             <UserX size={22} />
           </span>
-          <p className="text-sm font-medium text-gray-950 dark:text-white">No blocked accounts</p>
+          <p className="text-sm font-medium text-gray-950 dark:text-white">
+            {l10n('No blocked accounts')}
+          </p>
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
             People you block won&apos;t be able to message you or see your activity.
           </p>
@@ -75,7 +78,7 @@ export default function RestrictedAccountsPanel({ onClose }: RestrictedAccountsP
                 disabled={unblockUser.isPending && unblockUser.variables === u.id}
                 className="flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-950 dark:text-white bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 border border-black/10 dark:border-white/10 transition-colors active:scale-95 disabled:opacity-50 cursor-pointer"
               >
-                Unblock
+                {l10n('Unblock')}
               </button>
             </li>
           ))}

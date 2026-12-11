@@ -10,6 +10,7 @@ import { useLanguageStore } from '../../../shared/lib/language/languageStore';
 import { getLegalTranslation } from '../data/privacyTranslations';
 import { useAuthStore } from '../../../shared/model/useAuthStore';
 import { useAccountsStore } from '../../../shared/model/useAccountsStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export const PrivacyNavbar: React.FC = () => {
   const navigationRef = useRef<HTMLElement>(null);
@@ -82,7 +83,7 @@ export const PrivacyNavbar: React.FC = () => {
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-12 flex items-center justify-between">
           {/* Brand Logo & Name */}
           <Link
-            aria-label="Eternal company"
+            aria-label={l10n('Eternal company')}
             className="flex min-w-0 items-center gap-3 cursor-pointer group"
             to="/company"
           >
@@ -90,7 +91,7 @@ export const PrivacyNavbar: React.FC = () => {
               E
             </div>
             <span className="max-[374px]:hidden text-2xl font-black tracking-tight text-white group-hover:text-purple-300 transition-colors">
-              Eternal
+              {l10n('Eternal')}
             </span>
           </Link>
 
@@ -104,7 +105,7 @@ export const PrivacyNavbar: React.FC = () => {
               to="/download"
               className="text-sm font-semibold text-white hover:text-purple-300 px-3 py-2 rounded-full transition-colors whitespace-nowrap"
             >
-              Download
+              {l10n('Download')}
             </Link>
 
             {/* 1. Safety & Security Dropdown */}
@@ -260,7 +261,7 @@ export const PrivacyNavbar: React.FC = () => {
                     <div className="absolute -bottom-6 -right-3 pointer-events-none drop-shadow-2xl z-20">
                       <img
                         src="/images/safety/egg-3d.png"
-                        alt="Safety Mascot Egg"
+                        alt={l10n('Safety Mascot Egg')}
                         className="w-24 h-24 object-contain filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
                       />
                     </div>
@@ -289,7 +290,7 @@ export const PrivacyNavbar: React.FC = () => {
                   {t.support}
                 </span>
                 <span className="px-1.5 py-0.5 rounded-md text-[9px] font-black tracking-wider bg-white/15 text-neutral-200 border border-white/20 leading-none">
-                  SOON
+                  {l10n('SOON')}
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -312,7 +313,7 @@ export const PrivacyNavbar: React.FC = () => {
                             {t.helpCenter}
                           </span>
                           <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                            SOON
+                            {l10n('SOON')}
                           </span>
                         </li>
                         <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -320,7 +321,7 @@ export const PrivacyNavbar: React.FC = () => {
                             {t.feedback}
                           </span>
                           <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                            SOON
+                            {l10n('SOON')}
                           </span>
                         </li>
                         <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -328,7 +329,7 @@ export const PrivacyNavbar: React.FC = () => {
                             {t.submitRequest}
                           </span>
                           <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                            SOON
+                            {l10n('SOON')}
                           </span>
                         </li>
                       </ul>
@@ -471,7 +472,7 @@ export const PrivacyNavbar: React.FC = () => {
                   {t.developers}
                 </span>
                 <span className="px-1.5 py-0.5 rounded-md text-[9px] font-black tracking-wider bg-white/15 text-neutral-200 border border-white/20 leading-none">
-                  SOON
+                  {l10n('SOON')}
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -496,7 +497,7 @@ export const PrivacyNavbar: React.FC = () => {
                               {t.eternalForDevs}
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -504,7 +505,7 @@ export const PrivacyNavbar: React.FC = () => {
                               {t.integration}
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -512,7 +513,7 @@ export const PrivacyNavbar: React.FC = () => {
                               {t.socialCommerce}
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -520,7 +521,7 @@ export const PrivacyNavbar: React.FC = () => {
                               {t.appsActivities}
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -528,7 +529,7 @@ export const PrivacyNavbar: React.FC = () => {
                               {t.devNewsletter}
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -536,7 +537,7 @@ export const PrivacyNavbar: React.FC = () => {
                               {t.devCaseStudies}
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                         </ul>
@@ -557,7 +558,7 @@ export const PrivacyNavbar: React.FC = () => {
                               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -566,7 +567,7 @@ export const PrivacyNavbar: React.FC = () => {
                               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -575,7 +576,7 @@ export const PrivacyNavbar: React.FC = () => {
                               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                           <li className="flex items-center justify-between cursor-not-allowed opacity-60">
@@ -584,7 +585,7 @@ export const PrivacyNavbar: React.FC = () => {
                               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
                             </span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/30 leading-none">
-                              SOON
+                              {l10n('SOON')}
                             </span>
                           </li>
                         </ul>
@@ -624,7 +625,7 @@ export const PrivacyNavbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={l10n('Open navigation menu')}
               className="xl:hidden p-2 sm:p-2.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 border border-white/15 text-white transition-all flex items-center justify-center cursor-pointer shadow-sm shrink-0"
             >
               <Menu className="w-5 h-5" />
@@ -665,14 +666,16 @@ export const PrivacyNavbar: React.FC = () => {
                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 flex items-center justify-center text-xl font-black text-white shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                   E
                 </div>
-                <span className="text-2xl font-black tracking-tight text-white">Eternal</span>
+                <span className="text-2xl font-black tracking-tight text-white">
+                  {l10n('Eternal')}
+                </span>
               </div>
 
               {/* Close 'X' Button */}
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
+                aria-label={l10n('Close navigation menu')}
                 className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
@@ -687,7 +690,7 @@ export const PrivacyNavbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full py-3.5 px-3 text-[17px] sm:text-[18px] font-bold text-white hover:bg-white/10 active:bg-white/15 rounded-2xl transition-all flex items-center justify-between shrink-0"
               >
-                <span>Download</span>
+                <span>{l10n('Download')}</span>
               </Link>
 
               {/* 1. Accordion: Safety */}
@@ -882,7 +885,7 @@ export const PrivacyNavbar: React.FC = () => {
                       {t.support}
                     </span>
                     <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/25 leading-none">
-                      SOON
+                      {l10n('SOON')}
                     </span>
                   </div>
                   <ChevronDown
@@ -899,19 +902,19 @@ export const PrivacyNavbar: React.FC = () => {
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.helpCenter}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.feedback}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.submitRequest}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                   </div>
@@ -930,7 +933,7 @@ export const PrivacyNavbar: React.FC = () => {
                       {t.developers}
                     </span>
                     <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/25 leading-none">
-                      SOON
+                      {l10n('SOON')}
                     </span>
                   </div>
                   <ChevronDown
@@ -947,19 +950,19 @@ export const PrivacyNavbar: React.FC = () => {
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.eternalForDevs}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.integration}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.socialCommerce}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                     <div className="text-[13px] font-bold tracking-wider uppercase text-purple-200/75 px-3 pt-4 pb-1 shrink-0">
@@ -968,13 +971,13 @@ export const PrivacyNavbar: React.FC = () => {
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.devPortal}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                     <div className="py-2.5 px-3 rounded-xl text-[15px] sm:text-[16px] text-neutral-300 font-medium flex items-center justify-between opacity-60 shrink-0">
                       <span className="line-through">{t.documentation}</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">
-                        SOON
+                        {l10n('SOON')}
                       </span>
                     </div>
                   </div>
@@ -996,7 +999,7 @@ export const PrivacyNavbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full py-3.5 px-3 text-[17px] sm:text-[18px] font-bold text-white hover:bg-white/10 active:bg-white/15 rounded-2xl transition-all flex items-center justify-between shrink-0"
               >
-                <span>Download</span>
+                <span>{l10n('Download')}</span>
               </Link>
 
               {/* Privacy Policy */}
@@ -1005,7 +1008,7 @@ export const PrivacyNavbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full py-3.5 px-3 text-[17px] sm:text-[18px] font-bold text-white hover:bg-white/10 active:bg-white/15 rounded-2xl transition-all flex items-center justify-between shrink-0"
               >
-                <span>Privacy Policy</span>
+                <span>{l10n('Privacy Policy')}</span>
               </Link>
             </div>
 
@@ -1029,7 +1032,7 @@ export const PrivacyNavbar: React.FC = () => {
                 className="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-neutral-100 active:scale-[0.98] text-black font-bold text-base shadow-xl flex items-center justify-center gap-2 transition-all text-center shrink-0"
               >
                 <Download className="w-4 h-4 text-black" />
-                <span>Download Eternal</span>
+                <span>{l10n('Download Eternal')}</span>
               </Link>
             </div>
           </aside>

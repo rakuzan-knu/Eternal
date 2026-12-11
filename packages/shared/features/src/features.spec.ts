@@ -46,7 +46,7 @@ describe('api matching', () => {
       expect.arrayContaining(['posts', 'comments']),
     );
     expect(featuresForApiPath('/v1/messenger/communities/1/members')).toEqual(
-      expect.arrayContaining(['communities', 'messenger']),
+      expect.arrayContaining(['communities']),
     );
   });
 
@@ -69,6 +69,40 @@ describe('api matching', () => {
     expect(blockedApiFeature({ music: false }, '/v1/integrations/github/callback')).toBeNull();
     expect(blockedApiFeature({ github: false }, '/v1/integrations/github/callback')).toBe('github');
     expect(blockedApiFeature({ music: false }, '/v1/integrations/spotify/link')).toBe('music');
+  });
+
+  it('gates each integration on its own and through its group', () => {
+    expect(blockedApiFeature({ steam: false }, '/v1/integrations/steam/auth')).toBe('steam');
+    expect(blockedApiFeature({ music: false }, '/v1/integrations/steam/auth')).toBeNull();
+    expect(
+      blockedApiFeature({ integrations: false }, '/v1/integrations/twitch/link'),
+    ).not.toBeNull();
+    expect(
+      blockedApiFeature({ integrations: false }, '/v1/integrations/github/callback'),
+    ).not.toBeNull();
+    expect(blockedApiFeature({ soundcloud: false }, '/v1/integrations/soundcloud/search')).toBe(
+      'soundcloud',
+    );
+    expect(blockedApiFeature({ spotify: false }, '/v1/integrations/soundcloud/search')).toBeNull();
+    expect(blockedApiFeature({ music: false }, '/v1/integrations/youtube/desktop/start')).toBe(
+      'music',
+    );
+  });
+
+  it('gates reel and music sub-features separately', () => {
+    expect(blockedApiFeature({ reel_comments: false }, '/v1/reels/1/comments')).toBe(
+      'reel_comments',
+    );
+    expect(blockedApiFeature({ reel_comments: false }, '/v1/reels/feed')).toBeNull();
+    expect(blockedApiFeature({ reel_upload: false }, '/v1/reels')).toBe('reel_upload');
+    expect(blockedApiFeature({ reel_upload: false }, '/v1/reels/1')).toBeNull();
+    expect(
+      blockedApiFeature({ music_playlists: false }, '/v1/integrations/music/playlists/9/tracks'),
+    ).toBe('music_playlists');
+    expect(
+      blockedApiFeature({ music_playlists: false }, '/v1/integrations/music/liked-tracks'),
+    ).toBeNull();
+    expect(blockedApiFeature({ reels: false }, '/v1/reels/1/like')).not.toBeNull();
   });
 
   it('keeps post search under search, not posts', () => {
@@ -94,9 +128,23 @@ describe('switch semantics', () => {
     expect(blockedWebFeature({ reels: false }, '/messages')).toBeNull();
     expect(blockedSocketFeature({ calls: false }, 'call:initiate')).toBe('calls');
     expect(blockedSocketFeature({ calls: false }, 'jam:join')).toBeNull();
-    expect(blockedSocketFeature({ music: false }, 'jam:join')).toBe('music');
+    expect(blockedSocketFeature({ music: false }, 'jam:join')).not.toBeNull();
     expect(blockedSocketFeature({ messenger: false }, 'sendMessage')).toBe('messenger');
     expect(blockedSocketFeature({ messenger: false }, 'call:initiate')).toBe('calls');
     expect(blockedSocketFeature({ messenger: false }, 'heartbeat')).toBeNull();
+  });
+
+  it('splits communities into their own switches', () => {
+    expect(featuresForApiPath('/messenger/communities/1/members')).not.toContain('messenger');
+    expect(
+      blockedApiFeature({ community_invites: false }, '/messenger/communities/invites/abc/accept'),
+    ).toBe('community_invites');
+    expect(
+      blockedApiFeature({ community_invites: false }, '/messenger/communities/1/members'),
+    ).toBeNull();
+    expect(
+      blockedApiFeature({ communities: false }, '/messenger/communities/1/bans'),
+    ).not.toBeNull();
+    expect(blockedApiFeature({ messenger: false }, '/messenger/communities/mine')).toBeNull();
   });
 });

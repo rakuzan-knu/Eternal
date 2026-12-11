@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Paperclip } from 'lucide-react';
 import { POST_UPLOAD_ACCEPT } from '@social-network/shared-contracts';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AddFileButtonProps {
   onFilesSelect: (files: File[]) => void;
@@ -35,7 +36,7 @@ export const AddFileButton: React.FC<AddFileButtonProps> = ({
       <button
         onClick={() => fileInputRef.current?.click()}
         disabled={disabled}
-        title="Attach a photo or video"
+        title={l10n('Attach a photo or video')}
         className="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
       >
         <Paperclip size={18} />

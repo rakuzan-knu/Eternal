@@ -33,6 +33,7 @@ const RestrictedAccountsPanel = lazy(() => import('./RestrictedAccountsPanel'));
 import { initializeAndPublishPrekeys } from '../lib/e2ee/x3dhRatchet';
 import { ChatListSkeleton } from './ChatListSkeletons';
 import { conversationFolderQuery } from '../lib/conversationPageFilters';
+import { l10n } from '@/shared/lib/i18n';
 
 const MIN_WIDTH = 280;
 const MAX_WIDTH = 480;
@@ -432,15 +433,15 @@ export default function ChatListPanel({
           onClick={onBack}
           className="md:hidden min-h-11 shrink-0 px-4 mb-3 flex items-center gap-2 text-sm text-gray-300"
         >
-          <ArrowLeft size={18} aria-hidden="true" /> Back to feed
+          <ArrowLeft size={18} aria-hidden="true" /> {l10n('Back to feed')}
         </button>
       )}
       {!isChatListExpanded ? (
         <div className="h-full flex flex-col items-center pt-0 gap-4">
-          <Tooltip label="Open side panel" position="right">
+          <Tooltip label={l10n('Open side panel')} position="right">
             <button
               onClick={toggleChatList}
-              aria-label="Open side panel"
+              aria-label={l10n('Open side panel')}
               className="w-10 h-10 flex items-center justify-center rounded-xl text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
             >
               <PanelLeftOpen size={20} />
@@ -451,22 +452,22 @@ export default function ChatListPanel({
         <>
           <div className="flex items-center justify-between px-5 mb-5 whitespace-nowrap">
             <div className="flex items-center gap-2">
-              <Tooltip label="Close side panel" position="bottom">
+              <Tooltip label={l10n('Close side panel')} position="bottom">
                 <button
                   onClick={toggleChatList}
-                  aria-label="Close side panel"
+                  aria-label={l10n('Close side panel')}
                   className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
                 >
                   <PanelLeftClose size={18} />
                 </button>
               </Tooltip>
-              <h1 className="text-xl font-bold text-white">Chats</h1>
+              <h1 className="text-xl font-bold text-white">{l10n('Chats')}</h1>
             </div>
 
             <div className="flex items-center gap-1 relative">
               <button
                 onClick={() => setHeaderMenuOpen((v) => !v)}
-                aria-label="More options"
+                aria-label={l10n('More options')}
                 className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
               >
                 <MoreHorizontal size={20} />
@@ -479,8 +480,8 @@ export default function ChatListPanel({
               )}
               <button
                 onClick={() => setNewGroupModalOpen(true)}
-                title="New group chat"
-                aria-label="New group chat"
+                title={l10n('New group chat')}
+                aria-label={l10n('New group chat')}
                 className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
               >
                 <UserPlus size={20} />
@@ -491,7 +492,7 @@ export default function ChatListPanel({
           <div className="px-5 mb-4">
             <button
               type="button"
-              aria-label="Search in Messenger"
+              aria-label={l10n('Search in Messenger')}
               onClick={() => useUIStore.getState().openGlobalSearch()}
               className="relative w-full text-left cursor-pointer group rounded-full focus-visible:outline-2 focus-visible:outline-[var(--app-accent-color)]"
             >
@@ -500,7 +501,7 @@ export default function ChatListPanel({
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 group-hover:text-gray-300 transition-colors pointer-events-none"
               />
               <span className="w-full h-10 pl-10 pr-4 md:pr-14 flex items-center rounded-full bg-white/5 border border-white/5 text-sm text-gray-400 group-hover:bg-white/10 group-hover:border-white/10 transition-all select-none">
-                <span className="truncate">Search in Messenger</span>
+                <span className="truncate">{l10n('Search in Messenger')}</span>
               </span>
               <kbd
                 aria-hidden="true"
@@ -540,12 +541,13 @@ export default function ChatListPanel({
             }}
             className="flex-1 min-h-0 overflow-y-auto px-3"
             role="list"
-            aria-label="Conversations"
+            aria-label={l10n('Conversations')}
           >
             {isLoading && <ChatListSkeleton />}
             {isError && (
               <p className="text-center text-sm text-red-400 mt-8">
-                Couldn't load chats. <button onClick={() => void refetch()}>Try again</button>.
+                {l10n("Couldn't load chats.")}{' '}
+                <button onClick={() => void refetch()}>{l10n('Try again')}</button>.
               </p>
             )}
 
@@ -586,7 +588,7 @@ export default function ChatListPanel({
                       ) : (
                         <div className="flex items-center gap-3 px-2 pb-2 pt-1">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-                            Pinned
+                            {l10n('Pinned')}
                           </span>
                           <div className="h-px flex-1 bg-white/8" />
                         </div>
@@ -595,7 +597,7 @@ export default function ChatListPanel({
                   );
                 })}
                 {filteredConversations.length === 0 && (
-                  <p className="text-center text-sm text-gray-500 mt-8">No chats found</p>
+                  <p className="text-center text-sm text-gray-500 mt-8">{l10n('No chats found')}</p>
                 )}
               </div>
             )}

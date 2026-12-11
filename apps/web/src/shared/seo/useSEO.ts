@@ -1,3 +1,4 @@
+import { getLocale } from '../lib/language/locale';
 import { useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguageStore, SupportedLanguage } from '../lib/language/languageStore';
@@ -121,7 +122,7 @@ export function useSEO(props: SEOProps = {}) {
     // 1. Set document title
     document.title = formattedTitle;
 
-    const langMap: Record<SupportedLanguage, string> = {
+    const langMap: Partial<Record<SupportedLanguage, string>> = {
       English: 'en',
       'English (UK)': 'en-GB',
       Українська: 'uk',
@@ -139,7 +140,7 @@ export function useSEO(props: SEOProps = {}) {
       繁體中文: 'zh-TW',
       简体中文: 'zh-CN',
     };
-    const langCode = langMap[currentLanguage] || 'en';
+    const langCode = langMap[currentLanguage] || getLocale(currentLanguage);
     document.documentElement.lang = langCode;
 
     // 3. Standard Meta Tags

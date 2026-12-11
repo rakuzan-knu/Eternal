@@ -12,6 +12,7 @@ import {
   sanitizeImageUrl,
   sanitizeExternalUrl,
 } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AudioEmbedCardProps {
   data: LinkEmbedData;
@@ -209,10 +210,10 @@ export const AudioEmbedCard: React.FC<AudioEmbedCardProps> = ({
               launchInDock();
             }}
             className="absolute top-1.5 right-2 z-20 px-2 py-0.5 rounded-full bg-black/75 hover:bg-[#1DB954] text-white text-[10px] font-semibold backdrop-blur-md border border-white/20 flex items-center gap-1.5 opacity-0 group-hover/embed:opacity-100 transition-all shadow-lg cursor-pointer"
-            title="Listen in Liquid Dock"
+            title={l10n('Listen in Liquid Dock')}
           >
             <SpotifyBrandIcon size={12} />
-            <span>In Liquid Dock</span>
+            <span>{l10n('In Liquid Dock')}</span>
           </button>
         )}
         <iframe
@@ -263,9 +264,12 @@ export const AudioEmbedCard: React.FC<AudioEmbedCardProps> = ({
         {/* Small Provider Watermark */}
         <div className="absolute bottom-1 right-1 p-0.5 rounded bg-black/70 backdrop-blur-xs">
           {isSpotify ? (
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1DB954] block" title="Spotify" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1DB954] block" title={l10n('Spotify')} />
           ) : isSoundCloud ? (
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff5500] block" title="SoundCloud" />
+            <span
+              className="w-2.5 h-2.5 rounded-full bg-[#ff5500] block"
+              title={l10n('SoundCloud')}
+            />
           ) : null}
         </div>
       </div>
@@ -312,7 +316,7 @@ export const AudioEmbedCard: React.FC<AudioEmbedCardProps> = ({
           rel="noopener noreferrer"
           onClick={handleExternalClick}
           className="p-1.5 rounded-lg bg-black/40 hover:bg-black/70 text-gray-400 hover:text-white transition-colors border border-white/5"
-          title="Open in new tab"
+          title={l10n('Open in new tab')}
         >
           <ExternalLink className="w-3.5 h-3.5" />
         </a>

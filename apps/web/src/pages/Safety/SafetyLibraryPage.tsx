@@ -13,6 +13,7 @@ import {
   LibraryHeroShieldIllustration,
   ArticleCardThumbnail,
 } from './ui/SafetyLibraryIllustrations';
+import { l10n } from '@/shared/lib/i18n';
 
 export const SafetyLibraryPage: React.FC = () => {
   const { currentLanguage } = useLanguageStore();
@@ -356,13 +357,12 @@ export const SafetyLibraryPage: React.FC = () => {
             <div className="space-y-4 text-purple-100/80 leading-relaxed text-sm sm:text-base mb-8">
               <p>{activeArticle.summary}</p>
               <p>
-                At Eternal, our Trust and Safety team works around the clock to create a safe,
-                authentic, and welcoming environment for everyone. Implementing proactive tools and
-                clear user guidelines ensures meaningful connections across all public and private
-                spaces.
+                {l10n(
+                  'At Eternal, our Trust and Safety team works around the clock to create a safe, authentic, and welcoming environment for everyone. Implementing proactive tools and clear user guidelines ensures meaningful connections across all public and private spaces.',
+                )}
               </p>
               <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 text-purple-200">
-                <h4 className="font-bold text-white text-sm mb-1">Key Recommendation:</h4>
+                <h4 className="font-bold text-white text-sm mb-1">{l10n('Key Recommendation:')}</h4>
                 <p className="text-xs sm:text-sm">
                   Always verify the security settings in your User Settings &gt; Privacy &amp;
                   Safety tab to customize who can direct message you and filter incoming media.

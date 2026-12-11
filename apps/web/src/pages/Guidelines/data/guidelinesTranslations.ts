@@ -102,7 +102,7 @@ const UK_GUIDELINES: GuidelinesUITranslation = {
 };
 
 // Translation Map for all supported languages
-const GUIDELINES_TRANSLATION_MAP: Record<SupportedLanguage, GuidelinesUITranslation> = {
+const GUIDELINES_TRANSLATION_MAP: Partial<Record<SupportedLanguage, GuidelinesUITranslation>> = {
   English: EN_GUIDELINES,
   'English (UK)': EN_GUIDELINES,
   Українська: UK_GUIDELINES,

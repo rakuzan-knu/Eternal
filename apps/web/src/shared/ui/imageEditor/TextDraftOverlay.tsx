@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface TextDraftOverlayProps {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
@@ -45,7 +46,7 @@ export default function TextDraftOverlay({
     <textarea
       ref={textareaRef}
       value={draft.value}
-      placeholder="Type text..."
+      placeholder={l10n('Type text...')}
       onChange={(e) => onChange(e.target.value)}
       onBlur={onCommit}
       onKeyDown={(e) => {

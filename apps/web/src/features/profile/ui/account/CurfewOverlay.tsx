@@ -1,6 +1,7 @@
 import React from 'react';
 import { Moon, Shield, LogOut } from 'lucide-react';
 import { useAuthStore } from '@/shared/model/useAuthStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CurfewOverlayProps {
   curfewEnd?: string | null;
@@ -21,10 +22,11 @@ export const CurfewOverlay: React.FC<CurfewOverlayProps> = ({
         </div>
 
         <div>
-          <h2 className="text-xl font-extrabold text-white">Downtime Active</h2>
+          <h2 className="text-xl font-extrabold text-white">{l10n('Downtime Active')}</h2>
           <p className="text-xs text-gray-400 mt-1 leading-relaxed max-w-xs">
-            Family Center has scheduled downtime for your account
-            {curfewEnd ? ` until ${curfewEnd}` : ''}. Platform access is temporarily paused.
+            {l10n('Family Center has scheduled downtime for your account')}
+            {curfewEnd ? ` until ${curfewEnd}` : ''}
+            {l10n('. Platform access is temporarily paused.')}
           </p>
         </div>
 
@@ -35,7 +37,7 @@ export const CurfewOverlay: React.FC<CurfewOverlayProps> = ({
             className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Shield size={16} />
-            <span>Open Family Center</span>
+            <span>{l10n('Open Family Center')}</span>
           </button>
 
           <button
@@ -44,7 +46,7 @@ export const CurfewOverlay: React.FC<CurfewOverlayProps> = ({
             className="w-full py-2.5 rounded-2xl hover:bg-white/5 text-xs font-semibold text-gray-400 hover:text-white transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogOut size={15} />
-            <span>Log Out</span>
+            <span>{l10n('Log Out')}</span>
           </button>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useMusicHubStore } from '../model/useMusicHubStore';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import type { MusicPlaylist } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DeletePlaylistConfirmModalProps {
   isOpen: boolean;
@@ -139,7 +140,7 @@ export const DeletePlaylistConfirmModal: React.FC<DeletePlaylistConfirmModalProp
             onClick={onClose}
             className="px-5 py-2.5 text-xs font-bold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
           <button
             type="button"

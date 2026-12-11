@@ -4,6 +4,7 @@ import Avatar from '../../../shared/ui/Avatar';
 import Modal from '../../../shared/ui/Modal';
 import { ConversationView } from '../../../entities/chat/model/types';
 import { useSetNickname } from '../model/useConversationMutations';
+import { l10n } from '@/shared/lib/i18n';
 
 interface NicknamesModalProps {
   conversation: ConversationView;
@@ -34,7 +35,7 @@ export default function NicknamesModal({ conversation, onClose }: NicknamesModal
       {(close) => (
         <div className="bg-[#1c1c20] border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between px-5 pt-5 pb-4">
-            <h2 className="text-lg font-bold text-white">Nicknames</h2>
+            <h2 className="text-lg font-bold text-white">{l10n('Nicknames')}</h2>
             <button
               onClick={close}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
@@ -85,7 +86,7 @@ export default function NicknamesModal({ conversation, onClose }: NicknamesModal
                     <>
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold text-white truncate">{displayName}</p>
-                        <p className="text-xs text-gray-500">Set nickname</p>
+                        <p className="text-xs text-gray-500">{l10n('Set nickname')}</p>
                       </div>
                       <button
                         onClick={() => startEditing(participant.userId)}

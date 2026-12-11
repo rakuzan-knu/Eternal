@@ -34,6 +34,7 @@ import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
 import { useWishlistStore } from '../model/useWishlistStore';
 import type { ShopItemTheme } from '../data/allShopItems';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ShopItemModalProps {
   item: any;
@@ -472,7 +473,9 @@ export function ShopItemModal({
           <div>
             {!owned && (
               <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                Sales are not open yet. You can preview this item and save it to your wishlist.
+                {l10n(
+                  'Sales are not open yet. You can preview this item and save it to your wishlist.',
+                )}
               </p>
             )}
             {!owned ? (
@@ -482,16 +485,16 @@ export function ShopItemModal({
                   type="button"
                   disabled={!owned || pending}
                   onClick={onEquip}
-                  aria-label="Sales closed for now"
+                  aria-label={l10n('Sales closed for now')}
                   className="flex-1 py-3 px-4 rounded-xl font-bold text-sm text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] shadow-lg shadow-purple-500/25 transition-all text-center truncate cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {pending ? 'Saving…' : `Buy for ${priceFormatted}`}
                 </button>
-                <Tooltip label="Send a gift" position="top">
+                <Tooltip label={l10n('Send a gift')} position="top">
                   <button
                     type="button"
                     onClick={onSendGift ? onSendGift : onClose}
-                    aria-label="Send a gift"
+                    aria-label={l10n('Send a gift')}
                     className="p-3 rounded-xl text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] shadow-lg shadow-purple-500/25 transition-all shrink-0 flex items-center justify-center cursor-pointer"
                   >
                     <Gift size={18} />
@@ -516,7 +519,7 @@ export function ShopItemModal({
                   }
                 >
                   {pending ? (
-                    <span>Saving…</span>
+                    <span>{l10n('Saving…')}</span>
                   ) : active ? (
                     <>
                       <Check
@@ -524,17 +527,17 @@ export function ShopItemModal({
                         strokeWidth={3}
                         className={isLight ? 'text-zinc-700' : 'text-white/80'}
                       />
-                      <span>Equipped</span>
+                      <span>{l10n('Equipped')}</span>
                     </>
                   ) : (
-                    <span>Use now</span>
+                    <span>{l10n('Use now')}</span>
                   )}
                 </button>
-                <Tooltip label="Send a gift" position="top">
+                <Tooltip label={l10n('Send a gift')} position="top">
                   <button
                     type="button"
                     onClick={onSendGift ? onSendGift : onClose}
-                    aria-label="Send a gift"
+                    aria-label={l10n('Send a gift')}
                     className="p-3 rounded-xl text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] shadow-lg shadow-purple-500/25 transition-all shrink-0 flex items-center justify-center cursor-pointer"
                   >
                     <Gift size={18} />
@@ -545,7 +548,7 @@ export function ShopItemModal({
 
             {error && (
               <p role="alert" className="mt-2 text-xs text-rose-400">
-                Failed to update decoration. Please try again.
+                {l10n('Failed to update decoration. Please try again.')}
               </p>
             )}
           </div>
@@ -600,18 +603,18 @@ export function ShopItemModal({
               <button
                 type="button"
                 onClick={handleShare}
-                aria-label="Share"
+                aria-label={l10n('Share')}
                 className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 text-white/90 hover:text-white backdrop-blur-md flex items-center justify-center transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
               >
                 {copied ? <Check size={16} className="text-emerald-400" /> : <Share2 size={16} />}
               </button>
             </Tooltip>
 
-            <Tooltip label="Close" position="bottom">
+            <Tooltip label={l10n('Close')} position="bottom">
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={l10n('Close')}
                 className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 text-white/90 hover:text-white backdrop-blur-md flex items-center justify-center transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <X size={18} />
@@ -646,7 +649,7 @@ export function ShopItemModal({
                     <div className="text-[11px] text-white/50 truncate">@{userHandle}</div>
                     <div className="mt-2 pt-2 border-t border-white/10 text-xs">
                       <div className="text-[9px] uppercase font-bold text-white/40 tracking-wider mb-0.5">
-                        About Me
+                        {l10n('About Me')}
                       </div>
                       <p className="text-[11px] text-white/70 line-clamp-2 leading-relaxed">
                         {userBio}
@@ -671,10 +674,10 @@ export function ShopItemModal({
                         <span className="font-semibold text-xs text-purple-300 truncate">
                           {userName}
                         </span>
-                        <span className="text-[10px] text-white/40">5:47 PM</span>
+                        <span className="text-[10px] text-white/40">{l10n('5:47 PM')}</span>
                       </div>
                       <div className="relative px-3 py-1.5 rounded-2xl rounded-tl-sm bg-[#1e202f]/90 border border-white/10 text-xs text-white/95 leading-relaxed shadow-md flex items-end justify-between gap-2">
-                        <span>Look at my beautiful decoration</span>
+                        <span>{l10n('Look at my beautiful decoration')}</span>
                         <CheckCheck size={13} className="text-purple-400 shrink-0 stroke-2" />
                       </div>
                     </div>
@@ -684,7 +687,9 @@ export function ShopItemModal({
                   <div className="relative w-full rounded-xl bg-[#0e0f17]/90 border border-white/15 px-2.5 py-1.5 flex items-center gap-2 shadow-inner">
                     <div className="absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
                     <Plus size={14} className="text-purple-400 shrink-0" />
-                    <span className="text-xs text-white/40 flex-1 truncate">Message...</span>
+                    <span className="text-xs text-white/40 flex-1 truncate">
+                      {l10n('Message...')}
+                    </span>
                     <Smile size={14} className="text-white/50 shrink-0" />
                     <Send size={12} className="text-purple-400 shrink-0" />
                   </div>
@@ -694,7 +699,7 @@ export function ShopItemModal({
               /* Nameplate: Live Member List with Animated Nameplate on ENTIRE Row */
               <div className="w-[280px] sm:w-[310px] rounded-2xl bg-[#111214]/95 backdrop-blur-2xl border border-white/15 p-4 shadow-2xl space-y-2 select-none">
                 <div className="text-[11px] font-bold text-white/50 uppercase tracking-wider mb-2">
-                  ONLINE — 4
+                  {l10n('ONLINE — 4')}
                 </div>
                 {/* Current User with Animated Nameplate covering ENTIRE block */}
                 <div className="nameplate-row relative flex items-center gap-3 p-2.5 rounded-xl overflow-hidden shadow-lg border border-white/20">
@@ -714,7 +719,9 @@ export function ShopItemModal({
                     >
                       {userName}
                     </span>
-                    <span className="text-[10px] text-white/70 truncate">Playing with styles</span>
+                    <span className="text-[10px] text-white/70 truncate">
+                      {l10n('Playing with styles')}
+                    </span>
                   </div>
                 </div>
                 {/* Other members */}
@@ -725,7 +732,7 @@ export function ShopItemModal({
                     </div>
                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#111214]" />
                   </div>
-                  <span className="text-xs text-white/80 font-medium">Mallow</span>
+                  <span className="text-xs text-white/80 font-medium">{l10n('Mallow')}</span>
                 </div>
                 <div className="flex items-center gap-2.5 px-2 py-1.5 opacity-70">
                   <div className="relative shrink-0">
@@ -734,7 +741,7 @@ export function ShopItemModal({
                     </div>
                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#111214]" />
                   </div>
-                  <span className="text-xs text-white/80 font-medium">Phibi</span>
+                  <span className="text-xs text-white/80 font-medium">{l10n('Phibi')}</span>
                 </div>
                 <div className="flex items-center gap-2.5 px-2 py-1.5 opacity-70">
                   <div className="relative shrink-0">
@@ -743,7 +750,7 @@ export function ShopItemModal({
                     </div>
                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#111214]" />
                   </div>
-                  <span className="text-xs text-white/80 font-medium">Locke</span>
+                  <span className="text-xs text-white/80 font-medium">{l10n('Locke')}</span>
                 </div>
               </div>
             ) : category === 'effect' ? (
@@ -771,7 +778,7 @@ export function ShopItemModal({
                   <div className="text-xs text-white/50 truncate">@{userHandle}</div>
                   <div className="mt-3 pt-3 border-t border-white/10 text-xs">
                     <div className="text-[10px] uppercase font-bold text-white/40 tracking-wider mb-1">
-                      About Me
+                      {l10n('About Me')}
                     </div>
                     <p className="text-xs text-white/70 line-clamp-3 leading-relaxed">{userBio}</p>
                   </div>
@@ -814,7 +821,7 @@ export function ShopItemModal({
                     <div className="text-xs text-white/50 truncate">@{userHandle}</div>
                     <div className="mt-3 pt-3 border-t border-white/10 text-xs">
                       <div className="text-[10px] uppercase font-bold text-white/40 tracking-wider mb-1">
-                        About Me
+                        {l10n('About Me')}
                       </div>
                       <p className="text-xs text-white/70 line-clamp-2 leading-relaxed">
                         {userBio}

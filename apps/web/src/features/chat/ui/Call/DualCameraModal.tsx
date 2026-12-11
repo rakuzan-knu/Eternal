@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Camera, Split, Layers, QrCode, X, Copy, Check, Power, AlertCircle } from 'lucide-react';
 import { globalDualCameraManager, DualCameraLayout } from '../../lib/webrtc/dualCameraManager';
 import { useCallStore } from '../../model/callStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DualCameraModalProps {
   isOpen: boolean;
@@ -131,15 +132,15 @@ export function DualCameraModal({
             </div>
             <div>
               <h3 className="font-bold text-base tracking-wide flex items-center gap-2">
-                Dual-Camera Mode
+                {l10n('Dual-Camera Mode')}
                 {isActive && (
                   <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 animate-pulse">
-                    Live 60 FPS
+                    {l10n('Live 60 FPS')}
                   </span>
                 )}
               </h3>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Simultaneous webcam + document camera / USB microscope compositor
+                {l10n('Simultaneous webcam + document camera / USB microscope compositor')}
               </p>
             </div>
           </div>
@@ -163,7 +164,7 @@ export function DualCameraModal({
         {/* Secondary Camera Selector */}
         <div className="mt-4">
           <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-            Secondary Camera Device
+            {l10n('Secondary Camera Device')}
           </label>
           <select
             value={selectedDevice}
@@ -179,8 +180,9 @@ export function DualCameraModal({
           </select>
           {videoDevices.length <= 1 && (
             <p className="text-[11px] text-amber-400/80 mt-1">
-              Only 1 local camera detected. Pair your smartphone camera below to use as a second
-              view!
+              {l10n(
+                'Only 1 local camera detected. Pair your smartphone camera below to use as a second view!',
+              )}
             </p>
           )}
         </div>
@@ -188,7 +190,7 @@ export function DualCameraModal({
         {/* Layout Modes */}
         <div className="mt-4">
           <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-            Compositor Layout
+            {l10n('Compositor Layout')}
           </label>
           <div className="grid grid-cols-2 gap-3">
             <button
@@ -202,8 +204,8 @@ export function DualCameraModal({
             >
               <Layers size={18} className={layout === 'pip' ? 'text-emerald-400' : ''} />
               <div>
-                <p className="text-xs font-bold">Picture-in-Picture</p>
-                <p className="text-[10px] text-zinc-400">Main view + badge corner</p>
+                <p className="text-xs font-bold">{l10n('Picture-in-Picture')}</p>
+                <p className="text-[10px] text-zinc-400">{l10n('Main view + badge corner')}</p>
               </div>
             </button>
 
@@ -218,8 +220,8 @@ export function DualCameraModal({
             >
               <Split size={18} className={layout === 'side_by_side' ? 'text-emerald-400' : ''} />
               <div>
-                <p className="text-xs font-bold">Side-by-Side</p>
-                <p className="text-[10px] text-zinc-400">Equal 50/50 split screen</p>
+                <p className="text-xs font-bold">{l10n('Side-by-Side')}</p>
+                <p className="text-[10px] text-zinc-400">{l10n('Equal 50/50 split screen')}</p>
               </div>
             </button>
           </div>
@@ -231,7 +233,7 @@ export function DualCameraModal({
             <div className="flex items-center gap-2">
               <QrCode size={16} className="text-cyan-400" />
               <span className="text-xs font-semibold text-zinc-200">
-                Use Phone as Document Camera
+                {l10n('Use Phone as Document Camera')}
               </span>
             </div>
             <button
@@ -244,8 +246,9 @@ export function DualCameraModal({
             </button>
           </div>
           <p className="text-[11px] text-zinc-400 mt-1">
-            Open the link on your smartphone to stream its camera directly into this call as a
-            secondary feed.
+            {l10n(
+              'Open the link on your smartphone to stream its camera directly into this call as a secondary feed.',
+            )}
           </p>
         </div>
 
@@ -256,7 +259,7 @@ export function DualCameraModal({
             onClick={onClose}
             className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
           <button
             type="button"

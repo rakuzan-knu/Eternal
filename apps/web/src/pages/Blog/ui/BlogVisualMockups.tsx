@@ -13,6 +13,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { BlogPost } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ type }) => {
   switch (type) {
@@ -28,7 +29,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             </div>
             {/* White Wordmark */}
             <span className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight drop-shadow-2xl font-sans">
-              Eternal
+              {l10n('Eternal')}
             </span>
           </div>
         </div>
@@ -67,10 +68,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="flex-1 flex flex-col justify-between py-0.5">
               <div className="flex flex-col gap-1.5">
                 <div className="self-start rounded-xl bg-white/10 px-2 py-1 text-[9px] text-neutral-200">
-                  Messenger is live! 💬
+                  {l10n('Messenger is live! 💬')}
                 </div>
                 <div className="self-end rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-2 py-1 text-[9px] text-white flex items-center gap-1">
-                  <span>WebSockets 0ms</span>
+                  <span>{l10n('WebSockets 0ms')}</span>
                   <CheckCheck size={10} />
                 </div>
               </div>
@@ -90,12 +91,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               E
             </div>
             <div className="rounded-xl rounded-bl-sm bg-[#1e1342] border border-purple-500/30 px-3 py-1.5 text-xs text-neutral-100 shadow-md">
-              Neon custom chat themes! 🎨
+              {l10n('Neon custom chat themes! 🎨')}
             </div>
           </div>
           <div className="flex flex-col items-end gap-1 self-end max-w-[80%]">
             <div className="rounded-xl rounded-br-sm bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-3 py-1.5 text-xs font-medium text-white shadow-md flex items-center gap-1">
-              <span>Liquid glassmorphism ✨</span>
+              <span>{l10n('Liquid glassmorphism ✨')}</span>
               <CheckCheck size={12} className="text-purple-200" />
             </div>
           </div>
@@ -115,11 +116,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               <div className="w-6 h-6 rounded-full ring-2 ring-white p-0.5 bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-[9px] font-bold text-white shadow">
                 N
               </div>
-              <span className="text-xs font-black text-white drop-shadow">Nikolaj • Stories</span>
+              <span className="text-xs font-black text-white drop-shadow">
+                {l10n('Nikolaj • Stories')}
+              </span>
             </div>
             <div className="self-end px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[10px] font-bold text-white flex items-center gap-1">
               <span>🔥</span>
-              <span>24h Ephemeral</span>
+              <span>{l10n('24h Ephemeral')}</span>
             </div>
           </div>
         </div>
@@ -157,10 +160,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-[8px] font-bold text-white">
                 E
               </div>
-              <span className="text-[10px] font-bold text-white">Eternal Infinite Feed 🚀</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Eternal Infinite Feed 🚀')}
+              </span>
             </div>
             <div className="rounded-lg bg-cyan-950/40 border border-cyan-500/20 p-1.5 flex items-center justify-between">
-              <span className="text-[8px] text-neutral-200">120 FPS Fluid Discovery</span>
+              <span className="text-[8px] text-neutral-200">{l10n('120 FPS Fluid Discovery')}</span>
             </div>
             <div className="flex items-center justify-between text-neutral-400 px-1">
               <span className="flex items-center gap-1 text-[8px] text-rose-400 font-bold">
@@ -185,18 +190,18 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="flex items-center gap-2 border-b border-white/10 pb-1.5">
               <Terminal size={13} className="text-indigo-400" />
               <span className="text-[10px] font-mono font-bold text-white">
-                RELEASE v2.4.0 • PATCH NOTES
+                {l10n('RELEASE v2.4.0 • PATCH NOTES')}
               </span>
             </div>
             <div className="space-y-1 font-mono text-[8px] text-indigo-200/90">
               <div className="flex items-center gap-1 text-emerald-400">
-                <span>+</span> <span>60% Faster Image Compression</span>
+                <span>+</span> <span>{l10n('60% Faster Image Compression')}</span>
               </div>
               <div className="flex items-center gap-1 text-emerald-400">
-                <span>+</span> <span>Dynamic Tab Badge Sync</span>
+                <span>+</span> <span>{l10n('Dynamic Tab Badge Sync')}</span>
               </div>
               <div className="flex items-center gap-1 text-emerald-400">
-                <span>+</span> <span>Argon2id Auth Hardening</span>
+                <span>+</span> <span>{l10n('Argon2id Auth Hardening')}</span>
               </div>
             </div>
           </div>
@@ -211,7 +216,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               <Crown size={18} className="text-black fill-black" />
             </div>
             <span className="text-[11px] font-black text-white tracking-wider uppercase">
-              ETERNAL GENESIS
+              {l10n('ETERNAL GENESIS')}
             </span>
             <span className="text-[8px] text-amber-300 font-mono">Origin & Vision 2026</span>
           </div>
@@ -228,10 +233,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <div className="rounded-md bg-black/40 border border-purple-500/20 p-1 text-[8px] text-neutral-300">
-                • End-to-End Encrypted
+                {l10n('• End-to-End Encrypted')}
               </div>
               <div className="rounded-md bg-black/40 border border-purple-500/20 p-1 text-[8px] text-neutral-300">
-                • Zero Telemetry Tracking
+                {l10n('• Zero Telemetry Tracking')}
               </div>
             </div>
           </div>
@@ -279,15 +284,17 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               </div>
               <div className="flex flex-col">
                 <span className="text-[10px] font-bold text-white flex items-center gap-1">
-                  Creator Guild • Studio{' '}
+                  {l10n('Creator Guild • Studio')}{' '}
                   <Crown size={10} className="text-amber-400 fill-amber-400" />
                 </span>
-                <span className="text-[8px] text-purple-300 font-mono">14.2k Active Members</span>
+                <span className="text-[8px] text-purple-300 font-mono">
+                  {l10n('14.2k Active Members')}
+                </span>
               </div>
             </div>
             <div className="flex items-center justify-between text-[8px] font-bold px-2 py-1 rounded-lg bg-white/5 text-purple-200">
-              <span>✨ Tier 3 Community Perks</span>
-              <span className="text-emerald-400">● Active</span>
+              <span>{l10n('✨ Tier 3 Community Perks')}</span>
+              <span className="text-emerald-400">{l10n('● Active')}</span>
             </div>
           </div>
         </div>
@@ -299,10 +306,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#2d0f38] via-[#1a082b] to-[#0d041c] border border-pink-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-[9px] font-black text-pink-300 tracking-wider uppercase">
-                LIVE CREATIVE STAGE 🎙️
+                {l10n('LIVE CREATIVE STAGE 🎙️')}
               </span>
               <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8px] font-bold animate-pulse">
-                LIVE
+                {l10n('LIVE')}
               </span>
             </div>
             <div className="flex items-center gap-1 justify-center h-7">
@@ -324,11 +331,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl bg-[#09171b] border border-teal-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center gap-2">
               <Shield size={14} className="text-teal-400" />
-              <span className="text-[10px] font-bold text-white">AutoMod Safety Engine</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('AutoMod Safety Engine')}
+              </span>
             </div>
             <div className="space-y-1 font-mono text-[8px] text-teal-200">
-              <div className="text-emerald-400">✓ Spam Raid Shield Active</div>
-              <div className="text-teal-300">✓ Link Verification Filter</div>
+              <div className="text-emerald-400">{l10n('✓ Spam Raid Shield Active')}</div>
+              <div className="text-teal-300">{l10n('✓ Link Verification Filter')}</div>
             </div>
           </div>
         </div>
@@ -339,8 +348,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-3 flex items-center justify-center select-none">
           <div className="w-full h-full rounded-2xl bg-[#140b2b] border border-indigo-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Esports Voice Hub 🎮</span>
-              <span className="text-[8px] font-mono text-indigo-300">60 FPS • 0ms</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Esports Voice Hub 🎮')}
+              </span>
+              <span className="text-[8px] font-mono text-indigo-300">{l10n('60 FPS • 0ms')}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-[9px] font-bold text-white">
@@ -352,7 +363,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               <div className="w-6 h-6 rounded-full bg-pink-600 flex items-center justify-center text-[9px] font-bold text-white">
                 S
               </div>
-              <span className="text-[8px] text-neutral-400 font-bold">+18 in room</span>
+              <span className="text-[8px] text-neutral-400 font-bold">{l10n('+18 in room')}</span>
             </div>
           </div>
         </div>
@@ -376,10 +387,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl bg-[#0d0c24] border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center gap-1.5">
               <Terminal size={12} className="text-purple-400" />
-              <span className="text-[10px] font-mono font-bold text-white">Eternal Plugin SDK</span>
+              <span className="text-[10px] font-mono font-bold text-white">
+                {l10n('Eternal Plugin SDK')}
+              </span>
             </div>
             <div className="font-mono text-[8px] text-purple-200">
-              $ npx @eternal/sdk build --prod
+              {l10n('$ npx @eternal/sdk build --prod')}
             </div>
           </div>
         </div>
@@ -390,8 +403,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-3 flex items-center justify-center select-none">
           <div className="w-full h-full rounded-2xl bg-gradient-to-b from-[#2e1c07] to-[#120902] border border-amber-500/30 p-3 flex flex-col items-center justify-center shadow-xl text-center">
             <Crown size={20} className="text-amber-400 fill-amber-400 mb-1" />
-            <span className="text-[10px] font-black text-white uppercase">CREATOR GRANTS 2026</span>
-            <span className="text-[8px] text-amber-300 font-mono">$500,000 Ecosystem Pool</span>
+            <span className="text-[10px] font-black text-white uppercase">
+              {l10n('CREATOR GRANTS 2026')}
+            </span>
+            <span className="text-[8px] text-amber-300 font-mono">
+              {l10n('$500,000 Ecosystem Pool')}
+            </span>
           </div>
         </div>
       );
@@ -401,8 +418,8 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-3 flex items-center justify-center select-none">
           <div className="w-full h-full rounded-2xl bg-[#240a17] border border-rose-500/30 p-3 flex flex-col items-center justify-center shadow-xl text-center">
             <Heart size={18} className="text-rose-400 fill-rose-400 mb-1" />
-            <span className="text-[10px] font-black text-white">DIGITAL WELLBEING</span>
-            <span className="text-[8px] text-rose-300">Healthy Social Boundaries</span>
+            <span className="text-[10px] font-black text-white">{l10n('DIGITAL WELLBEING')}</span>
+            <span className="text-[8px] text-rose-300">{l10n('Healthy Social Boundaries')}</span>
           </div>
         </div>
       );
@@ -456,7 +473,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             {/* Bottom Center-Left: Pink Gem Crown */}
             <div className="absolute bottom-2 left-20 sm:left-32 px-3 py-2 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-600 shadow-[0_10px_25px_rgba(244,63,94,0.4)] border border-white/30 rotate-[-8deg] flex items-center gap-1">
               <Crown size={18} className="text-white fill-amber-300" />
-              <span className="text-[9px] font-black text-white uppercase tracking-wider">HQ</span>
+              <span className="text-[9px] font-black text-white uppercase tracking-wider">
+                {l10n('HQ')}
+              </span>
             </div>
           </div>
         </div>
@@ -476,7 +495,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="p-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center shadow-2xl">
               <div className="text-2xl mb-1 animate-bounce">🎂</div>
               <span className="text-[9px] font-black text-white uppercase tracking-wider">
-                ANNIVERSARY PACK
+                {l10n('ANNIVERSARY PACK')}
               </span>
               <span className="text-[8px] text-purple-300 font-mono">4K Wallpapers & Emojis</span>
             </div>
@@ -490,19 +509,19 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-blue-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-white flex items-center gap-1.5">
-                <Globe size={13} className="text-blue-400" /> Distributed Cloud Sync
+                <Globe size={13} className="text-blue-400" /> {l10n('Distributed Cloud Sync')}
               </span>
               <span className="text-[8px] font-mono text-emerald-400 font-bold">&lt; 50ms P99</span>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-[8px] font-mono text-neutral-300">
               <div className="p-1.5 rounded-lg bg-blue-950/60 border border-blue-500/20">
-                EU-Central
+                {l10n('EU-Central')}
               </div>
               <div className="p-1.5 rounded-lg bg-blue-950/60 border border-blue-500/20">
-                US-East
+                {l10n('US-East')}
               </div>
               <div className="p-1.5 rounded-lg bg-blue-950/60 border border-blue-500/20">
-                AP-Tokyo
+                {l10n('AP-Tokyo')}
               </div>
             </div>
           </div>
@@ -513,7 +532,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-3 flex items-center justify-center select-none">
           <div className="w-full h-full rounded-2xl bg-[#19092c] border border-fuchsia-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Design System 2.0 Spec</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Design System 2.0 Spec')}
+            </span>
             <div className="flex items-center gap-2">
               <div className="w-5 h-5 rounded-lg bg-[#5822b4] shadow" />
               <div className="w-5 h-5 rounded-lg bg-fuchsia-600 shadow" />
@@ -530,10 +551,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl bg-[#091a18] border border-emerald-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center gap-2">
               <Shield size={14} className="text-emerald-400" />
-              <span className="text-[10px] font-bold text-white">Annual Privacy Audit</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Annual Privacy Audit')}
+              </span>
             </div>
             <div className="text-[8px] font-mono text-emerald-300">
-              100% Zero-Telemetry Certified
+              {l10n('100% Zero-Telemetry Certified')}
             </div>
           </div>
         </div>
@@ -543,7 +566,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-3 flex items-center justify-center select-none">
           <div className="w-full h-full rounded-2xl bg-[#0e0a24] border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Core Engineering Culture</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Core Engineering Culture')}
+            </span>
             <div className="flex items-center gap-1.5">
               <div className="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-[9px] font-bold text-white">
                 🇺🇦
@@ -554,7 +579,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               <div className="w-6 h-6 rounded-full bg-amber-600 flex items-center justify-center text-[9px] font-bold text-white">
                 🇺🇸
               </div>
-              <span className="text-[8px] text-purple-300 font-bold ml-1">12 Timezones</span>
+              <span className="text-[8px] text-purple-300 font-bold ml-1">
+                {l10n('12 Timezones')}
+              </span>
             </div>
           </div>
         </div>
@@ -565,8 +592,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-3 flex items-center justify-center select-none">
           <div className="w-full h-full rounded-2xl bg-[#061c14] border border-emerald-500/30 p-3 flex flex-col items-center justify-center shadow-xl text-center">
             <div className="text-xl mb-0.5">🌱</div>
-            <span className="text-[10px] font-black text-white uppercase">ECO-FRIENDLY CLOUD</span>
-            <span className="text-[8px] text-emerald-300 font-mono">100% Green Energy Target</span>
+            <span className="text-[10px] font-black text-white uppercase">
+              {l10n('ECO-FRIENDLY CLOUD')}
+            </span>
+            <span className="text-[8px] text-emerald-300 font-mono">
+              {l10n('100% Green Energy Target')}
+            </span>
           </div>
         </div>
       );
@@ -589,14 +620,16 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
                   <div className="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc]" />
                 </div>
                 <span className="text-[9px] font-mono text-purple-200 tracking-wider">
-                  ETERNAL_SDK::v2.0
+                  {l10n('ETERNAL_SDK::v2.0')}
                 </span>
               </div>
 
               {/* Center Dashboard Gauges */}
               <div className="flex items-center justify-center gap-3 my-auto">
                 <div className="w-12 h-12 rounded-full border-2 border-cyan-400/50 border-t-cyan-400 flex items-center justify-center">
-                  <span className="text-[8px] font-mono font-bold text-cyan-300">0.8ms</span>
+                  <span className="text-[8px] font-mono font-bold text-cyan-300">
+                    {l10n('0.8ms')}
+                  </span>
                 </div>
                 <div className="w-14 h-14 rounded-full border-2 border-purple-400/50 border-r-purple-400 flex items-center justify-center bg-purple-900/30">
                   <span className="text-[9px] font-mono font-black text-white">100k/s</span>
@@ -605,14 +638,14 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
 
               {/* Interactive bottom bar */}
               <div className="flex items-center justify-between text-[8px] font-mono text-neutral-300">
-                <span className="text-emerald-400">● WebSockets Connected</span>
-                <span>Active API</span>
+                <span className="text-emerald-400">{l10n('● WebSockets Connected')}</span>
+                <span>{l10n('Active API')}</span>
               </div>
             </div>
 
             {/* Top Left: "Link Account" Button Badge with Hand Pointer */}
             <div className="absolute top-8 left-4 sm:left-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5822b4] text-white text-[10px] font-bold shadow-xl border border-white/20 rotate-[-8deg]">
-              <span>🎮 Link Account</span>
+              <span>{l10n('🎮 Link Account')}</span>
               <div className="w-3 h-3 text-white text-xs">👆</div>
             </div>
 
@@ -646,10 +679,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono font-bold text-white flex items-center gap-1">
-                🦀 Rust + Tokio Core
+                {l10n('🦀 Rust + Tokio Core')}
               </span>
               <span className="text-[8px] font-mono text-purple-300 font-bold">
-                100k Conn / Node
+                {l10n('100k Conn / Node')}
               </span>
             </div>
             <div className="font-mono text-[8px] text-purple-200 bg-black/40 p-1.5 rounded-lg border border-purple-500/20">
@@ -665,11 +698,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-blue-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center gap-2">
               <Shield size={14} className="text-blue-400" />
-              <span className="text-[10px] font-bold text-white">Verified App Directory</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Verified App Directory')}
+              </span>
             </div>
             <div className="flex items-center justify-between text-[8px] font-mono text-blue-200">
-              <span>TypeScript SDK v2.0</span>
-              <span className="text-emerald-400">✓ Certified</span>
+              <span>{l10n('TypeScript SDK v2.0')}</span>
+              <span className="text-emerald-400">{l10n('✓ Certified')}</span>
             </div>
           </div>
         </div>
@@ -681,10 +716,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-teal-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center gap-2">
               <span className="text-lg">🤖</span>
-              <span className="text-[10px] font-bold text-white">Data Optimizer Bot</span>
+              <span className="text-[10px] font-bold text-white">{l10n('Data Optimizer Bot')}</span>
             </div>
             <div className="text-[8px] font-mono text-teal-300">
-              ⚠️ In-Memory Append Log Compaction: 99.4% Latency Reduction
+              {l10n('⚠️ In-Memory Append Log Compaction: 99.4% Latency Reduction')}
             </div>
           </div>
         </div>
@@ -695,8 +730,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#20092c] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-fuchsia-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Audio Relay Tuner</span>
-              <span className="text-[8px] font-mono text-emerald-400 font-bold">2ms Jitter</span>
+              <span className="text-[10px] font-bold text-white">{l10n('Audio Relay Tuner')}</span>
+              <span className="text-[8px] font-mono text-emerald-400 font-bold">
+                {l10n('2ms Jitter')}
+              </span>
             </div>
             <div className="flex items-center gap-1 justify-center h-5">
               {[6, 12, 18, 24, 14, 20, 10, 16, 22, 8].map((h, i) => (
@@ -716,13 +753,15 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#140826] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Game Rich Presence API</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Game Rich Presence API')}
+              </span>
               <span className="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[8px] font-bold">
-                VERIFIED
+                {l10n('VERIFIED')}
               </span>
             </div>
             <div className="text-[8px] font-mono text-purple-200">
-              Playing "Cyber Arena" • In Match (4/5 Squad)
+              {l10n('Playing "Cyber Arena" • In Match (4/5 Squad)')}
             </div>
           </div>
         </div>
@@ -735,7 +774,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="flex items-center gap-1.5">
               <Terminal size={13} className="text-cyan-400" />
               <span className="text-[10px] font-mono font-bold text-white">
-                WebAssembly Sandbox
+                {l10n('WebAssembly Sandbox')}
               </span>
             </div>
             <div className="font-mono text-[8px] text-cyan-200">
@@ -749,9 +788,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#241306] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-amber-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Zero-Downtime Pipeline</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Zero-Downtime Pipeline')}
+            </span>
             <div className="text-[8px] font-mono text-amber-300">
-              ✓ 100M Messages/Day • Dual-Write Verification 100%
+              {l10n('✓ 100M Messages/Day • Dual-Write Verification 100%')}
             </div>
           </div>
         </div>
@@ -764,11 +805,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="flex items-center gap-1.5">
               <Shield size={13} className="text-teal-400" />
               <span className="text-[10px] font-bold text-white">
-                Signal Protocol Double Ratchet
+                {l10n('Signal Protocol Double Ratchet')}
               </span>
             </div>
             <div className="text-[8px] font-mono text-teal-200">
-              MLS End-to-End Key Exchange Verified
+              {l10n('MLS End-to-End Key Exchange Verified')}
             </div>
           </div>
         </div>
@@ -815,25 +856,29 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               {/* Theme Color Cards & Toggle preview */}
               <div className="grid grid-cols-2 gap-2 my-auto">
                 <div className="h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 p-2 flex flex-col justify-between border border-white/20 shadow">
-                  <span className="text-[7px] font-bold text-white uppercase">Midnight Nebula</span>
+                  <span className="text-[7px] font-bold text-white uppercase">
+                    {l10n('Midnight Nebula')}
+                  </span>
                   <div className="flex items-center gap-1">
                     <div className="w-2 h-2 rounded-full bg-white" />
-                    <span className="text-[6px] text-white/80">Active</span>
+                    <span className="text-[6px] text-white/80">{l10n('Active')}</span>
                   </div>
                 </div>
                 <div className="h-14 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 p-2 flex flex-col justify-between border border-white/20 shadow">
-                  <span className="text-[7px] font-bold text-white uppercase">Sunset Glow</span>
+                  <span className="text-[7px] font-bold text-white uppercase">
+                    {l10n('Sunset Glow')}
+                  </span>
                   <div className="flex items-center gap-1">
                     <div className="w-2 h-2 rounded-full bg-white/50" />
-                    <span className="text-[6px] text-white/60">Preview</span>
+                    <span className="text-[6px] text-white/60">{l10n('Preview')}</span>
                   </div>
                 </div>
               </div>
 
               {/* Channel / Notification toggles */}
               <div className="flex items-center justify-between text-[7px] font-mono text-neutral-300 bg-white/5 px-2 py-1 rounded-lg">
-                <span>🔔 Desktop Notifications</span>
-                <span className="text-emerald-400 font-bold">Enabled (Quiet: 22:00)</span>
+                <span>{l10n('🔔 Desktop Notifications')}</span>
+                <span className="text-emerald-400 font-bold">{l10n('Enabled (Quiet: 22:00)')}</span>
               </div>
             </div>
           </div>
@@ -845,8 +890,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#190d3d] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Theme Customizer</span>
-              <span className="text-[8px] font-mono text-purple-300">OLED Pure Black</span>
+              <span className="text-[10px] font-bold text-white">{l10n('Theme Customizer')}</span>
+              <span className="text-[8px] font-mono text-purple-300">
+                {l10n('OLED Pure Black')}
+              </span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="h-8 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 border border-white/20" />
@@ -863,15 +910,17 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-emerald-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-white">Display &amp; Eye Care</span>
-              <span className="text-[8px] font-mono text-emerald-400">Blue Light: ON</span>
+              <span className="text-[8px] font-mono text-emerald-400">
+                {l10n('Blue Light: ON')}
+              </span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-[8px] font-mono">
               <div className="p-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 flex items-center justify-between">
-                <span>Compact Spacing</span>
+                <span>{l10n('Compact Spacing')}</span>
                 <span>✓</span>
               </div>
               <div className="p-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 flex items-center justify-between">
-                <span>High Contrast</span>
+                <span>{l10n('High Contrast')}</span>
                 <span>✓</span>
               </div>
             </div>
@@ -883,7 +932,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#20092d] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-pink-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Custom Emoji Uploader</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Custom Emoji Uploader')}
+            </span>
             <div className="flex items-center justify-around text-xl">
               <span className="animate-bounce">✨</span>
               <span className="animate-pulse">🚀</span>
@@ -900,12 +951,14 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#0f0b29] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-indigo-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Connected Gaming Accounts</span>
-              <span className="text-[8px] font-mono text-indigo-300">Live Status</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Connected Gaming Accounts')}
+              </span>
+              <span className="text-[8px] font-mono text-indigo-300">{l10n('Live Status')}</span>
             </div>
             <div className="flex items-center gap-2 text-[8px] font-mono text-neutral-300">
-              <div className="p-1 rounded bg-white/10">🎮 Steam: Online</div>
-              <div className="p-1 rounded bg-white/10">🎯 Xbox: In Game</div>
+              <div className="p-1 rounded bg-white/10">{l10n('🎮 Steam: Online')}</div>
+              <div className="p-1 rounded bg-white/10">{l10n('🎯 Xbox: In Game')}</div>
             </div>
           </div>
         </div>
@@ -917,7 +970,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-blue-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-white">Voice &amp; Audio Streamer</span>
-              <span className="text-[8px] font-mono text-emerald-400">384kbps Stereo</span>
+              <span className="text-[8px] font-mono text-emerald-400">
+                {l10n('384kbps Stereo')}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-purple-600 ring-2 ring-emerald-400 flex items-center justify-center text-[9px] font-bold text-white">
@@ -926,7 +981,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
               <div className="w-6 h-6 rounded-full bg-indigo-600 ring-2 ring-emerald-400 flex items-center justify-center text-[9px] font-bold text-white">
                 🎧
               </div>
-              <span className="text-[8px] text-neutral-300 ml-auto">Krisp Noise Reduction: ON</span>
+              <span className="text-[8px] text-neutral-300 ml-auto">
+                {l10n('Krisp Noise Reduction: ON')}
+              </span>
             </div>
           </div>
         </div>
@@ -936,9 +993,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#17092c] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Community Guild Creator</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Community Guild Creator')}
+            </span>
             <div className="p-1.5 rounded-lg bg-purple-950/60 border border-purple-500/20 text-[8px] font-mono text-purple-200">
-              Step 1: Choose Template • Gaming, Study, Creator
+              {l10n('Step 1: Choose Template • Gaming, Study, Creator')}
             </div>
           </div>
         </div>
@@ -948,10 +1007,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#241306] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-amber-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Storage Optimizer</span>
+            <span className="text-[10px] font-bold text-white">{l10n('Storage Optimizer')}</span>
             <div className="flex items-center justify-between text-[8px] font-mono text-amber-300">
-              <span>Cached Media: 1.2 GB</span>
-              <span className="p-1 rounded bg-amber-600 text-white font-bold">Clear Cache</span>
+              <span>{l10n('Cached Media: 1.2 GB')}</span>
+              <span className="p-1 rounded bg-amber-600 text-white font-bold">
+                {l10n('Clear Cache')}
+              </span>
             </div>
           </div>
         </div>
@@ -964,11 +1025,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="flex items-center gap-1.5">
               <Shield size={13} className="text-emerald-400" />
               <span className="text-[10px] font-bold text-white">
-                Two-Factor Authentication (2FA)
+                {l10n('Two-Factor Authentication (2FA)')}
               </span>
             </div>
             <div className="text-[8px] font-mono text-emerald-300">
-              Authenticator App Code: 849 201 • Active
+              {l10n('Authenticator App Code: 849 201 • Active')}
             </div>
           </div>
         </div>
@@ -999,7 +1060,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
                 </span>
               </div>
               <div className="absolute bottom-3 text-[8px] font-mono text-purple-200 uppercase tracking-widest">
-                ETERNAL DEFENSE
+                {l10n('ETERNAL DEFENSE')}
               </div>
             </div>
 
@@ -1018,8 +1079,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#120a2e] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-indigo-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Zero-Knowledge Age Gate</span>
-              <span className="text-[8px] font-mono text-indigo-300">Privacy Preserving</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Zero-Knowledge Age Gate')}
+              </span>
+              <span className="text-[8px] font-mono text-indigo-300">
+                {l10n('Privacy Preserving')}
+              </span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="h-10 rounded-xl bg-indigo-950/80 border border-indigo-500/30 flex items-center justify-center text-[16px]">
@@ -1042,11 +1107,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
           <div className="w-full h-full rounded-2xl border border-blue-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-white">Guardian &amp; Sentinel AI</span>
-              <span className="text-[8px] font-mono text-emerald-400">Open Source</span>
+              <span className="text-[8px] font-mono text-emerald-400">{l10n('Open Source')}</span>
             </div>
             <div className="p-2 rounded-xl bg-blue-950/60 border border-blue-500/20 flex items-center justify-between text-[8px] font-mono text-blue-200">
-              <span>Threat Mitigation Engine</span>
-              <span className="text-emerald-300 font-bold">100% Proactive</span>
+              <span>{l10n('Threat Mitigation Engine')}</span>
+              <span className="text-emerald-300 font-bold">{l10n('100% Proactive')}</span>
             </div>
           </div>
         </div>
@@ -1057,8 +1122,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#071f16] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-emerald-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Digital Well-Being Center</span>
-              <span className="text-[8px] font-mono text-emerald-300">Mindfulness Active</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Digital Well-Being Center')}
+              </span>
+              <span className="text-[8px] font-mono text-emerald-300">
+                {l10n('Mindfulness Active')}
+              </span>
             </div>
             <div className="flex items-center justify-around text-2xl">
               <span>🌱</span>
@@ -1074,10 +1143,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#1a0c2e] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Transparency Report Q2 2026</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Transparency Report Q2 2026')}
+            </span>
             <div className="grid grid-cols-2 gap-2 text-[8px] font-mono">
               <div className="p-1 rounded bg-purple-950/60 border border-purple-500/20 text-purple-300">
-                Spam Takedowns: 99.8%
+                {l10n('Spam Takedowns: 99.8%')}
               </div>
               <div className="p-1 rounded bg-purple-950/60 border border-purple-500/20 text-purple-300">
                 Response Time: &lt;15m
@@ -1096,7 +1167,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             </span>
             <div className="flex items-center gap-1.5 text-[8px] font-mono text-sky-200">
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>10,000 Stage Capacity • Real-time Shield Active</span>
+              <span>{l10n('10,000 Stage Capacity • Real-time Shield Active')}</span>
             </div>
           </div>
         </div>
@@ -1106,10 +1177,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#241706] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-amber-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Eternal Family Center</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Eternal Family Center')}
+            </span>
             <div className="p-1.5 rounded-lg bg-amber-950/60 border border-amber-500/20 text-[8px] font-mono text-amber-200 flex items-center justify-between">
-              <span>Parental Dashboard</span>
-              <span className="text-amber-400 font-bold">Protected</span>
+              <span>{l10n('Parental Dashboard')}</span>
+              <span className="text-amber-400 font-bold">{l10n('Protected')}</span>
             </div>
           </div>
         </div>
@@ -1119,10 +1192,12 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#240a2a] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-pink-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Healthy Chat Boundaries</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Healthy Chat Boundaries')}
+            </span>
             <div className="flex items-center justify-between text-[8px] font-mono text-pink-200">
-              <span>Ghost Ping Blocker</span>
-              <span className="text-emerald-400 font-bold">Enabled</span>
+              <span>{l10n('Ghost Ping Blocker')}</span>
+              <span className="text-emerald-400 font-bold">{l10n('Enabled')}</span>
             </div>
           </div>
         </div>
@@ -1133,11 +1208,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#0c1024] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-indigo-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">AutoMod Anti-Raid System</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('AutoMod Anti-Raid System')}
+              </span>
               <span className="text-[8px] font-mono text-indigo-400">&lt;50ms Response</span>
             </div>
             <div className="p-1 rounded bg-indigo-950/60 border border-indigo-500/20 text-[8px] font-mono text-indigo-200">
-              ⚡ 0 Malicious Incursions • 24/7 Heuristics
+              {l10n('⚡ 0 Malicious Incursions • 24/7 Heuristics')}
             </div>
           </div>
         </div>
@@ -1155,33 +1232,33 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="flex-1 h-44 sm:h-56 rounded-2xl bg-[#120a28]/90 border border-purple-500/30 shadow-2xl p-2.5 sm:p-3 flex flex-col justify-between overflow-hidden">
               <div className="flex items-center gap-1.5 border-b border-purple-500/20 pb-1.5 text-[8px] sm:text-[10px] font-bold text-white">
                 <span className="text-purple-400 font-mono">#</span>
-                <span>guild-chat</span>
+                <span>{l10n('guild-chat')}</span>
               </div>
               <div className="space-y-1.5 text-[7px] sm:text-[8px]">
                 <div className="flex items-center gap-1.5">
                   <div className="w-4 h-4 rounded-full bg-purple-500 shrink-0" />
                   <div>
-                    <span className="font-bold text-purple-300">Capitan: </span>
-                    <span className="text-neutral-200">anyone wanna jump in?</span>
+                    <span className="font-bold text-purple-300">{l10n('Capitan:')} </span>
+                    <span className="text-neutral-200">{l10n('anyone wanna jump in?')}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <div className="w-4 h-4 rounded-full bg-pink-500 shrink-0" />
                   <div>
-                    <span className="font-bold text-pink-300">Danyboi: </span>
-                    <span className="text-neutral-200">i'm free, getting on</span>
+                    <span className="font-bold text-pink-300">{l10n('Danyboi:')} </span>
+                    <span className="text-neutral-200">{l10n("i'm free, getting on")}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <div className="w-4 h-4 rounded-full bg-emerald-500 shrink-0" />
                   <div>
-                    <span className="font-bold text-emerald-300">Lokydoki: </span>
-                    <span className="text-neutral-200">send an invite!</span>
+                    <span className="font-bold text-emerald-300">{l10n('Lokydoki:')} </span>
+                    <span className="text-neutral-200">{l10n('send an invite!')}</span>
                   </div>
                 </div>
               </div>
               <div className="h-5 rounded bg-white/5 border border-white/10 px-2 flex items-center text-[7px] text-neutral-400">
-                Message #guild-chat
+                {l10n('Message #guild-chat')}
               </div>
             </div>
 
@@ -1189,7 +1266,7 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             <div className="shrink-0 flex flex-col items-center gap-1 z-10">
               <div className="px-2 py-1 rounded-xl bg-purple-600/90 border border-white/30 shadow-lg text-[7px] sm:text-[8px] font-mono text-white flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                <span>Account Connected</span>
+                <span>{l10n('Account Connected')}</span>
               </div>
               <div className="w-8 h-0.5 bg-gradient-to-r from-purple-500 to-amber-500" />
             </div>
@@ -1197,19 +1274,21 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
             {/* Right: In-Game Guild Combat & Chat Overlay */}
             <div className="flex-1 h-44 sm:h-56 rounded-2xl bg-gradient-to-br from-[#241306] to-[#120803] border border-amber-500/30 shadow-2xl p-2.5 sm:p-3 flex flex-col justify-between overflow-hidden">
               <div className="flex items-center gap-2 border-b border-amber-500/20 pb-1.5 text-[7px] sm:text-[9px] font-bold text-amber-300 uppercase">
-                <span>Combat Log</span>
+                <span>{l10n('Combat Log')}</span>
                 <span className="ml-auto px-1.5 py-0.5 rounded bg-amber-600/40 text-amber-200 text-[7px]">
-                  Guild
+                  {l10n('Guild')}
                 </span>
               </div>
               <div className="space-y-1 font-mono text-[6px] sm:text-[8px] text-emerald-300">
-                <div>[Guild] [Capitan]: anyone wanna jump in?</div>
-                <div className="text-purple-300">[Guild] 💬 [Danyboi]: i'm free, getting on</div>
-                <div>[Guild] [Lokydoki]: send an invite!</div>
-                <div className="text-amber-300">[Guild] [Capitan]: sending now ⚔️</div>
+                <div>{l10n('[Guild] [Capitan]: anyone wanna jump in?')}</div>
+                <div className="text-purple-300">
+                  {l10n("[Guild] 💬 [Danyboi]: i'm free, getting on")}
+                </div>
+                <div>{l10n('[Guild] [Lokydoki]: send an invite!')}</div>
+                <div className="text-amber-300">{l10n('[Guild] [Capitan]: sending now ⚔️')}</div>
               </div>
               <div className="h-4 rounded bg-black/40 px-2 flex items-center text-[6px] text-amber-400/70">
-                ⚔️ Synced Guild Channel
+                {l10n('⚔️ Synced Guild Channel')}
               </div>
             </div>
           </div>
@@ -1221,11 +1300,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#091b3d] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-blue-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Changelog • Aug 2026</span>
-              <span className="text-[8px] font-mono text-cyan-300">Major Release</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Changelog • Aug 2026')}
+              </span>
+              <span className="text-[8px] font-mono text-cyan-300">{l10n('Major Release')}</span>
             </div>
             <div className="p-2 rounded-xl bg-blue-950/60 border border-blue-500/20 text-[8px] font-mono text-blue-200 flex items-center justify-between">
-              <span>🚀 4K 60FPS Screen Sharing • Soundboard Deck</span>
+              <span>{l10n('🚀 4K 60FPS Screen Sharing • Soundboard Deck')}</span>
             </div>
           </div>
         </div>
@@ -1236,8 +1317,10 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#190933] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-purple-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Eternal Assistant AI</span>
-              <span className="text-[8px] font-mono text-purple-300">On-Device LLM</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('Eternal Assistant AI')}
+              </span>
+              <span className="text-[8px] font-mono text-purple-300">{l10n('On-Device LLM')}</span>
             </div>
             <div className="flex items-center justify-around text-2xl">
               <span>🤖</span>
@@ -1253,9 +1336,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#0d0926] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-indigo-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Patch Notes • July 2026</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Patch Notes • July 2026')}
+            </span>
             <div className="p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-500/20 text-[8px] font-mono text-indigo-200">
-              ⚡ Faster Startup • Ultra-Low Battery Drain on macOS
+              {l10n('⚡ Faster Startup • Ultra-Low Battery Drain on macOS')}
             </div>
           </div>
         </div>
@@ -1266,13 +1351,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#20092c] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-pink-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">Spatial VR Lounges</span>
-              <span className="text-[8px] font-mono text-pink-300">3D Audio</span>
+              <span className="text-[10px] font-bold text-white">{l10n('Spatial VR Lounges')}</span>
+              <span className="text-[8px] font-mono text-pink-300">{l10n('3D Audio')}</span>
             </div>
             <div className="grid grid-cols-3 gap-1 text-center text-[8px] font-mono text-white/80">
-              <div className="p-1 rounded bg-white/10">🕶️ VR Headset</div>
-              <div className="p-1 rounded bg-white/10">🖐️ Tracking</div>
-              <div className="p-1 rounded bg-white/10">🌌 Spatial</div>
+              <div className="p-1 rounded bg-white/10">{l10n('🕶️ VR Headset')}</div>
+              <div className="p-1 rounded bg-white/10">{l10n('🖐️ Tracking')}</div>
+              <div className="p-1 rounded bg-white/10">{l10n('🌌 Spatial')}</div>
             </div>
           </div>
         </div>
@@ -1282,9 +1367,11 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#081a38] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-sky-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Changelog • June 2026</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Changelog • June 2026')}
+            </span>
             <div className="p-1.5 rounded-lg bg-sky-950/60 border border-sky-500/20 text-[8px] font-mono text-sky-200">
-              -50% Memory Consumption on 100k+ Member Servers
+              {l10n('-50% Memory Consumption on 100k+ Member Servers')}
             </div>
           </div>
         </div>
@@ -1294,7 +1381,9 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#071d17] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-emerald-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Voice Channel Soundboard</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Voice Channel Soundboard')}
+            </span>
             <div className="flex items-center justify-around text-xl">
               <span className="p-1 rounded-lg bg-emerald-800/60">🎺</span>
               <span className="p-1 rounded-lg bg-purple-800/60">🎉</span>
@@ -1310,11 +1399,15 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#240a20] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-rose-500/30 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-white">4K 60FPS AV1 Screen Share</span>
-              <span className="text-[8px] font-mono text-rose-400">Ultra-Low Latency</span>
+              <span className="text-[10px] font-bold text-white">
+                {l10n('4K 60FPS AV1 Screen Share')}
+              </span>
+              <span className="text-[8px] font-mono text-rose-400">
+                {l10n('Ultra-Low Latency')}
+              </span>
             </div>
             <div className="p-1 rounded bg-rose-950/60 border border-rose-500/20 text-[8px] font-mono text-rose-200">
-              Crisp 2160p Stream • Hardware Encoded
+              {l10n('Crisp 2160p Stream • Hardware Encoded')}
             </div>
           </div>
         </div>
@@ -1324,11 +1417,13 @@ export const BlogVisualMockup: React.FC<{ type: BlogPost['previewType'] }> = ({ 
       return (
         <div className="w-full h-full p-4 flex items-center justify-center select-none bg-[#241706] relative overflow-hidden">
           <div className="w-full h-full rounded-2xl border border-amber-500/30 p-3 flex flex-col justify-between shadow-xl">
-            <span className="text-[10px] font-bold text-white">Cross-Device Call Handoff</span>
+            <span className="text-[10px] font-bold text-white">
+              {l10n('Cross-Device Call Handoff')}
+            </span>
             <div className="flex items-center justify-between text-[8px] font-mono text-amber-300">
-              <span>📱 Phone</span>
-              <span>⟷ 0ms ⟷</span>
-              <span>💻 PC Desktop</span>
+              <span>{l10n('📱 Phone')}</span>
+              <span>{l10n('⟷ 0ms ⟷')}</span>
+              <span>{l10n('💻 PC Desktop')}</span>
             </div>
           </div>
         </div>

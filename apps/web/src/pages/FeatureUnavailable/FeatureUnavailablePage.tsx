@@ -2,6 +2,7 @@ import { CirclePause } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FEATURE_BY_KEY, type FeatureKey } from '@social-network/shared-features';
 import { useFeatureEnabled, useFeatureMessage } from '@/shared/model/useFeatureSwitchesStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FeatureUnavailablePageProps {
   feature: FeatureKey;
@@ -21,7 +22,7 @@ export default function FeatureUnavailablePage({ feature }: FeatureUnavailablePa
         <CirclePause aria-hidden="true" className="h-6 w-6 text-violet-300" />
       </div>
       <p className="text-xs font-medium uppercase tracking-wider text-violet-300">
-        Temporarily paused
+        {l10n('Temporarily paused')}
       </p>
       <h1 id="feature-unavailable-title" className="mt-1 text-xl font-semibold text-white">
         {title}

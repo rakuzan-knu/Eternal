@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { SpreadsheetSheet, CellStyle } from '../../lib/documentParsers';
 import { exportSpreadsheetToXlsx } from '../../lib/documentExporters';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SpreadsheetEditorProps {
   initialSheets: SpreadsheetSheet[];
@@ -689,20 +690,20 @@ export default function SpreadsheetEditor({
             type="button"
             onClick={() => handleAddRow()}
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shadow transition-all active:scale-95 cursor-pointer"
-            title="Add new row"
+            title={l10n('Add new row')}
           >
             <Plus size={14} />
-            <span>Row</span>
+            <span>{l10n('Row')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleAddColumn()}
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shadow transition-all active:scale-95 cursor-pointer"
-            title="Add new column"
+            title={l10n('Add new column')}
           >
             <Plus size={14} />
-            <span>Column</span>
+            <span>{l10n('Column')}</span>
           </button>
 
           <div className="w-px h-5 bg-white/15 mx-1" />
@@ -720,7 +721,7 @@ export default function SpreadsheetEditor({
               className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
                 isFillPickerOpen ? 'bg-white/20 text-white' : ''
               }`}
-              title="Cell fill color"
+              title={l10n('Cell fill color')}
             >
               <PaintBucket size={16} style={{ color: activeStyle.bg || undefined }} />
             </button>
@@ -740,7 +741,7 @@ export default function SpreadsheetEditor({
               >
                 <div className="flex items-center justify-between px-1 border-b border-white/10 pb-1.5">
                   <span className="text-[11px] font-medium text-gray-200">
-                    Fill{' '}
+                    {l10n('Fill')}{' '}
                     {selectedColIndex !== null
                       ? '(column)'
                       : selectedRowIndex !== null
@@ -759,7 +760,7 @@ export default function SpreadsheetEditor({
                     }}
                     className="text-[11px] text-gray-400 hover:text-rose-400 underline cursor-pointer"
                   >
-                    Reset
+                    {l10n('Reset')}
                   </button>
                 </div>
                 <div className="grid grid-cols-4 gap-1.5 p-0.5">
@@ -779,13 +780,13 @@ export default function SpreadsheetEditor({
                 </div>
                 {/* Custom Color Input */}
                 <div className="flex items-center justify-between pt-1 border-t border-white/10 px-1 text-[11px] text-gray-300">
-                  <span>Custom color:</span>
+                  <span>{l10n('Custom color:')}</span>
                   <input
                     type="color"
                     value={activeStyle.bg || '#ffffff'}
                     onChange={(e) => handleApplyFormatting({ bg: e.target.value })}
                     className="w-7 h-6 rounded cursor-pointer border border-white/20 bg-transparent"
-                    title="Choose custom fill color"
+                    title={l10n('Choose custom fill color')}
                   />
                 </div>
               </div>
@@ -805,7 +806,7 @@ export default function SpreadsheetEditor({
               className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
                 isTextColorPickerOpen ? 'bg-white/20 text-white' : ''
               }`}
-              title="Text color"
+              title={l10n('Text color')}
             >
               <Palette size={16} style={{ color: activeStyle.color || undefined }} />
             </button>
@@ -825,7 +826,7 @@ export default function SpreadsheetEditor({
               >
                 <div className="flex items-center justify-between px-1 border-b border-white/10 pb-1.5">
                   <span className="text-[11px] font-medium text-gray-200">
-                    Text color{' '}
+                    {l10n('Text color')}{' '}
                     {selectedColIndex !== null
                       ? '(column)'
                       : selectedRowIndex !== null
@@ -844,7 +845,7 @@ export default function SpreadsheetEditor({
                     }}
                     className="text-[11px] text-gray-400 hover:text-rose-400 underline cursor-pointer"
                   >
-                    Reset
+                    {l10n('Reset')}
                   </button>
                 </div>
                 <div className="grid grid-cols-4 gap-1.5 p-0.5">
@@ -864,13 +865,13 @@ export default function SpreadsheetEditor({
                 </div>
                 {/* Custom Color Input */}
                 <div className="flex items-center justify-between pt-1 border-t border-white/10 px-1 text-[11px] text-gray-300">
-                  <span>Custom color:</span>
+                  <span>{l10n('Custom color:')}</span>
                   <input
                     type="color"
                     value={activeStyle.color || '#000000'}
                     onChange={(e) => handleApplyFormatting({ color: e.target.value })}
                     className="w-7 h-6 rounded cursor-pointer border border-white/20 bg-transparent"
-                    title="Choose custom text color"
+                    title={l10n('Choose custom text color')}
                   />
                 </div>
               </div>
@@ -887,7 +888,7 @@ export default function SpreadsheetEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
               activeStyle.bold ? 'bg-white/20 text-white font-bold' : ''
             }`}
-            title="Bold (Ctrl+B)"
+            title={l10n('Bold (Ctrl+B)')}
           >
             <Bold size={15} />
           </button>
@@ -899,7 +900,7 @@ export default function SpreadsheetEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
               activeStyle.italic ? 'bg-white/20 text-white' : ''
             }`}
-            title="Italic (Ctrl+I)"
+            title={l10n('Italic (Ctrl+I)')}
           >
             <Italic size={15} />
           </button>
@@ -912,7 +913,7 @@ export default function SpreadsheetEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
               activeStyle.align === 'left' ? 'bg-white/20 text-white' : ''
             }`}
-            title="Align left"
+            title={l10n('Align left')}
           >
             <AlignLeft size={15} />
           </button>
@@ -924,7 +925,7 @@ export default function SpreadsheetEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
               activeStyle.align === 'center' ? 'bg-white/20 text-white' : ''
             }`}
-            title="Center"
+            title={l10n('Center')}
           >
             <AlignCenter size={15} />
           </button>
@@ -936,7 +937,7 @@ export default function SpreadsheetEditor({
             className={`p-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-gray-200 transition-colors cursor-pointer ${
               activeStyle.align === 'right' ? 'bg-white/20 text-white' : ''
             }`}
-            title="Align right"
+            title={l10n('Align right')}
           >
             <AlignRight size={15} />
           </button>
@@ -950,10 +951,10 @@ export default function SpreadsheetEditor({
               disabled={isSaving}
               onClick={() => handleExport('save')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
-              title="Save updated file"
+              title={l10n('Save updated file')}
             >
               <Save size={14} />
-              <span>Save</span>
+              <span>{l10n('Save')}</span>
             </button>
           )}
 
@@ -963,10 +964,10 @@ export default function SpreadsheetEditor({
               disabled={isSaving}
               onClick={() => handleExport('send')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white text-xs font-semibold shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
-              title="Send modified file to chat"
+              title={l10n('Send modified file to chat')}
             >
               <Send size={13} />
-              <span>Send</span>
+              <span>{l10n('Send')}</span>
             </button>
           )}
         </div>
@@ -995,7 +996,7 @@ export default function SpreadsheetEditor({
 
         {/* Formula Bar / Active cell input */}
         <div className="flex-1 flex items-center">
-          <span className="text-gray-500 font-mono pr-2 select-none">fx</span>
+          <span className="text-gray-500 font-mono pr-2 select-none">{l10n('fx')}</span>
           <input
             type="text"
             disabled={!hasSelection}
@@ -1016,7 +1017,7 @@ export default function SpreadsheetEditor({
                 setEditValue(e.target.value);
               }
             }}
-            placeholder="Enter cell value..."
+            placeholder={l10n('Enter cell value...')}
             className="w-full bg-transparent text-white placeholder-gray-500 focus:outline-none font-sans text-xs"
           />
         </div>
@@ -1028,7 +1029,7 @@ export default function SpreadsheetEditor({
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search in sheet..."
+            placeholder={l10n('Search in sheet...')}
             className="w-full pl-7 pr-2 py-1 rounded-md bg-black/30 border border-white/10 text-white placeholder-gray-500 text-xs focus:outline-none focus:border-emerald-500"
           />
         </div>
@@ -1064,7 +1065,7 @@ export default function SpreadsheetEditor({
                   setSelectedRowIndex(null);
                 }}
                 className="w-12 h-7 px-1.5 bg-slate-100 border-r border-b border-slate-300 text-center font-semibold text-[11px] text-slate-600 select-none cursor-pointer hover:bg-slate-200 transition-colors"
-                title="Clear selection"
+                title={l10n('Clear selection')}
               >
                 #
               </th>
@@ -1114,7 +1115,7 @@ export default function SpreadsheetEditor({
                       }}
                       onClick={(e) => e.stopPropagation()}
                       className="absolute right-0 top-0 bottom-0 w-2.5 cursor-col-resize hover:bg-emerald-500/70 z-30 select-none group"
-                      title="Drag to resize column width"
+                      title={l10n('Drag to resize column width')}
                     >
                       <div className="w-[1.5px] h-full bg-slate-300 group-hover:bg-emerald-500 mx-auto" />
                     </div>
@@ -1180,7 +1181,7 @@ export default function SpreadsheetEditor({
                       }}
                       onClick={(e) => e.stopPropagation()}
                       className="absolute left-0 right-0 bottom-0 h-2.5 cursor-row-resize hover:bg-emerald-500/70 z-30 select-none group"
-                      title="Drag to resize row height"
+                      title={l10n('Drag to resize row height')}
                     >
                       <div className="h-[1.5px] w-full bg-slate-300 group-hover:bg-emerald-500 my-auto" />
                     </div>
@@ -1289,7 +1290,7 @@ export default function SpreadsheetEditor({
                         {isBottomEdge && isRightEdge && (
                           <div
                             className="absolute -bottom-1 -right-1 w-2 h-2 bg-[#107c41] border border-white z-30 cursor-crosshair shadow-xs rounded-[0.5px] transition-transform hover:scale-125"
-                            title="Autofill handle"
+                            title={l10n('Autofill handle')}
                           />
                         )}
                       </td>
@@ -1333,15 +1334,15 @@ export default function SpreadsheetEditor({
             type="button"
             onClick={handleAddSheet}
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white text-xs font-medium transition-all cursor-pointer"
-            title="Create new sheet"
+            title={l10n('Create new sheet')}
           >
             <Plus size={14} />
-            <span>Sheet</span>
+            <span>{l10n('Sheet')}</span>
           </button>
         </div>
 
         <div className="text-[11px] text-gray-400 font-mono">
-          {currentSheet?.rows.length || 0} rows × {colCount} columns
+          {currentSheet?.rows.length || 0} {l10n('rows ×')} {colCount} {l10n('columns')}
         </div>
       </div>
 
@@ -1363,7 +1364,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Insert row above
+                {l10n('Insert row above')}
               </button>
               <button
                 type="button"
@@ -1373,7 +1374,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Insert row below
+                {l10n('Insert row below')}
               </button>
               <button
                 type="button"
@@ -1383,7 +1384,8 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 text-rose-400 hover:bg-rose-500/20 rounded-lg transition-colors cursor-pointer"
               >
-                Delete row #{contextMenu.index + 1}
+                {l10n('Delete row #')}
+                {contextMenu.index + 1}
               </button>
             </>
           )}
@@ -1398,7 +1400,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Insert column left
+                {l10n('Insert column left')}
               </button>
               <button
                 type="button"
@@ -1408,7 +1410,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Insert column right
+                {l10n('Insert column right')}
               </button>
               <button
                 type="button"
@@ -1418,7 +1420,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 text-rose-400 hover:bg-rose-500/20 rounded-lg transition-colors cursor-pointer"
               >
-                Delete column {colHeaders[contextMenu.index]}
+                {l10n('Delete column')} {colHeaders[contextMenu.index]}
               </button>
             </>
           )}
@@ -1437,7 +1439,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Clear content
+                {l10n('Clear content')}
               </button>
               <button
                 type="button"
@@ -1447,7 +1449,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Make bold (Ctrl+B)
+                {l10n('Make bold (Ctrl+B)')}
               </button>
               <button
                 type="button"
@@ -1457,7 +1459,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Make italic (Ctrl+I)
+                {l10n('Make italic (Ctrl+I)')}
               </button>
               <button
                 type="button"
@@ -1467,7 +1469,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Insert row below
+                {l10n('Insert row below')}
               </button>
               <button
                 type="button"
@@ -1477,7 +1479,7 @@ export default function SpreadsheetEditor({
                 }}
                 className="w-full text-left px-3 py-1.5 text-rose-400 hover:bg-rose-500/20 rounded-lg transition-colors cursor-pointer"
               >
-                Delete this row
+                {l10n('Delete this row')}
               </button>
             </>
           )}

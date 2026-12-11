@@ -25,6 +25,7 @@ import {
 } from '../../model/familyCenterTypes';
 import { FamilySafeguardsModal } from './FamilySafeguardsModal';
 import { useFamilySettingsStore } from '../../model/useFamilySettingsStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MyFamilyTabProps {
   isTeen: boolean;
@@ -215,9 +216,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
             </h2>
 
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              To connect to your teen's account, scan the QR code on their device using your phone
-              camera. Once linked, you can view high-level summaries of their activity on our
-              platform.
+              {l10n(
+                "To connect to your teen's account, scan the QR code on their device using your phone camera. Once linked, you can view high-level summaries of their activity on our platform.",
+              )}
             </p>
 
             {/* 3 Steps with High Contrast WCAG AA Text */}
@@ -228,10 +229,12 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="text-sm font-bold text-gray-950 dark:text-white">
-                    Ask your teen for their QR code
+                    {l10n('Ask your teen for their QR code')}
                   </span>
                   <span className="text-xs text-gray-700 dark:text-gray-200 mt-0.5 leading-relaxed">
-                    Your teen can find it by going to Settings → Family Center → My Family.
+                    {l10n(
+                      'Your teen can find it by going to Settings → Family Center → My Family.',
+                    )}
                   </span>
                 </div>
               </div>
@@ -242,10 +245,10 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="text-sm font-bold text-gray-950 dark:text-white">
-                    Scan the QR code with your phone
+                    {l10n('Scan the QR code with your phone')}
                   </span>
                   <span className="text-xs text-gray-700 dark:text-gray-200 mt-0.5 leading-relaxed">
-                    A connection request will instantly be sent to their device.
+                    {l10n('A connection request will instantly be sent to their device.')}
                   </span>
                 </div>
               </div>
@@ -256,10 +259,12 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="text-sm font-bold text-gray-950 dark:text-white">
-                    Have your teen accept the link request
+                    {l10n('Have your teen accept the link request')}
                   </span>
                   <span className="text-xs text-gray-700 dark:text-gray-200 mt-0.5 leading-relaxed">
-                    With their consent, you can begin viewing transparent activity summaries.
+                    {l10n(
+                      'With their consent, you can begin viewing transparent activity summaries.',
+                    )}
                   </span>
                 </div>
               </div>
@@ -275,7 +280,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
 
             <img
               src="/images/family-center/family_connect_hero_clean.png"
-              alt="Mentor and Mascot exploring stars"
+              alt={l10n('Mentor and Mascot exploring stars')}
               className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 hover:scale-105"
             />
           </div>
@@ -303,7 +308,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
             >
               <QrCode size={14} className="text-white" />
-              <span>Show My QR Code</span>
+              <span>{l10n('Show My QR Code')}</span>
             </button>
           )}
 
@@ -321,7 +326,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
             >
               <Plus size={14} className="text-white" />
-              <span>Connect Teen</span>
+              <span>{l10n('Connect Teen')}</span>
             </button>
           )}
         </div>
@@ -337,17 +342,18 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
 
               <img
                 src="/images/family-center/family_empty_campfire_clean.png"
-                alt="Cozy Campfire with Marshmallow"
+                alt={l10n('Cozy Campfire with Marshmallow')}
                 className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 hover:scale-105"
               />
             </div>
 
             <h4 className="text-base font-bold text-gray-900 dark:text-white mb-1">
-              No family members connected yet.
+              {l10n('No family members connected yet.')}
             </h4>
             <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mb-4">
-              Ask your teen to open the "My Family" tab on their device and display their pairing
-              code.
+              {l10n(
+                'Ask your teen to open the "My Family" tab on their device and display their pairing code.',
+              )}
             </p>
 
             <button
@@ -363,7 +369,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               className="px-5 py-2.5 rounded-2xl text-xs font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
             >
               <Plus size={15} className="text-white" />
-              <span>Connect Teen</span>
+              <span>{l10n('Connect Teen')}</span>
             </button>
           </div>
         )}
@@ -377,15 +383,17 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               <div className="absolute w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl" />
               <img
                 src="/images/family-center/family_empty_campfire_clean.png"
-                alt="Campfire"
+                alt={l10n('Campfire')}
                 className="w-full h-full object-contain"
               />
             </div>
             <h4 className="text-base font-bold text-gray-900 dark:text-white mb-1">
-              No parents connected yet
+              {l10n('No parents connected yet')}
             </h4>
             <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mb-4">
-              Share your QR code or 6-digit pairing code with your parents to link accounts.
+              {l10n(
+                'Share your QR code or 6-digit pairing code with your parents to link accounts.',
+              )}
             </p>
             <button
               type="button"
@@ -397,7 +405,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               className="px-5 py-2.5 rounded-2xl text-xs font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
             >
               <QrCode size={15} className="text-white" />
-              <span>Show Connection QR Code</span>
+              <span>{l10n('Show Connection QR Code')}</span>
             </button>
           </div>
         )}
@@ -428,12 +436,12 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                         {child.displayName}
                       </span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/15 text-gray-950 dark:text-white">
-                        {child.age} years old
+                        {child.age} {l10n('years old')}
                       </span>
                     </div>
 
                     <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                      @{child.username} • Connected since{' '}
+                      @{child.username} {l10n('• Connected since')}{' '}
                       {new Date(child.connectedAt).toLocaleDateString('en-US')}
                     </span>
                   </div>
@@ -447,7 +455,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                     className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <Activity size={14} className="text-gray-950 dark:text-white" />
-                    <span>Activity</span>
+                    <span>{l10n('Activity')}</span>
                   </button>
 
                   <button
@@ -456,15 +464,15 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                     className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <Shield size={14} className="text-gray-950 dark:text-white" />
-                    <span>Safeguards</span>
+                    <span>{l10n('Safeguards')}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setRevokingMember(child)}
                     className="p-1.5 rounded-xl hover:bg-red-500/10 text-gray-400 hover:text-red-500 transition cursor-pointer"
-                    title="Disconnect account"
-                    aria-label="Disconnect account"
+                    title={l10n('Disconnect account')}
+                    aria-label={l10n('Disconnect account')}
                   >
                     <Trash2 size={16} />
                   </button>
@@ -495,11 +503,11 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                         {parent.displayName}
                       </span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 dark:text-emerald-400">
-                        Guardian
+                        {l10n('Guardian')}
                       </span>
                     </div>
                     <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                      @{parent.username} • Connected
+                      @{parent.username} {l10n('• Connected')}
                     </span>
                   </div>
                 </div>
@@ -510,7 +518,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                   className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Trash2 size={14} />
-                  <span>Disconnect Parent</span>
+                  <span>{l10n('Disconnect Parent')}</span>
                 </button>
               </div>
             ))}
@@ -526,9 +534,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
           <div className="relative w-full max-w-md bg-[#111214] border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-white">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold">Connect Teen</h3>
+                <h3 className="text-lg font-bold">{l10n('Connect Teen')}</h3>
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Choose a pairing method with your teen's device:
+                  {l10n("Choose a pairing method with your teen's device:")}
                 </p>
               </div>
             </div>
@@ -545,7 +553,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 }`}
               >
                 <Camera size={14} className="text-white" />
-                <span>Scan QR Code</span>
+                <span>{l10n('Scan QR Code')}</span>
               </button>
               <button
                 type="button"
@@ -557,7 +565,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 }`}
               >
                 <Keyboard size={14} className="text-white" />
-                <span>Enter Code</span>
+                <span>{l10n('Enter Code')}</span>
               </button>
             </div>
 
@@ -573,7 +581,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                     className="absolute w-40 h-0.5 bg-indigo-500 shadow-[0_0_12px_#6366f1]"
                   />
                   <span className="absolute bottom-3 text-[10px] text-gray-400">
-                    Point camera at your teen's screen
+                    {l10n("Point camera at your teen's screen")}
                   </span>
                 </div>
 
@@ -607,13 +615,13 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 className="flex flex-col gap-3 py-1"
               >
                 <p className="text-xs text-gray-400">
-                  Enter the alphanumeric pairing code (e.g.{' '}
-                  <span className="text-white font-mono font-bold">FC-8821</span>):
+                  {l10n('Enter the alphanumeric pairing code (e.g.')}{' '}
+                  <span className="text-white font-mono font-bold">{l10n('FC-8821')}</span>):
                 </p>
 
                 <input
                   type="text"
-                  placeholder="FC-XXXX"
+                  placeholder={l10n('FC-XXXX')}
                   value={pairCodeInput}
                   onChange={(e) => setPairCodeInput(e.target.value.toUpperCase())}
                   className="w-full bg-white/5 border border-white/10 focus:border-indigo-500 rounded-2xl px-4 py-3 text-center text-xl font-mono tracking-widest text-white focus:outline-none"
@@ -644,7 +652,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
             {pairSentSuccess && (
               <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 flex items-center gap-2">
                 <CheckCircle2 size={15} className="shrink-0" />
-                <span>Request sent! Waiting for confirmation on your teen's device...</span>
+                <span>
+                  {l10n("Request sent! Waiting for confirmation on your teen's device...")}
+                </span>
               </div>
             )}
 
@@ -654,7 +664,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 onClick={() => setIsPairModalOpen(false)}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white cursor-pointer"
               >
-                Close
+                {l10n('Close')}
               </button>
             </div>
           </div>
@@ -665,9 +675,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
       {isQrModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
           <div className="relative w-full max-w-sm bg-[#111214] border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col items-center gap-4 text-white text-center">
-            <h3 className="text-lg font-bold">Family Center Connection Code</h3>
+            <h3 className="text-lg font-bold">{l10n('Family Center Connection Code')}</h3>
             <p className="text-xs text-gray-400">
-              Display this code to your parent or guardian to scan:
+              {l10n('Display this code to your parent or guardian to scan:')}
             </p>
 
             <div className="w-48 h-48 rounded-2xl bg-white p-3 flex flex-col items-center justify-center shadow-lg border-4 border-indigo-500/30">
@@ -682,7 +692,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 {generatedCode}
               </span>
               <span className="text-[11px] text-gray-400">
-                Expires in: {Math.floor(expiresSeconds / 60)}:
+                {l10n('Expires in:')} {Math.floor(expiresSeconds / 60)}:
                 {(expiresSeconds % 60).toString().padStart(2, '0')}
               </span>
             </div>
@@ -692,7 +702,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               onClick={() => setIsQrModalOpen(false)}
               className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold transition cursor-pointer"
             >
-              Close
+              {l10n('Close')}
             </button>
           </div>
         </div>
@@ -707,9 +717,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
             </div>
 
             <div>
-              <h3 className="text-lg font-bold">Family Center Connection Request</h3>
+              <h3 className="text-lg font-bold">{l10n('Family Center Connection Request')}</h3>
               <p className="text-xs text-gray-400 mt-1">
-                A user wants to link with your account as a guardian:
+                {l10n('A user wants to link with your account as a guardian:')}
               </p>
             </div>
 
@@ -729,8 +739,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
             </div>
 
             <p className="text-[11px] text-gray-400 leading-relaxed">
-              The parent will be able to see a 7-day overview of your activity (friends count, call
-              time, and purchases), but will never see your private messages or calls.
+              {l10n(
+                'The parent will be able to see a 7-day overview of your activity (friends count, call time, and purchases), but will never see your private messages or calls.',
+              )}
             </p>
 
             <div className="flex items-center gap-3 w-full pt-1">
@@ -740,7 +751,7 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 onClick={() => handleConfirmIncoming(false)}
                 className="flex-1 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-300 transition cursor-pointer"
               >
-                Decline
+                {l10n('Decline')}
               </button>
               <button
                 type="button"
@@ -773,9 +784,9 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 />
                 <div>
                   <h3 className="text-base font-bold">
-                    Activity: {activeActivityChild.displayName}
+                    {l10n('Activity:')} {activeActivityChild.displayName}
                   </h3>
-                  <p className="text-xs text-gray-400">Past 7-day activity overview</p>
+                  <p className="text-xs text-gray-400">{l10n('Past 7-day activity overview')}</p>
                 </div>
               </div>
 
@@ -784,25 +795,25 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 onClick={() => setActiveActivityChild(null)}
                 className="text-xs text-gray-400 hover:text-white cursor-pointer px-2 py-1 rounded-lg hover:bg-white/5"
               >
-                Close
+                {l10n('Close')}
               </button>
             </div>
 
             {isLoadingActivity ? (
               <div className="py-12 flex flex-col items-center justify-center text-gray-400 gap-2">
                 <RefreshCw size={24} className="animate-spin text-white" />
-                <span className="text-xs">Loading summary...</span>
+                <span className="text-xs">{l10n('Loading summary...')}</span>
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3 py-2">
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col">
-                  <span className="text-xs text-gray-400">New Friends</span>
+                  <span className="text-xs text-gray-400">{l10n('New Friends')}</span>
                   <span className="text-xl font-bold text-white mt-1">
                     +{activitySummary?.newFriendsCount ?? 0}
                   </span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col">
-                  <span className="text-xs text-gray-400">Active Chat Users</span>
+                  <span className="text-xs text-gray-400">{l10n('Active Chat Users')}</span>
                   <span className="text-xl font-bold text-white mt-1">
                     {activitySummary?.messagingUsersCount ?? 0}
                   </span>
@@ -810,17 +821,17 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col">
                   <span className="text-xs text-gray-400">Voice & Video Call Time</span>
                   <span className="text-xl font-bold text-white mt-1">
-                    {activitySummary?.voiceVideoMinutes ?? 0} min
+                    {activitySummary?.voiceVideoMinutes ?? 0} {l10n('min')}
                   </span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col">
-                  <span className="text-xs text-gray-400">Purchases</span>
+                  <span className="text-xs text-gray-400">{l10n('Purchases')}</span>
                   <span className="text-xl font-bold text-white mt-1">
                     ${activitySummary?.purchaseAmount ?? 0}
                   </span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col">
-                  <span className="text-xs text-gray-400">Gifts Received</span>
+                  <span className="text-xs text-gray-400">{l10n('Gifts Received')}</span>
                   <span className="text-xl font-bold text-white mt-1">
                     {activitySummary?.giftsReceivedCount ?? 0}
                   </span>
@@ -852,11 +863,11 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
               <Trash2 size={24} />
             </div>
 
-            <h3 className="text-base font-bold">Disconnect Family Link?</h3>
+            <h3 className="text-base font-bold">{l10n('Disconnect Family Link?')}</h3>
             <p className="text-xs text-gray-400">
-              Are you sure you want to disconnect{' '}
-              <strong className="text-white">{revokingMember.displayName}</strong>? The family link
-              will be immediately removed for both parties.
+              {l10n('Are you sure you want to disconnect')}{' '}
+              <strong className="text-white">{revokingMember.displayName}</strong>
+              {l10n('? The family link will be immediately removed for both parties.')}
             </p>
 
             <div className="flex items-center gap-3 w-full pt-1">
@@ -865,14 +876,14 @@ export const MyFamilyTab: React.FC<MyFamilyTabProps> = ({
                 onClick={() => setRevokingMember(null)}
                 className="flex-1 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-300 transition cursor-pointer"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmRevoke}
                 className="flex-1 py-2.5 rounded-2xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white shadow-lg transition cursor-pointer"
               >
-                Disconnect
+                {l10n('Disconnect')}
               </button>
             </div>
           </div>

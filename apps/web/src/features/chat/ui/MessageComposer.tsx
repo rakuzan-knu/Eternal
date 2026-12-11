@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { fetchMedia } from '@/shared/lib/privateMedia';
 import React, {
   useCallback,
@@ -71,6 +72,7 @@ import {
   IMAGE_EXTENSIONS_REGEX,
   formatVideoTime,
 } from '../lib/chatMediaUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 function TelegramReplaceMediaIcon({
   size = 19,
@@ -168,6 +170,9 @@ export default function MessageComposer({
   e2eePeerUserId = null,
   canAutoFocus = true,
 }: MessageComposerProps) {
+  const voiceMessagesOn = useFeatureEnabled('voice_messages');
+  const videoNotesOn = useFeatureEnabled('video_notes');
+  const chatMediaOn = useFeatureEnabled('chat_media');
   const [text, setText] = useState(() => {
     if (editingMessage) {
       return extractPlainPreview(editingMessage.body || '');
@@ -494,9 +499,10 @@ export default function MessageComposer({
   }, [slowModeSecondsRemaining]);
 
   const canSendMedia =
-    permissionsMask !== undefined
+    chatMediaOn &&
+    (permissionsMask !== undefined
       ? (permissionsMask & Permission.CAN_SEND_MEDIA) !== 0
-      : (permissions.canSendMedia ?? true);
+      : (permissions.canSendMedia ?? true));
   const canSendVoice =
     permissionsMask !== undefined
       ? (permissionsMask & Permission.CAN_SEND_VOICE) !== 0
@@ -565,6 +571,8 @@ export default function MessageComposer({
   };
 
   const recorder = useMediaRecorderGesture({
+    allowVoice: voiceMessagesOn,
+    allowVideo: videoNotesOn,
     onSend: handleSendRecordedMedia,
     onError: (err) => {
       setRecordingError(err);
@@ -1466,7 +1474,7 @@ export default function MessageComposer({
                 {staged.isSpoiler && (
                   <div className="absolute bottom-1 left-1 px-1 py-0.5 rounded bg-black/80 border border-purple-400/40 text-[9px] font-bold text-purple-300 flex items-center gap-0.5 pointer-events-none z-10 shadow">
                     <EyeOff size={10} />
-                    <span>Spoiler</span>
+                    <span>{l10n('Spoiler')}</span>
                   </div>
                 )}
 
@@ -1489,7 +1497,7 @@ export default function MessageComposer({
                     onRemoveFile(index);
                   }}
                   className="absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-full bg-black/75 hover:bg-black text-white text-[10px] transition-colors z-10 shadow cursor-pointer"
-                  title="Remove attachment"
+                  title={l10n('Remove attachment')}
                 >
                   <X size={11} />
                 </button>
@@ -1578,8 +1586,8 @@ export default function MessageComposer({
                           ? 'text-gray-700 hover:text-gray-950 hover:bg-black/5'
                           : 'text-purple-400 hover:text-purple-300 hover:bg-white/10'
                     }`}
-                    title="Replace media"
-                    aria-label="Replace media"
+                    title={l10n('Replace media')}
+                    aria-label={l10n('Replace media')}
                   >
                     <TelegramReplaceMediaIcon size={19} />
                   </button>
@@ -1624,7 +1632,7 @@ export default function MessageComposer({
                             size={18}
                             className="text-white/70 group-hover:text-white shrink-0 transition-colors"
                           />
-                          <span>Photo or Video</span>
+                          <span>{l10n('Photo or Video')}</span>
                         </button>
 
                         {/* 3.2 Document */}
@@ -1640,7 +1648,7 @@ export default function MessageComposer({
                             size={18}
                             className="text-white/70 group-hover:text-white shrink-0 transition-colors"
                           />
-                          <span>Document</span>
+                          <span>{l10n('Document')}</span>
                         </button>
 
                         {/* 3.3 Edit this photo (only if photo) */}
@@ -1657,7 +1665,7 @@ export default function MessageComposer({
                               size={18}
                               className="text-white/70 group-hover:text-white shrink-0 transition-colors"
                             />
-                            <span>Edit this photo</span>
+                            <span>{l10n('Edit this photo')}</span>
                           </button>
                         )}
                       </div>
@@ -1692,7 +1700,7 @@ export default function MessageComposer({
             <div className="relative flex-1 min-w-0 max-md:basis-full max-md:order-first max-md:w-full self-center min-h-[36px] flex items-center">
               <textarea
                 ref={textareaRef}
-                aria-label="Message"
+                aria-label={l10n('Message')}
                 value={text}
                 onChange={(e) => handleTextChange(e.target.value)}
                 onScroll={handleTextareaScroll}
@@ -1856,7 +1864,7 @@ export default function MessageComposer({
                   onClick={handleSaveEdit}
                   disabled={isSendingEffective || isSendingRef.current}
                   className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white shadow-[0_0_14px_rgba(168,85,247,0.6)] transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-                  title="Save changes (Enter)"
+                  title={l10n('Save changes (Enter)')}
                 >
                   <Check
                     size={18}
@@ -1870,7 +1878,7 @@ export default function MessageComposer({
                   onClick={handleSend}
                   disabled={isSendingEffective || isSendingRef.current}
                   className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white shadow-[0_0_14px_rgba(168,85,247,0.6)] transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-                  title="Send message"
+                  title={l10n('Send message')}
                 >
                   <Send
                     size={14}
@@ -1878,38 +1886,40 @@ export default function MessageComposer({
                   />
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onPointerDown={recorder.handlePointerDown}
-                  onPointerMove={recorder.handlePointerMove}
-                  onPointerUp={recorder.handlePointerUp}
-                  onPointerCancel={recorder.discardRecording}
-                  title={
-                    !canSendVoice
-                      ? 'Voice and video notes are restricted in this chat'
-                      : recorder.mode === 'voice'
-                        ? 'Hold to record voice message, click to switch to video'
-                        : 'Hold to record video note, click to switch to voice'
-                  }
-                  disabled={!canSendVoice || isSendingEffective}
-                  className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
-                    !canSendVoice
-                      ? 'opacity-40 cursor-not-allowed text-gray-400 dark:text-gray-600'
-                      : recorder.recordState !== 'idle'
-                        ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.6)] scale-110'
-                        : isLight
-                          ? 'text-gray-700 hover:text-gray-950 hover:bg-black/5'
-                          : 'text-gray-300 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <div
-                    className={`transition-transform duration-200 ${
-                      recorder.mode === 'video' ? 'rotate-y-180' : ''
+                (voiceMessagesOn || videoNotesOn) && (
+                  <button
+                    type="button"
+                    onPointerDown={recorder.handlePointerDown}
+                    onPointerMove={recorder.handlePointerMove}
+                    onPointerUp={recorder.handlePointerUp}
+                    onPointerCancel={recorder.discardRecording}
+                    title={
+                      !canSendVoice
+                        ? 'Voice and video notes are restricted in this chat'
+                        : recorder.mode === 'voice'
+                          ? 'Hold to record voice message, click to switch to video'
+                          : 'Hold to record video note, click to switch to voice'
+                    }
+                    disabled={!canSendVoice || isSendingEffective}
+                    className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
+                      !canSendVoice
+                        ? 'opacity-40 cursor-not-allowed text-gray-400 dark:text-gray-600'
+                        : recorder.recordState !== 'idle'
+                          ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.6)] scale-110'
+                          : isLight
+                            ? 'text-gray-700 hover:text-gray-950 hover:bg-black/5'
+                            : 'text-gray-300 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    {recorder.mode === 'voice' ? <Mic size={18} /> : <Video size={18} />}
-                  </div>
-                </button>
+                    <div
+                      className={`transition-transform duration-200 ${
+                        recorder.mode === 'video' ? 'rotate-y-180' : ''
+                      }`}
+                    >
+                      {recorder.mode === 'voice' ? <Mic size={18} /> : <Video size={18} />}
+                    </div>
+                  </button>
+                )
               )}
             </div>
           </div>

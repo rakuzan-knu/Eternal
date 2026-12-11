@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useActiveMediaPlaybackStore } from '@/shared/model/useActiveMediaPlaybackStore';
 import { useMediaSessionSync } from '@/shared/lib/useMediaSessionSync';
+import { l10n } from '@/shared/lib/i18n';
 
 function formatTimer(seconds: number): string {
   if (isNaN(seconds) || seconds < 0) return '00:00';
@@ -201,7 +202,7 @@ function GlobalMediaPlaybackBarContent({
             type="button"
             onClick={() => playPrev()}
             className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition active:scale-95 cursor-pointer"
-            title="Previous track"
+            title={l10n('Previous track')}
           >
             <SkipBack size={13} />
           </button>
@@ -219,7 +220,7 @@ function GlobalMediaPlaybackBarContent({
             type="button"
             onClick={() => playNext()}
             className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition active:scale-95 cursor-pointer"
-            title="Next track"
+            title={l10n('Next track')}
           >
             <SkipForward size={13} />
           </button>
@@ -293,7 +294,7 @@ function GlobalMediaPlaybackBarContent({
             type="button"
             onClick={() => setIsSpeedOpen(!isSpeedOpen)}
             className="px-2 py-1 flex items-center gap-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-purple-300 transition active:scale-95 cursor-pointer"
-            title="Playback Speed"
+            title={l10n('Playback Speed')}
           >
             <span>{playbackRate}X</span>
           </button>
@@ -301,7 +302,7 @@ function GlobalMediaPlaybackBarContent({
           {isSpeedOpen && (
             <div className="absolute top-full right-0 mt-1.5 w-28 bg-[#181926]/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-2xl py-1.5 z-50 animate-fadeIn">
               <div className="px-3 py-1 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                Speed
+                {l10n('Speed')}
               </div>
               {SPEED_OPTIONS.map((speed) => {
                 const isSelected = playbackRate === speed;
@@ -331,7 +332,7 @@ function GlobalMediaPlaybackBarContent({
           type="button"
           onClick={stopAll}
           className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition active:scale-90 cursor-pointer"
-          title="Close player"
+          title={l10n('Close player')}
         >
           <X size={15} />
         </button>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 function TextSpoilerItem({ content }: { content: string }) {
   const [isRevealed, setIsRevealed] = useState(false);
@@ -17,7 +18,7 @@ function TextSpoilerItem({ content }: { content: string }) {
         e.stopPropagation();
         setIsRevealed(true);
       }}
-      title="Click to reveal spoiler"
+      title={l10n('Click to reveal spoiler')}
       className="group/spoiler inline-block align-baseline rounded px-1.5 py-0.5 mx-0.5 bg-white/15 hover:bg-white/25 border border-white/10 cursor-pointer select-none transition-all shadow-sm"
     >
       <span className="filter blur-[5px] opacity-40 group-hover/spoiler:opacity-60 transition-opacity">

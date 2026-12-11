@@ -1,3 +1,5 @@
+import { useJamStore } from '@/features/music/model/useJamStore';
+import { isTrackPlayable } from '@/shared/lib/musicSourceFallback';
 import React, { lazy, Suspense, useMemo } from 'react';
 import { useLocation, Navigate, Routes, Route } from 'react-router-dom';
 
@@ -277,8 +279,10 @@ function AppContent() {
   const featureGatePending = useFeatureGatePending(location.pathname);
   const storiesEnabled = useFeatureEnabled('stories');
   const reelsEnabled = useFeatureEnabled('reels');
+  const reelUploadEnabled = useFeatureEnabled('reel_upload');
   const musicEnabled = useFeatureEnabled('music');
   const callsEnabled = useFeatureEnabled('calls');
+  const lyricsOn = useFeatureEnabled('lyrics');
   const videoNotesEnabled = useFeatureEnabled('video_notes');
   const commentsEnabled = useFeatureEnabled('comments');
 
@@ -345,6 +349,30 @@ function AppContent() {
   const isLyricsOpen = useSpotifyPlayerStore((s) => s.isLyricsOpen);
   const isMobileExpanded = useSpotifyPlayerStore((s) => s.isMobileExpanded);
   const isSpotifyDockVisible = useSpotifyPlayerStore((s) => s.isDockVisible);
+  React.useEffect(() => {
+    if (!musicEnabled && useSpotifyPlayerStore.getState().isDockVisible) {
+      useSpotifyPlayerStore.getState().closeDock();
+    }
+  }, [musicEnabled]);
+  const spotifySourceOn = useFeatureEnabled('spotify');
+  const soundcloudSourceOn = useFeatureEnabled('soundcloud');
+  React.useEffect(() => {
+    if (!musicEnabled) return;
+    const player = useSpotifyPlayerStore.getState();
+    const track = player.currentTrack;
+    if (!track || !player.isDockVisible || isTrackPlayable(track)) return;
+    // The source of the song that is playing was just switched off: continue the same
+    // song from another source, or move on to the next playable track in the queue.
+    const wasPlaying = player.isPlaying;
+    player.pause();
+    if (wasPlaying) player.playTrack(track, player.queue, track.contextName, false);
+  }, [musicEnabled, spotifySourceOn, soundcloudSourceOn]);
+  const jamEnabled = useFeatureEnabled('jam');
+  React.useEffect(() => {
+    // Jam switched off: drop the shared room but keep the user's own music playing.
+    if (jamEnabled) return;
+    if (useJamStore.getState().roomId) useJamStore.getState().resetJam();
+  }, [jamEnabled]);
   const isSpotifyDockMinimized = useSpotifyPlayerStore((s) => s.isDockMinimized);
   const isGameModeOpen = useSpotifyPlayerStore((s) => s.isGameModeOpen);
 
@@ -630,7 +658,7 @@ function AppContent() {
           {isGameModeOpen && musicEnabled ? (
             <Suspense fallback={null}>
               <SpotifyGameModePlayer />
-              {isLyricsOpen && <SpotifyLyricsModal />}
+              {isLyricsOpen && lyricsOn && <SpotifyLyricsModal />}
             </Suspense>
           ) : (
             <>
@@ -640,7 +668,7 @@ function AppContent() {
                 {isShareModalOpen && <ShareModal />}
                 <ModerationOverlays />
                 {isCommentModalOpen && commentsEnabled && <CommentModal />}
-                {isCreateReelOpen && reelsEnabled && (
+                {isCreateReelOpen && reelsEnabled && reelUploadEnabled && (
                   <CreateReelModal isOpen={isCreateReelOpen} onClose={closeCreateReel} />
                 )}
                 {isGlobalSearchOpen && (
@@ -648,10 +676,12 @@ function AppContent() {
                 )}
                 {isStoryViewerOpen && storiesEnabled && <StoryViewerModal />}
                 {isStoryEditorOpen && storiesEnabled && <StoryEditorModal />}
-                {callStatus !== 'idle' && callsEnabled && <CallModal />}
+                {callStatus !== 'idle' && (callsEnabled || callStatus === 'connected') && (
+                  <CallModal />
+                )}
                 {hasIncomingCall && callsEnabled && <IncomingCallToast />}
-                {isCallPiP && callsEnabled && <PictureInPicture />}
-                {callStatus === 'connected' && callsEnabled && <VoiceWarningBanner />}
+                {isCallPiP && (callsEnabled || callStatus === 'connected') && <PictureInPicture />}
+                {callStatus === 'connected' && <VoiceWarningBanner />}
                 <MediaDetailModal />
               </Suspense>
               <Suspense fallback={null}>
@@ -668,7 +698,7 @@ function AppContent() {
               {!isReelsRoute && musicEnabled && (
                 <Suspense fallback={null}>
                   {isSpotifyDockVisible && <SpotifyBottomDock />}
-                  {isLyricsOpen && <SpotifyLyricsModal />}
+                  {isLyricsOpen && lyricsOn && <SpotifyLyricsModal />}
                   {isMobileExpanded && <SpotifyMobilePlayerSheet />}
                 </Suspense>
               )}

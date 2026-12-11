@@ -1,6 +1,7 @@
 import React from 'react';
 import { Code, FileText, X, Sparkles } from 'lucide-react';
 import { DetectedCodeSnippet } from '@/shared/lib/editor/smartCodeDetection';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface SmartCodePasteBannerProps {
   snippet: DetectedCodeSnippet;
@@ -27,13 +28,13 @@ export function SmartCodePasteBanner({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 font-semibold text-white truncate">
             <Sparkles size={12} className="text-amber-400 shrink-0" />
-            <span>Code snippet detected</span>
+            <span>{l10n('Code snippet detected')}</span>
             <span className="px-1.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-mono border border-purple-400/30 font-bold">
               {langLabel}
             </span>
           </div>
           <div className="text-[11px] text-gray-400 truncate">
-            {snippet.lineCount} lines pasted. Format neatly into your message?
+            {snippet.lineCount} {l10n('lines pasted. Format neatly into your message?')}
           </div>
         </div>
       </div>
@@ -47,7 +48,7 @@ export function SmartCodePasteBanner({
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 font-medium transition-all hover:scale-105 active:scale-95 shadow-sm"
         >
           <Code size={13} />
-          <span>Format</span>
+          <span>{l10n('Format')}</span>
         </button>
 
         {/* Attach as snippet file */}
@@ -57,7 +58,7 @@ export function SmartCodePasteBanner({
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 font-medium transition-all hover:scale-105 active:scale-95 shadow-sm"
         >
           <FileText size={13} />
-          <span>Snippet (.txt)</span>
+          <span>{l10n('Snippet (.txt)')}</span>
         </button>
 
         {/* Dismiss button */}
@@ -65,7 +66,7 @@ export function SmartCodePasteBanner({
           type="button"
           onClick={onDismiss}
           className="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
-          title="Dismiss"
+          title={l10n('Dismiss')}
         >
           <X size={14} />
         </button>

@@ -1,4 +1,5 @@
 import { useVisualEffects, type MotionPreference } from '@/shared/model/useVisualEffects';
+import { l10n } from '@/shared/lib/i18n';
 
 const options: { value: MotionPreference; label: string }[] = [
   { value: 'system', label: 'Use device setting' },
@@ -11,9 +12,9 @@ export function MotionSettings() {
   const setMotion = useVisualEffects((state) => state.setMotion);
   return (
     <fieldset className="rounded-2xl border border-black/10 dark:border-white/10 p-4">
-      <legend className="px-1 text-sm font-semibold">Interface motion</legend>
+      <legend className="px-1 text-sm font-semibold">{l10n('Interface motion')}</legend>
       <p className="mb-3 text-xs text-gray-600 dark:text-gray-400">
-        Choose how loading waves, menus and transitions move on this device.
+        {l10n('Choose how loading waves, menus and transitions move on this device.')}
       </p>
       <div className="flex flex-wrap gap-2">
         {options.map(({ value, label }) => (

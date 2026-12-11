@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useId } from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface NotFoundSceneProps {
   className?: string;
@@ -291,7 +292,7 @@ export const NotFoundScene: React.FC<NotFoundSceneProps> = ({
               textAnchor="middle"
               filter={`url(#neonGlow_${id})`}
             >
-              404 RAMEN
+              {l10n('404 RAMEN')}
             </text>
           </g>
 

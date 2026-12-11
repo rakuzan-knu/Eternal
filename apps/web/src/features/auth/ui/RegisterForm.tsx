@@ -26,6 +26,7 @@ import { useAccountsStore } from '@/shared/model/useAccountsStore';
 import { useDebounce } from '@/shared/lib/useDebounce';
 
 import { HelpCircle, Loader2, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: 151 }, (_, i) => String(CURRENT_YEAR - i));
@@ -89,7 +90,7 @@ const UsernameField: React.FC<{
         return (
           <Input
             {...field}
-            label="Username"
+            label={l10n('Username')}
             placeholder="@username"
             autoComplete="username"
             error={displayError}
@@ -142,7 +143,7 @@ const BirthdayFields: React.FC<{
           <div className="min-w-0">
             <Select
               {...field}
-              aria-label="Birth month"
+              aria-label={l10n('Birth month')}
               aria-invalid={!!error}
               aria-describedby={error ? `${birthdayId}-month-error` : undefined}
               options={[{ value: '', label: 'Month' }, ...BIRTH_MONTHS]}
@@ -166,7 +167,7 @@ const BirthdayFields: React.FC<{
           <div className="min-w-0">
             <Select
               {...field}
-              aria-label="Birth day"
+              aria-label={l10n('Birth day')}
               aria-invalid={!!error}
               aria-describedby={error ? `${birthdayId}-day-error` : undefined}
               options={[{ value: '', label: 'Day' }, ...daysOptions]}
@@ -190,7 +191,7 @@ const BirthdayFields: React.FC<{
           <div className="min-w-0">
             <Select
               {...field}
-              aria-label="Birth year"
+              aria-label={l10n('Birth year')}
               aria-invalid={!!error}
               aria-describedby={error ? `${birthdayId}-year-error` : undefined}
               options={[{ value: '', label: 'Year' }, ...YEARS]}
@@ -394,8 +395,8 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
 
       <div className="grid grid-cols-2 gap-3">
         <Input
-          label="Name"
-          placeholder="First name"
+          label={l10n('Name')}
+          placeholder={l10n('First name')}
           autoComplete="given-name"
           autoCapitalize="words"
           autoCorrect="off"
@@ -405,8 +406,8 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
           error={errors.firstName?.message}
         />
         <Input
-          label="Last name"
-          placeholder="Last name"
+          label={l10n('Last name')}
+          placeholder={l10n('Last name')}
           autoComplete="family-name"
           autoCapitalize="words"
           autoCorrect="off"
@@ -426,7 +427,7 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-            Birthday
+            {l10n('Birthday')}
           </span>
           <InfoTooltip text="Providing your birthday helps make sure you get the right experience for your age." />
         </div>
@@ -436,7 +437,7 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-            Gender
+            {l10n('Gender')}
           </span>
           <InfoTooltip text="You can change who sees your gender on your profile later." />
         </div>
@@ -447,7 +448,7 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
             <div>
               <Select
                 {...field}
-                aria-label="Gender"
+                aria-label={l10n('Gender')}
                 aria-invalid={!!error}
                 aria-describedby={error ? genderErrorId : undefined}
                 options={[{ value: '', label: 'Select gender' }, 'Male', 'Female', 'Custom']}
@@ -463,8 +464,8 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
       </div>
 
       <Input
-        label="Mobile number or email"
-        placeholder="Mobile number or email"
+        label={l10n('Mobile number or email')}
+        placeholder={l10n('Mobile number or email')}
         autoComplete="email"
         {...register('identity', {
           onBlur: (e) => setValue('identity', e.target.value.trim(), { shouldValidate: true }),
@@ -473,8 +474,8 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
       />
 
       <Input
-        label="Password"
-        placeholder="New password"
+        label={l10n('Password')}
+        placeholder={l10n('New password')}
         type={showPassword ? 'text' : 'password'}
         autoComplete="new-password"
         aria-describedby="register-password-requirements"
@@ -496,8 +497,8 @@ export const RegistrationFields: React.FC<RegisterFormProps> = ({
       <PasswordRequirements password={passwordValue || ''} />
 
       <Input
-        label="Confirm Password"
-        placeholder="Repeat your password"
+        label={l10n('Confirm Password')}
+        placeholder={l10n('Repeat your password')}
         type={showConfirmPassword ? 'text' : 'password'}
         autoComplete="new-password"
         {...register('confirmPassword')}
@@ -644,7 +645,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = (props) => {
         href="mailto:eternalnet.support@proton.me"
         className="text-sm text-purple-400 break-all hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        eternalnet.support@proton.me
+        {l10n('eternalnet.support@proton.me')}
       </a>
       {policy.isError && (
         <Button

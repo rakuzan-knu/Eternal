@@ -4,6 +4,7 @@ import { Search, Clock, Zap, Smile, PartyPopper } from 'lucide-react';
 import { triggerReactionBurst } from '../lib/reactionBurstEngine';
 import { getStoredRecentReactions } from '../model/useRecentReactions';
 import TelegramAppleEmoji from './Call/TelegramAppleEmoji';
+import { l10n } from '@/shared/lib/i18n';
 
 const isTestEnv = typeof process !== 'undefined' && process.env?.NODE_ENV === 'test';
 
@@ -411,7 +412,7 @@ export default function ExpandedReactionPicker({
     <div
       ref={containerRef}
       role="dialog"
-      aria-label="Reactions Menu"
+      aria-label={l10n('Reactions Menu')}
       style={
         isPortaled
           ? {
@@ -479,7 +480,7 @@ export default function ExpandedReactionPicker({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search emoji..."
+            placeholder={l10n('Search emoji...')}
             className="w-full bg-white/[0.07] border border-white/10 rounded-xl pl-8 pr-2.5 py-1 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-purple-400/60 transition-colors"
           />
         </div>

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Shield, Clock, MessageSquare, CreditCard, Lock, Check, X } from 'lucide-react';
 import { familyApi } from '../../api/familyApi';
 import { FamilySafeguardsDto } from '../../model/familyCenterTypes';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FamilySafeguardsModalProps {
   childId: string;
@@ -79,7 +80,9 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
             </div>
             <div>
               <h3 className="text-lg font-bold">Safeguards & Safety Limits</h3>
-              <p className="text-xs text-gray-400">Managing profile: {childName}</p>
+              <p className="text-xs text-gray-400">
+                {l10n('Managing profile:')} {childName}
+              </p>
             </div>
           </div>
 
@@ -87,7 +90,7 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
             type="button"
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer"
-            aria-label="Close"
+            aria-label={l10n('Close')}
           >
             <X size={18} />
           </button>
@@ -103,14 +106,14 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           {/* Daily limit slider */}
           <div className="flex flex-col gap-1.5">
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Daily limit:</span>
+              <span className="text-gray-400">{l10n('Daily limit:')}</span>
               <span className="font-bold text-white">
                 {Math.floor(dailyLimitMinutes / 60)}h {dailyLimitMinutes % 60}m
               </span>
             </div>
             <input
               type="range"
-              aria-label="Daily active minute limit"
+              aria-label={l10n('Daily active minute limit')}
               min={30}
               max={360}
               step={15}
@@ -124,7 +127,9 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           {/* Curfew times */}
           <div className="grid grid-cols-2 gap-3 pt-2">
             <div>
-              <label className="text-xs text-gray-400 block mb-1">Downtime start (evening):</label>
+              <label className="text-xs text-gray-400 block mb-1">
+                {l10n('Downtime start (evening):')}
+              </label>
               <input
                 type="time"
                 value={curfewStart}
@@ -133,7 +138,9 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
               />
             </div>
             <div>
-              <label className="text-xs text-gray-400 block mb-1">Downtime end (morning):</label>
+              <label className="text-xs text-gray-400 block mb-1">
+                {l10n('Downtime end (morning):')}
+              </label>
               <input
                 type="time"
                 value={curfewEnd}
@@ -149,9 +156,11 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           <div className="flex items-center gap-3">
             <MessageSquare size={18} className="text-white shrink-0" />
             <div>
-              <div className="text-xs font-bold text-white">Stranger Message Protection</div>
+              <div className="text-xs font-bold text-white">
+                {l10n('Stranger Message Protection')}
+              </div>
               <div className="text-[11px] text-gray-400">
-                Allow direct messages only from mutual friends
+                {l10n('Allow direct messages only from mutual friends')}
               </div>
             </div>
           </div>
@@ -159,7 +168,7 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           <button
             type="button"
             role="switch"
-            aria-label="Restrict direct messages to mutual friends"
+            aria-label={l10n('Restrict direct messages to mutual friends')}
             aria-checked={restrictedDMs}
             onClick={() => setRestrictedDMs(!restrictedDMs)}
             style={{
@@ -182,7 +191,7 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           disabled
           className="flex flex-col gap-3.5 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
         >
-          <legend className="sr-only">Purchases unavailable</legend>
+          <legend className="sr-only">{l10n('Purchases unavailable')}</legend>
           <p className="text-xs text-gray-400">
             {ukrainian
               ? 'Платежі та погодження покупок недоступні.'
@@ -195,12 +204,12 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
 
           <div className="flex flex-col gap-1.5">
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Monthly in-app budget:</span>
+              <span className="text-gray-400">{l10n('Monthly in-app budget:')}</span>
               <span className="font-bold text-white">${monthlyBudget}</span>
             </div>
             <input
               type="range"
-              aria-label="Monthly budget unavailable"
+              aria-label={l10n('Monthly budget unavailable')}
               min={0}
               max={500}
               step={10}
@@ -214,17 +223,17 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           <div className="flex items-center justify-between pt-2 border-t border-white/[0.06]">
             <div>
               <div className="text-xs font-semibold text-white">
-                Purchase Approval Notifications
+                {l10n('Purchase Approval Notifications')}
               </div>
               <div className="text-[11px] text-gray-400">
-                Require parental approval for each in-app transaction
+                {l10n('Require parental approval for each in-app transaction')}
               </div>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Purchase approval unavailable"
+              aria-label={l10n('Purchase approval unavailable')}
               aria-checked={requireApproval}
               onClick={() => setRequireApproval(!requireApproval)}
               style={{
@@ -248,9 +257,9 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           <div className="flex items-center gap-3">
             <Lock size={18} className="text-white shrink-0" />
             <div>
-              <div className="text-xs font-bold text-white">Lock Privacy Settings</div>
+              <div className="text-xs font-bold text-white">{l10n('Lock Privacy Settings')}</div>
               <div className="text-[11px] text-gray-400">
-                Prevent teen from disabling safety filters independently
+                {l10n('Prevent teen from disabling safety filters independently')}
               </div>
             </div>
           </div>
@@ -258,7 +267,7 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
           <button
             type="button"
             role="switch"
-            aria-label="Lock privacy settings"
+            aria-label={l10n('Lock privacy settings')}
             aria-checked={profileLocked}
             onClick={() => setProfileLocked(!profileLocked)}
             style={{
@@ -293,7 +302,7 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
             onClick={onClose}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition cursor-pointer"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
           <button
             type="button"
@@ -305,12 +314,12 @@ export const FamilySafeguardsModal: React.FC<FamilySafeguardsModalProps> = ({
             {savedSuccess ? (
               <>
                 <Check size={15} />
-                <span>Saved</span>
+                <span>{l10n('Saved')}</span>
               </>
             ) : isSaving ? (
-              <span>Saving...</span>
+              <span>{l10n('Saving...')}</span>
             ) : (
-              <span>Apply Safeguards</span>
+              <span>{l10n('Apply Safeguards')}</span>
             )}
           </button>
         </div>

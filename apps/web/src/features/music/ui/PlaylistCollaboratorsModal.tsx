@@ -9,6 +9,7 @@ import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useMusicHubStore, CATALOG_PLAYLISTS } from '../model/useMusicHubStore';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import type { MusicPlaylist } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PlaylistCollaboratorsModalProps {
   isOpen: boolean;
@@ -123,10 +124,11 @@ export const PlaylistCollaboratorsModal: React.FC<PlaylistCollaboratorsModalProp
             <div>
               <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
                 <UserPlus size={20} className="text-purple-600 dark:text-purple-400" />
-                <span>Add collaborator</span>
+                <span>{l10n('Add collaborator')}</span>
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Playlist "{playlist.title}"
+                {l10n('Playlist "')}
+                {playlist.title}"
               </p>
             </div>
             <button
@@ -148,7 +150,7 @@ export const PlaylistCollaboratorsModal: React.FC<PlaylistCollaboratorsModalProp
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search users by name or username..."
+                placeholder={l10n('Search users by name or username...')}
                 className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-black/5 border border-black/10 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-purple-500/50 dark:bg-white/5 dark:border-white/10 dark:text-white dark:placeholder-gray-500 transition-colors"
                 autoFocus
               />
@@ -168,19 +170,19 @@ export const PlaylistCollaboratorsModal: React.FC<PlaylistCollaboratorsModalProp
                 {query.trim() ? (
                   <>
                     <p className="text-sm font-semibold text-gray-700 dark:text-gray-400">
-                      No users found
+                      {l10n('No users found')}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Try searching for a different username or name
+                      {l10n('Try searching for a different username or name')}
                     </p>
                   </>
                 ) : (
                   <>
                     <p className="text-sm font-semibold text-gray-700 dark:text-gray-400">
-                      Start searching
+                      {l10n('Start searching')}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Enter a username or display name to send an invite
+                      {l10n('Enter a username or display name to send an invite')}
                     </p>
                   </>
                 )}
@@ -221,11 +223,11 @@ export const PlaylistCollaboratorsModal: React.FC<PlaylistCollaboratorsModalProp
                       {isCollaborator ? (
                         <span className="flex items-center gap-1 text-xs font-semibold text-purple-600 dark:text-purple-400 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20">
                           <Check size={13} />
-                          <span>Collaborator</span>
+                          <span>{l10n('Collaborator')}</span>
                         </span>
                       ) : hasPending ? (
                         <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
-                          Invite sent
+                          {l10n('Invite sent')}
                         </span>
                       ) : (
                         <button
@@ -234,7 +236,7 @@ export const PlaylistCollaboratorsModal: React.FC<PlaylistCollaboratorsModalProp
                           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow-md shadow-purple-600/30 cursor-pointer"
                         >
                           <UserPlus size={14} />
-                          <span>Invite</span>
+                          <span>{l10n('Invite')}</span>
                         </button>
                       )}
                     </div>

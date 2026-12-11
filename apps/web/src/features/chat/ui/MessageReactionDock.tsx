@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { useRecentReactions } from '../model/useRecentReactions';
 import { TelegramAppleEmoji } from './Call/TelegramAppleEmoji';
 import { triggerReactionBurst } from '../lib/reactionBurstEngine';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface MessageReactionDockProps {
   onPick: (emoji: string, origin?: { x: number; y: number }) => void;
@@ -125,7 +126,7 @@ export default function MessageReactionDock({
             e.stopPropagation();
             onExpand(e);
           }}
-          title="All reactions"
+          title={l10n('All reactions')}
           className="w-7 h-7 ml-0.5 flex items-center justify-center rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/70 hover:text-white hover:scale-110 active:scale-90 transition-all duration-150 focus:outline-none cursor-pointer"
         >
           <ChevronDown size={15} />

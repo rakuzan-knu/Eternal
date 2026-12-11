@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Trash2 } from 'lucide-react';
 import Modal from '../../../shared/ui/Modal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface BatchDeleteModalProps {
   count: number;
@@ -27,7 +28,7 @@ export default function BatchDeleteModal({
                 <Trash2 size={16} />
               </div>
               <h2 className="text-base font-bold text-white tracking-tight">
-                Delete {count} {count === 1 ? 'message' : 'messages'}
+                {l10n('Delete')} {count} {count === 1 ? 'message' : 'messages'}
               </h2>
             </div>
             <button
@@ -39,7 +40,7 @@ export default function BatchDeleteModal({
           </div>
 
           <p className="text-sm text-gray-400 mb-4">
-            Are you sure you want to delete these {count} messages?
+            {l10n('Are you sure you want to delete these')} {count} {l10n('messages?')}
           </p>
 
           {canDeleteForAll && (
@@ -50,7 +51,7 @@ export default function BatchDeleteModal({
                 onChange={(e) => setForAll(e.target.checked)}
                 className="w-4 h-4 rounded bg-white/10 border-white/20 text-red-500 focus:ring-0 focus:ring-offset-0 cursor-pointer"
               />
-              <span className="text-sm text-gray-200">Also delete for everyone</span>
+              <span className="text-sm text-gray-200">{l10n('Also delete for everyone')}</span>
             </label>
           )}
 
@@ -60,7 +61,7 @@ export default function BatchDeleteModal({
               onClick={close}
               className="px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:bg-white/5 transition-colors active:scale-95"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="button"
@@ -70,7 +71,7 @@ export default function BatchDeleteModal({
               }}
               className="px-4 py-2 rounded-full text-sm font-semibold bg-red-500 hover:bg-red-400 text-white transition-colors active:scale-95 shadow-lg shadow-red-500/20"
             >
-              Delete
+              {l10n('Delete')}
             </button>
           </div>
         </div>

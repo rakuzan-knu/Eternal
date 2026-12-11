@@ -6,6 +6,7 @@ import SettingsRow from '@/shared/ui/SettingsRow';
 import SlideOverPanel from '@/shared/ui/SlideOverPanel';
 import { usePrivacy, useUpdatePrivacy } from '../../model/usePrivacy';
 import type { AutoDeletePeriod } from '@/entities/profile/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 const OPTIONS: { value: AutoDeletePeriod; label: string; description?: string }[] = [
   { value: 'OFF', label: 'Disabled', description: 'Messages are saved forever.' },
@@ -55,16 +56,16 @@ export default function AutoDeleteTimerRow() {
     <>
       <SettingsRow
         icon={<Trash2 size={17} />}
-        title="Auto-Delete Timer"
-        subtitle="Automatically delete your messages after a selected time."
+        title={l10n('Auto-Delete Timer')}
+        subtitle={l10n('Automatically delete your messages after a selected time.')}
         value={LABEL[current]}
         onClick={() => setPanelOpen(true)}
       />
 
       {panelOpen && (
-        <SlideOverPanel title="Auto-Delete Timer" onClose={() => setPanelOpen(false)}>
+        <SlideOverPanel title={l10n('Auto-Delete Timer')} onClose={() => setPanelOpen(false)}>
           <RadioGroup
-            aria-label="Auto-Delete Timer"
+            aria-label={l10n('Auto-Delete Timer')}
             value={current}
             options={OPTIONS}
             onChange={handleSelect}
@@ -80,15 +81,16 @@ export default function AutoDeleteTimerRow() {
                 <AlertTriangle size={26} />
               </div>
               <h2 className="text-lg font-bold text-gray-950 dark:text-white">
-                Enable Auto-Delete Timer?
+                {l10n('Enable Auto-Delete Timer?')}
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
-                Your messages older than{' '}
+                {l10n('Your messages older than')}{' '}
                 <span className="text-gray-950 dark:text-white font-semibold">
                   &laquo;{LABEL[pendingPeriod]}&raquo;
                 </span>{' '}
-                will be permanently deleted according to the schedule, along with attachments. This
-                cannot be undone.
+                {l10n(
+                  'will be permanently deleted according to the schedule, along with attachments. This cannot be undone.',
+                )}
               </p>
               <div className="flex gap-3 mt-6">
                 <button
@@ -96,14 +98,14 @@ export default function AutoDeleteTimerRow() {
                   onClick={requestClose}
                   className="flex-1 h-11 rounded-full text-sm font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-gray-950 dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
                   onClick={confirm}
                   className="flex-1 h-11 rounded-full text-sm font-semibold bg-red-500 text-white hover:bg-red-600 transition cursor-pointer shadow-md"
                 >
-                  Enable
+                  {l10n('Enable')}
                 </button>
               </div>
             </div>

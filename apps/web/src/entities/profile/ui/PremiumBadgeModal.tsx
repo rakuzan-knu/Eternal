@@ -5,6 +5,7 @@ import { PREMIUM_TIERS, getPremiumTierByMonths } from '@/entities/profile/model/
 import PremiumTierBadge from '@/entities/profile/ui/PremiumTierBadge';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PremiumBadgeModalProps {
   isOpen: boolean;
@@ -66,14 +67,15 @@ export const PremiumBadgeModal: React.FC<PremiumBadgeModalProps> = ({
           <div className="flex flex-col items-center gap-2 max-w-lg">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
               <Sparkles size={14} className="text-purple-400" />
-              Evolving Profile Badges
+              {l10n('Evolving Profile Badges')}
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Subscribe to Premium to get an evolving profile badge
+              {l10n('Subscribe to Premium to get an evolving profile badge')}
             </h2>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              Unlock perks like custom emojis, HD video streaming, exclusive profile styling, and an
-              evolving badge that grows with your active subscription duration.
+              {l10n(
+                'Unlock perks like custom emojis, HD video streaming, exclusive profile styling, and an evolving badge that grows with your active subscription duration.',
+              )}
             </p>
           </div>
 
@@ -92,7 +94,7 @@ export const PremiumBadgeModal: React.FC<PremiumBadgeModalProps> = ({
                 >
                   {isActiveLevel && (
                     <div className="absolute -top-2.5 bg-purple-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md flex items-center gap-1">
-                      <Check size={10} /> Active
+                      <Check size={10} /> {l10n('Active')}
                     </div>
                   )}
 
@@ -105,7 +107,7 @@ export const PremiumBadgeModal: React.FC<PremiumBadgeModalProps> = ({
                   {isActiveLevel && (
                     <div className="mt-2 pt-2 border-t border-purple-500/20 w-full text-center">
                       <span className="text-[10px] text-purple-300 font-semibold block">
-                        Subscriber since {subscriptionDate}
+                        {l10n('Subscriber since')} {subscriptionDate}
                       </span>
                     </div>
                   )}
@@ -117,7 +119,9 @@ export const PremiumBadgeModal: React.FC<PremiumBadgeModalProps> = ({
           <div className="w-full flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-white/[0.08] gap-4">
             <div className="flex items-center gap-2 text-xs text-gray-400">
               <Zap size={15} className="text-yellow-400 shrink-0" />
-              <span>Badge levels upgrade automatically as your subscription continues.</span>
+              <span>
+                {l10n('Badge levels upgrade automatically as your subscription continues.')}
+              </span>
             </div>
 
             <button

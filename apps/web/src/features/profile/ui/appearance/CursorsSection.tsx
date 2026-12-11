@@ -17,6 +17,7 @@ import {
 } from '@/shared/lib/cursorEngine';
 import { useThemeStore, type CursorSize } from '@/shared/model/useThemeStore';
 import { playPresetSelectSound, playToggleSound } from '@/shared/lib/themeSoundFx';
+import { l10n } from '@/shared/lib/i18n';
 
 export function CursorsSection() {
   const customCursorEnabled = useThemeStore((s) => s.customCursorEnabled);
@@ -120,10 +121,10 @@ export function CursorsSection() {
           </div>
           <div>
             <h3 className="text-xl font-bold flex items-center gap-2 text-gray-950 dark:text-white">
-              Cursor Style
+              {l10n('Cursor Style')}
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Iconic cursors from Minecraft, Dota 2, 3D Pixel, and Katana
+              {l10n('Iconic cursors from Minecraft, Dota 2, 3D Pixel, and Katana')}
             </p>
           </div>
         </div>
@@ -139,7 +140,7 @@ export function CursorsSection() {
           <button
             type="button"
             role="switch"
-            aria-label="Enable custom cursor"
+            aria-label={l10n('Enable custom cursor')}
             aria-checked={customCursorEnabled}
             onClick={(e) => {
               e.stopPropagation();
@@ -162,7 +163,7 @@ export function CursorsSection() {
       <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/10 dark:border-white/10">
         <div className="flex items-center gap-2 text-xs font-semibold text-gray-800 dark:text-gray-200">
           <Sliders size={15} className="text-violet-500" />
-          <span>Cursor size:</span>
+          <span>{l10n('Cursor size:')}</span>
         </div>
 
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
@@ -175,7 +176,7 @@ export function CursorsSection() {
                 : 'text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white'
             }`}
           >
-            Normal (32px)
+            {l10n('Normal (32px)')}
           </button>
           <button
             type="button"
@@ -186,7 +187,7 @@ export function CursorsSection() {
                 : 'text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white'
             }`}
           >
-            Large (44px)
+            {l10n('Large (44px)')}
           </button>
         </div>
       </div>
@@ -339,10 +340,10 @@ export function CursorsSection() {
             </div>
             <div>
               <h4 className="text-sm font-bold text-gray-950 dark:text-white group-hover:text-amber-500 transition-colors">
-                Cursor Animations (VFX)
+                {l10n('Cursor Animations (VFX)')}
               </h4>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Motion trails and particle bursts on click
+                {l10n('Motion trails and particle bursts on click')}
               </p>
             </div>
           </div>
@@ -352,7 +353,7 @@ export function CursorsSection() {
             <button
               type="button"
               role="switch"
-              aria-label="Enable cursor animations"
+              aria-label={l10n('Enable cursor animations')}
               aria-checked={cursorVfxEnabled}
               onClick={(e) => {
                 e.stopPropagation();
@@ -402,7 +403,7 @@ export function CursorsSection() {
                       >
                         <Zap size={14} />
                       </div>
-                      <span className="text-xs font-bold">Click Impact</span>
+                      <span className="text-xs font-bold">{l10n('Click Impact')}</span>
                     </div>
                     <input
                       type="checkbox"
@@ -413,7 +414,7 @@ export function CursorsSection() {
                     />
                   </div>
                   <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-snug">
-                    Critical sword stars, 3D pixel scatter, and katana slash
+                    {l10n('Critical sword stars, 3D pixel scatter, and katana slash')}
                   </p>
                 </div>
 
@@ -437,7 +438,7 @@ export function CursorsSection() {
                       >
                         <Activity size={14} />
                       </div>
-                      <span className="text-xs font-bold">Cursor Trail</span>
+                      <span className="text-xs font-bold">{l10n('Cursor Trail')}</span>
                     </div>
                     <input
                       type="checkbox"
@@ -448,7 +449,7 @@ export function CursorsSection() {
                     />
                   </div>
                   <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-snug">
-                    Smooth stardust trail and weapon sparks while moving
+                    {l10n('Smooth stardust trail and weapon sparks while moving')}
                   </p>
                 </div>
               </div>
@@ -463,11 +464,11 @@ export function CursorsSection() {
           <div className="flex items-center gap-2">
             <Target size={16} className="text-violet-500" />
             <h4 className="text-sm font-semibold text-gray-950 dark:text-white">
-              Cursor Playground
+              {l10n('Cursor Playground')}
             </h4>
           </div>
           <span className="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">
-            Test all cursor states and visual feedback
+            {l10n('Test all cursor states and visual feedback')}
           </span>
         </div>
 
@@ -482,7 +483,10 @@ export function CursorsSection() {
             className="w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-xs active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             <Sparkles size={14} />
-            <span>Test Click ({clickCount})</span>
+            <span>
+              {l10n('Test Click (')}
+              {clickCount})
+            </span>
           </button>
 
           {/* Text Input */}
@@ -491,7 +495,7 @@ export function CursorsSection() {
             value={sampleText}
             onChange={(e) => setSampleText(e.target.value)}
             className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-violet-500"
-            placeholder="Type something..."
+            placeholder={l10n('Type something...')}
           />
 
           {/* Range Slider */}
@@ -512,8 +516,9 @@ export function CursorsSection() {
 
         {/* Text Selection Test */}
         <p className="text-xs text-gray-500 dark:text-gray-400 select-text leading-relaxed px-1">
-          Select this text to test the I-beam text cursor. Click the button to inspect particle
-          bursts.
+          {l10n(
+            'Select this text to test the I-beam text cursor. Click the button to inspect particle bursts.',
+          )}
         </p>
       </div>
 
@@ -525,7 +530,7 @@ export function CursorsSection() {
           className="flex items-center gap-2 px-4 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] hover:bg-black/[0.07] dark:hover:bg-white/[0.07] text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white text-xs font-medium border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
         >
           <RotateCcw size={13} />
-          <span>Reset to system cursor</span>
+          <span>{l10n('Reset to system cursor')}</span>
         </button>
       </div>
     </div>

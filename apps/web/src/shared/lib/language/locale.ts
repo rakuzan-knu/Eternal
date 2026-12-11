@@ -1,23 +1,11 @@
+import { LANGUAGES } from '@social-network/shared-i18n';
 import { useLanguageStore, type SupportedLanguage } from './languageStore';
 
-const LOCALES: Record<SupportedLanguage, string> = {
-  Deutsch: 'de-DE',
-  English: 'en-US',
-  'English (UK)': 'en-GB',
-  Español: 'es-ES',
-  Français: 'fr-FR',
-  Italiano: 'it-IT',
-  Magyar: 'hu-HU',
-  Nederlands: 'nl-NL',
-  Polski: 'pl-PL',
-  'Português (Brasil)': 'pt-BR',
-  Türkçe: 'tr-TR',
-  Українська: 'uk-UA',
-  日本語: 'ja-JP',
-  한국어: 'ko-KR',
-  繁體中文: 'zh-TW',
-  简体中文: 'zh-CN',
-};
+const LOCALES = Object.fromEntries([
+  ...LANGUAGES.map((language) => [language.native, language.code]),
+  ['English', 'en-US'],
+  ['English (UK)', 'en-GB'],
+]) as Record<SupportedLanguage, string>;
 
 export function getLocale(language = useLanguageStore.getState().currentLanguage): string {
   return LOCALES[language] ?? 'en-US';

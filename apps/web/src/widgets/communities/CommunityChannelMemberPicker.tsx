@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useCommunityMembers } from '@/features/communities';
 import { useDebounce } from '@/shared/lib/useDebounce';
 import { communityButton, communityInput } from './communityStyles';
+import { l10n } from '@/shared/lib/i18n';
 
 export function CommunityChannelMemberPicker({
   communityId,
@@ -32,10 +33,10 @@ export function CommunityChannelMemberPicker({
   return (
     <div className="space-y-3">
       <p className="text-sm">
-        Owners and admins always have access. Choose up to 200 additional members.
+        {l10n('Owners and admins always have access. Choose up to 200 additional members.')}
       </p>
       <label htmlFor={searchId} className="block text-sm font-semibold">
-        Find community members
+        {l10n('Find community members')}
       </label>
       <div className="flex gap-2">
         <input
@@ -61,7 +62,7 @@ export function CommunityChannelMemberPicker({
             type="button"
             className={communityButton}
             disabled={disabled}
-            aria-label="Clear member search"
+            aria-label={l10n('Clear member search')}
             onClick={() => {
               setSearch('');
               setCommittedSearch('');
@@ -73,10 +74,10 @@ export function CommunityChannelMemberPicker({
         )}
       </div>
       <p role="status" className="text-sm">
-        {memberIds.length} / 200 selected
+        {memberIds.length} {l10n('/ 200 selected')}
       </p>
       {memberIds.length > 0 && (
-        <ul className="max-h-32 overflow-y-auto space-y-1" aria-label="Selected members">
+        <ul className="max-h-32 overflow-y-auto space-y-1" aria-label={l10n('Selected members')}>
           {memberIds.map((id) => (
             <li key={id} className="flex items-center justify-between gap-2 text-sm">
               <span className="truncate">
@@ -91,28 +92,28 @@ export function CommunityChannelMemberPicker({
                 aria-label={`Remove access for ${labels[id] || id}`}
                 onClick={() => onChange(memberIds.filter((value) => value !== id))}
               >
-                Remove
+                {l10n('Remove')}
               </button>
             </li>
           ))}
         </ul>
       )}
       <div className="min-h-24 max-h-56 overflow-y-auto space-y-1">
-        {members.isPending && <p role="status">Loading members…</p>}
+        {members.isPending && <p role="status">{l10n('Loading members…')}</p>}
         {members.isError && (
           <div role="alert">
-            Members could not be loaded.{' '}
+            {l10n('Members could not be loaded.')}{' '}
             <button
               type="button"
               className={communityButton}
               onClick={() => void members.refetch()}
             >
-              Try again
+              {l10n('Try again')}
             </button>
           </div>
         )}
         {members.isSuccess && members.data.data.length === 0 && (
-          <p>No members found. Try another name.</p>
+          <p>{l10n('No members found. Try another name.')}</p>
         )}
         {members.isSuccess &&
           members.data.data.map((member) => {
@@ -158,7 +159,7 @@ export function CommunityChannelMemberPicker({
           disabled={disabled || cursors.length <= 1 || members.isFetching}
           onClick={() => setPaging({ q, cursors: cursors.slice(0, -1) })}
         >
-          Previous members
+          {l10n('Previous members')}
         </button>
         <button
           type="button"
@@ -171,7 +172,7 @@ export function CommunityChannelMemberPicker({
               setPaging({ q, cursors: [...cursors, members.data.nextCursor] });
           }}
         >
-          Next members
+          {l10n('Next members')}
         </button>
       </div>
     </div>

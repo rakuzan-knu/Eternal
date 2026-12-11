@@ -5,6 +5,7 @@ import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { useSpotifyPlayerStore, type SpotifyTrack } from '@/shared/model/useSpotifyPlayerStore';
 import { SpotifyBrandIcon, SoundCloudBrandIcon } from '@/shared/ui/BrandIcons';
 import { unescapeHtml } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 const formatDuration = (ms?: number): string => {
   if (!ms || ms <= 0) return '0:00';
@@ -279,7 +280,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search tracks on Spotify & SoundCloud..."
+                placeholder={l10n('Search tracks on Spotify & SoundCloud...')}
                 className="w-full bg-transparent text-white text-base sm:text-lg font-medium placeholder-white/40 focus:outline-none tracking-tight"
               />
 
@@ -296,7 +297,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                     inputRef.current?.focus();
                   }}
                   className="p-1 rounded-full text-white/40 hover:text-white hover:bg-white/10 transition-all cursor-pointer mr-1.5"
-                  title="Clear"
+                  title={l10n('Clear')}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -306,9 +307,9 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                 type="button"
                 onClick={onClose}
                 className="px-2 py-1 rounded-lg text-[11px] font-mono font-medium text-white/50 bg-white/[0.06] hover:bg-white/[0.12] hover:text-white border border-white/10 transition-all cursor-pointer"
-                title="Close (Esc)"
+                title={l10n('Close (Esc)')}
               >
-                ESC
+                {l10n('ESC')}
               </button>
             </div>
 
@@ -323,7 +324,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                     : 'text-white/50 hover:text-white hover:bg-white/[0.06]'
                 }`}
               >
-                All
+                {l10n('All')}
               </button>
               <button
                 type="button"
@@ -335,7 +336,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                 }`}
               >
                 <SpotifyBrandIcon size={14} />
-                <span>Spotify</span>
+                <span>{l10n('Spotify')}</span>
               </button>
               <button
                 type="button"
@@ -347,7 +348,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                 }`}
               >
                 <SoundCloudBrandIcon size={14} />
-                <span>SoundCloud</span>
+                <span>{l10n('SoundCloud')}</span>
               </button>
             </div>
 
@@ -426,7 +427,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                                   : 'text-[#1DB954] bg-[#1DB954]/20'
                               }`}
                             >
-                              Playing
+                              {l10n('Playing')}
                             </span>
                           )}
                         </div>
@@ -437,12 +438,12 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                           {isSC ? (
                             <span className="text-[10px] font-bold text-[#FF5500] bg-[#FF5500]/15 border border-[#FF5500]/30 px-1.5 py-0.5 rounded-full flex items-center gap-1 shrink-0">
                               <SoundCloudBrandIcon size={12} />
-                              SoundCloud
+                              {l10n('SoundCloud')}
                             </span>
                           ) : (
                             <span className="text-[10px] font-bold text-[#1DB954] bg-[#1DB954]/15 border border-[#1DB954]/30 px-1.5 py-0.5 rounded-full flex items-center gap-1 shrink-0">
                               <SpotifyBrandIcon size={12} />
-                              Spotify
+                              {l10n('Spotify')}
                             </span>
                           )}
                         </div>
@@ -460,9 +461,12 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                 !isLoading && (
                   <div className="py-12 text-center text-white/40 space-y-2">
                     <Music className="w-8 h-8 mx-auto text-white/20" />
-                    <p className="text-sm font-medium">No results found for "{query}"</p>
+                    <p className="text-sm font-medium">
+                      {l10n('No results found for "')}
+                      {query}"
+                    </p>
                     <p className="text-xs text-white/30">
-                      Try searching for a different song or artist name
+                      {l10n('Try searching for a different song or artist name')}
                     </p>
                   </div>
                 )
@@ -473,7 +477,7 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
                     Quick track search on Spotify & SoundCloud
                   </p>
                   <p className="text-xs text-white/35">
-                    Start typing track name, artist, or navigate filters with ↑ ↓ Enter
+                    {l10n('Start typing track name, artist, or navigate filters with ↑ ↓ Enter')}
                   </p>
                 </div>
               )}
@@ -482,8 +486,8 @@ export const SpotifyLiquidSearchModal: React.FC<SpotifyLiquidSearchModalProps> =
             {/* Clean Footer Hint (removed Apple Liquid Glass text) */}
             <div className="px-5 py-2.5 bg-white/[0.03] border-t border-white/[0.06] flex items-center justify-end text-[11px] font-medium text-white/40">
               <div className="flex items-center gap-3">
-                <span className="hidden sm:inline">↑↓ to navigate</span>
-                <span className="hidden sm:inline">↵ to play</span>
+                <span className="hidden sm:inline">{l10n('↑↓ to navigate')}</span>
+                <span className="hidden sm:inline">{l10n('↵ to play')}</span>
               </div>
             </div>
           </motion.div>

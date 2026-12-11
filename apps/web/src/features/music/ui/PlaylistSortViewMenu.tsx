@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Check, List, AlignJustify } from 'lucide-react';
 
 import { SORT_LABELS, type SortKey, type ViewMode } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 export type { SortKey, ViewMode };
 
@@ -87,7 +88,7 @@ export const PlaylistSortViewMenu: React.FC<PlaylistSortViewMenuProps> = ({
     >
       {/* Header: Sort by */}
       <div className="px-3 py-1.5 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-        Sort by
+        {l10n('Sort by')}
       </div>
 
       {sortOptions.map((key) => {
@@ -118,7 +119,7 @@ export const PlaylistSortViewMenu: React.FC<PlaylistSortViewMenuProps> = ({
 
       {/* Header: View as */}
       <div className="px-3 py-1.5 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-        View as
+        {l10n('View as')}
       </div>
 
       {/* Compact */}
@@ -143,7 +144,7 @@ export const PlaylistSortViewMenu: React.FC<PlaylistSortViewMenuProps> = ({
                 : 'text-gray-500 dark:text-gray-400'
             }
           />
-          <span>Compact</span>
+          <span>{l10n('Compact')}</span>
         </div>
         {viewMode === 'compact' && (
           <Check size={15} strokeWidth={2.5} className="text-purple-600 dark:text-purple-400" />
@@ -172,7 +173,7 @@ export const PlaylistSortViewMenu: React.FC<PlaylistSortViewMenuProps> = ({
                 : 'text-gray-500 dark:text-gray-400'
             }
           />
-          <span>List</span>
+          <span>{l10n('List')}</span>
         </div>
         {viewMode === 'list' && (
           <Check size={15} strokeWidth={2.5} className="text-purple-600 dark:text-purple-400" />

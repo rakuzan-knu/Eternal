@@ -12,6 +12,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useUIStore } from '@/shared/model/useUIStore';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import axios from 'axios';
+import { l10n } from '@/shared/lib/i18n';
 
 interface LoginFormProps {
   onSuccess?: (data: AuthResponse) => void;
@@ -100,14 +101,16 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectOnSucce
           className="p-3.5 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-2.5 text-xs text-neutral-300 animate-fadeIn"
         >
           <AlertCircle aria-hidden="true" size={16} className="text-red-500 mt-0.5 flex-shrink-0" />
-          <div className="text-left leading-relaxed">We could not log you in. Try again.</div>
+          <div className="text-left leading-relaxed">
+            {l10n('We could not log you in. Try again.')}
+          </div>
         </div>
       )}
 
       <div className="flex flex-col w-full">
         <Input
-          placeholder="Email address or phone number"
-          aria-label="Email address or phone number"
+          placeholder={l10n('Email address or phone number')}
+          aria-label={l10n('Email address or phone number')}
           {...register('identity')}
           className={
             userNotFoundError
@@ -121,10 +124,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectOnSucce
           <div className="text-xs text-red-500/90 flex items-start gap-1.5 px-1 mt-1 text-left leading-relaxed animate-slideUp">
             <AlertCircle size={14} className="mt-0.5 flex-shrink-0" />
             <span>
-              The email address or mobile phone number you provided is not associated with any
-              account.{' '}
+              {l10n(
+                'The email address or mobile phone number you provided is not associated with any account.',
+              )}{' '}
               <Link to="/forgot-password" className="text-sky-400 hover:underline font-semibold">
-                Find your account and log in
+                {l10n('Find your account and log in')}
               </Link>
             </span>
           </div>
@@ -133,8 +137,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectOnSucce
 
       <div className="flex flex-col w-full">
         <Input
-          placeholder="Password"
-          aria-label="Password"
+          placeholder={l10n('Password')}
+          aria-label={l10n('Password')}
           type={showPass ? 'text' : 'password'}
           {...register('password')}
           className={
@@ -163,7 +167,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectOnSucce
         {wrongPasswordError && (
           <div className="text-xs text-red-500/90 flex items-start gap-1.5 px-1 mt-1 text-left animate-slideUp">
             <AlertCircle size={14} className="mt-[2px] flex-shrink-0" />
-            <span>You entered an incorrect password.</span>
+            <span>{l10n('You entered an incorrect password.')}</span>
           </div>
         )}
       </div>
@@ -172,11 +176,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, redirectOnSucce
         to="/forgot-password"
         className="text-sm font-semibold text-purple-400 hover:underline self-start mt-0.5"
       >
-        Forgot password?
+        {l10n('Forgot password?')}
       </Link>
 
       <Button type="submit" className="mt-2" loading={loginMutation.isPending}>
-        Log in
+        {l10n('Log in')}
       </Button>
     </form>
   );

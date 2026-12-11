@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin } from 'lucide-react';
 import Toggle from '@/shared/ui/Toggle';
 import { usePrivacy, useUpdatePrivacy } from '../../model/usePrivacy';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function NearbyRecommendationsToggle() {
   const { data: privacy } = usePrivacy();
@@ -20,16 +21,19 @@ export default function NearbyRecommendationsToggle() {
           <MapPin size={18} />
         </span>
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm font-semibold text-white">Show me in nearby recommendations</h3>
+          <h3 className="text-sm font-semibold text-white">
+            {l10n('Show me in nearby recommendations')}
+          </h3>
           <p className="mt-1 text-xs text-gray-400 leading-relaxed">
-            Allow users nearby and in your city to discover your profile in Suggested for you. Your
-            exact location is never shared.
+            {l10n(
+              'Allow users nearby and in your city to discover your profile in Suggested for you. Your exact location is never shared.',
+            )}
           </p>
         </div>
         <Toggle
           checked={allowNearby}
           onChange={handleToggle}
-          aria-label="Show in nearby recommendations"
+          aria-label={l10n('Show in nearby recommendations')}
         />
       </div>
     </div>

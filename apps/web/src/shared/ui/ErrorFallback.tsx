@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ErrorFallbackProps {
   error: unknown;
@@ -24,14 +25,15 @@ export const ErrorFallback: React.FC<ErrorFallbackProps> = ({
         <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto text-2xl font-bold">
           !
         </div>
-        <h1 className="text-xl font-bold text-white">Something went wrong</h1>
+        <h1 className="text-xl font-bold text-white">{l10n('Something went wrong')}</h1>
         <p className="text-sm text-gray-400">
-          An unexpected error occurred in the application. Our team has already received an
-          automated bug report.
+          {l10n(
+            'An unexpected error occurred in the application. Our team has already received an automated bug report.',
+          )}
         </p>
         {import.meta.env.DEV && (
           <div className="mt-4 text-left bg-[#0f0f11] p-4 rounded-lg border border-red-500/30 overflow-auto max-h-96 text-xs font-mono text-red-300">
-            <div className="font-bold text-red-400 mb-2">DEV Diagnostic Info:</div>
+            <div className="font-bold text-red-400 mb-2">{l10n('DEV Diagnostic Info:')}</div>
             <div className="mb-2 font-semibold break-all">{errorMessage}</div>
             {errorStack && (
               <pre className="whitespace-pre-wrap text-gray-400 text-[11px] overflow-x-auto">
@@ -41,7 +43,7 @@ export const ErrorFallback: React.FC<ErrorFallbackProps> = ({
             {componentStack && (
               <details className="mt-2 text-gray-500">
                 <summary className="cursor-pointer text-gray-400 hover:text-white">
-                  Component Stack
+                  {l10n('Component Stack')}
                 </summary>
                 <pre className="whitespace-pre-wrap mt-1 text-[11px] overflow-x-auto">
                   {componentStack}
@@ -58,7 +60,7 @@ export const ErrorFallback: React.FC<ErrorFallbackProps> = ({
             }}
             className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-colors cursor-pointer shadow-lg shadow-indigo-600/20 active:scale-95"
           >
-            Reload Page
+            {l10n('Reload Page')}
           </button>
         </div>
       </div>

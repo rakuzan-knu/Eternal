@@ -5,6 +5,7 @@ import { triggerReactionBurst } from '../lib/reactionBurstEngine';
 import { getChatBackgroundLuminance } from '../lib/themeUtils';
 import { useAccountsStore } from '@/shared/model/useAccountsStore';
 import TelegramAppleEmoji from './Call/TelegramAppleEmoji';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReactionBadgeProps {
   reaction: ReactionSummary;
@@ -305,7 +306,7 @@ export default function ReactionBadge({
                       {displayName}
                       {isSelf && (
                         <span className="text-purple-300 ml-1 text-[10px] font-semibold">
-                          (You)
+                          {l10n('(You)')}
                         </span>
                       )}
                     </span>

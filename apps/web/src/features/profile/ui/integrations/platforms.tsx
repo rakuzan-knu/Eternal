@@ -1,3 +1,6 @@
+import { useMemo } from 'react';
+import { isFeatureEnabled, type FeatureKey } from '@social-network/shared-features';
+import { useFeatureSwitchesStore } from '@/shared/model/useFeatureSwitchesStore';
 import React from 'react';
 import {
   GitHubBrandIcon,
@@ -76,3 +79,11 @@ export const PLATFORMS_LIST: PlatformConfig[] = [
     authProviderName: 'Roblox Open Cloud',
   },
 ];
+
+export function useEnabledPlatforms(): PlatformConfig[] {
+  const switches = useFeatureSwitchesStore((state) => state.snapshot.switches);
+  return useMemo(
+    () => PLATFORMS_LIST.filter((p) => isFeatureEnabled(switches, p.id as FeatureKey)),
+    [switches],
+  );
+}

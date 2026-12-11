@@ -21,6 +21,7 @@ import { ShowcasePrivacy, type UpdateShowcaseDto } from '@backend/common/contrac
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useShowcase, useUpdateShowcase } from '@/entities/showcase/model/useShowcase';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export const ACCENT_COLORS = [
   '#6366f1', // Indigo
@@ -254,8 +255,9 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
           Profile Showcase & Widgets
         </h3>
         <p className="text-xs text-gray-400 mt-1 leading-relaxed">
-          Configure dynamic widgets, accent glow styling, and granular visibility tiers on your
-          profile.
+          {l10n(
+            'Configure dynamic widgets, accent glow styling, and granular visibility tiers on your profile.',
+          )}
         </p>
       </div>
 
@@ -264,7 +266,7 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-gray-300 flex items-center gap-1.5">
             <Eye size={14} className="text-cyan-400" />
-            Live Preview Window
+            {l10n('Live Preview Window')}
           </span>
         </div>
 
@@ -296,10 +298,10 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-[11px] font-bold text-white leading-none truncate">
-                  Listening to music
+                  {l10n('Listening to music')}
                 </span>
                 <span className="text-[10px] text-gray-400 mt-0.5 truncate">
-                  Starboy • The Weeknd
+                  {l10n('Starboy • The Weeknd')}
                 </span>
               </div>
             </div>
@@ -325,7 +327,7 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
           <div className="flex flex-col gap-1.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/8 relative overflow-hidden">
             <div className="flex items-center justify-between">
               <span className="text-[9px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1">
-                <Flame size={11} /> Favorite
+                <Flame size={11} /> {l10n('Favorite')}
               </span>
               <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-400/10 text-amber-300 border border-amber-400/20">
                 ★ 9.7
@@ -334,12 +336,14 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
 
             <div className="flex items-center justify-between gap-2">
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-white leading-tight">ELDEN RING</span>
-                <span className="text-[9px] text-gray-400">Favorite Title</span>
+                <span className="text-xs font-bold text-white leading-tight">
+                  {l10n('ELDEN RING')}
+                </span>
+                <span className="text-[9px] text-gray-400">{l10n('Favorite Title')}</span>
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-white/[0.04] border border-white/8 text-gray-300">
-                  🎮 Teammates
+                  {l10n('🎮 Teammates')}
                 </span>
                 <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-white/[0.04] border border-white/8 text-gray-300">
                   🏆 100%
@@ -353,16 +357,16 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
                 <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-white/10 text-white border border-white/10">
-                  <Gamepad2 size={10} /> Games
+                  <Gamepad2 size={10} /> {l10n('Games')}
                 </span>
                 <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-lg text-gray-400">
-                  <Tv size={10} /> Anime
+                  <Tv size={10} /> {l10n('Anime')}
                 </span>
                 <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-lg text-gray-400">
-                  <Film size={10} /> Cinema
+                  <Film size={10} /> {l10n('Cinema')}
                 </span>
               </div>
-              <span className="text-[9px] text-gray-500">Top 5 Slots</span>
+              <span className="text-[9px] text-gray-500">{l10n('Top 5 Slots')}</span>
             </div>
 
             <div className="grid grid-cols-5 gap-1.5">
@@ -388,7 +392,7 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
               {/* Slot 5: Empty Slot */}
               <div className="relative aspect-[3/4] rounded-lg border border-dashed border-white/15 bg-white/[0.01] flex flex-col items-center justify-center gap-0.5 text-gray-500 hover:text-gray-300 hover:border-white/30 transition-all cursor-pointer">
                 <Plus size={12} />
-                <span className="text-[8px] font-medium">Slot 5</span>
+                <span className="text-[8px] font-medium">{l10n('Slot 5')}</span>
               </div>
             </div>
           </div>
@@ -397,7 +401,9 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
 
       {/* Accent Color Theme Picker (Preset swatches + Custom RGB circle) */}
       <div className="flex flex-col gap-2.5">
-        <label className="text-xs font-bold text-gray-300">Custom Accent Glow Color:</label>
+        <label className="text-xs font-bold text-gray-300">
+          {l10n('Custom Accent Glow Color:')}
+        </label>
         <div className="flex items-center gap-2.5 flex-wrap">
           {ACCENT_COLORS.map((color) => {
             const isSelected = accentColor.toLowerCase() === color.toLowerCase();
@@ -437,7 +443,7 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
                 value={accentColor}
                 onChange={(e) => setAccentColor(e.target.value)}
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full p-0 border-0"
-                aria-label="Custom RGB color picker"
+                aria-label={l10n('Custom RGB color picker')}
               />
               {isCustomColor ? (
                 <Check size={14} className="text-white drop-shadow pointer-events-none" />
@@ -455,13 +461,13 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
       {/* Granular Privacy Tiers with Custom Animated Selects */}
       <div className="flex flex-col gap-2.5 pt-4 border-t border-white/6">
         <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">
-          Privacy Visibility:
+          {l10n('Privacy Visibility:')}
         </span>
 
         <div className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] border border-white/8 hover:border-white/12 transition-colors">
           <div>
             <span className="text-xs font-bold text-white block">
-              Personal Information Visibility
+              {l10n('Personal Information Visibility')}
             </span>
             <span className="text-[10px] text-gray-500">Birthday, age, pronouns & clock</span>
           </div>
@@ -508,12 +514,12 @@ export const ProfileShowcaseSettingsSection: React.FC = () => {
           {updateMutation.isPending ? (
             <>
               <Loader2 size={16} className="animate-spin" />
-              <span>Saving...</span>
+              <span>{l10n('Saving...')}</span>
             </>
           ) : (
             <>
               <Check size={16} />
-              <span>Save Showcase Settings</span>
+              <span>{l10n('Save Showcase Settings')}</span>
             </>
           )}
         </button>

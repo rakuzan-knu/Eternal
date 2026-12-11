@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { RefreshCw, Trash2, Send, Play, Pause, Square, Camera, Check } from 'lucide-react';
 import { RecordedPayload, RecordState } from '../model/useMediaRecorderGesture';
+import { l10n } from '@/shared/lib/i18n';
 
 interface VideoNoteRecorderCircleProps {
   recordState: RecordState;
@@ -163,7 +164,7 @@ export default function VideoNoteRecorderCircle({
         {isCameraMenuOpen && availableCameras.length > 1 && recordState !== 'preview' && (
           <div className="absolute bottom-14 inset-x-4 z-30 rounded-2xl bg-[#14151f]/95 backdrop-blur-2xl border border-white/15 p-1.5 shadow-[0_16px_50px_rgba(0,0,0,0.85)] animate-popIn">
             <div className="text-[10px] font-semibold text-gray-400 px-2.5 py-1 uppercase tracking-wider">
-              Select Camera
+              {l10n('Select Camera')}
             </div>
             <div className="max-h-36 overflow-y-auto custom-scrollbar flex flex-col gap-0.5">
               {availableCameras.map((cam) => {
@@ -242,7 +243,7 @@ export default function VideoNoteRecorderCircle({
           <button
             type="button"
             onClick={onDiscard}
-            title="Discard video note"
+            title={l10n('Discard video note')}
             className="w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:text-red-400 hover:bg-white/10 transition-colors"
           >
             <Trash2 size={18} />
@@ -252,7 +253,7 @@ export default function VideoNoteRecorderCircle({
             <button
               type="button"
               onClick={onPausePreview}
-              title="Pause to review"
+              title={l10n('Pause to review')}
               className="w-10 h-10 rounded-full flex items-center justify-center text-purple-300 hover:bg-purple-500/20 transition-colors"
             >
               <Square size={16} className="fill-current" />
@@ -262,7 +263,7 @@ export default function VideoNoteRecorderCircle({
           <button
             type="button"
             onClick={onSend}
-            title="Send video note"
+            title={l10n('Send video note')}
             className="w-10 h-10 rounded-full flex items-center justify-center bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all active:scale-95"
           >
             <Send size={16} className="translate-x-[0.5px]" />

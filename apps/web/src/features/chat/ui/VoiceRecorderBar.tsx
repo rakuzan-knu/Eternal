@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Trash2, Square, Send, Play, Pause, ChevronLeft, Lock } from 'lucide-react';
 import { RecordedPayload, RecordState } from '../model/useMediaRecorderGesture';
+import { l10n } from '@/shared/lib/i18n';
 
 interface VoiceRecorderBarProps {
   recordState: RecordState;
@@ -127,7 +128,9 @@ export default function VoiceRecorderBar({
               }}
             >
               <ChevronLeft size={14} className="animate-pulse text-purple-400" />
-              <span className="text-[11px] font-medium text-gray-300">Slide to cancel</span>
+              <span className="text-[11px] font-medium text-gray-300">
+                {l10n('Slide to cancel')}
+              </span>
             </div>
 
             {/* Slide to Lock hint */}
@@ -148,7 +151,7 @@ export default function VoiceRecorderBar({
             <button
               type="button"
               onClick={onDiscard}
-              title="Discard recording"
+              title={l10n('Discard recording')}
               className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-red-400 hover:bg-white/10 transition-colors"
             >
               <Trash2 size={16} />
@@ -159,7 +162,7 @@ export default function VoiceRecorderBar({
               <button
                 type="button"
                 onClick={onPausePreview}
-                title="Pause to listen"
+                title={l10n('Pause to listen')}
                 className="w-8 h-8 flex items-center justify-center rounded-full text-purple-300 hover:bg-purple-500/20 transition-colors"
               >
                 <Square size={14} className="fill-current" />
@@ -170,7 +173,7 @@ export default function VoiceRecorderBar({
             <button
               type="button"
               onClick={onSend}
-              title="Send voice note"
+              title={l10n('Send voice note')}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white shadow-[0_0_12px_rgba(168,85,247,0.5)] transition-all active:scale-95"
             >
               <Send size={14} className="translate-x-[0.5px]" />

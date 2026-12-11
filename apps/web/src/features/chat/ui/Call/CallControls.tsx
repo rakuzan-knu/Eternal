@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -24,6 +25,7 @@ import {
   CameraSettingsPopover,
   CameraPreviewModal,
 } from './CallDevicePopovers';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * Component that renders an icon with an animated strike-through slash line
@@ -123,6 +125,7 @@ export function CallControls({
   onOpenSettings,
   onSendReaction,
 }: CallControlsProps) {
+  const soundboardOn = useFeatureEnabled('soundboard');
   const [isReactionsOpen, setIsReactionsOpen] = useState(false);
   const [isToolsSheetOpen, setIsToolsSheetOpen] = useState(false);
   const [activePopover, setActivePopover] = useState<'mic' | 'audio' | 'camera' | null>(null);
@@ -200,8 +203,8 @@ export function CallControls({
                 e.stopPropagation();
                 setActivePopover((prev) => (prev === 'mic' ? null : 'mic'));
               }}
-              title="Microphone settings"
-              aria-label="Device settings"
+              title={l10n('Microphone settings')}
+              aria-label={l10n('Device settings')}
               className={`h-11 sm:h-12 px-2 flex items-center justify-center transition-colors ${
                 isMuted
                   ? 'hover:bg-rose-500/20 text-rose-400'
@@ -260,8 +263,8 @@ export function CallControls({
                   e.stopPropagation();
                   setActivePopover((prev) => (prev === 'audio' ? null : 'audio'));
                 }}
-                title="Audio and output settings"
-                aria-label="Output settings"
+                title={l10n('Audio and output settings')}
+                aria-label={l10n('Output settings')}
                 className={`h-11 sm:h-12 px-2 flex items-center justify-center transition-colors ${
                   isDeafened
                     ? 'hover:bg-rose-500/20 text-rose-400'
@@ -319,8 +322,8 @@ export function CallControls({
                 e.stopPropagation();
                 setActivePopover((prev) => (prev === 'camera' ? null : 'camera'));
               }}
-              title="Camera settings"
-              aria-label="Camera settings"
+              title={l10n('Camera settings')}
+              aria-label={l10n('Camera settings')}
               className={`h-11 sm:h-12 px-2 flex items-center justify-center transition-colors ${
                 !isVideoOff
                   ? 'hover:bg-emerald-500/20 text-emerald-400'
@@ -357,7 +360,7 @@ export function CallControls({
           {isScreenSharing ? <MonitorX size={20} /> : <MonitorUp size={20} />}
           {isScreenAudioSharing && (
             <span
-              title="System audio is sharing"
+              title={l10n('System audio is sharing')}
               className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-zinc-950 flex items-center justify-center animate-pulse"
             />
           )}
@@ -367,8 +370,8 @@ export function CallControls({
         <div className="relative shrink-0">
           <button
             onClick={() => setIsReactionsOpen((prev) => !prev)}
-            title="Send reaction"
-            aria-label="Send reaction"
+            title={l10n('Send reaction')}
+            aria-label={l10n('Send reaction')}
             className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full transition-all duration-200 ${
               isReactionsOpen
                 ? 'bg-pink-500/25 text-pink-300 border border-pink-500/40 shadow-[0_0_12px_rgba(236,72,153,0.3)]'
@@ -381,7 +384,7 @@ export function CallControls({
           {isReactionsOpen && (
             <div
               role="toolbar"
-              aria-label="Reactions"
+              aria-label={l10n('Reactions')}
               className="absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 p-1.5 sm:p-2 bg-zinc-900/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl flex items-center gap-1 sm:gap-1.5 animate-in fade-in zoom-in-95 duration-150 max-w-[85vw] overflow-x-auto"
             >
               {REACTION_EMOJIS.map((emoji) => (
@@ -402,35 +405,40 @@ export function CallControls({
         </div>
 
         {/* 5. Soundboard Button */}
-        <div className="relative shrink-0">
-          <button
-            type="button"
-            data-soundboard-trigger="true"
-            onClick={toggleSoundboard}
-            title={isSoundboardOpen ? 'Close soundboard' : 'Soundboard'}
-            aria-label="Soundboard"
-            className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full transition-all duration-200 ${
-              isSoundboardOpen
-                ? 'bg-purple-600/30 text-purple-300 border border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
-                : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
-            }`}
-          >
-            <Radio size={20} className={isSoundboardOpen ? 'text-purple-300' : 'text-purple-400'} />
-          </button>
+        {soundboardOn && (
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              data-soundboard-trigger="true"
+              onClick={toggleSoundboard}
+              title={isSoundboardOpen ? 'Close soundboard' : 'Soundboard'}
+              aria-label={l10n('Soundboard')}
+              className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full transition-all duration-200 ${
+                isSoundboardOpen
+                  ? 'bg-purple-600/30 text-purple-300 border border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
+                  : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
+              }`}
+            >
+              <Radio
+                size={20}
+                className={isSoundboardOpen ? 'text-purple-300' : 'text-purple-400'}
+              />
+            </button>
 
-          <SoundboardPopover
-            isOpen={isSoundboardOpen}
-            onClose={() => setIsSoundboardOpen(false)}
-            conversationId={conversationId}
-          />
-        </div>
+            <SoundboardPopover
+              isOpen={isSoundboardOpen}
+              onClose={() => setIsSoundboardOpen(false)}
+              conversationId={conversationId}
+            />
+          </div>
+        )}
 
         {/* Interactive Whiteboard (Desktop shortcut) */}
         <div className="hidden xl:flex items-center gap-2.5">
           <button
             onClick={toggleWhiteboard}
             title={isWhiteboardOpen ? 'Close whiteboard (W)' : 'Whiteboard (W)'}
-            aria-label="Whiteboard"
+            aria-label={l10n('Whiteboard')}
             className={`w-11 h-11 flex items-center justify-center rounded-full transition-all duration-200 ${
               isWhiteboardOpen
                 ? 'bg-amber-500/25 text-amber-300 hover:bg-amber-500/35 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.3)]'
@@ -444,8 +452,8 @@ export function CallControls({
         {/* More Tools Sheet Button (Available on all screens) */}
         <button
           onClick={() => setIsToolsSheetOpen(true)}
-          title="More tools"
-          aria-label="More tools"
+          title={l10n('More tools')}
+          aria-label={l10n('More tools')}
           className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full transition-all duration-200 shrink-0 bg-white/10 text-white hover:bg-white/20 border border-white/10"
         >
           <LayoutGrid size={20} />
@@ -454,8 +462,8 @@ export function CallControls({
         {/* 6. End Call Button */}
         <button
           onClick={onEndCall}
-          title="Leave call"
-          aria-label="Leave call"
+          title={l10n('Leave call')}
+          aria-label={l10n('Leave call')}
           className="w-12 sm:w-14 h-11 sm:h-12 px-3 sm:px-4 flex items-center justify-center rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/30 transition-all duration-200 hover:scale-105 shrink-0"
         >
           <PhoneOff size={20} />

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useLanguageStore } from '../../../shared/lib/language/languageStore';
 import { getLegalTranslation, PrivacySection } from '../data/privacyTranslations';
+import { l10n } from '@/shared/lib/i18n';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   ShieldCheck: <ShieldCheck className="w-4 h-4" />,
@@ -56,7 +57,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
   return (
     <nav
-      aria-label="Table of Contents"
+      aria-label={l10n('Table of Contents')}
       className="table-of-contents sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto custom-scrollbar p-5 rounded-2xl bg-[#0e0a1f]/70 border border-purple-800/30 backdrop-blur-xl shadow-2xl flex flex-col justify-between select-none"
     >
       <div>
@@ -129,7 +130,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
           type="button"
           onClick={handlePrint}
           className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-purple-950/40 hover:bg-purple-900/50 border border-purple-800/40 hover:border-purple-500/50 text-[11px] font-semibold text-purple-200 transition-all active:scale-95"
-          title="Print or Save as PDF"
+          title={l10n('Print or Save as PDF')}
         >
           <Printer className="w-3.5 h-3.5 text-purple-400" />
           <span>{t.print}</span>

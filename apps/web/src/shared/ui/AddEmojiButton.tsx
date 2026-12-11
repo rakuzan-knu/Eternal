@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Smile } from 'lucide-react';
 import type { EmojiStyle, Theme } from 'emoji-picker-react';
 import { useThemeStore, isCurrentThemeLight } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 const EmojiPicker = lazy(() => import('emoji-picker-react'));
 
@@ -233,7 +234,7 @@ export const AddEmojiButton: React.FC<AddEmojiButtonProps> = ({
         ref={buttonRef}
         type="button"
         onClick={handleToggle}
-        title="Add Emoji"
+        title={l10n('Add Emoji')}
         className={`rounded-xl p-2 transition-all duration-200 cursor-pointer ${
           isButtonActive
             ? 'bg-purple-500/20 text-purple-600 dark:text-purple-300 scale-105'

@@ -397,6 +397,10 @@ export default defineConfig({
         __dirname,
         '../../packages/shared/features/src/index.ts',
       ),
+      '@social-network/shared-i18n': path.resolve(
+        __dirname,
+        '../../packages/shared/i18n/src/index.ts',
+      ),
       '@social-network/shared-permissions': path.resolve(
         __dirname,
         '../../packages/shared/permissions/src/index.ts',

@@ -87,6 +87,8 @@ model User {
   lastSeenAt       DateTime?
   autoDeletePeriod AutoDeletePeriod @default(OFF)
   defaultChatTheme String?          @map("default_chat_theme")
+  /// Interface language (BCP 47, e.g. "uk"); null means English.
+  language         String?          @db.VarChar(16)
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
@@ -1815,6 +1817,8 @@ enum StaffRole {
   moderator
   junior_moderator
   community_moderator
+  investor
+  security
 
   @@map("staff_role")
 }
@@ -1836,6 +1840,7 @@ model UserRole {
   grantedAt   DateTime      @default(now()) @map("granted_at")
   expiresAt   DateTime?     @map("expires_at")
   note        String?
+  deniedPermissions String[] @default([]) @map("denied_permissions")
 
   user User @relation("UserRoles", fields: [userId], references: [id], onDelete: Cascade)
 

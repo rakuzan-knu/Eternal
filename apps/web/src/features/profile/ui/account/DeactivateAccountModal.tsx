@@ -20,6 +20,7 @@ import { useUpdateShowcase } from '@/entities/showcase/model/useShowcase';
 import { ShowcasePrivacy } from '@backend/common/contracts';
 import { securityApi } from '../../api/securityApi';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
+import { l10n } from '@/shared/lib/i18n';
 
 function addToast(title: string, body: string) {
   useMessageToastStore.getState().addToast({
@@ -237,7 +238,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
           <button
             type="button"
             onClick={requestClose}
-            aria-label="Close"
+            aria-label={l10n('Close')}
             className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors active:scale-90 z-20 cursor-pointer"
           >
             <X size={17} />
@@ -258,17 +259,17 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                     <Lock size={26} />
                   </div>
                   <h2 className="text-xl font-bold text-gray-950 dark:text-white">
-                    Deactivate Account
+                    {l10n('Deactivate Account')}
                   </h2>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 max-w-xs leading-relaxed">
-                    For your security, please enter your account password to continue.
+                    {l10n('For your security, please enter your account password to continue.')}
                   </p>
                 </div>
 
                 <form onSubmit={handleVerifyPassword} className="flex flex-col gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                      Your Password
+                      {l10n('Your Password')}
                     </label>
                     <div className="relative">
                       <input
@@ -279,7 +280,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                           setPassword(e.target.value);
                           setError(null);
                         }}
-                        placeholder="Enter your current password"
+                        placeholder={l10n('Enter your current password')}
                         className="w-full h-11 pl-4 pr-11 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-sm text-gray-950 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-amber-500/60 transition-colors"
                       />
                       <button
@@ -305,7 +306,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                       onClick={requestClose}
                       className="flex-1 h-11 rounded-2xl text-xs sm:text-sm font-semibold bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300 transition-all active:scale-[0.98] cursor-pointer"
                     >
-                      Cancel
+                      {l10n('Cancel')}
                     </button>
                     <button
                       type="submit"
@@ -316,7 +317,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                         <Loader2 size={16} className="animate-spin" />
                       ) : (
                         <>
-                          <span>Next</span>
+                          <span>{l10n('Next')}</span>
                           <ChevronRight size={16} />
                         </>
                       )}
@@ -339,11 +340,12 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                   </div>
                   <div className="flex flex-col min-w-0">
                     <h2 className="text-lg font-bold text-gray-950 dark:text-white leading-snug">
-                      Deactivation Duration
+                      {l10n('Deactivation Duration')}
                     </h2>
                     <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                      During this period, your profile, showcases, and activity will be hidden from
-                      other users.
+                      {l10n(
+                        'During this period, your profile, showcases, and activity will be hidden from other users.',
+                      )}
                     </p>
                   </div>
                 </div>
@@ -351,7 +353,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                 {/* Units Segmented Control */}
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                    Time Unit:
+                    {l10n('Time Unit:')}
                   </label>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/8 dark:border-white/8">
                     {UNITS.map((unit) => {
@@ -379,7 +381,8 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                   <div className="flex flex-col gap-3 p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/8 dark:border-white/8">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                        Duration ({activeUnitConfig.label.toLowerCase()}):
+                        {l10n('Duration (')}
+                        {activeUnitConfig.label.toLowerCase()}):
                       </span>
                       <div className="flex items-center gap-2">
                         <button
@@ -410,7 +413,9 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
 
                     {/* Quick Presets */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-[11px] text-gray-500 font-medium mr-1">Quick:</span>
+                      <span className="text-[11px] text-gray-500 font-medium mr-1">
+                        {l10n('Quick:')}
+                      </span>
                       {activeUnitConfig.presets.map((preset) => (
                         <button
                           key={preset}
@@ -432,11 +437,12 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                     <InfinityIcon size={24} className="text-amber-500 shrink-0 mt-0.5" />
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
-                        Indefinite Deactivation
+                        {l10n('Indefinite Deactivation')}
                       </span>
                       <p className="text-[11px] text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                        Your profile will remain completely private until you manually enable it
-                        back in your privacy settings.
+                        {l10n(
+                          'Your profile will remain completely private until you manually enable it back in your privacy settings.',
+                        )}
                       </p>
                     </div>
                   </div>
@@ -445,13 +451,15 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                 {/* Live Preview Info Banner */}
                 <div className="p-3.5 rounded-2xl bg-black/5 dark:bg-white/[0.03] border border-black/8 dark:border-white/8 flex flex-col gap-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-500 dark:text-gray-400">Duration:</span>
+                    <span className="text-gray-500 dark:text-gray-400">{l10n('Duration:')}</span>
                     <span className="font-bold text-gray-950 dark:text-white">
                       {formatDurationLabel(selectedUnit, amount)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-500 dark:text-gray-400">Hidden until:</span>
+                    <span className="text-gray-500 dark:text-gray-400">
+                      {l10n('Hidden until:')}
+                    </span>
                     <span className="font-semibold text-amber-600 dark:text-amber-400 text-right">
                       {formattedTargetDate}
                     </span>
@@ -471,7 +479,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                     disabled={isSubmitting}
                     className="flex-1 h-11 rounded-2xl text-xs sm:text-sm font-semibold bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300 transition-all active:scale-[0.98] cursor-pointer"
                   >
-                    Back
+                    {l10n('Back')}
                   </button>
                   <button
                     type="button"
@@ -484,7 +492,7 @@ export default function DeactivateAccountModal({ onClose }: DeactivateAccountMod
                     ) : (
                       <>
                         <ShieldCheck size={16} />
-                        <span>Deactivate Account</span>
+                        <span>{l10n('Deactivate Account')}</span>
                       </>
                     )}
                   </button>

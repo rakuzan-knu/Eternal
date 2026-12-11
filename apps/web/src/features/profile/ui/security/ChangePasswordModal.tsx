@@ -3,6 +3,7 @@ import { Lock, Eye, EyeOff, Check, Loader2, X } from 'lucide-react';
 import { AxiosError } from 'axios';
 import Modal from '@/shared/ui/Modal';
 import { useChangePassword } from '../../model/useChangePassword';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChangePasswordModalProps {
   onClose: () => void;
@@ -64,7 +65,7 @@ export default function ChangePasswordModal({ onClose }: ChangePasswordModalProp
           <button
             type="button"
             onClick={requestClose}
-            aria-label="Close"
+            aria-label={l10n('Close')}
             className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors active:scale-90 cursor-pointer"
           >
             <X size={16} />
@@ -73,9 +74,11 @@ export default function ChangePasswordModal({ onClose }: ChangePasswordModalProp
             <div className="w-14 h-14 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center mb-4 text-gray-950 dark:text-white">
               <Lock size={26} className="text-gray-950 dark:text-white" />
             </div>
-            <h2 className="text-lg font-bold text-gray-950 dark:text-white">Change password</h2>
+            <h2 className="text-lg font-bold text-gray-950 dark:text-white">
+              {l10n('Change password')}
+            </h2>
             <p className="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-              Other active sessions will be signed out after you change it.
+              {l10n('Other active sessions will be signed out after you change it.')}
             </p>
           </div>
 
@@ -90,7 +93,7 @@ export default function ChangePasswordModal({ onClose }: ChangePasswordModalProp
                   setCurrent(e.target.value);
                   setError(null);
                 }}
-                placeholder="Current password"
+                placeholder={l10n('Current password')}
                 className={inputCls}
               />
               <button
@@ -111,7 +114,7 @@ export default function ChangePasswordModal({ onClose }: ChangePasswordModalProp
                 setNext(e.target.value);
                 setError(null);
               }}
-              placeholder="New password"
+              placeholder={l10n('New password')}
               className={inputCls}
             />
             <input
@@ -122,19 +125,19 @@ export default function ChangePasswordModal({ onClose }: ChangePasswordModalProp
                 setConfirm(e.target.value);
                 setError(null);
               }}
-              placeholder="Confirm new password"
+              placeholder={l10n('Confirm new password')}
               className={inputCls}
             />
           </div>
 
           {tooShort && (
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
-              Use at least {MIN_LENGTH} characters.
+              {l10n('Use at least')} {MIN_LENGTH} {l10n('characters.')}
             </p>
           )}
           {mismatch && (
             <p className="text-xs text-amber-500 dark:text-amber-400 mt-3">
-              Passwords do not match.
+              {l10n('Passwords do not match.')}
             </p>
           )}
           {error && (
@@ -150,7 +153,7 @@ export default function ChangePasswordModal({ onClose }: ChangePasswordModalProp
               <Loader2 size={16} className="animate-spin" />
             ) : done ? (
               <>
-                <Check size={16} /> Password changed
+                <Check size={16} /> {l10n('Password changed')}
               </>
             ) : (
               'Change password'

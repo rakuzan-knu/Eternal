@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, Sparkles, Edit3 } from 'lucide-react';
 import { MessageView } from '../../../entities/chat/model/types';
 import Avatar from '@/shared/ui/Avatar';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SystemMessageClusterProps {
   messages: MessageView[];
@@ -59,7 +60,7 @@ export default function SystemMessageCluster({
             }}
             className="text-purple-400 hover:text-purple-300 font-semibold hover:underline transition ml-1 cursor-pointer"
           >
-            Edit group
+            {l10n('Edit group')}
           </button>
           <span className="text-[10px] text-gray-400 ml-1.5 font-mono">
             {formatMessageTime(msg.createdAt)}
@@ -92,7 +93,7 @@ export default function SystemMessageCluster({
         onClick={() => setIsExpanded(!isExpanded)}
         data-testid="system-message-cluster-toggle"
         className="group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#161724]/95 border border-purple-500/30 hover:border-purple-500/50 shadow-[0_4px_20px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] text-xs text-purple-200 hover:text-white transition-all active:scale-95 cursor-pointer"
-        title="Click to view details"
+        title={l10n('Click to view details')}
       >
         <Sparkles
           size={13}
@@ -152,7 +153,7 @@ export default function SystemMessageCluster({
                   }}
                   className="text-purple-400 hover:text-purple-300 font-semibold hover:underline transition cursor-pointer"
                 >
-                  Edit
+                  {l10n('Edit')}
                 </button>
                 <span className="text-[10px] text-gray-400 font-mono">
                   {formatMessageTime(msg.createdAt)}

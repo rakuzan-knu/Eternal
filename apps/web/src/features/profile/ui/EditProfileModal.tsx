@@ -65,10 +65,11 @@ import {
 import { IMAGE_UPLOAD_ACCEPT } from '@social-network/shared-contracts';
 import { useShowcase } from '@/entities/showcase/model/useShowcase';
 import { ConfigureIntegrationModal } from './integrations/ConfigureIntegrationModal';
-import { PLATFORMS_LIST, type PlatformConfig } from './integrations/platforms';
+import { useEnabledPlatforms, type PlatformConfig } from './integrations/platforms';
 import { UnlinkConfirmationModal } from './integrations/UnlinkConfirmationModal';
 import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { FloatingSelectionToolbar, SelectionFormatType } from '@/shared/ui/editor';
+import { l10n } from '@/shared/lib/i18n';
 
 function addProfileToast(title: string, body: string) {
   useMessageToastStore.getState().addToast({
@@ -146,6 +147,7 @@ const TABS_CONFIG: MainTab[] = [
 ];
 
 export default function EditProfileModal() {
+  const enabledPlatforms = useEnabledPlatforms();
   const isEditProfileOpen = useUIStore((s) => s.isEditProfileOpen);
   const closeEditProfile = useUIStore((s) => s.closeEditProfile);
   const editProfileInitialTab = useUIStore((s) => s.editProfileInitialTab);
@@ -1032,7 +1034,7 @@ export default function EditProfileModal() {
         <button
           type="button"
           onClick={requestClose}
-          aria-label="Close"
+          aria-label={l10n('Close')}
           className="absolute top-4 right-4 z-30 p-2 text-gray-500 hover:text-gray-950 hover:bg-black/10 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 rounded-full transition-all duration-200 cursor-pointer"
         >
           <X size={20} />
@@ -1077,7 +1079,7 @@ export default function EditProfileModal() {
                 onClick={() => handleSectionClick('account', 'sec-account-info')}
                 className="flex items-center gap-1 text-[11px] text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white transition-colors truncate"
               >
-                <span>Edit profile...</span>
+                <span>{l10n('Edit profile...')}</span>
                 <Pencil size={11} className="shrink-0" />
               </button>
             </div>
@@ -1090,10 +1092,10 @@ export default function EditProfileModal() {
             />
             <input
               type="text"
-              aria-label="Search settings"
+              aria-label={l10n('Search settings')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search"
+              placeholder={l10n('Search')}
               className="w-full bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.06] rounded-xl pl-9 pr-3 py-2 text-xs text-gray-950 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-black/20 dark:focus:border-white/20 transition-all duration-200"
             />
           </div>
@@ -1195,7 +1197,7 @@ export default function EditProfileModal() {
                 className="flex items-center gap-3 px-3 py-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-500/10 hover:text-red-500 dark:hover:text-red-300 transition-all text-xs font-semibold"
               >
                 <LogOut size={16} className="text-red-400" />
-                <span>Log Out</span>
+                <span>{l10n('Log Out')}</span>
               </button>
 
               <div className="flex flex-col gap-1.5 px-3 pt-1 text-[11px] text-gray-500 leading-tight">
@@ -1206,7 +1208,7 @@ export default function EditProfileModal() {
                     rel="noopener noreferrer"
                     className="hover:text-purple-400 transition-colors"
                   >
-                    Privacy Policy
+                    {l10n('Privacy Policy')}
                   </a>
                   <span>•</span>
                   <a
@@ -1215,7 +1217,7 @@ export default function EditProfileModal() {
                     rel="noopener noreferrer"
                     className="hover:text-purple-400 transition-colors"
                   >
-                    Terms of Service
+                    {l10n('Terms of Service')}
                   </a>
                 </div>
 
@@ -1225,7 +1227,7 @@ export default function EditProfileModal() {
                     onClick={() => setIsMoreMenuOpen((prev) => !prev)}
                     className="text-gray-400 hover:text-blue-400 font-medium transition-colors underline focus:outline-none"
                   >
-                    More
+                    {l10n('More')}
                   </button>
 
                   {isMoreMenuOpen && (
@@ -1237,7 +1239,7 @@ export default function EditProfileModal() {
                         onClick={() => setIsMoreMenuOpen(false)}
                         className="w-full text-left px-3 py-2 rounded-xl text-xs text-gray-200 hover:text-white hover:bg-white/[0.08] transition-colors font-medium block"
                       >
-                        What's New
+                        {l10n("What's New")}
                       </a>
                       <a
                         href="/acknowledgements"
@@ -1246,7 +1248,7 @@ export default function EditProfileModal() {
                         onClick={() => setIsMoreMenuOpen(false)}
                         className="w-full text-left px-3 py-2 rounded-xl text-xs text-gray-200 hover:text-white hover:bg-white/[0.08] transition-colors font-medium block"
                       >
-                        Acknowledgements
+                        {l10n('Acknowledgements')}
                       </a>
                       <a
                         href="/safety"
@@ -1255,7 +1257,7 @@ export default function EditProfileModal() {
                         onClick={() => setIsMoreMenuOpen(false)}
                         className="w-full text-left px-3 py-2 rounded-xl text-xs text-gray-200 hover:text-white hover:bg-white/[0.08] transition-colors font-medium block"
                       >
-                        Support
+                        {l10n('Support')}
                       </a>
                     </div>
                   )}
@@ -1288,20 +1290,20 @@ export default function EditProfileModal() {
                     className="flex flex-col gap-6"
                   >
                     <h3 className="text-xl font-bold border-b border-black/10 dark:border-white/[0.06] pb-3 text-gray-950 dark:text-white">
-                      Account Information
+                      {l10n('Account Information')}
                     </h3>
 
                     <div className="flex items-center justify-between pb-6 border-b border-black/10 dark:border-white/[0.06]">
                       <div>
                         <h4 className="font-semibold text-gray-900 dark:text-gray-200 text-sm">
-                          Profile photo
+                          {l10n('Profile photo')}
                         </h4>
                         <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-                          Recommended size 80x80px
+                          {l10n('Recommended size 80x80px')}
                         </p>
                       </div>
                       <div className="flex items-center gap-4">
-                        <Avatar src={avatarPreview} size="lg" alt="Avatar" />
+                        <Avatar src={avatarPreview} size="lg" alt={l10n('Avatar')} />
                         <input
                           type="file"
                           ref={avatarInputRef}
@@ -1315,7 +1317,7 @@ export default function EditProfileModal() {
                           onClick={() => avatarInputRef.current?.click()}
                           className="bg-black/[0.05] hover:bg-black/[0.10] active:scale-[0.98] border border-black/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.14] dark:border-white/[0.08] text-gray-950 dark:text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer shadow-xs"
                         >
-                          <Upload size={14} /> Choose
+                          <Upload size={14} /> {l10n('Choose')}
                         </button>
                       </div>
                     </div>
@@ -1327,17 +1329,17 @@ export default function EditProfileModal() {
                     )}
                     {isProcessingAvatar && (
                       <p role="status" className="text-xs text-gray-500">
-                        Checking profile photo...
+                        {l10n('Checking profile photo...')}
                       </p>
                     )}
                     <div className="flex flex-col gap-4 pb-6 border-b border-black/10 dark:border-white/[0.06]">
                       <div className="flex items-center justify-between">
                         <div>
                           <h4 className="font-semibold text-gray-900 dark:text-gray-200 text-sm">
-                            Profile banner
+                            {l10n('Profile banner')}
                           </h4>
                           <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-                            Upload and drag to position
+                            {l10n('Upload and drag to position')}
                           </p>
                         </div>
                         <input
@@ -1353,7 +1355,7 @@ export default function EditProfileModal() {
                           onClick={() => bannerInputRef.current?.click()}
                           className="bg-black/[0.05] hover:bg-black/[0.10] active:scale-[0.98] border border-black/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.14] dark:border-white/[0.08] text-gray-950 dark:text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer shadow-xs"
                         >
-                          <Upload size={14} /> Choose
+                          <Upload size={14} /> {l10n('Choose')}
                         </button>
                       </div>
 
@@ -1364,7 +1366,7 @@ export default function EditProfileModal() {
                       )}
                       {isProcessingBanner && (
                         <p role="status" className="text-xs text-gray-500">
-                          Checking profile banner...
+                          {l10n('Checking profile banner...')}
                         </p>
                       )}
                       <div
@@ -1387,7 +1389,7 @@ export default function EditProfileModal() {
                           <>
                             <img
                               src={bannerPreview}
-                              alt="Banner"
+                              alt={l10n('Banner')}
                               className="w-full h-full object-cover select-none pointer-events-none"
                               style={{ objectPosition: `50% ${bannerPos}%` }}
                             />
@@ -1398,14 +1400,18 @@ export default function EditProfileModal() {
                             >
                               <div className="flex items-center gap-2 bg-black/60 text-white px-4 py-2 rounded-full backdrop-blur-md">
                                 <MoveVertical size={16} />{' '}
-                                <span className="text-xs font-medium">Pull to position</span>
+                                <span className="text-xs font-medium">
+                                  {l10n('Pull to position')}
+                                </span>
                               </div>
                             </div>
                           </>
                         ) : (
                           <div className="flex flex-col items-center justify-center h-full gap-2 text-gray-500 dark:text-gray-400">
                             <ImageIcon size={28} className="opacity-50" />{' '}
-                            <span className="text-xs font-medium">Banner not installed</span>
+                            <span className="text-xs font-medium">
+                              {l10n('Banner not installed')}
+                            </span>
                           </div>
                         )}
                       </div>
@@ -1414,7 +1420,7 @@ export default function EditProfileModal() {
                     <div className="space-y-4">
                       <div>
                         <label className="block text-xs font-semibold text-gray-800 dark:text-gray-300 mb-1.5">
-                          Name
+                          {l10n('Name')}
                         </label>
                         <input
                           type="text"
@@ -1431,7 +1437,7 @@ export default function EditProfileModal() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-800 dark:text-gray-300 mb-1.5">
-                          Username
+                          {l10n('Username')}
                         </label>
                         <div className="relative flex items-center">
                           <span className="absolute left-3.5 text-gray-500 dark:text-gray-400 select-none text-sm font-medium pointer-events-none">
@@ -1459,14 +1465,14 @@ export default function EditProfileModal() {
                         )}
                         {!errors.username && isUsernameTaken && (
                           <p className="text-xs text-red-500 font-medium mt-1">
-                            This username is already taken.
+                            {l10n('This username is already taken.')}
                           </p>
                         )}
                       </div>
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <label className="block text-xs font-semibold text-gray-800 dark:text-gray-300">
-                            BIO
+                            {l10n('BIO')}
                           </label>
                           <span className="text-[11px] text-gray-500 dark:text-gray-400 font-medium">
                             {(bioValue || '').length}/1000
@@ -1522,12 +1528,12 @@ export default function EditProfileModal() {
                         {isSaving ? (
                           <>
                             <Loader2 size={16} className="animate-spin" />
-                            <span>Saving...</span>
+                            <span>{l10n('Saving...')}</span>
                           </>
                         ) : (
                           <>
                             <Check size={16} />
-                            <span>Save changes</span>
+                            <span>{l10n('Save changes')}</span>
                           </>
                         )}
                       </button>
@@ -1562,14 +1568,14 @@ export default function EditProfileModal() {
                         Connected Accounts & Integrations
                       </h3>
                       <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
-                        Connect and authenticate your gaming, media, and social platforms. Showcase
-                        real-time game ranks, stats, pinned repositories, and playlists in your
-                        profile.
+                        {l10n(
+                          'Connect and authenticate your gaming, media, and social platforms. Showcase real-time game ranks, stats, pinned repositories, and playlists in your profile.',
+                        )}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                      {PLATFORMS_LIST.map((p) => {
+                      {enabledPlatforms.map((p) => {
                         const connectedAccountsMap =
                           (userShowcase?.connectedAccounts as Record<string, any> | undefined) ||
                           {};
@@ -1615,7 +1621,7 @@ export default function EditProfileModal() {
                                   </div>
                                 ) : (
                                   <span className="text-xs text-gray-500 dark:text-gray-400 font-medium truncate mt-0.5">
-                                    Not connected
+                                    {l10n('Not connected')}
                                   </span>
                                 )}
                               </div>
@@ -1629,13 +1635,13 @@ export default function EditProfileModal() {
                                     onClick={() => handleOpenPlatformModal(p)}
                                     className="bg-black/[0.05] hover:bg-black/[0.10] active:scale-[0.98] text-gray-900 border border-black/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:text-white dark:border-white/[0.08] px-3 py-1.5 rounded-xl transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs"
                                   >
-                                    Configure
+                                    {l10n('Configure')}
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setUnlinkTarget({ id: p.id, name: p.name })}
                                     className="bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/25 dark:border-red-500/30 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer shadow-xs"
-                                    title="Disconnect platform"
+                                    title={l10n('Disconnect platform')}
                                   >
                                     <Unlink size={12} />
                                   </button>
@@ -1646,7 +1652,7 @@ export default function EditProfileModal() {
                                   onClick={() => handleOpenPlatformModal(p)}
                                   className="px-4 py-1.5 rounded-xl text-xs font-bold text-white transition-all cursor-pointer shadow-[0_4px_16px_rgba(88,101,242,0.35)] flex items-center gap-1.5 bg-[#5865F2] hover:bg-[#4752C4] active:scale-95"
                                 >
-                                  Connect
+                                  {l10n('Connect')}
                                 </button>
                               )}
                             </div>
@@ -1695,7 +1701,7 @@ export default function EditProfileModal() {
                     className="pt-6 border-t border-black/10 dark:border-white/[0.06] flex flex-col gap-3"
                   >
                     <h3 className="text-xl font-bold text-gray-950 dark:text-white">
-                      Account Reputation
+                      {l10n('Account Reputation')}
                     </h3>
 
                     <div
@@ -1710,33 +1716,33 @@ export default function EditProfileModal() {
                         </div>
                         <div className="flex flex-col min-w-0">
                           <span className="font-bold text-sm text-gray-950 dark:text-white">
-                            Account Reputation
+                            {l10n('Account Reputation')}
                           </span>
                           <span className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                            Thank you for following our{' '}
+                            {l10n('Thank you for following our')}{' '}
                             <Link
                               to="/terms"
                               onClick={(e) => e.stopPropagation()}
                               className="text-blue-500 dark:text-[#00a8fc] hover:underline font-semibold"
                             >
-                              Terms of Service
+                              {l10n('Terms of Service')}
                             </Link>{' '}
-                            and{' '}
+                            {l10n('and')}{' '}
                             <Link
                               to="/guidelines"
                               onClick={(e) => e.stopPropagation()}
                               className="text-blue-500 dark:text-[#00a8fc] hover:underline font-semibold"
                             >
-                              Community Guidelines
+                              {l10n('Community Guidelines')}
                             </Link>
-                            . Any policy violations will be documented here.
+                            {l10n('. Any policy violations will be documented here.')}
                           </span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
                         <span className="text-xs sm:text-sm font-semibold text-emerald-500 dark:text-[#23a55a]">
-                          Good
+                          {l10n('Good')}
                         </span>
                         <ChevronRight
                           size={18}
@@ -1752,7 +1758,7 @@ export default function EditProfileModal() {
                     className="pt-6 border-t border-black/10 dark:border-white/[0.06] flex flex-col gap-3"
                   >
                     <h3 className="text-xl font-bold text-gray-950 dark:text-white">
-                      Family Center
+                      {l10n('Family Center')}
                     </h3>
 
                     <div
@@ -1763,11 +1769,12 @@ export default function EditProfileModal() {
                     >
                       <div className="flex flex-col min-w-0 flex-1 pr-3">
                         <span className="font-bold text-sm text-gray-950 dark:text-white">
-                          Set up Family Center
+                          {l10n('Set up Family Center')}
                         </span>
                         <span className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                          Stay informed about how your teen uses our platform. Review activity,
-                          manage essential safety settings, and stay connected.
+                          {l10n(
+                            'Stay informed about how your teen uses our platform. Review activity, manage essential safety settings, and stay connected.',
+                          )}
                         </span>
                       </div>
 
@@ -1786,10 +1793,10 @@ export default function EditProfileModal() {
                     <div className="flex items-center justify-between gap-4">
                       <div className="min-w-0 flex-1">
                         <h4 className="font-bold text-sm text-gray-950 dark:text-white">
-                          Deactivate your account
+                          {l10n('Deactivate your account')}
                         </h4>
                         <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                          Temporarily disable your account.
+                          {l10n('Temporarily disable your account.')}
                         </p>
                       </div>
                       <button
@@ -1797,7 +1804,7 @@ export default function EditProfileModal() {
                         onClick={() => setIsDeactivateModalOpen(true)}
                         className="shrink-0 text-[#f23f43] bg-black/5 hover:bg-black/10 dark:bg-[#2b2d31] dark:hover:bg-[#35373c] border border-black/10 dark:border-white/5 px-4 py-2 text-xs font-semibold rounded-xl transition active:scale-95 shadow-xs cursor-pointer"
                       >
-                        Deactivate Account
+                        {l10n('Deactivate Account')}
                       </button>
                     </div>
 
@@ -1805,10 +1812,10 @@ export default function EditProfileModal() {
                     <div className="flex items-center justify-between gap-4">
                       <div className="min-w-0 flex-1">
                         <h4 className="font-bold text-sm text-gray-950 dark:text-white">
-                          Delete your account
+                          {l10n('Delete your account')}
                         </h4>
                         <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                          Permanently delete your account and all data.
+                          {l10n('Permanently delete your account and all data.')}
                         </p>
                       </div>
                       <button
@@ -1816,7 +1823,7 @@ export default function EditProfileModal() {
                         onClick={() => setIsDeleteModalOpen(true)}
                         className="shrink-0 bg-[#da373c] hover:bg-[#c02e33] active:bg-[#a6262b] text-white px-4 py-2 text-xs font-semibold rounded-xl transition active:scale-95 shadow-xs cursor-pointer"
                       >
-                        Delete Account
+                        {l10n('Delete Account')}
                       </button>
                     </div>
                   </div>
@@ -1850,7 +1857,7 @@ export default function EditProfileModal() {
                   <div id="sec-privacy-opts" className="flex flex-col gap-6">
                     <h3 className="text-xl font-bold border-b border-black/10 dark:border-white/[0.06] pb-3 flex items-center gap-2 text-gray-950 dark:text-white">
                       <Eye size={20} className="text-gray-950 dark:text-white" />
-                      Profile Privacy
+                      {l10n('Profile Privacy')}
                     </h3>
                     <PrivacyTab />
                   </div>
@@ -1924,9 +1931,9 @@ export default function EditProfileModal() {
             </button>
 
             <div className="flex flex-col gap-1">
-              <h4 className="text-lg font-bold">Log Out</h4>
+              <h4 className="text-lg font-bold">{l10n('Log Out')}</h4>
               <p className="text-xs text-gray-400 leading-relaxed">
-                Are you sure you want to log out?
+                {l10n('Are you sure you want to log out?')}
               </p>
             </div>
 
@@ -1936,14 +1943,14 @@ export default function EditProfileModal() {
                 onClick={() => setIsLogoutModalOpen(false)}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-white/10 transition"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmLogout}
                 className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-bold transition shadow-lg"
               >
-                Log Out
+                {l10n('Log Out')}
               </button>
             </div>
           </div>

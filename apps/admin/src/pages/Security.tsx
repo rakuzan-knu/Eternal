@@ -12,6 +12,9 @@ import { InputField } from '@/ui/Field';
 import { PageHeader, Panel } from '@/ui/Page';
 import { ErrorState, TableSkeleton, errorText } from '@/ui/States';
 import { toast } from '@/ui/Toast';
+import { useAccess } from '@/lib/access';
+import { SecurityCenter } from './SecurityCenter';
+import { tr } from '@/i18n';
 
 interface PasskeyView {
   id: string;
@@ -24,6 +27,7 @@ const KEY = ['passkeys'] as const;
 
 export default function Security() {
   const client = useQueryClient();
+  const { can } = useAccess();
   const stepUp = useStepUp();
   const supported = browserSupportsWebAuthn();
   const [name, setName] = useState('');
@@ -54,13 +58,15 @@ export default function Security() {
       }),
     onSuccess: () => {
       setName('');
-      toast('Passkey добавлен');
+      toast(tr('Passkey added'));
       refresh();
     },
     onError: (err) => {
       if (err instanceof StepUpCancelled) return;
       toast(
-        err instanceof Error && err.name === 'NotAllowedError' ? 'Добавление отменено' : errorText(err),
+        err instanceof Error && err.name === 'NotAllowedError'
+          ? tr('Adding cancelled')
+          : errorText(err),
         'danger',
       );
     },
@@ -69,7 +75,7 @@ export default function Security() {
   const remove = useMutation({
     mutationFn: (id: string) => stepUp(() => api.delete(`/auth/step-up/passkeys/${id}`)),
     onSuccess: () => {
-      toast('Passkey удалён');
+      toast(tr('Passkey removed'));
       refresh();
     },
   });
@@ -80,46 +86,75 @@ export default function Security() {
   return (
     <>
       <PageHeader
-        title="Безопасность"
-        description="Опасные действия (баны навсегда, роли, рубильники, выгрузка журнала) требуют подтверждения входа. С passkey это одно касание."
+        title={tr('Security')}
+        description={
+          can('security.read')
+            ? tr(
+                'Platform protection status, staff access, sensitive actions and suspicious sessions. Your own access is below.',
+              )
+            : tr(
+                "Sensitive actions (permanent bans, roles, kill switches, log export) require sign-in verification. With a passkey it's one tap.",
+              )
+        }
       />
+      {can('security.read') && (
+        <>
+          <SecurityCenter />
+          <h2 className="mt-8 mb-3 text-[17px] font-semibold tracking-tight text-ink">
+            {tr('My access')}
+          </h2>
+        </>
+      )}
       <div className="flex flex-col gap-4">
-        <Panel title="Подтверждение входа">
+        <Panel title={tr('Sign-in verification')}>
           {status.isPending ? (
             <TableSkeleton rows={1} />
           ) : (
             <p className="text-sm">
               {verified ? (
                 <>
-                  <Badge tone="ok">Подтверждено</Badge>{' '}
-                  <span className="text-muted">до {formatDateTime(until)}</span>
+                  <Badge tone="ok">{tr('Verified')}</Badge>{' '}
+                  <span className="text-muted">
+                    {tr('until {{v0}}', { v0: formatDateTime(until) })}
+                  </span>
                 </>
               ) : (
-                <span className="text-muted">Сейчас не подтверждено. Панель спросит при первом опасном действии.</span>
+                <span className="text-muted">
+                  {tr('Not verified right now. The panel will ask on the first sensitive action.')}
+                </span>
               )}
             </p>
           )}
         </Panel>
 
         <Panel title="Passkeys">
-          {passkeys.isError && <ErrorState error={passkeys.error} onRetry={() => void passkeys.refetch()} />}
+          {passkeys.isError && (
+            <ErrorState error={passkeys.error} onRetry={() => void passkeys.refetch()} />
+          )}
           {passkeys.isPending && <TableSkeleton rows={2} />}
           {passkeys.data && passkeys.data.length === 0 && (
-            <p className="text-sm text-muted">Passkey пока нет. Добавьте ключ этого устройства или аппаратный ключ.</p>
+            <p className="text-sm text-muted">
+              {tr("No passkey yet. Add this device's key or a hardware key.")}
+            </p>
           )}
           {passkeys.data && passkeys.data.length > 0 && (
             <ul className="divide-y divide-line">
               {passkeys.data.map((key) => (
-                <li key={key.id} className="flex items-center justify-between gap-3 py-2.5 first:pt-0">
+                <li
+                  key={key.id}
+                  className="flex items-center justify-between gap-3 py-2.5 first:pt-0"
+                >
                   <div>
                     <p className="text-[13px] font-medium">{key.name}</p>
                     <p className="text-xs text-faint">
-                      добавлен {formatRelative(key.createdAt)}
-                      {key.lastUsedAt ? ` · использован ${formatRelative(key.lastUsedAt)}` : ' · не использовался'}
+                      {tr('added {{v0}}', { v0: formatRelative(key.createdAt) })}
+                      {key.lastUsedAt
+                        ? tr(' · used {{v0}}', { v0: formatRelative(key.lastUsedAt) })
+                        : tr(' · never used')}
                     </p>
                   </div>
                   <Button size="sm" variant="ghost" onClick={() => setRemoving(key)}>
-                    Удалить
+                    {tr('Delete')}
                   </Button>
                 </li>
               ))}
@@ -134,23 +169,33 @@ export default function Security() {
               className="mt-4 flex flex-wrap items-end gap-2 border-t border-line pt-4"
             >
               <div className="w-64">
-                <InputField label="Название" placeholder="Например, MacBook" maxLength={64} value={name} onChange={(e) => setName(e.target.value)} />
+                <InputField
+                  label={tr('Name')}
+                  placeholder={tr('For example, MacBook')}
+                  maxLength={64}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
               </div>
               <Button type="submit" variant="primary" busy={add.isPending}>
-                Добавить passkey
+                {tr('Add passkey')}
               </Button>
             </form>
           ) : (
-            <p className="mt-4 text-sm text-warn">Этот браузер не поддерживает passkeys.</p>
+            <p className="mt-4 text-sm text-warn">{tr("This browser doesn't support passkeys.")}</p>
           )}
         </Panel>
       </div>
       <ConfirmDialog
         open={removing !== null}
         danger
-        title="Удалить passkey?"
-        description={removing ? `«${removing.name}» больше не сможет подтверждать действия.` : undefined}
-        confirmLabel="Удалить"
+        title={tr('Delete passkey?')}
+        description={
+          removing
+            ? tr('“{{v0}}” will no longer be able to confirm actions.', { v0: removing.name })
+            : undefined
+        }
+        confirmLabel={tr('Delete')}
         onClose={() => setRemoving(null)}
         onConfirm={() => remove.mutateAsync(removing!.id)}
       />

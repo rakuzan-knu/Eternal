@@ -54,6 +54,7 @@ import {
   ImdbBrandIcon,
   TmdbBrandIcon,
 } from '@/shared/ui/BrandIcons';
+import { l10n } from '@/shared/lib/i18n';
 
 const MediaRouterSync: React.FC<{
   isOpen: boolean;
@@ -593,7 +594,9 @@ export const MediaDetailModal: React.FC = () => {
                     {details.rank && (
                       <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white dark:bg-white dark:text-black text-[10px] font-black uppercase tracking-wider w-fit shrink-0 shadow-sm">
                         <Trophy size={11} className="fill-current" />
-                        <span>NO. {details.rank} OVERALL RANKING</span>
+                        <span>
+                          {l10n('NO.')} {details.rank} {l10n('OVERALL RANKING')}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -612,7 +615,7 @@ export const MediaDetailModal: React.FC = () => {
                 {isAlreadyInProfile ? (
                   <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-600 dark:text-emerald-300 text-xs font-bold shadow-sm">
                     <Check size={13} className="text-emerald-500 dark:text-emerald-400" />
-                    <span>In Profile</span>
+                    <span>{l10n('In Profile')}</span>
                   </div>
                 ) : (
                   <div className="relative">
@@ -622,14 +625,14 @@ export const MediaDetailModal: React.FC = () => {
                       className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-black/10 dark:border-white/10 text-gray-900 dark:text-white text-xs font-bold transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98"
                     >
                       <Plus size={14} className="text-indigo-600 dark:text-indigo-400" />
-                      <span>Add to Profile</span>
+                      <span>{l10n('Add to Profile')}</span>
                     </button>
 
                     {/* Add Target Selector Popover */}
                     {isAddMenuOpen && (
                       <div className="absolute right-0 top-full mt-2 w-52 rounded-2xl glass-modal bg-white dark:bg-[#16181f] border border-black/10 dark:border-white/15 p-2 shadow-2xl z-50 flex flex-col gap-1 text-xs">
                         <span className="px-2.5 py-1 text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400">
-                          Add to:
+                          {l10n('Add to:')}
                         </span>
                         <button
                           type="button"
@@ -637,7 +640,7 @@ export const MediaDetailModal: React.FC = () => {
                           className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-left text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer"
                         >
                           <Sparkles size={13} className="text-amber-500 dark:text-amber-400" />
-                          <span>To Favorite (Main)</span>
+                          <span>{l10n('To Favorite (Main)')}</span>
                         </button>
                         <button
                           type="button"
@@ -645,7 +648,7 @@ export const MediaDetailModal: React.FC = () => {
                           className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-left text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer"
                         >
                           <Gamepad2 size={13} className="text-indigo-600 dark:text-indigo-400" />
-                          <span>To Top 5 Board</span>
+                          <span>{l10n('To Top 5 Board')}</span>
                         </button>
                         <button
                           type="button"
@@ -653,7 +656,7 @@ export const MediaDetailModal: React.FC = () => {
                           className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-left text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer"
                         >
                           <Star size={13} className="text-purple-600 dark:text-purple-400" />
-                          <span>To Wishlist</span>
+                          <span>{l10n('To Wishlist')}</span>
                         </button>
                       </div>
                     )}
@@ -664,7 +667,7 @@ export const MediaDetailModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  title="Copy link"
+                  title={l10n('Copy link')}
                   className="p-2 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] border border-black/10 dark:border-white/10 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-all cursor-pointer relative"
                 >
                   {copiedLink ? (
@@ -674,7 +677,7 @@ export const MediaDetailModal: React.FC = () => {
                   )}
                   {copiedLink && (
                     <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-black/90 border border-white/15 text-[10px] font-bold text-white whitespace-nowrap shadow-lg">
-                      Copied!
+                      {l10n('Copied!')}
                     </span>
                   )}
                 </button>
@@ -684,7 +687,7 @@ export const MediaDetailModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsMoreMenuOpen((prev) => !prev)}
-                    title="More"
+                    title={l10n('More')}
                     className="p-2 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] border border-black/10 dark:border-white/10 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-all cursor-pointer"
                   >
                     <MoreHorizontal size={15} />
@@ -700,7 +703,7 @@ export const MediaDetailModal: React.FC = () => {
                         className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white transition-colors"
                       >
                         <ExternalLink size={13} className="text-blue-500 dark:text-blue-400" />
-                        <span>Open in source</span>
+                        <span>{l10n('Open in source')}</span>
                       </a>
                       <button
                         type="button"
@@ -711,7 +714,7 @@ export const MediaDetailModal: React.FC = () => {
                         className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-left text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer"
                       >
                         <Share2 size={13} className="text-emerald-500 dark:text-emerald-400" />
-                        <span>Share card</span>
+                        <span>{l10n('Share card')}</span>
                       </button>
                       <a
                         href="https://discord.com"
@@ -721,7 +724,7 @@ export const MediaDetailModal: React.FC = () => {
                         className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-left text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-300 transition-colors"
                       >
                         <Flag size={13} />
-                        <span>Report inaccuracy</span>
+                        <span>{l10n('Report inaccuracy')}</span>
                       </a>
                     </div>
                   )}
@@ -731,7 +734,7 @@ export const MediaDetailModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleClose}
-                  title="Close"
+                  title={l10n('Close')}
                   className="p-2 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] border border-black/10 dark:border-white/10 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-all cursor-pointer ml-1"
                 >
                   <X size={16} />
@@ -784,8 +787,8 @@ export const MediaDetailModal: React.FC = () => {
                           <button
                             type="button"
                             onClick={handleNextMedia}
-                            aria-label="Next screenshot"
-                            title="View screenshots"
+                            aria-label={l10n('Next screenshot')}
+                            title={l10n('View screenshots')}
                             className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white shadow-2xl opacity-0 group-hover/player:opacity-100 transition-all hover:scale-110 cursor-pointer z-20"
                           >
                             <ChevronRight size={20} />
@@ -801,7 +804,7 @@ export const MediaDetailModal: React.FC = () => {
                           >
                             <VolumeX size={14} className="text-amber-400" />
                             <span className="hidden sm:inline group-hover/unmute:inline">
-                              Unmute
+                              {l10n('Unmute')}
                             </span>
                           </button>
                         )}
@@ -874,7 +877,8 @@ export const MediaDetailModal: React.FC = () => {
                         {/* Screenshot Counter Badge */}
                         <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-xs font-semibold text-white/90 shadow-lg flex items-center gap-1.5 select-none pointer-events-none z-10">
                           <span>
-                            Screenshot {selectedMediaIndex} of {details.screenshots.length}
+                            {l10n('Screenshot')} {selectedMediaIndex} {l10n('of')}{' '}
+                            {details.screenshots.length}
                           </span>
                         </div>
 
@@ -885,7 +889,7 @@ export const MediaDetailModal: React.FC = () => {
                             e.stopPropagation();
                             handlePrevMedia();
                           }}
-                          aria-label="Previous screenshot"
+                          aria-label={l10n('Previous screenshot')}
                           className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white shadow-2xl opacity-0 group-hover/hero:opacity-100 transition-all hover:scale-110 cursor-pointer z-20"
                         >
                           <ChevronLeft size={20} />
@@ -897,7 +901,7 @@ export const MediaDetailModal: React.FC = () => {
                             e.stopPropagation();
                             handleNextMedia();
                           }}
-                          aria-label="Next screenshot"
+                          aria-label={l10n('Next screenshot')}
                           className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white shadow-2xl opacity-0 group-hover/hero:opacity-100 transition-all hover:scale-110 cursor-pointer z-20"
                         >
                           <ChevronRight size={20} />
@@ -932,7 +936,7 @@ export const MediaDetailModal: React.FC = () => {
                       >
                         <img
                           src={details.videoThumbnail || details.miniPosterUrl}
-                          alt="Trailer"
+                          alt={l10n('Trailer')}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                           onError={(e) => {
@@ -950,7 +954,7 @@ export const MediaDetailModal: React.FC = () => {
                           </div>
                         </div>
                         <span className="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/80 text-[8px] font-bold text-white uppercase tracking-wider">
-                          Trailer
+                          {l10n('Trailer')}
                         </span>
                       </button>
 
@@ -1128,7 +1132,7 @@ export const MediaDetailModal: React.FC = () => {
                   {/* Reviews Section */}
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-1">
-                      Reviews
+                      {l10n('Reviews')}
                     </span>
                     <div className="rounded-2xl glass-card border border-black/10 dark:border-white/[0.07] p-3.5 flex flex-col gap-3">
                       {/* Row 1: Primary Rating Service (MAL for Anime, IMDb for Movies, Steam / Platform for Games) */}
@@ -1227,12 +1231,14 @@ export const MediaDetailModal: React.FC = () => {
                   {/* Details Section */}
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-1">
-                      Details
+                      {l10n('Details')}
                     </span>
                     <div className="rounded-2xl glass-card border border-black/10 dark:border-white/[0.07] p-3.5 flex flex-col gap-2.5 text-xs">
                       {/* Genres */}
                       <div className="flex items-start justify-between gap-3">
-                        <span className="text-gray-500 dark:text-gray-400 shrink-0">Genres</span>
+                        <span className="text-gray-500 dark:text-gray-400 shrink-0">
+                          {l10n('Genres')}
+                        </span>
                         <span className="text-gray-900 dark:text-gray-200 font-medium text-right leading-relaxed break-words min-w-0">
                           {details.details.genres}
                         </span>
@@ -1240,7 +1246,9 @@ export const MediaDetailModal: React.FC = () => {
 
                       {/* Publisher */}
                       <div className="flex items-start justify-between gap-3">
-                        <span className="text-gray-500 dark:text-gray-400 shrink-0">Publisher</span>
+                        <span className="text-gray-500 dark:text-gray-400 shrink-0">
+                          {l10n('Publisher')}
+                        </span>
                         <span className="text-gray-900 dark:text-gray-200 font-medium text-right leading-relaxed break-words min-w-0">
                           {details.details.publisher}
                         </span>
@@ -1264,7 +1272,7 @@ export const MediaDetailModal: React.FC = () => {
                       {/* Release Date */}
                       <div className="flex items-start justify-between gap-3">
                         <span className="text-gray-500 dark:text-gray-400 shrink-0">
-                          Release Date
+                          {l10n('Release Date')}
                         </span>
                         <span className="text-gray-900 dark:text-gray-200 font-medium text-right leading-relaxed break-words min-w-0">
                           {details.details.releaseDate}
@@ -1273,7 +1281,9 @@ export const MediaDetailModal: React.FC = () => {
 
                       {/* Platform */}
                       <div className="flex items-start justify-between gap-3">
-                        <span className="text-gray-500 dark:text-gray-400 shrink-0">Platform</span>
+                        <span className="text-gray-500 dark:text-gray-400 shrink-0">
+                          {l10n('Platform')}
+                        </span>
                         <div className="flex items-start justify-end gap-1.5 text-gray-700 dark:text-gray-300 text-right min-w-0">
                           {activeItem.type === ShowcaseMediaType.ANIME ? (
                             <Tv
@@ -1297,7 +1307,9 @@ export const MediaDetailModal: React.FC = () => {
 
                       {/* Links */}
                       <div className="flex items-center justify-between gap-3 pt-2 border-t border-black/10 dark:border-white/[0.06]">
-                        <span className="text-gray-500 dark:text-gray-400 shrink-0">Links</span>
+                        <span className="text-gray-500 dark:text-gray-400 shrink-0">
+                          {l10n('Links')}
+                        </span>
                         <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 shrink-0">
                           {details.details.socialLinks.web && (
                             <a
@@ -1305,7 +1317,7 @@ export const MediaDetailModal: React.FC = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="hover:text-gray-900 dark:hover:text-white transition-colors"
-                              title="Official website"
+                              title={l10n('Official website')}
                             >
                               <Globe size={14} />
                             </a>
@@ -1316,7 +1328,7 @@ export const MediaDetailModal: React.FC = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="hover:text-gray-900 dark:hover:text-white transition-colors"
-                              title="X / Twitter"
+                              title={l10n('X / Twitter')}
                             >
                               <XBrandIcon size={14} />
                             </a>
@@ -1327,7 +1339,7 @@ export const MediaDetailModal: React.FC = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="hover:text-gray-900 dark:hover:text-white transition-colors"
-                              title="YouTube"
+                              title={l10n('YouTube')}
                             >
                               <YouTubeBrandIcon size={14} />
                             </a>
@@ -1338,7 +1350,7 @@ export const MediaDetailModal: React.FC = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="hover:text-gray-900 dark:hover:text-white transition-colors"
-                              title="Twitch"
+                              title={l10n('Twitch')}
                             >
                               <TwitchBrandIcon size={14} />
                             </a>
@@ -1349,7 +1361,7 @@ export const MediaDetailModal: React.FC = () => {
                       {/* Metadata Source */}
                       <div className="flex items-center justify-between gap-3 pt-1">
                         <span className="text-gray-500 dark:text-gray-400 shrink-0">
-                          Metadata by {details.details.metadataSource.name}
+                          {l10n('Metadata by')} {details.details.metadataSource.name}
                         </span>
                         <a
                           href={details.details.metadataSource.url}
@@ -1365,7 +1377,7 @@ export const MediaDetailModal: React.FC = () => {
                     {/* Footer Claim link (Games only) */}
                     {activeItem.type === ShowcaseMediaType.GAME && (
                       <div className="px-1 text-[11px] text-gray-500 dark:text-gray-400">
-                        <span>Are you the developer of this game? </span>
+                        <span>{l10n('Are you the developer of this game?')} </span>
                         <a
                           href={
                             details.details.developerClaimUrl || 'https://partner.steamgames.com/'
@@ -1374,7 +1386,7 @@ export const MediaDetailModal: React.FC = () => {
                           rel="noopener noreferrer"
                           className="text-blue-500 dark:text-blue-400 hover:underline"
                         >
-                          Claim this page
+                          {l10n('Claim this page')}
                         </a>
                       </div>
                     )}

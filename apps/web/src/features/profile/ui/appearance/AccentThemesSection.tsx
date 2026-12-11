@@ -4,6 +4,7 @@ import { useThemeStore, ACCENT_PRESETS } from '@/shared/model/useThemeStore';
 import { playPresetSelectSound, playToggleSound } from '@/shared/lib/themeSoundFx';
 import { getTextOnAccent } from '@/shared/lib/themeContrastEngine';
 import { triggerCircularRippleTransition } from '@/features/chat/lib/themeRippleTransition';
+import { l10n } from '@/shared/lib/i18n';
 
 export function AccentThemesSection() {
   const accentColor = useThemeStore((s) => s.accentColor);
@@ -54,9 +55,11 @@ export function AccentThemesSection() {
     <div className="flex flex-col gap-3 relative">
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="text-sm font-semibold text-gray-950 dark:text-gray-100">Accent Color</h4>
+          <h4 className="text-sm font-semibold text-gray-950 dark:text-gray-100">
+            {l10n('Accent Color')}
+          </h4>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-            Applies to active buttons, channels, badges, and interface accents
+            {l10n('Applies to active buttons, channels, badges, and interface accents')}
           </p>
         </div>
       </div>
@@ -86,7 +89,7 @@ export function AccentThemesSection() {
                   className="text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity"
                   style={{ color: presetTextOnAccent }}
                 >
-                  Aa
+                  {l10n('Aa')}
                 </span>
               )}
             </button>
@@ -100,7 +103,7 @@ export function AccentThemesSection() {
             if (soundFxEnabled) playToggleSound();
             setIsPickerOpen((v) => !v);
           }}
-          title="Custom accent color"
+          title={l10n('Custom accent color')}
           className={`w-9 h-9 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] transition-all flex items-center justify-center text-gray-400 hover:text-white cursor-pointer ${
             isPickerOpen ? 'ring-2 ring-indigo-400' : ''
           }`}
@@ -112,7 +115,7 @@ export function AccentThemesSection() {
       {/* Recent Accents */}
       {recentAccents.length > 0 && (
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-[11px] text-gray-500">Recent accents:</span>
+          <span className="text-[11px] text-gray-500">{l10n('Recent accents:')}</span>
           <div className="flex items-center gap-1.5">
             {recentAccents.map((hex) => (
               <button
@@ -137,7 +140,9 @@ export function AccentThemesSection() {
           className="absolute left-0 top-full mt-2 z-50 w-64 p-3.5 bg-[#16171d] border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl animate-scaleIn text-white flex flex-col gap-3"
         >
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-1.5">
-            <span className="text-xs font-semibold text-gray-200">Choose Accent Color</span>
+            <span className="text-xs font-semibold text-gray-200">
+              {l10n('Choose Accent Color')}
+            </span>
             <button
               type="button"
               onClick={() => setIsPickerOpen(false)}
@@ -155,7 +160,7 @@ export function AccentThemesSection() {
                 color: customTextOnAccent,
               }}
             >
-              Aa
+              {l10n('Aa')}
             </div>
             <input
               type="text"
@@ -173,7 +178,7 @@ export function AccentThemesSection() {
             className="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/30"
           >
             <Check size={14} />
-            Set Accent
+            {l10n('Set Accent')}
           </button>
         </div>
       )}

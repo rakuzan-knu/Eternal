@@ -9,6 +9,7 @@ import {
 } from '../model/badgeTiers';
 import PremiumTierBadge from './PremiumTierBadge';
 import ContributorTierBadge from './ContributorTierBadge';
+import { l10n } from '@/shared/lib/i18n';
 const PremiumBadgeModal = lazy(() => import('./PremiumBadgeModal'));
 const ContributorBadgeModal = lazy(() => import('./ContributorBadgeModal'));
 
@@ -192,7 +193,7 @@ export function UserBadgeIcon({
                 </div>
                 <div className="flex flex-col items-center">
                   <span className="font-extrabold text-xs tracking-wider uppercase text-purple-300">
-                    {premiumTier.name} Premium
+                    {premiumTier.name} {l10n('Premium')}
                   </span>
                   <span className="text-[10px] text-gray-400 font-medium mt-0.5">
                     {subscriptionDate
@@ -208,7 +209,7 @@ export function UserBadgeIcon({
                 </div>
                 <div className="flex flex-col items-center">
                   <span className="font-extrabold text-xs tracking-wider uppercase text-emerald-300">
-                    {contributorTier.name} Contributor
+                    {contributorTier.name} {l10n('Contributor')}
                   </span>
                   <span className="text-[10px] text-gray-400 font-medium mt-0.5">
                     {totalContributions > 0

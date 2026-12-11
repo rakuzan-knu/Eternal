@@ -39,10 +39,22 @@ export function getSupportedVideoMimeType(): string {
 interface UseMediaRecorderGestureProps {
   onSend: (payload: RecordedPayload) => void;
   onError?: (errorMessage: string) => void;
+  /** Feature switches: a disabled kind is never offered. */
+  allowVoice?: boolean;
+  allowVideo?: boolean;
 }
 
-export function useMediaRecorderGesture({ onSend, onError }: UseMediaRecorderGestureProps) {
-  const [mode, setMode] = useState<RecorderMode>('voice');
+export function useMediaRecorderGesture({
+  onSend,
+  onError,
+  allowVoice = true,
+  allowVideo = true,
+}: UseMediaRecorderGestureProps) {
+  const [mode, setMode] = useState<RecorderMode>(allowVoice ? 'voice' : 'video');
+  useEffect(() => {
+    if (mode === 'voice' && !allowVoice && allowVideo) setMode('video');
+    if (mode === 'video' && !allowVideo && allowVoice) setMode('voice');
+  }, [mode, allowVoice, allowVideo]);
   const [recordState, setRecordState] = useState<RecordState>('idle');
   const [duration, setDuration] = useState(0);
   const [liveAmplitudes, setLiveAmplitudes] = useState<number[]>(new Array(16).fill(0.1));
@@ -499,6 +511,7 @@ export function useMediaRecorderGesture({ onSend, onError }: UseMediaRecorderGes
       holdTimerRef.current = null;
       if (recordState === 'idle') {
         const nextMode: RecorderMode = mode === 'voice' ? 'video' : 'voice';
+        if ((nextMode === 'voice' && !allowVoice) || (nextMode === 'video' && !allowVideo)) return;
         setMode(nextMode);
         showModeToast(
           nextMode === 'video'

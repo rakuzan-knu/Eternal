@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 import { formatVideoTime } from '@/features/chat/lib/chatMediaUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 interface VideoTrimmerProps {
   duration: number;
@@ -242,7 +243,7 @@ export default function VideoTrimmer({
             className={`absolute -left-3.5 inset-y-0 w-4 bg-white rounded-l-lg flex items-center justify-center cursor-ew-resize pointer-events-auto transition-transform ${
               activeDrag === 'left' ? 'scale-105 brightness-110 shadow-lg' : 'hover:brightness-110'
             }`}
-            title="Drag to trim start"
+            title={l10n('Drag to trim start')}
           >
             {/* Grip Handle Lines */}
             <div className="flex flex-col gap-0.5">
@@ -262,7 +263,7 @@ export default function VideoTrimmer({
             className={`absolute -right-3.5 inset-y-0 w-4 bg-white rounded-r-lg flex items-center justify-center cursor-ew-resize pointer-events-auto transition-transform ${
               activeDrag === 'right' ? 'scale-105 brightness-110 shadow-lg' : 'hover:brightness-110'
             }`}
-            title="Drag to trim end"
+            title={l10n('Drag to trim end')}
           >
             {/* Grip Handle Lines */}
             <div className="flex flex-col gap-0.5">

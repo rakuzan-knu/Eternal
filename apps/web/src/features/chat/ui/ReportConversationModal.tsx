@@ -3,6 +3,7 @@ import { X, ChevronRight, Flag } from 'lucide-react';
 import Modal from '../../../shared/ui/Modal';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import { chatApi } from '../api/chatApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReportConversationModalProps {
   userId: string;
@@ -85,7 +86,7 @@ export default function ReportConversationModal({
             <button
               type="button"
               onClick={close}
-              aria-label="Close report"
+              aria-label={l10n('Close report')}
               className="absolute left-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors"
             >
               <X size={18} />
@@ -101,7 +102,8 @@ export default function ReportConversationModal({
           {/* Content */}
           <div className="p-5 max-h-[70vh] overflow-y-auto custom-scrollbar">
             <h4 className="text-sm font-semibold text-gray-300 mb-3 px-1">
-              Why are you reporting this {context === 'profile' ? 'profile' : 'conversation'}?
+              {l10n('Why are you reporting this')}{' '}
+              {context === 'profile' ? 'profile' : 'conversation'}?
             </h4>
 
             {failedReason && (
@@ -109,14 +111,17 @@ export default function ReportConversationModal({
                 role="alert"
                 className="mb-4 p-3 rounded-xl border border-red-400/30 text-sm text-red-300 space-y-2"
               >
-                <p>Your report was not sent. Your selected reason is “{failedReason}”.</p>
+                <p>
+                  {l10n('Your report was not sent. Your selected reason is “')}
+                  {failedReason}”.
+                </p>
                 <button
                   type="button"
                   onClick={() => void handleSelectReason(failedReason)}
                   disabled={Boolean(pendingReason)}
                   className="min-h-11 px-3 rounded-lg border border-red-400/30 hover:bg-red-500/10 cursor-pointer disabled:opacity-50"
                 >
-                  Try again
+                  {l10n('Try again')}
                 </button>
               </div>
             )}
@@ -134,7 +139,7 @@ export default function ReportConversationModal({
                   <span className="font-medium">{reason}</span>
                   {pendingReason === reason && (
                     <span role="status" className="text-xs">
-                      Sending…
+                      {l10n('Sending…')}
                     </span>
                   )}
                   <ChevronRight

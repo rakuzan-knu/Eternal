@@ -24,6 +24,7 @@ import type {
   WhiteboardToolType,
   ParticipantCursor,
 } from '../../lib/webrtc/whiteboardCRDT';
+import { l10n } from '@/shared/lib/i18n';
 
 interface WhiteboardModalProps {
   engine: WhiteboardCRDTEngine | null;
@@ -520,7 +521,7 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
   return (
     <div
       role="region"
-      aria-label="CRDT Interactive Whiteboard"
+      aria-label={l10n('CRDT Interactive Whiteboard')}
       className={`fixed inset-0 z-40 flex flex-col transition-all duration-200 select-none ${
         isOverlay ? 'pointer-events-none bg-black/20' : 'bg-[#0f111a]'
       }`}
@@ -528,12 +529,12 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
       {/* Top Floating Control Bar */}
       <div
         role="toolbar"
-        aria-label="Whiteboard top controls"
+        aria-label={l10n('Whiteboard top controls')}
         className="absolute top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-2xl bg-neutral-950/80 backdrop-blur-2xl border border-white/10 shadow-2xl pointer-events-auto text-white"
       >
         <div className="flex items-center gap-1.5 pr-3 border-r border-white/10">
           <PenTool className="w-4 h-4 text-cyan-400" />
-          <span className="text-xs font-semibold tracking-wide">P2P Whiteboard</span>
+          <span className="text-xs font-semibold tracking-wide">{l10n('P2P Whiteboard')}</span>
         </div>
 
         {/* Undo / Redo */}
@@ -541,8 +542,8 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
           type="button"
           onClick={() => engine?.undo()}
           disabled={!engine?.canUndo()}
-          title="Undo (Ctrl+Z)"
-          aria-label="Undo"
+          title={l10n('Undo (Ctrl+Z)')}
+          aria-label={l10n('Undo')}
           className="p-1.5 rounded-lg text-neutral-400 hover:text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
         >
           <Undo2 className="w-4 h-4" />
@@ -551,8 +552,8 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
           type="button"
           onClick={() => engine?.redo()}
           disabled={!engine?.canRedo()}
-          title="Redo (Ctrl+Y)"
-          aria-label="Redo"
+          title={l10n('Redo (Ctrl+Y)')}
+          aria-label={l10n('Redo')}
           className="p-1.5 rounded-lg text-neutral-400 hover:text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
         >
           <Redo2 className="w-4 h-4" />
@@ -563,7 +564,7 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
           type="button"
           onClick={() => onToggleOverlay?.(!isOverlay)}
           title={isOverlay ? 'Switch to Full Board' : 'Switch to Screen Share Overlay'}
-          aria-label="Toggle Overlay Mode"
+          aria-label={l10n('Toggle Overlay Mode')}
           className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-all ${
             isOverlay
               ? 'bg-purple-600/40 border-purple-400 text-purple-200'
@@ -578,8 +579,8 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
         <button
           type="button"
           onClick={handleExportPNG}
-          title="Export as PNG"
-          aria-label="Export as PNG"
+          title={l10n('Export as PNG')}
+          aria-label={l10n('Export as PNG')}
           className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
         >
           <Download className="w-4 h-4" />
@@ -587,8 +588,8 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
         <button
           type="button"
           onClick={() => setShowClearConfirm(true)}
-          title="Clear Board"
-          aria-label="Clear Board"
+          title={l10n('Clear Board')}
+          aria-label={l10n('Clear Board')}
           className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-400 hover:bg-white/10 transition-colors"
         >
           <Trash2 className="w-4 h-4" />
@@ -597,8 +598,8 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          title="Close Whiteboard"
-          aria-label="Close Whiteboard"
+          title={l10n('Close Whiteboard')}
+          aria-label={l10n('Close Whiteboard')}
           className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
         >
           <X className="w-4 h-4" />
@@ -610,10 +611,12 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
         <div
           role="alertdialog"
           aria-modal="true"
-          aria-label="Confirm Clear Board"
+          aria-label={l10n('Confirm Clear Board')}
           className="absolute top-16 left-1/2 -translate-x-1/2 z-50 p-4 rounded-2xl bg-neutral-900 border border-rose-500/40 shadow-2xl pointer-events-auto flex items-center gap-4 text-white"
         >
-          <span className="text-xs text-neutral-200">Clear all elements for everyone?</span>
+          <span className="text-xs text-neutral-200">
+            {l10n('Clear all elements for everyone?')}
+          </span>
           <div className="flex gap-2">
             <button
               type="button"
@@ -623,14 +626,14 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
               }}
               className="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-xs font-semibold rounded-lg"
             >
-              Clear
+              {l10n('Clear')}
             </button>
             <button
               type="button"
               onClick={() => setShowClearConfirm(false)}
               className="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-xs rounded-lg"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
           </div>
         </div>
@@ -643,7 +646,7 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          aria-label="Interactive collaborative whiteboard canvas"
+          aria-label={l10n('Interactive collaborative whiteboard canvas')}
           className={`w-full h-full block ${
             activeTool === 'select'
               ? 'cursor-default'
@@ -679,7 +682,7 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
       {/* Floating Bottom Tools Dock */}
       <div
         role="toolbar"
-        aria-label="Whiteboard drawing tools"
+        aria-label={l10n('Whiteboard drawing tools')}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-full bg-neutral-950/80 backdrop-blur-2xl border border-white/10 shadow-2xl pointer-events-auto"
       >
         {/* Tool Selectors */}
@@ -787,18 +790,18 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Edit Sticky Note"
+          aria-label={l10n('Edit Sticky Note')}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
         >
           <div className="relative w-full max-w-sm p-4 rounded-2xl bg-neutral-900 border border-white/10 shadow-2xl text-white space-y-3">
-            <h4 className="text-xs font-semibold text-neutral-300">Edit Note</h4>
+            <h4 className="text-xs font-semibold text-neutral-300">{l10n('Edit Note')}</h4>
             <textarea
               autoFocus
               rows={4}
               value={editingText}
               onChange={(e) => setEditingText(e.target.value)}
               className="w-full bg-black/50 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-cyan-500 resize-none font-sans"
-              placeholder="Type note content..."
+              placeholder={l10n('Type note content...')}
             />
             <div className="flex justify-end gap-2">
               <button
@@ -806,7 +809,7 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
                 onClick={() => setEditingId(null)}
                 className="px-3 py-1.5 rounded-lg text-xs bg-neutral-800 hover:bg-neutral-700 transition-colors"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="button"
@@ -817,7 +820,7 @@ export const WhiteboardModal: React.FC<WhiteboardModalProps> = ({
                 className="flex items-center gap-1 px-4 py-1.5 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white transition-colors"
               >
                 <Check className="w-3.5 h-3.5" />
-                Save
+                {l10n('Save')}
               </button>
             </div>
           </div>

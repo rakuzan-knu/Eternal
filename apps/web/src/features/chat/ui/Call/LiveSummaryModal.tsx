@@ -4,6 +4,7 @@ import {
   globalLiveSummaryEngine,
   LiveSummaryResult,
 } from '../../lib/webrtc/rollingLiveSummaryEngine';
+import { l10n } from '@/shared/lib/i18n';
 
 interface LiveSummaryModalProps {
   isOpen: boolean;
@@ -73,7 +74,7 @@ export function LiveSummaryModal({ isOpen, onClose }: LiveSummaryModalProps) {
             </div>
             <div>
               <h3 className="font-bold text-base tracking-wide flex items-center gap-2">
-                «What did I miss?»
+                {l10n('«What did I miss?»')}
                 <span
                   className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${
                     summary?.provider === 'gemini'
@@ -85,7 +86,7 @@ export function LiveSummaryModal({ isOpen, onClose }: LiveSummaryModalProps) {
                 </span>
               </h3>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Instant catch-up summary from the last 15-minute sliding window
+                {l10n('Instant catch-up summary from the last 15-minute sliding window')}
               </p>
             </div>
           </div>
@@ -95,7 +96,7 @@ export function LiveSummaryModal({ isOpen, onClose }: LiveSummaryModalProps) {
               type="button"
               onClick={fetchSummary}
               disabled={isLoading}
-              title="Refresh summary"
+              title={l10n('Refresh summary')}
               className="p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition disabled:opacity-40"
             >
               <RefreshCw size={17} className={isLoading ? 'animate-spin' : ''} />
@@ -116,22 +117,23 @@ export function LiveSummaryModal({ isOpen, onClose }: LiveSummaryModalProps) {
           <div className="flex items-center gap-3 text-zinc-400">
             <span className="flex items-center gap-1 bg-zinc-900 px-2.5 py-1 rounded-full border border-white/5 font-mono text-[11px]">
               <Clock size={12} className="text-cyan-400" />
-              {summary?.timeRangeMinutes ?? 0}m recorded
+              {summary?.timeRangeMinutes ?? 0}
+              {l10n('m recorded')}
             </span>
             <span className="flex items-center gap-1 bg-zinc-900 px-2.5 py-1 rounded-full border border-white/5 font-mono text-[11px]">
               <Users size={12} className="text-emerald-400" />
-              {summary?.speakerCount ?? 0} active speakers
+              {summary?.speakerCount ?? 0} {l10n('active speakers')}
             </span>
             <span className="flex items-center gap-1 bg-zinc-900 px-2.5 py-1 rounded-full border border-white/5 font-mono text-[11px]">
               <Bot size={12} className="text-purple-400" />
-              {summary?.segmentCount ?? 0} segments
+              {summary?.segmentCount ?? 0} {l10n('segments')}
             </span>
           </div>
 
           {/* Current Context Highlight Box */}
           <div className="p-3.5 rounded-2xl bg-linear-to-r from-blue-950/40 to-indigo-950/40 border border-blue-500/25">
             <h4 className="text-[11px] uppercase font-bold text-blue-400 tracking-wider mb-1">
-              Right Now in Discussion
+              {l10n('Right Now in Discussion')}
             </h4>
             <p className="text-zinc-200 text-xs leading-relaxed">
               {summary?.currentContext || 'Listening for speech...'}
@@ -141,7 +143,7 @@ export function LiveSummaryModal({ isOpen, onClose }: LiveSummaryModalProps) {
           {/* Key Topics */}
           <div>
             <h4 className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider mb-2">
-              Key Topics Discussed
+              {l10n('Key Topics Discussed')}
             </h4>
             <div className="space-y-1.5">
               {summary?.keyTopics.map((topic, i) => (
@@ -192,7 +194,7 @@ export function LiveSummaryModal({ isOpen, onClose }: LiveSummaryModalProps) {
             onClick={onClose}
             className="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition"
           >
-            Close
+            {l10n('Close')}
           </button>
         </div>
       </div>

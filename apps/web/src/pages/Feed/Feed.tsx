@@ -11,6 +11,7 @@ import { AllCaughtUpBanner } from '@/widgets/feed/ui/AllCaughtUpBanner';
 import { SuggestedUsersCarousel } from '@/widgets/feed/ui/SuggestedUsersCarousel';
 import { SEOHead } from '@/shared/seo';
 import { usePostDraftStore } from '@/features/posts';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function FeedPage() {
   const feedQuery = usePostsFeed();
@@ -29,8 +30,10 @@ export default function FeedPage() {
   return (
     <div className="w-full flex flex-col gap-6 animate-fadeIn">
       <SEOHead
-        title="Home • Eternal Social Network"
-        description="Connect, discover inspiring stories, share real-time moments, and build meaningful communities on Eternal."
+        title={l10n('Home • Eternal Social Network')}
+        description={l10n(
+          'Connect, discover inspiring stories, share real-time moments, and build meaningful communities on Eternal.',
+        )}
         canonical="/"
         structuredData={{
           type: 'WebSite',
@@ -53,9 +56,11 @@ export default function FeedPage() {
 
       {isError && (
         <div role="alert" className="glass-card rounded-2xl border border-red-400/30 p-5 space-y-3">
-          <p className="font-semibold text-gray-950 dark:text-white">Your feed could not load</p>
+          <p className="font-semibold text-gray-950 dark:text-white">
+            {l10n('Your feed could not load')}
+          </p>
           <p className="text-sm text-gray-700 dark:text-gray-300">
-            Try again. Your draft and loaded posts are kept.
+            {l10n('Try again. Your draft and loaded posts are kept.')}
           </p>
           <button
             type="button"
@@ -91,13 +96,13 @@ export default function FeedPage() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col items-center justify-center py-16 text-center border border-dashed border-white/5 rounded-3xl bg-white/[0.01]">
             <p className="text-gray-400 font-semibold text-sm sm:text-base">
-              There's nothing here yet...
+              {l10n("There's nothing here yet...")}
             </p>
             <p className="text-xs text-gray-400 mt-1 max-w-xs">
-              Follow interesting creators below to see their posts and updates here.
+              {l10n('Follow interesting creators below to see their posts and updates here.')}
             </p>
           </div>
-          <SuggestedUsersCarousel title="Discover Creators" limit={8} />
+          <SuggestedUsersCarousel title={l10n('Discover Creators')} limit={8} />
         </div>
       ) : null}
     </div>

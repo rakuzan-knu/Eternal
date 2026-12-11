@@ -43,6 +43,7 @@ import MessageList from './MessageList';
 import PinnedMessagesBar from './PinnedMessagesBar';
 import ProceduralChatBackground from './ProceduralChatBackground';
 import { ensureMessageIdentityRegistered } from '../lib/e2ee/messageE2ee';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChatThreadProps {
   conversation: ConversationView;
@@ -802,7 +803,9 @@ export default function ChatThread({
             <div className="flex items-center gap-2">
               <Archive size={15} className="text-amber-400 shrink-0" />
               <span>
-                This conversation is archived. New messages won't trigger push notifications.
+                {l10n(
+                  "This conversation is archived. New messages won't trigger push notifications.",
+                )}
               </span>
             </div>
             <button
@@ -812,7 +815,7 @@ export default function ChatThread({
               className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 font-medium text-xs border border-amber-500/30 transition-all active:scale-95 cursor-pointer"
             >
               <ArchiveRestore size={13} />
-              Unarchive
+              {l10n('Unarchive')}
             </button>
           </div>
         )}
@@ -868,8 +871,10 @@ export default function ChatThread({
                 role="alert"
                 className="m-3 p-4 rounded-2xl bg-neutral-900 border border-red-400/30 text-white space-y-2"
               >
-                <p className="font-semibold">Messages could not load</p>
-                <p className="text-sm text-gray-300">Your draft and loaded messages are kept.</p>
+                <p className="font-semibold">{l10n('Messages could not load')}</p>
+                <p className="text-sm text-gray-300">
+                  {l10n('Your draft and loaded messages are kept.')}
+                </p>
                 <button
                   type="button"
                   onClick={() => void refetchMessages()}
@@ -961,7 +966,7 @@ export default function ChatThread({
                   <div className="flex items-center gap-2 pl-2">
                     <CheckSquare size={16} className="text-sky-400" />
                     <span className="text-xs font-semibold text-white">
-                      {selectedMessageIds.size} selected
+                      {selectedMessageIds.size} {l10n('selected')}
                     </span>
                   </div>
 
@@ -971,10 +976,10 @@ export default function ChatThread({
                       onClick={handleCopyFormatted}
                       disabled={selectedMessageIds.size === 0}
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white text-xs font-medium transition disabled:opacity-40"
-                      title="Copy formatted messages"
+                      title={l10n('Copy formatted messages')}
                     >
                       <Copy size={13} />
-                      <span>Copy</span>
+                      <span>{l10n('Copy')}</span>
                     </button>
 
                     <button
@@ -982,10 +987,10 @@ export default function ChatThread({
                       onClick={() => setIsBatchForwardOpen(true)}
                       disabled={selectedMessageIds.size === 0}
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium border border-sky-400/30 transition disabled:opacity-40"
-                      title="Forward selected"
+                      title={l10n('Forward selected')}
                     >
                       <Forward size={13} />
-                      <span>Forward</span>
+                      <span>{l10n('Forward')}</span>
                     </button>
 
                     <button
@@ -993,17 +998,17 @@ export default function ChatThread({
                       onClick={() => setIsBatchDeleteOpen(true)}
                       disabled={selectedMessageIds.size === 0}
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-medium border border-red-500/30 transition disabled:opacity-40"
-                      title="Delete selected"
+                      title={l10n('Delete selected')}
                     >
                       <Trash2 size={13} />
-                      <span>Delete</span>
+                      <span>{l10n('Delete')}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleCancelSelection}
                       className="w-7 h-7 flex items-center justify-center rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition ml-1"
-                      title="Cancel selection"
+                      title={l10n('Cancel selection')}
                     >
                       <X size={15} />
                     </button>
@@ -1022,8 +1027,9 @@ export default function ChatThread({
             >
               {conversation.communityChannelArchivedAt ? (
                 <div role="status" className="p-4 text-sm">
-                  This channel is archived. History and search remain available. An administrator
-                  can restore posting from Manage channels.
+                  {l10n(
+                    'This channel is archived. History and search remain available. An administrator can restore posting from Manage channels.',
+                  )}
                 </div>
               ) : isBlocked && otherParticipant ? (
                 <BlockedComposerBanner
@@ -1126,7 +1132,7 @@ export default function ChatThread({
 
       {/* Smooth Animated Right Drawer Container */}
       <aside
-        aria-label="Chat side panel"
+        aria-label={l10n('Chat side panel')}
         className={`h-full flex-shrink-0 overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           rightPanel && !isPanelClosing ? 'w-[340px]' : 'w-0'
         }`}

@@ -1,4 +1,5 @@
 import React, { lazy, Suspense } from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 const UserBadgeIcon = lazy(() => import('./UserBadgeIcon'));
 
@@ -33,7 +34,7 @@ export function VerifiedCheckmark({
       {isVerified && (
         <span
           className={`inline-flex items-center justify-center shrink-0 ${dim} ${className}`}
-          title="Verified Profile"
+          title={l10n('Verified Profile')}
         >
           <svg
             viewBox="0 0 24 24"

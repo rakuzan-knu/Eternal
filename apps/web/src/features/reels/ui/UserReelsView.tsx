@@ -2,6 +2,7 @@ import React from 'react';
 import { Film } from 'lucide-react';
 import { useUserReels } from '../api/reelsApi';
 import { ReelGrid } from './ReelGrid';
+import { l10n } from '@/shared/lib/i18n';
 
 interface UserReelsViewProps {
   userId: string;
@@ -15,8 +16,12 @@ export const UserReelsView: React.FC<UserReelsViewProps> = ({ userId }) => {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-3 gap-2 sm:gap-4" role="status" aria-label="Loading reels">
-        <span className="sr-only">Loading reels...</span>
+      <div
+        className="grid grid-cols-3 gap-2 sm:gap-4"
+        role="status"
+        aria-label={l10n('Loading reels')}
+      >
+        <span className="sr-only">{l10n('Loading reels...')}</span>
         {[1, 2, 3, 4, 5, 6].map((i) => (
           <div
             key={i}
@@ -31,13 +36,15 @@ export const UserReelsView: React.FC<UserReelsViewProps> = ({ userId }) => {
   if (isError && reels.length === 0) {
     return (
       <div role="alert" className="rounded-2xl border border-red-500/20 p-6 text-center space-y-3">
-        <p className="text-sm text-gray-700 dark:text-gray-300">Reels could not be loaded.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">
+          {l10n('Reels could not be loaded.')}
+        </p>
         <button
           type="button"
           onClick={() => void refetch()}
           className="min-h-11 px-4 rounded-xl border border-purple-500/30 text-purple-500 font-semibold cursor-pointer hover:bg-purple-500/10"
         >
-          Try again
+          {l10n('Try again')}
         </button>
       </div>
     );
@@ -47,9 +54,9 @@ export const UserReelsView: React.FC<UserReelsViewProps> = ({ userId }) => {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-white/5 rounded-4xl bg-white/1">
         <Film className="w-10 h-10 text-zinc-600 mb-3" />
-        <p className="text-gray-400 font-medium text-base">No reels published yet</p>
+        <p className="text-gray-400 font-medium text-base">{l10n('No reels published yet')}</p>
         <p className="text-gray-600 text-xs mt-1">
-          Short videos uploaded by this user will appear here
+          {l10n('Short videos uploaded by this user will appear here')}
         </p>
       </div>
     );
@@ -60,7 +67,7 @@ export const UserReelsView: React.FC<UserReelsViewProps> = ({ userId }) => {
       <ReelGrid reels={reels} />
       {isError && (
         <p role="alert" className="text-sm text-red-400">
-          More reels could not be loaded. You can try again.
+          {l10n('More reels could not be loaded. You can try again.')}
         </p>
       )}
       {hasNextPage && (

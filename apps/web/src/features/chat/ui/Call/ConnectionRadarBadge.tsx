@@ -5,6 +5,7 @@ import {
   RadarDiagnosticResult,
   VisualQualityRadarTracker,
 } from '../../lib/webrtc/visualQualityRadar';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ConnectionRadarBadgeProps {
   stream?: MediaStream | null;
@@ -154,7 +155,7 @@ export function ConnectionRadarBadge({
             </span>
           ) : (
             <span className="hidden sm:inline text-[10px] text-emerald-300/90">
-              Connection Good
+              {l10n('Connection Good')}
             </span>
           )}
         </div>

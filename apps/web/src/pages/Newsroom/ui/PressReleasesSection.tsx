@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Play, CheckCheck, FileText } from 'lucide-react';
 import { PressReleaseItem } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * 1:1 Realistic Minimalist Feature Previews
@@ -37,11 +38,15 @@ const FeatureMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
             <div className="grid grid-cols-2 gap-2 pt-1">
               <div className="rounded-lg bg-black/40 border border-purple-500/20 px-2.5 py-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span className="text-[9px] font-bold text-neutral-300">Data Encryption</span>
+                <span className="text-[9px] font-bold text-neutral-300">
+                  {l10n('Data Encryption')}
+                </span>
               </div>
               <div className="rounded-lg bg-black/40 border border-purple-500/20 px-2.5 py-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                <span className="text-[9px] font-bold text-neutral-300">Community Safety</span>
+                <span className="text-[9px] font-bold text-neutral-300">
+                  {l10n('Community Safety')}
+                </span>
               </div>
             </div>
           </div>
@@ -57,14 +62,14 @@ const FeatureMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
               E
             </div>
             <div className="rounded-2xl rounded-bl-sm bg-[#1e1342] border border-purple-500/30 px-3.5 py-2 text-xs text-neutral-100 shadow-md">
-              Check out our new neon violet chat theme! ✨
+              {l10n('Check out our new neon violet chat theme! ✨')}
             </div>
           </div>
 
           {/* Outgoing Message with Gradient & Reaction */}
           <div className="flex flex-col items-end gap-1 self-end max-w-[80%]">
             <div className="rounded-2xl rounded-br-sm bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-3.5 py-2 text-xs font-medium text-white shadow-[0_4px_20px_rgba(124,58,237,0.4)] flex items-center gap-1.5">
-              <span>Looks incredible, love the liquid glass glow 💜</span>
+              <span>{l10n('Looks incredible, love the liquid glass glow 💜')}</span>
               <CheckCheck size={13} className="text-purple-200" />
             </div>
           </div>
@@ -89,15 +94,15 @@ const FeatureMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
                 N
               </div>
               <div className="flex flex-col">
-                <span className="text-xs font-black text-white drop-shadow">Nikolaj</span>
-                <span className="text-[9px] text-white/80">Just now</span>
+                <span className="text-xs font-black text-white drop-shadow">{l10n('Nikolaj')}</span>
+                <span className="text-[9px] text-white/80">{l10n('Just now')}</span>
               </div>
             </div>
 
             {/* Floating Story Reaction */}
             <div className="self-end px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-xs font-bold text-white flex items-center gap-1.5 shadow-lg">
               <span>🔥</span>
-              <span>Stories v2</span>
+              <span>{l10n('Stories v2')}</span>
             </div>
           </div>
         </div>
@@ -127,7 +132,7 @@ const FeatureMockup: React.FC<{ itemId: string }> = ({ itemId }) => {
           <div className="relative w-16 h-16 rounded-full ring-2 ring-teal-400/90 p-0.5 bg-gradient-to-tr from-teal-500 via-indigo-600 to-purple-600 flex items-center justify-center shadow-[0_0_20px_rgba(20,184,166,0.5)] shrink-0">
             <span className="text-xl">📹</span>
             <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#07050f] flex items-center justify-center text-[7px] font-bold text-black">
-              HD
+              {l10n('HD')}
             </div>
           </div>
         </div>

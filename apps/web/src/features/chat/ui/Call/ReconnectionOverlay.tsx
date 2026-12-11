@@ -1,6 +1,7 @@
 import React from 'react';
 import { RefreshCw, CheckCircle2, PhoneOff } from 'lucide-react';
 import { useCallStore } from '../../model/callStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReconnectionOverlayProps {
   onCancelCall?: () => void;
@@ -24,8 +25,12 @@ export function ReconnectionOverlay({ onCancelCall }: ReconnectionOverlayProps) 
             <CheckCircle2 size={36} className="text-emerald-400" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-white tracking-wide">Connection Restored</h3>
-            <p className="text-xs text-emerald-300/80 mt-1">WebRTC media streams synchronized</p>
+            <h3 className="text-xl font-bold text-white tracking-wide">
+              {l10n('Connection Restored')}
+            </h3>
+            <p className="text-xs text-emerald-300/80 mt-1">
+              {l10n('WebRTC media streams synchronized')}
+            </p>
           </div>
         </div>
       ) : (
@@ -72,10 +77,12 @@ export function ReconnectionOverlay({ onCancelCall }: ReconnectionOverlayProps) 
           <div className="space-y-2">
             <div className="flex items-center justify-center gap-2">
               <RefreshCw size={18} className="text-amber-400 animate-spin" />
-              <h3 className="text-lg font-semibold text-white tracking-wide">Reconnecting...</h3>
+              <h3 className="text-lg font-semibold text-white tracking-wide">
+                {l10n('Reconnecting...')}
+              </h3>
             </div>
             <p className="text-xs text-gray-300 leading-relaxed max-w-xs mx-auto">
-              Synchronizing with active call and restoring WebRTC connection...
+              {l10n('Synchronizing with active call and restoring WebRTC connection...')}
             </p>
           </div>
 
@@ -85,7 +92,7 @@ export function ReconnectionOverlay({ onCancelCall }: ReconnectionOverlayProps) 
               className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800 hover:bg-rose-600/80 border border-white/10 text-xs font-medium text-gray-200 hover:text-white transition-all shadow-lg hover:scale-105"
             >
               <PhoneOff size={14} />
-              <span>End Call</span>
+              <span>{l10n('End Call')}</span>
             </button>
           )}
         </div>

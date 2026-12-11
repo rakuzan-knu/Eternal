@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import Avatar from '../../../shared/ui/Avatar';
 import Modal from '../../../shared/ui/Modal';
 import { ReactionSummary } from '../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MessageReactionsModalProps {
   reactions: ReactionSummary[];
@@ -31,7 +32,7 @@ export default function MessageReactionsModal({
       {(close) => (
         <div className="bg-[#1c1c20] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between px-5 pt-5 pb-3">
-            <h2 className="text-base font-bold text-white">Message reactions</h2>
+            <h2 className="text-base font-bold text-white">{l10n('Message reactions')}</h2>
             <button
               onClick={close}
               className="w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
@@ -49,7 +50,7 @@ export default function MessageReactionsModal({
                   : 'text-gray-500 border-transparent hover:text-gray-300'
               }`}
             >
-              All {totalCount}
+              {l10n('All')} {totalCount}
             </button>
             {reactions.map((r) => (
               <button
@@ -91,7 +92,7 @@ export default function MessageReactionsModal({
                         onClick={() => onRemoveOwn(emoji)}
                         className="text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors"
                       >
-                        Click to remove
+                        {l10n('Click to remove')}
                       </button>
                     )}
                   </div>

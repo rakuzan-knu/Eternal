@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import UserBadgeIcon from '@/entities/profile/ui/UserBadgeIcon';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface Badge {
   id: string;
@@ -46,7 +47,7 @@ export default function BadgeModal({ isOpen, onClose, badges }: BadgeModalProps)
       >
         <div className="flex items-center justify-between px-7 py-5 border-b border-white/[0.05] bg-white/[0.01]">
           <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 tracking-wide">
-            User Badges
+            {l10n('User Badges')}
           </h3>
           <button
             type="button"

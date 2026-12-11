@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, Heart } from 'lucide-react';
 import { SpotifyBrandIcon, SoundCloudBrandIcon } from '@/shared/ui/BrandIcons';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MusicWhatsNewModalProps {
   isOpen: boolean;
@@ -34,8 +35,10 @@ export const MusicWhatsNewModal: React.FC<MusicWhatsNewModalProps> = ({ isOpen, 
               <Sparkles size={22} className="text-white" />
             </div>
             <div>
-              <h2 className="text-xl font-black tracking-tight">What's New in Music Hub?</h2>
-              <p className="text-xs text-gray-400">Eternal Music Ecosystem Update</p>
+              <h2 className="text-xl font-black tracking-tight">
+                {l10n("What's New in Music Hub?")}
+              </h2>
+              <p className="text-xs text-gray-400">{l10n('Eternal Music Ecosystem Update')}</p>
             </div>
           </div>
 
@@ -45,10 +48,13 @@ export const MusicWhatsNewModal: React.FC<MusicWhatsNewModalProps> = ({ isOpen, 
                 <SoundCloudBrandIcon size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-0.5">Free SoundCloud Streaming</h3>
+                <h3 className="text-sm font-bold text-white mb-0.5">
+                  {l10n('Free SoundCloud Streaming')}
+                </h3>
                 <p className="text-xs text-gray-400 leading-relaxed">
-                  Listen to millions of tracks, remixes, and exclusive releases directly in the
-                  player without requiring a subscription!
+                  {l10n(
+                    'Listen to millions of tracks, remixes, and exclusive releases directly in the player without requiring a subscription!',
+                  )}
                 </p>
               </div>
             </div>
@@ -58,10 +64,13 @@ export const MusicWhatsNewModal: React.FC<MusicWhatsNewModalProps> = ({ isOpen, 
                 <SpotifyBrandIcon size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-0.5">Global Spotify Search</h3>
+                <h3 className="text-sm font-bold text-white mb-0.5">
+                  {l10n('Global Spotify Search')}
+                </h3>
                 <p className="text-xs text-gray-400 leading-relaxed">
-                  Instantly discover your favorite tracks and albums across the Spotify catalog, add
-                  them to your playlists, and share them across the network.
+                  {l10n(
+                    'Instantly discover your favorite tracks and albums across the Spotify catalog, add them to your playlists, and share them across the network.',
+                  )}
                 </p>
               </div>
             </div>
@@ -71,10 +80,13 @@ export const MusicWhatsNewModal: React.FC<MusicWhatsNewModalProps> = ({ isOpen, 
                 <Heart size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-0.5">Liked Songs Synchronization</h3>
+                <h3 className="text-sm font-bold text-white mb-0.5">
+                  {l10n('Liked Songs Synchronization')}
+                </h3>
                 <p className="text-xs text-gray-400 leading-relaxed">
-                  Like any track in the dock or catalog, and it will instantly sync to your personal
-                  Liked Songs collection.
+                  {l10n(
+                    'Like any track in the dock or catalog, and it will instantly sync to your personal Liked Songs collection.',
+                  )}
                 </p>
               </div>
             </div>
@@ -86,7 +98,7 @@ export const MusicWhatsNewModal: React.FC<MusicWhatsNewModalProps> = ({ isOpen, 
               onClick={onClose}
               className="px-5 py-2 rounded-xl text-xs font-bold bg-white text-black hover:bg-gray-200 transition-colors"
             >
-              Got it, let's play music!
+              {l10n("Got it, let's play music!")}
             </button>
           </div>
         </motion.div>

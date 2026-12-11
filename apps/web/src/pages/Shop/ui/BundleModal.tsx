@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { X, Check } from 'lucide-react';
 import type { ShopBundleItem } from '../data/featuredCatalog';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface BundleModalProps {
   bundle: ShopBundleItem;
@@ -38,7 +39,7 @@ export function BundleModal({ bundle, onClose }: BundleModalProps) {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={l10n('Close')}
           className={
             'absolute right-4 top-4 p-2 rounded-full transition-colors cursor-pointer ' +
             (isLight
@@ -96,10 +97,11 @@ export function BundleModal({ bundle, onClose }: BundleModalProps) {
         {/* Badges & Title */}
         <div className="flex items-center gap-2 mb-1">
           <span className="px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-400 border border-purple-500/30">
-            {bundle.rarity ?? 'Epic'} Bundle
+            {bundle.rarity ?? 'Epic'} {l10n('Bundle')}
           </span>
           <span className="text-xs font-bold text-emerald-500 bg-emerald-500/15 px-2 py-0.5 rounded-full">
-            -{bundle.discountPercent}% OFF
+            -{bundle.discountPercent}
+            {l10n('% OFF')}
           </span>
         </div>
 
@@ -123,7 +125,8 @@ export function BundleModal({ bundle, onClose }: BundleModalProps) {
               (isLight ? 'text-zinc-500' : 'text-white/50')
             }
           >
-            Included in bundle ({bundle.itemCount} items):
+            {l10n('Included in bundle (')}
+            {bundle.itemCount} {l10n('items):')}
           </h3>
           <ul className={'space-y-1.5 text-xs ' + (isLight ? 'text-zinc-700' : 'text-white/80')}>
             {bundle.pieces.map((p, idx) => (
@@ -144,7 +147,7 @@ export function BundleModal({ bundle, onClose }: BundleModalProps) {
         >
           <div>
             <div className={'text-xs ' + (isLight ? 'text-zinc-400' : 'text-white/50')}>
-              Bundle Price
+              {l10n('Bundle Price')}
             </div>
             <div className="text-2xl font-bold flex items-center gap-2">
               <span>{formattedPrice}</span>
@@ -159,7 +162,7 @@ export function BundleModal({ bundle, onClose }: BundleModalProps) {
             disabled
             className="py-3 px-6 rounded-xl font-semibold bg-[#8b5cf6] text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
           >
-            Purchases Currently Closed
+            {l10n('Purchases Currently Closed')}
           </button>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useMyPermissions } from '../model/useMyPermissions';
 import { useModerationDialogStore } from '../model/useModerationDialogStore';
 import { CONTENT_NOUN } from '../model/labels';
+import { l10n } from '@/shared/lib/i18n';
 
 export type RenderMenuItem = (
   icon: React.ReactNode,
@@ -54,11 +55,11 @@ export default function ModerationMenuSection({
   return (
     <div
       role="group"
-      aria-label="Moderation"
+      aria-label={l10n('Moderation')}
       className="mt-1 border-t border-black/10 pt-1 dark:border-white/10"
     >
       <p className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">
-        Moderation
+        {l10n('Moderation')}
       </p>
       {hide &&
         renderItem(<EyeOff size={16} />, `Hide ${noun} from everyone`, () =>

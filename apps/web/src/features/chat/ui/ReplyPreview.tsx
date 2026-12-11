@@ -7,6 +7,7 @@ import { useDecryptedMessageBody } from '../model/useDecryptedMessageBody';
 import { extractFirstUrl } from '../../../shared/lib/urlUtils';
 import { useLinkPreview } from '../../../entities/opengraph/model/useLinkPreview';
 import { isSpotifyUrl } from '../../../shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface TelegramPeerColor {
   accent: string;
@@ -61,7 +62,7 @@ function ReplyLinkThumbnailInner({ url, ogImage }: { url: string; ogImage?: stri
       <div className="relative w-[34px] h-[34px] rounded-md overflow-hidden bg-black/40 border border-white/10 shadow-xs shrink-0 flex items-center justify-center">
         <img
           src={activeImg}
-          alt="Link preview"
+          alt={l10n('Link preview')}
           className="w-full h-full object-cover"
           onError={() => setHasError(true)}
         />
@@ -238,7 +239,7 @@ export default function ReplyPreview({
     <div
       onClick={handleJumpToOriginal}
       className="group/reply relative w-full flex items-center justify-between gap-2.5 px-3.5 pt-2 pb-1.5 select-none cursor-pointer bg-transparent transition-colors duration-200"
-      title="Jump to message"
+      title={l10n('Jump to message')}
     >
       <div
         key={message.id}
@@ -279,7 +280,7 @@ export default function ReplyPreview({
           >
             <MediaImage
               src={displayThumbnail}
-              alt="Reply attachment preview"
+              alt={l10n('Reply attachment preview')}
               className={`w-full h-full ${isSticker ? 'object-contain' : 'object-cover'}`}
               onError={(e) => {
                 (e.currentTarget as HTMLElement).style.display = 'none';
@@ -307,7 +308,7 @@ export default function ReplyPreview({
             className="text-[13px] font-semibold truncate tracking-tight flex items-center gap-1"
             style={{ color: peerColor.accent }}
           >
-            <span>Reply to</span>
+            <span>{l10n('Reply to')}</span>
             <span>{senderName}</span>
           </p>
           <p className="text-[12.5px] text-gray-700 dark:text-white/75 truncate mt-0.5 whitespace-nowrap font-normal">
@@ -325,7 +326,7 @@ export default function ReplyPreview({
         }}
         className="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
         style={{ color: peerColor.accent }}
-        title="Cancel reply (Esc)"
+        title={l10n('Cancel reply (Esc)')}
       >
         <X size={17} strokeWidth={2.4} />
       </button>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * 1. Hero 3D Shield Emblem with Eternal Logo
@@ -506,7 +507,7 @@ export const CommunityArticleIllustration: React.FC<{ className?: string }> = ({
         <g transform="translate(138, 30)">
           <rect x="0" y="0" width="54" height="22" rx="6" fill="#ec4899" />
           <text x="6" y="15" fill="#ffffff" fontSize="9" fontWeight="900" letterSpacing="0.5">
-            PREMIUM
+            {l10n('PREMIUM')}
           </text>
         </g>
 

@@ -1,17 +1,18 @@
-const dateTime = new Intl.DateTimeFormat('ru-RU', {
+import { locale } from '@/i18n';
+const dateTime = new Intl.DateTimeFormat(locale, {
   day: '2-digit',
   month: 'short',
   year: 'numeric',
   hour: '2-digit',
   minute: '2-digit',
 });
-const dateOnly = new Intl.DateTimeFormat('ru-RU', {
+const dateOnly = new Intl.DateTimeFormat(locale, {
   day: '2-digit',
   month: 'short',
   year: 'numeric',
 });
-const number = new Intl.NumberFormat('ru-RU');
-const relative = new Intl.RelativeTimeFormat('ru-RU', { numeric: 'auto' });
+const number = new Intl.NumberFormat(locale);
+const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
 
 export function formatDateTime(value: string | null | undefined): string {
   return value ? dateTime.format(new Date(value)) : '—';

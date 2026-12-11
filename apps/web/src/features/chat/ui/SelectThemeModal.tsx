@@ -80,6 +80,7 @@ import { idbDelete } from '../../../shared/lib/indexedDbStorage';
 import ProceduralChatBackground from './ProceduralChatBackground';
 import { checkThemeReadability, withReadableBubbles } from '../lib/themeReadability';
 import { useVisualEffects } from '../../../shared/model/useVisualEffects';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SelectThemeModalProps {
   conversationId: string;
@@ -968,7 +969,7 @@ export default function SelectThemeModal({
               </div>
               <div>
                 <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
-                  <span>Chat Theme Customizer</span>
+                  <span>{l10n('Chat Theme Customizer')}</span>
                 </h2>
               </div>
             </div>
@@ -979,10 +980,10 @@ export default function SelectThemeModal({
                 type="button"
                 onClick={handleCopyThemeCode}
                 className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 hover:text-white transition active:scale-95"
-                title="Copy theme code to share with friends"
+                title={l10n('Copy theme code to share with friends')}
               >
                 <Share2 size={13} />
-                <span>Share Code</span>
+                <span>{l10n('Share Code')}</span>
               </button>
 
               {/* Import Theme Button */}
@@ -990,10 +991,10 @@ export default function SelectThemeModal({
                 type="button"
                 onClick={() => setIsImportModalOpen(true)}
                 className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/30 text-xs font-semibold text-purple-300 hover:text-purple-200 transition active:scale-95"
-                title="Import theme by code"
+                title={l10n('Import theme by code')}
               >
                 <Download size={13} />
-                <span>Import</span>
+                <span>{l10n('Import')}</span>
               </button>
 
               {/* Mobile View Switcher */}
@@ -1007,7 +1008,7 @@ export default function SelectThemeModal({
                       : 'text-gray-400 hover:text-white'
                   }`}
                 >
-                  Editor
+                  {l10n('Editor')}
                 </button>
                 <button
                   type="button"
@@ -1018,7 +1019,7 @@ export default function SelectThemeModal({
                       : 'text-gray-400 hover:text-white'
                   }`}
                 >
-                  Preview
+                  {l10n('Preview')}
                 </button>
               </div>
 
@@ -1104,7 +1105,7 @@ export default function SelectThemeModal({
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
-                      Solid
+                      {l10n('Solid')}
                     </button>
                     <button
                       type="button"
@@ -1119,7 +1120,7 @@ export default function SelectThemeModal({
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
-                      Gradient
+                      {l10n('Gradient')}
                     </button>
                     <button
                       type="button"
@@ -1139,7 +1140,7 @@ export default function SelectThemeModal({
                       }`}
                     >
                       <Sparkles size={11} className="text-purple-400" />
-                      <span>Shaders</span>
+                      <span>{l10n('Shaders')}</span>
                     </button>
                     <button
                       type="button"
@@ -1154,7 +1155,7 @@ export default function SelectThemeModal({
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
-                      Image / GIF
+                      {l10n('Image / GIF')}
                     </button>
                   </div>
 
@@ -1163,7 +1164,7 @@ export default function SelectThemeModal({
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                          Choose Solid Color
+                          {l10n('Choose Solid Color')}
                         </span>
                         <div className="flex items-center gap-2">
                           {isEyeDropperSupported && (
@@ -1171,10 +1172,10 @@ export default function SelectThemeModal({
                               type="button"
                               onClick={() => handleEyeDrop((hex) => handleSolidBgChange(hex))}
                               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] text-gray-300 hover:text-white border border-white/10 transition"
-                              title="Eyedropper: pick color from screen"
+                              title={l10n('Eyedropper: pick color from screen')}
                             >
                               <Pipette size={12} className="text-purple-400" />
-                              <span>Eyedropper</span>
+                              <span>{l10n('Eyedropper')}</span>
                             </button>
                           )}
                           <label className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
@@ -1234,7 +1235,7 @@ export default function SelectThemeModal({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                            Gradients
+                            {l10n('Gradients')}
                           </span>
                           {randomSchemeNotice && (
                             <span className="text-[11px] text-purple-300 font-semibold animate-pulse">
@@ -1248,10 +1249,10 @@ export default function SelectThemeModal({
                             type="button"
                             onClick={handleRandomizeBackgroundGradient}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-purple-200 border border-purple-400/30 text-xs font-semibold transition active:scale-95 shadow-sm"
-                            title="Generate harmonious gradient using color wheel"
+                            title={l10n('Generate harmonious gradient using color wheel')}
                           >
                             <Dices size={14} className="animate-spin-once" />
-                            <span>🎲 Random Gradient</span>
+                            <span>{l10n('🎲 Random Gradient')}</span>
                           </button>
 
                           {draftTheme.gradientColors.length < 3 && (
@@ -1261,7 +1262,7 @@ export default function SelectThemeModal({
                               className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300 hover:text-white border border-white/10 transition"
                             >
                               <Plus size={13} />
-                              <span>Add 3rd Color</span>
+                              <span>{l10n('Add 3rd Color')}</span>
                             </button>
                           )}
                         </div>
@@ -1288,7 +1289,7 @@ export default function SelectThemeModal({
                               </label>
                               <div className="min-w-0">
                                 <p className="text-[10px] text-gray-400 font-bold uppercase">
-                                  Color {index + 1}
+                                  {l10n('Color')} {index + 1}
                                 </p>
                                 <p className="text-xs font-mono text-gray-200 truncate">
                                   {color.toUpperCase()}
@@ -1304,7 +1305,7 @@ export default function SelectThemeModal({
                                     handleEyeDrop((hex) => handleGradientColorChange(index, hex))
                                   }
                                   className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-purple-300 hover:bg-white/10 transition"
-                                  title="Eyedropper"
+                                  title={l10n('Eyedropper')}
                                 >
                                   <Pipette size={13} />
                                 </button>
@@ -1315,7 +1316,7 @@ export default function SelectThemeModal({
                                   type="button"
                                   onClick={() => handleRemoveGradientColor(index)}
                                   className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/20 transition"
-                                  title="Remove color stop"
+                                  title={l10n('Remove color stop')}
                                 >
                                   <Trash2 size={13} />
                                 </button>
@@ -1330,7 +1331,7 @@ export default function SelectThemeModal({
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-gray-300 flex items-center gap-1.5">
                             <RotateCw size={14} className="text-purple-400" />
-                            <span>Gradient Angle (0° – 360°)</span>
+                            <span>{l10n('Gradient Angle (0° – 360°)')}</span>
                           </span>
                           <span className="text-xs font-mono font-bold text-purple-300 px-2 py-0.5 rounded-lg bg-purple-500/20 border border-purple-400/30">
                             {draftTheme.gradientAngle ?? 135}°
@@ -1376,7 +1377,7 @@ export default function SelectThemeModal({
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                           <Zap size={14} className="text-purple-400" />
-                          <span>Animated wallpapers</span>
+                          <span>{l10n('Animated wallpapers')}</span>
                         </span>
                       </div>
 
@@ -1438,10 +1439,10 @@ export default function SelectThemeModal({
                             </div>
                             <div>
                               <p className="text-xs font-bold text-white leading-tight">
-                                Audio-Reactive Background
+                                {l10n('Audio-Reactive Background')}
                               </p>
                               <p className="text-[10px] text-gray-400">
-                                Pulses to the beat of voice and music
+                                {l10n('Pulses to the beat of voice and music')}
                               </p>
                             </div>
                           </div>
@@ -1474,10 +1475,10 @@ export default function SelectThemeModal({
                             </div>
                             <div>
                               <p className="text-xs font-bold text-white leading-tight">
-                                3D Depth Parallax
+                                {l10n('3D Depth Parallax')}
                               </p>
                               <p className="text-[10px] text-gray-400">
-                                Gyroscope tilt on mobile devices
+                                {l10n('Gyroscope tilt on mobile devices')}
                               </p>
                             </div>
                           </div>
@@ -1529,7 +1530,7 @@ export default function SelectThemeModal({
                           {isUploading ? 'Uploading...' : 'Upload Image or GIF'}
                         </p>
                         <p className="text-xs text-gray-400">
-                          Supports PNG, JPG, WebP, SVG, and animated GIFs
+                          {l10n('Supports PNG, JPG, WebP, SVG, and animated GIFs')}
                         </p>
                       </div>
 
@@ -1542,10 +1543,10 @@ export default function SelectThemeModal({
                             </div>
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-white leading-tight">
-                                Magic Color Match
+                                {l10n('Magic Color Match')}
                               </p>
                               <p className="text-[10px] text-purple-200/80 truncate">
-                                Bubble colors from photo palette
+                                {l10n('Bubble colors from photo palette')}
                               </p>
                             </div>
                           </div>
@@ -1564,7 +1565,7 @@ export default function SelectThemeModal({
                               onClick={handleApplyMagicPalette}
                               className="px-3 py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-[11px] font-bold shadow-md transition flex items-center gap-1 active:scale-95"
                             >
-                              <span>🪄 Match in 1 Click</span>
+                              <span>{l10n('🪄 Match in 1 Click')}</span>
                             </button>
                           </div>
                         </div>
@@ -1580,7 +1581,7 @@ export default function SelectThemeModal({
 
                           <div className="space-y-1.5">
                             <div className="flex justify-between text-xs">
-                              <span className="text-gray-400">Darkness Overlay</span>
+                              <span className="text-gray-400">{l10n('Darkness Overlay')}</span>
                               <span className="text-gray-200 font-mono">
                                 {Math.round((1 - (draftTheme.bgBrightness ?? 0.8)) * 100)}%
                               </span>
@@ -1603,9 +1604,10 @@ export default function SelectThemeModal({
 
                           <div className="space-y-1.5">
                             <div className="flex justify-between text-xs">
-                              <span className="text-gray-400">Background Blur</span>
+                              <span className="text-gray-400">{l10n('Background Blur')}</span>
                               <span className="text-gray-200 font-mono">
-                                {draftTheme.bgBlur ?? 0}px
+                                {draftTheme.bgBlur ?? 0}
+                                {l10n('px')}
                               </span>
                             </div>
                             <input
@@ -1633,10 +1635,10 @@ export default function SelectThemeModal({
                     <div className="pt-2 border-t border-white/5 space-y-2.5">
                       <div>
                         <h4 className="text-xs font-bold text-white tracking-wide">
-                          Recent Wallpapers
+                          {l10n('Recent Wallpapers')}
                         </h4>
                         <p className="text-[11px] text-gray-400">
-                          Browse up to 5 of your recently uploaded wallpapers and themes.
+                          {l10n('Browse up to 5 of your recently uploaded wallpapers and themes.')}
                         </p>
                       </div>
 
@@ -1657,7 +1659,7 @@ export default function SelectThemeModal({
                               type="button"
                               onClick={(e) => handleDeleteRecentWallpaper(item.id, e)}
                               className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition shadow-sm hover:scale-110"
-                              title="Remove from recents"
+                              title={l10n('Remove from recents')}
                             >
                               ×
                             </button>
@@ -1688,7 +1690,7 @@ export default function SelectThemeModal({
                       }`}
                     >
                       <Sliders size={12} className="text-purple-400" />
-                      <span>Bubble Gradient</span>
+                      <span>{l10n('Bubble Gradient')}</span>
                     </button>
                     <button
                       type="button"
@@ -1704,7 +1706,7 @@ export default function SelectThemeModal({
                       }`}
                     >
                       <Palette size={12} className="text-purple-400" />
-                      <span>Solid Bubble</span>
+                      <span>{l10n('Solid Bubble')}</span>
                     </button>
                     <button
                       type="button"
@@ -1719,7 +1721,7 @@ export default function SelectThemeModal({
                       }`}
                     >
                       <Sparkles size={12} className="text-pink-400 animate-pulse" />
-                      <span>Custom Bubbles</span>
+                      <span>{l10n('Custom Bubbles')}</span>
                     </button>
                   </div>
 
@@ -1806,7 +1808,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="capybara" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] rounded-bl-sm border-2 border-[#78350f] bg-linear-to-b from-[#c58f59] to-[#a8733f] text-[10.5px] font-bold text-white shadow-md">
-                                      Capybara
+                                      {l10n('Capybara')}
                                     </div>
                                   </div>
                                 )}
@@ -1815,7 +1817,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="frog" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border-2 border-[#065f46] bg-linear-to-b from-emerald-500 to-emerald-600 text-[10.5px] font-bold text-white shadow-md">
-                                      Frog
+                                      {l10n('Frog')}
                                     </div>
                                   </div>
                                 )}
@@ -1833,7 +1835,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="doge" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border-2 border-[#b45309] bg-linear-to-b from-amber-300 to-amber-500 text-[10.5px] font-bold text-[#451a03] shadow-md">
-                                      Doge
+                                      {l10n('Doge')}
                                     </div>
                                   </div>
                                 )}
@@ -1842,7 +1844,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="dino" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border-2 border-[#0f766e] bg-linear-to-b from-teal-400 to-teal-600 text-[10.5px] font-bold text-white shadow-md">
-                                      Dino
+                                      {l10n('Dino')}
                                     </div>
                                   </div>
                                 )}
@@ -1851,7 +1853,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="heart-pepe" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border-2 border-pink-400/60 bg-linear-to-b from-pink-200 to-pink-300 text-[10.5px] font-bold text-pink-900 shadow-md">
-                                      Pepe
+                                      {l10n('Pepe')}
                                     </div>
                                   </div>
                                 )}
@@ -1861,7 +1863,7 @@ export default function SelectThemeModal({
                                     <BubbleDecoration shape="gummy" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-2xl border border-white/50 bg-linear-to-br from-pink-400 via-purple-400 to-sky-400 text-[11px] font-bold text-white shadow-md shadow-pink-500/25 flex items-center gap-1">
                                       <span className="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">
-                                        Gummy
+                                        {l10n('Gummy')}
                                       </span>
                                       <span className="text-[10px]">🍬</span>
                                     </div>
@@ -1878,7 +1880,7 @@ export default function SelectThemeModal({
                                     }}
                                   >
                                     <span className="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
-                                      Prisma
+                                      {l10n('Prisma')}
                                     </span>
                                     <span className="text-[10px]">🌈</span>
                                   </div>
@@ -1887,14 +1889,14 @@ export default function SelectThemeModal({
                                 {preset.id === 'cyber-glass' && (
                                   <div className="px-3 py-1 rounded-xl bg-cyan-950/80 border border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.6),inset_0_0_8px_rgba(147,51,234,0.3)] ring-1 ring-cyan-300/40 text-[10px] font-mono text-cyan-200 tracking-wider flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                                    <span>CYBER</span>
+                                    <span>{l10n('CYBER')}</span>
                                   </div>
                                 )}
 
                                 {preset.id === 'retro-pixel' && (
                                   <div className="relative px-3 py-0.5 rounded-none border-2 border-black bg-purple-600 shadow-[2px_2px_0px_#000] text-[10px] font-mono text-white tracking-tight">
                                     <BubbleDecoration shape="retro-pixel" isOwnMessage={false} />
-                                    <span>8-BIT</span>
+                                    <span>{l10n('8-BIT')}</span>
                                   </div>
                                 )}
 
@@ -1902,7 +1904,7 @@ export default function SelectThemeModal({
                                   <div className="relative px-3.5 py-1 rounded-2xl bg-[#0f0b1e] border border-purple-500/40 shadow-[0_0_12px_rgba(168,85,247,0.4)] flex items-center justify-center">
                                     <BubbleDecoration shape="liquid-neon" isOwnMessage={false} />
                                     <span className="text-[10px] font-bold text-white tracking-wide">
-                                      Neon ✨
+                                      {l10n('Neon ✨')}
                                     </span>
                                   </div>
                                 )}
@@ -1911,7 +1913,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="star-bubble" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] rounded-bl-sm border border-amber-600/40 bg-linear-to-b from-[#fbbf24] to-[#f59e0b] text-[10.5px] font-bold text-[#451a03] shadow-md">
-                                      Star ☀️
+                                      {l10n('Star ☀️')}
                                     </div>
                                   </div>
                                 )}
@@ -1920,7 +1922,7 @@ export default function SelectThemeModal({
                                   <div className="relative pb-2">
                                     <BubbleDecoration shape="pink-cream" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-t-[14px] rounded-b-sm border border-pink-300/40 bg-linear-to-b from-[#fbcfe8] via-[#f472b6] to-[#fb7185] text-[10.5px] font-bold text-[#831843] shadow-md">
-                                      Cream 🍧
+                                      {l10n('Cream 🍧')}
                                     </div>
                                   </div>
                                 )}
@@ -1936,7 +1938,7 @@ export default function SelectThemeModal({
                                         backgroundSize: '10px 10px',
                                       }}
                                     >
-                                      Note 📝
+                                      {l10n('Note 📝')}
                                     </div>
                                   </div>
                                 )}
@@ -1945,7 +1947,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="moon-bubble" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border border-purple-500/30 bg-linear-to-br from-[#181135] via-[#29154e] to-[#120c2b] text-[10.5px] font-bold text-white shadow-md">
-                                      Moon 🪐
+                                      {l10n('Moon 🪐')}
                                     </div>
                                   </div>
                                 )}
@@ -1954,7 +1956,7 @@ export default function SelectThemeModal({
                                   <div className="relative pb-2">
                                     <BubbleDecoration shape="cloudy-bubble" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-t-[14px] rounded-b-sm border border-blue-400/30 bg-linear-to-b from-[#60a5fa] to-[#2563eb] text-[10.5px] font-bold text-white shadow-md">
-                                      Cloud ☁️
+                                      {l10n('Cloud ☁️')}
                                     </div>
                                   </div>
                                 )}
@@ -1963,7 +1965,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="evil-bubble" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border border-red-500/70 bg-[#260a12] text-[10.5px] font-bold text-[#ffe4e6] shadow-[0_0_12px_rgba(239,68,68,0.4)]">
-                                      Evil 😈
+                                      {l10n('Evil 😈')}
                                     </div>
                                   </div>
                                 )}
@@ -1972,7 +1974,7 @@ export default function SelectThemeModal({
                                   <div className="relative">
                                     <BubbleDecoration shape="halo-bubble" isOwnMessage={false} />
                                     <div className="px-3.5 py-1 rounded-[14px] border-2 border-amber-400 bg-white text-[10.5px] font-bold text-[#1f2937] shadow-[0_0_12px_rgba(245,158,11,0.3)]">
-                                      Halo 😇
+                                      {l10n('Halo 😇')}
                                     </div>
                                   </div>
                                 )}
@@ -1980,7 +1982,7 @@ export default function SelectThemeModal({
                                 {preset.id === 'system-bubble' && (
                                   <div className="relative px-3 py-1 rounded-lg bg-[#050805] border border-emerald-500 shadow-[0_0_10px_rgba(34,197,94,0.35)] font-mono text-[10px] text-[#4ade80] flex items-center gap-1">
                                     <BubbleDecoration shape="system-bubble" isOwnMessage={false} />
-                                    <span className="pl-3">SYSTEM_</span>
+                                    <span className="pl-3">{l10n('SYSTEM_')}</span>
                                   </div>
                                 )}
                               </div>
@@ -2036,7 +2038,7 @@ export default function SelectThemeModal({
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                          Outgoing Bubble Color
+                          {l10n('Outgoing Bubble Color')}
                         </span>
                         <div className="flex items-center gap-2">
                           {isEyeDropperSupported && (
@@ -2044,10 +2046,10 @@ export default function SelectThemeModal({
                               type="button"
                               onClick={() => handleEyeDrop((hex) => handleBubbleColorChange(hex))}
                               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] text-gray-300 hover:text-white border border-white/10 transition"
-                              title="Eyedropper: pick color from screen"
+                              title={l10n('Eyedropper: pick color from screen')}
                             >
                               <Pipette size={12} className="text-purple-400" />
-                              <span>Eyedropper</span>
+                              <span>{l10n('Eyedropper')}</span>
                             </button>
                           )}
                           <label className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
@@ -2100,7 +2102,7 @@ export default function SelectThemeModal({
                       {/* Incoming Bubble Solid Color */}
                       <div className="pt-2 border-t border-white/5 flex items-center justify-between">
                         <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                          Incoming Bubble Color
+                          {l10n('Incoming Bubble Color')}
                         </span>
                         <div className="flex items-center gap-2">
                           {isEyeDropperSupported && (
@@ -2110,10 +2112,10 @@ export default function SelectThemeModal({
                                 handleEyeDrop((hex) => handleIncomingBubbleColorChange(hex))
                               }
                               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] text-gray-300 hover:text-white border border-white/10 transition"
-                              title="Eyedropper"
+                              title={l10n('Eyedropper')}
                             >
                               <Pipette size={12} className="text-purple-400" />
-                              <span>Eyedropper</span>
+                              <span>{l10n('Eyedropper')}</span>
                             </button>
                           )}
                           <label className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
@@ -2143,17 +2145,17 @@ export default function SelectThemeModal({
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                          Bubble Gradients
+                          {l10n('Bubble Gradients')}
                         </span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={handleRandomizeBubbleGradient}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-purple-200 border border-purple-400/30 text-xs font-semibold transition active:scale-95 shadow-sm"
-                            title="Generate beautiful random bubble gradient"
+                            title={l10n('Generate beautiful random bubble gradient')}
                           >
                             <Dices size={14} />
-                            <span>🎲 Random</span>
+                            <span>{l10n('🎲 Random')}</span>
                           </button>
 
                           {(draftTheme.bubbleGradientColors || []).length < 3 && (
@@ -2163,7 +2165,7 @@ export default function SelectThemeModal({
                               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs font-semibold transition active:scale-95"
                             >
                               <Plus size={14} />
-                              <span>Add Color</span>
+                              <span>{l10n('Add Color')}</span>
                             </button>
                           )}
                         </div>
@@ -2178,7 +2180,7 @@ export default function SelectThemeModal({
                               className="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/5"
                             >
                               <span className="text-xs text-gray-400 font-medium">
-                                Stop {index + 1}
+                                {l10n('Stop')} {index + 1}
                               </span>
                               <div className="flex items-center gap-2">
                                 <label className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 cursor-pointer hover:bg-black/60 transition">
@@ -2208,7 +2210,7 @@ export default function SelectThemeModal({
                                       )
                                     }
                                     className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-purple-300 hover:bg-white/10 transition"
-                                    title="Eyedropper"
+                                    title={l10n('Eyedropper')}
                                   >
                                     <Pipette size={13} />
                                   </button>
@@ -2219,7 +2221,7 @@ export default function SelectThemeModal({
                                     type="button"
                                     onClick={() => handleRemoveBubbleGradientColor(index)}
                                     className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/20 transition"
-                                    title="Remove color stop"
+                                    title={l10n('Remove color stop')}
                                   >
                                     <Trash2 size={13} />
                                   </button>
@@ -2235,7 +2237,7 @@ export default function SelectThemeModal({
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-gray-300 flex items-center gap-1.5">
                             <RotateCw size={14} className="text-purple-400" />
-                            <span>Bubble Gradient Angle (0° – 360°)</span>
+                            <span>{l10n('Bubble Gradient Angle (0° – 360°)')}</span>
                           </span>
                           <span className="text-xs font-mono font-bold text-purple-300 px-2 py-0.5 rounded-lg bg-purple-500/20 border border-purple-400/30">
                             {draftTheme.bubbleGradientAngle ?? 135}°
@@ -2285,7 +2287,7 @@ export default function SelectThemeModal({
                     {/* Bubble Opacity Slider */}
                     <div className="space-y-1.5">
                       <div className="flex justify-between text-xs">
-                        <span className="text-gray-400">Bubble Opacity</span>
+                        <span className="text-gray-400">{l10n('Bubble Opacity')}</span>
                         <span className="text-gray-200 font-mono font-semibold">
                           {Math.round((draftTheme.bubbleOpacity ?? 0.95) * 100)}%
                         </span>
@@ -2309,9 +2311,10 @@ export default function SelectThemeModal({
                     {/* Backdrop Blur Slider */}
                     <div className="space-y-1.5">
                       <div className="flex justify-between text-xs">
-                        <span className="text-gray-400">Backdrop Blur</span>
+                        <span className="text-gray-400">{l10n('Backdrop Blur')}</span>
                         <span className="text-gray-200 font-mono font-semibold">
-                          {draftTheme.bubbleBlur ?? 16}px
+                          {draftTheme.bubbleBlur ?? 16}
+                          {l10n('px')}
                         </span>
                       </div>
                       <input
@@ -2336,11 +2339,12 @@ export default function SelectThemeModal({
                     <div>
                       <p className="text-xs font-bold text-white flex items-center gap-1.5">
                         <Sparkles size={14} className="text-purple-400" />
-                        <span>Continuous Screen Gradient</span>
+                        <span>{l10n('Continuous Screen Gradient')}</span>
                       </p>
                       <p className="text-[11px] text-gray-400 mt-0.5">
-                        One smooth gradient stretches across the entire screen height as messages
-                        scroll
+                        {l10n(
+                          'One smooth gradient stretches across the entire screen height as messages scroll',
+                        )}
                       </p>
                     </div>
 
@@ -2368,7 +2372,7 @@ export default function SelectThemeModal({
                   {/* Bubble Presets Grid */}
                   <div>
                     <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2.5 block">
-                      Popular Bubble Styles
+                      {l10n('Popular Bubble Styles')}
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {BUILT_IN_BUBBLE_PRESETS.map((bp) => (
@@ -2399,7 +2403,7 @@ export default function SelectThemeModal({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
-                        Font Selection
+                        {l10n('Font Selection')}
                       </span>
                       <button
                         type="button"
@@ -2407,7 +2411,7 @@ export default function SelectThemeModal({
                           triggerHapticFeedback(6);
                           setDraftTheme((p) => ({ ...p, textFont: 'default' }));
                         }}
-                        title="Reset font to default"
+                        title={l10n('Reset font to default')}
                         className="p-1.5 text-gray-400 hover:text-white rounded-lg transition hover:bg-white/10 flex items-center gap-1 text-xs"
                       >
                         <RotateCcw size={13} />
@@ -2477,7 +2481,7 @@ export default function SelectThemeModal({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
-                        Effect Selection
+                        {l10n('Effect Selection')}
                       </span>
                       <button
                         type="button"
@@ -2485,7 +2489,7 @@ export default function SelectThemeModal({
                           triggerHapticFeedback(6);
                           setDraftTheme((p) => ({ ...p, textEffect: 'minimal' }));
                         }}
-                        title="Reset text effect"
+                        title={l10n('Reset text effect')}
                         className="p-1.5 text-gray-400 hover:text-white rounded-lg transition hover:bg-white/10 flex items-center gap-1 text-xs"
                       >
                         <RotateCcw size={13} />
@@ -2539,7 +2543,7 @@ export default function SelectThemeModal({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
-                        Color Selection
+                        {l10n('Color Selection')}
                       </span>
                       <button
                         type="button"
@@ -2547,7 +2551,7 @@ export default function SelectThemeModal({
                           triggerHapticFeedback(6);
                           setDraftTheme((p) => ({ ...p, textColor: 'auto' }));
                         }}
-                        title="Reset color (Auto)"
+                        title={l10n('Reset color (Auto)')}
                         className="p-1.5 text-gray-400 hover:text-white rounded-lg transition hover:bg-white/10 flex items-center gap-1 text-xs"
                       >
                         <RotateCcw size={13} />
@@ -2568,7 +2572,7 @@ export default function SelectThemeModal({
                         {(!draftTheme.textColor || draftTheme.textColor === 'auto') && (
                           <div className="absolute inset-0 bg-linear-to-tr from-[#111216] to-white/40 flex items-center justify-center">
                             <span className="text-[10px] font-bold text-white uppercase tracking-wider drop-shadow">
-                              Auto
+                              {l10n('Auto')}
                             </span>
                           </div>
                         )}
@@ -2583,7 +2587,7 @@ export default function SelectThemeModal({
                             textColorInputRef.current?.click();
                           }}
                           className="w-14 h-14 rounded-2xl bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-lg border border-red-400/40 transition active:scale-95"
-                          title="Choose custom color"
+                          title={l10n('Choose custom color')}
                         >
                           <Pencil size={20} className="stroke-[2.5]" />
                         </button>
@@ -2650,10 +2654,13 @@ export default function SelectThemeModal({
                   {/* 4. Apply to All Messages Toggle Card */}
                   <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 transition hover:bg-white/[0.07]">
                     <div className="space-y-0.5">
-                      <p className="text-xs font-semibold text-white">Apply to All Messages</p>
+                      <p className="text-xs font-semibold text-white">
+                        {l10n('Apply to All Messages')}
+                      </p>
                       <p className="text-[11px] text-gray-400 leading-relaxed">
-                        Without this, styles only apply to your messages; with it, incoming messages
-                        match too
+                        {l10n(
+                          'Without this, styles only apply to your messages; with it, incoming messages match too',
+                        )}
                       </p>
                     </div>
                     <button
@@ -2728,7 +2735,7 @@ export default function SelectThemeModal({
                       type="text"
                       value={customPresetName}
                       onChange={(e) => setCustomPresetName(e.target.value)}
-                      placeholder="Theme name (e.g. My Cyberpunk Neon)"
+                      placeholder={l10n('Theme name (e.g. My Cyberpunk Neon)')}
                       className="flex-1 px-4 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none"
                     />
                     <button
@@ -2738,16 +2745,18 @@ export default function SelectThemeModal({
                       className="px-4 py-2 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-xs font-bold text-white shadow-md transition disabled:opacity-50 flex items-center gap-1.5 shrink-0"
                     >
                       <Bookmark size={14} />
-                      <span>Save Current Theme</span>
+                      <span>{l10n('Save Current Theme')}</span>
                     </button>
                   </div>
 
                   {customPresets.length === 0 ? (
                     <div className="p-8 text-center border border-dashed border-white/10 rounded-2xl">
                       <Bookmark size={28} className="mx-auto text-gray-600 mb-2" />
-                      <p className="text-sm font-bold text-gray-300">No saved presets yet</p>
+                      <p className="text-sm font-bold text-gray-300">
+                        {l10n('No saved presets yet')}
+                      </p>
                       <p className="text-xs text-gray-500">
-                        Create a custom color or GIF theme and click Save above
+                        {l10n('Create a custom color or GIF theme and click Save above')}
                       </p>
                     </div>
                   ) : (
@@ -2784,7 +2793,7 @@ export default function SelectThemeModal({
                                     <p className="text-sm font-bold text-white truncate">
                                       {cp.name}
                                     </p>
-                                    <p className="text-xs text-gray-400">Custom theme</p>
+                                    <p className="text-xs text-gray-400">{l10n('Custom theme')}</p>
                                   </>
                                 )}
                               </div>
@@ -2800,7 +2809,7 @@ export default function SelectThemeModal({
                                       handleSaveRename(cp.id);
                                     }}
                                     className="w-8 h-8 rounded-lg flex items-center justify-center text-emerald-400 hover:bg-emerald-500/20 transition"
-                                    title="Save name"
+                                    title={l10n('Save name')}
                                   >
                                     <Check size={15} />
                                   </button>
@@ -2811,7 +2820,7 @@ export default function SelectThemeModal({
                                       setEditingPresetId(null);
                                     }}
                                     className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-white/10 transition"
-                                    title="Cancel"
+                                    title={l10n('Cancel')}
                                   >
                                     <X size={15} />
                                   </button>
@@ -2826,7 +2835,7 @@ export default function SelectThemeModal({
                                       setEditingPresetName(cp.name);
                                     }}
                                     className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-purple-300 hover:bg-purple-500/20 transition"
-                                    title="Edit theme name"
+                                    title={l10n('Edit theme name')}
                                   >
                                     <Pencil size={14} />
                                   </button>
@@ -2834,7 +2843,7 @@ export default function SelectThemeModal({
                                     type="button"
                                     onClick={(e) => handleDeleteCustomPreset(cp.id, e)}
                                     className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/20 transition"
-                                    title="Delete theme"
+                                    title={l10n('Delete theme')}
                                   >
                                     <Trash2 size={14} />
                                   </button>
@@ -2858,7 +2867,7 @@ export default function SelectThemeModal({
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <span>Interactive Live Preview</span>
+                  <span>{l10n('Interactive Live Preview')}</span>
                 </span>
 
                 <div className="flex items-center gap-1.5">
@@ -2876,9 +2885,9 @@ export default function SelectThemeModal({
                           ? 'bg-purple-600 text-white shadow-md font-bold'
                           : 'text-gray-400 hover:text-white hover:bg-white/5'
                       }`}
-                      title="Current theme with your new changes"
+                      title={l10n('Current theme with your new changes')}
                     >
-                      New
+                      {l10n('New')}
                     </button>
 
                     {/* Option 2: Initial (Theme before edits) */}
@@ -2893,9 +2902,9 @@ export default function SelectThemeModal({
                           ? 'bg-purple-600 text-white shadow-md ring-2 ring-purple-400/30 font-bold'
                           : 'text-gray-400 hover:text-white hover:bg-white/5'
                       }`}
-                      title="Original chat theme before changes"
+                      title={l10n('Original chat theme before changes')}
                     >
-                      <span>Before changes</span>
+                      <span>{l10n('Before changes')}</span>
                     </button>
 
                     {/* Option 3: Default (Clean dark default theme) */}
@@ -2910,9 +2919,9 @@ export default function SelectThemeModal({
                           ? 'bg-indigo-600 text-white shadow-md font-bold'
                           : 'text-gray-400 hover:text-white hover:bg-white/5'
                       }`}
-                      title="Show standard default theme"
+                      title={l10n('Show standard default theme')}
                     >
-                      Default
+                      {l10n('Default')}
                     </button>
                   </div>
                 </div>
@@ -2924,7 +2933,9 @@ export default function SelectThemeModal({
                     <p key={finding.direction}>{finding.message}</p>
                   ))}
                   <p className="text-xs text-neutral-400">
-                    Checks cover message text. Review timestamps, links and media separately.
+                    {l10n(
+                      'Checks cover message text. Review timestamps, links and media separately.',
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -2936,7 +2947,7 @@ export default function SelectThemeModal({
                       setPreviewMode('draft');
                     }}
                   >
-                    Use readable bubbles
+                    {l10n('Use readable bubbles')}
                   </button>
                   <button
                     type="button"
@@ -2944,11 +2955,13 @@ export default function SelectThemeModal({
                     className="min-h-11 rounded-lg bg-white/10 px-3 text-white"
                     onClick={() => setSimplified(!simplified)}
                   >
-                    Simplify visual effects
+                    {l10n('Simplify visual effects')}
                   </button>
                 </div>
                 <p className="text-xs text-neutral-400">
-                  Readable bubbles change this draft. Simplified effects apply on this device.
+                  {l10n(
+                    'Readable bubbles change this draft. Simplified effects apply on this device.',
+                  )}
                 </p>
               </div>
               {/* Chat Frame Mockup */}
@@ -2991,21 +3004,21 @@ export default function SelectThemeModal({
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-linear-to-tr from-purple-500 to-indigo-500 flex items-center justify-center text-xs font-bold text-white shadow-md shadow-purple-500/20 ring-1 ring-white/20">
-                      EA
+                      {l10n('EA')}
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white leading-tight">
-                        Eternal Messenger
+                        {l10n('Eternal Messenger')}
                       </p>
                       <p className="text-[10px] text-emerald-400 font-medium leading-tight flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>Online</span>
+                        <span>{l10n('Online')}</span>
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-1">
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-gray-300 font-medium">
-                      Preview
+                      {l10n('Preview')}
                     </span>
                   </div>
                 </div>
@@ -3073,7 +3086,7 @@ export default function SelectThemeModal({
                                     className="font-bold leading-tight"
                                     style={{ color: contrast.quoteAuthorColor }}
                                   >
-                                    Alex
+                                    {l10n('Alex')}
                                   </p>
                                   <p
                                     className="leading-tight truncate opacity-85"
@@ -3178,14 +3191,14 @@ export default function SelectThemeModal({
                     type="text"
                     value={testInput}
                     onChange={(e) => setTestInput(e.target.value)}
-                    placeholder="Write a test message..."
+                    placeholder={l10n('Write a test message...')}
                     className="flex-1 px-3 py-1.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition"
                   />
                   <button
                     type="submit"
                     disabled={!testInput.trim()}
                     className="w-7 h-7 rounded-xl bg-linear-to-tr from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white flex items-center justify-center transition disabled:opacity-30 shrink-0 shadow-md active:scale-95"
-                    title="Send test message to preview"
+                    title={l10n('Send test message to preview')}
                   >
                     <Send size={12} />
                   </button>
@@ -3219,7 +3232,7 @@ export default function SelectThemeModal({
                 </div>
                 <div>
                   <span className="text-xs font-bold text-white block leading-tight">
-                    Apply to all chats
+                    {l10n('Apply to all chats')}
                   </span>
                   <span className="text-[10px] text-gray-400 block">
                     Sets as global default for current & new chats
@@ -3248,10 +3261,10 @@ export default function SelectThemeModal({
                 </div>
                 <div>
                   <span className="text-xs font-bold text-white block leading-tight">
-                    Sync on all devices
+                    {l10n('Sync on all devices')}
                   </span>
                   <span className="text-[10px] text-gray-400 block">
-                    Save to account (off = this device only via IndexedDB)
+                    {l10n('Save to account (off = this device only via IndexedDB)')}
                   </span>
                 </div>
               </label>
@@ -3266,7 +3279,7 @@ export default function SelectThemeModal({
                   onClick={handleProposeSharedTheme}
                   disabled={isApplying || isProposing}
                   className="px-4 py-2 rounded-full text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-purple-200 border border-purple-400/30 shadow-md transition active:scale-95 disabled:opacity-50 flex items-center gap-1.5"
-                  title="Propose this theme to partner as a shared paired theme"
+                  title={l10n('Propose this theme to partner as a shared paired theme')}
                 >
                   <Sparkles size={13} />
                   <span>{isProposing ? 'Sending...' : 'Propose Paired Theme'}</span>
@@ -3278,10 +3291,10 @@ export default function SelectThemeModal({
                 onClick={handleRevert}
                 disabled={isApplying}
                 className="px-4 py-2 rounded-full text-xs font-medium text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5"
-                title="Reset this chat to default theme"
+                title={l10n('Reset this chat to default theme')}
               >
                 <RefreshCcw size={13} />
-                <span>Reset Theme</span>
+                <span>{l10n('Reset Theme')}</span>
               </button>
 
               <button
@@ -3290,7 +3303,7 @@ export default function SelectThemeModal({
                 disabled={isApplying}
                 className="px-4 py-2 rounded-full text-xs font-medium text-gray-400 hover:text-white transition"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
 
               <button
@@ -3300,11 +3313,11 @@ export default function SelectThemeModal({
                 className="px-6 py-2.5 rounded-full text-xs font-bold bg-linear-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-500 hover:via-indigo-500 hover:to-pink-500 text-white shadow-lg shadow-purple-500/25 transition active:scale-95 disabled:opacity-50 flex items-center gap-2"
               >
                 {isApplying ? (
-                  <span>Applying...</span>
+                  <span>{l10n('Applying...')}</span>
                 ) : (
                   <>
                     <Sparkles size={14} />
-                    <span>Apply Theme</span>
+                    <span>{l10n('Apply Theme')}</span>
                   </>
                 )}
               </button>
@@ -3318,7 +3331,7 @@ export default function SelectThemeModal({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Download size={18} className="text-purple-400" />
-                    <h3 className="text-sm font-bold text-white">Import Theme by Code</h3>
+                    <h3 className="text-sm font-bold text-white">{l10n('Import Theme by Code')}</h3>
                   </div>
                   <button
                     type="button"
@@ -3333,9 +3346,9 @@ export default function SelectThemeModal({
                 </div>
 
                 <p className="text-xs text-gray-400">
-                  Paste a shared Base64 theme code (e.g.{' '}
-                  <span className="font-mono text-purple-300">ETERNAL-THEME:...</span>) below to
-                  load and test it instantly:
+                  {l10n('Paste a shared Base64 theme code (e.g.')}{' '}
+                  <span className="font-mono text-purple-300">{l10n('ETERNAL-THEME:...')}</span>
+                  {l10n(') below to load and test it instantly:')}
                 </p>
 
                 <textarea
@@ -3345,7 +3358,7 @@ export default function SelectThemeModal({
                     if (importError) setImportError(null);
                   }}
                   rows={4}
-                  placeholder="Paste theme code here..."
+                  placeholder={l10n('Paste theme code here...')}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
                 />
 
@@ -3360,7 +3373,7 @@ export default function SelectThemeModal({
                     }}
                     className="px-4 py-2 rounded-xl text-xs text-gray-400 hover:text-white transition"
                   >
-                    Cancel
+                    {l10n('Cancel')}
                   </button>
                   <button
                     type="button"
@@ -3368,7 +3381,7 @@ export default function SelectThemeModal({
                     disabled={!importCodeInput.trim()}
                     className="px-5 py-2 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md transition disabled:opacity-40"
                   >
-                    Load Theme
+                    {l10n('Load Theme')}
                   </button>
                 </div>
               </div>

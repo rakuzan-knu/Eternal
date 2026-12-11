@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -63,6 +64,7 @@ import {
   useLeaveConversation,
   useDeleteConversation,
 } from '../model/useConversationMutations';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ConversationDetailsPanelProps {
   conversation: ConversationView;
@@ -97,6 +99,7 @@ export default function ConversationDetailsPanel({
   onOpenSearch,
   onJumpToMessage,
 }: ConversationDetailsPanelProps) {
+  const chatThemesOn = useFeatureEnabled('chat_themes');
   const navigate = useNavigate();
   const currentUserId = useAuthStore((s) => s.userId);
   const isGroup = conversation.type === 'GROUP';
@@ -260,7 +263,7 @@ export default function ConversationDetailsPanel({
   return (
     <div className="h-full w-[340px] flex-shrink-0 flex flex-col glass-panel border-l border-white/10">
       <div className="flex items-center justify-between px-5 h-16 flex-shrink-0 border-b border-white/5">
-        <h2 className="text-base font-bold text-white">Chat details</h2>
+        <h2 className="text-base font-bold text-white">{l10n('Chat details')}</h2>
         <button
           onClick={requestClose}
           className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
@@ -276,7 +279,7 @@ export default function ConversationDetailsPanel({
             onClick={() => navigate(`/communities/${conversation.communityId}`)}
             className="mb-4 w-full min-h-11 rounded-xl border border-purple-500/25 bg-purple-500/10 px-3 text-sm font-semibold text-purple-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-500"
           >
-            Open community · channels and members
+            {l10n('Open community · channels and members')}
           </button>
         )}
         <div className="flex flex-col items-center text-center mb-4">
@@ -314,7 +317,7 @@ export default function ConversationDetailsPanel({
           </div>
           {isGroup ? (
             <p className="text-sm mt-0.5 text-gray-500">
-              {conversation.participants.length} members
+              {conversation.participants.length} {l10n('members')}
             </p>
           ) : isOtherListening ? (
             <div
@@ -329,7 +332,7 @@ export default function ConversationDetailsPanel({
                 {getActivityMusicCover(otherActivity, 16)}
               </span>
               <span className="truncate max-w-[260px] text-center">
-                Listening to{' '}
+                {l10n('Listening to')}{' '}
                 <span
                   onClick={(e) => handleTrackClick(e, otherActivity)}
                   className="text-white font-semibold hover:underline cursor-pointer"
@@ -355,7 +358,7 @@ export default function ConversationDetailsPanel({
                 {getActivityGameIcon(otherActivity, 16)}
               </span>
               <span className="truncate max-w-[260px] text-center">
-                Playing{' '}
+                {l10n('Playing')}{' '}
                 <span
                   onClick={(e) => handleGameClick(e, otherActivity)}
                   className="text-white font-semibold hover:underline cursor-pointer"
@@ -383,7 +386,7 @@ export default function ConversationDetailsPanel({
               <span className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10">
                 <UserRound size={17} />
               </span>
-              <span className="text-[11px] font-medium">Profile</span>
+              <span className="text-[11px] font-medium">{l10n('Profile')}</span>
             </a>
           )}
           {isGroup && (
@@ -394,7 +397,7 @@ export default function ConversationDetailsPanel({
               <span className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10">
                 <Users size={17} />
               </span>
-              <span className="text-[11px] font-medium">Members</span>
+              <span className="text-[11px] font-medium">{l10n('Members')}</span>
             </button>
           )}
           <button
@@ -413,7 +416,7 @@ export default function ConversationDetailsPanel({
             <span className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10">
               <Search size={17} />
             </span>
-            <span className="text-[11px] font-medium">Search</span>
+            <span className="text-[11px] font-medium">{l10n('Search')}</span>
           </button>
         </div>
 
@@ -433,7 +436,7 @@ export default function ConversationDetailsPanel({
         <div className="h-px bg-white/5 my-2" />
 
         <p className="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-gray-500">
-          Chat settings
+          {l10n('Chat settings')}
         </p>
 
         <ChatInfoSection
@@ -447,21 +450,23 @@ export default function ConversationDetailsPanel({
           onOpenGallery={(tab) => setGalleryTab(tab)}
         />
 
-        <button
-          onClick={() => setActiveModal('theme')}
-          className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors cursor-pointer"
-        >
-          <span className="flex items-center gap-3 text-sm font-medium">
-            <Palette size={17} className="text-purple-400" /> Change theme
-          </span>
-          <ChevronRight size={16} className="text-gray-500" />
-        </button>
+        {chatThemesOn && (
+          <button
+            onClick={() => setActiveModal('theme')}
+            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            <span className="flex items-center gap-3 text-sm font-medium">
+              <Palette size={17} className="text-purple-400" /> {l10n('Change theme')}
+            </span>
+            <ChevronRight size={16} className="text-gray-500" />
+          </button>
+        )}
 
         {conversation.sharedTheme && (
           <div className="mx-1 my-1 px-3 py-2.5 rounded-xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 border border-purple-500/20 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-medium text-purple-200">
               <Sparkles className="w-4 h-4 text-purple-400 animate-pulse" />
-              <span>Paired theme active</span>
+              <span>{l10n('Paired theme active')}</span>
             </div>
             <button
               type="button"
@@ -475,10 +480,10 @@ export default function ConversationDetailsPanel({
                 }
               }}
               className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 hover:bg-rose-500/20 text-white/70 hover:text-rose-300 border border-white/10 hover:border-rose-500/30 transition-all flex items-center gap-1 cursor-pointer"
-              title="Unlink paired theme"
+              title={l10n('Unlink paired theme')}
             >
               <Link2Off size={13} />
-              <span>Unlink</span>
+              <span>{l10n('Unlink')}</span>
             </button>
           </div>
         )}
@@ -489,7 +494,7 @@ export default function ConversationDetailsPanel({
             className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-3 text-sm font-medium">
-              <Pencil size={17} className="text-gray-400" /> Edit group
+              <Pencil size={17} className="text-gray-400" /> {l10n('Edit group')}
             </span>
             <ChevronRight size={16} className="text-gray-500" />
           </button>
@@ -499,7 +504,7 @@ export default function ConversationDetailsPanel({
             className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-3 text-sm font-medium">
-              <Pencil size={17} className="text-gray-400" /> Edit nickname
+              <Pencil size={17} className="text-gray-400" /> {l10n('Edit nickname')}
             </span>
             <ChevronRight size={16} className="text-gray-500" />
           </button>
@@ -529,7 +534,7 @@ export default function ConversationDetailsPanel({
         {isGroup ? (
           <SectionButton
             icon={<LogOut size={17} />}
-            label="Leave group"
+            label={l10n('Leave group')}
             danger
             onClick={handleLeaveGroup}
           />
@@ -548,7 +553,7 @@ export default function ConversationDetailsPanel({
             />
             <SectionButton
               icon={<Trash2 size={17} />}
-              label="Delete chat"
+              label={l10n('Delete chat')}
               danger
               onClick={() => setActiveModal('delete')}
             />
@@ -612,7 +617,7 @@ export default function ConversationDetailsPanel({
         />
       )}
 
-      {activeModal === 'theme' && (
+      {activeModal === 'theme' && chatThemesOn && (
         <SelectThemeModal
           conversationId={conversation.id}
           currentTheme={conversation.myTheme}

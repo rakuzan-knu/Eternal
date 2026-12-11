@@ -12,6 +12,7 @@ import {
   Check,
   X,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export type SelectionFormatType =
   'bold' | 'italic' | 'underline' | 'strike' | 'spoiler' | 'quote' | 'code' | 'link';
@@ -73,7 +74,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('bold')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors text-gray-700 dark:text-gray-300"
-            title="Bold (**text**)"
+            title={l10n('Bold (**text**)')}
           >
             <Bold size={15} />
           </button>
@@ -81,7 +82,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('italic')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors text-gray-700 dark:text-gray-300"
-            title="Italic (*text*)"
+            title={l10n('Italic (*text*)')}
           >
             <Italic size={15} />
           </button>
@@ -89,7 +90,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('underline')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors text-gray-700 dark:text-gray-300"
-            title="Underline (__text__)"
+            title={l10n('Underline (__text__)')}
           >
             <Underline size={15} />
           </button>
@@ -97,7 +98,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('strike')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors text-gray-700 dark:text-gray-300"
-            title="Strikethrough (~~text~~)"
+            title={l10n('Strikethrough (~~text~~)')}
           >
             <Strikethrough size={15} />
           </button>
@@ -106,7 +107,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('spoiler')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-purple-600 dark:hover:text-purple-300 transition-colors text-gray-700 dark:text-gray-300"
-            title="Spoiler (||text||)"
+            title={l10n('Spoiler (||text||)')}
           >
             <EyeOff size={15} />
           </button>
@@ -114,7 +115,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('code')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-amber-600 dark:hover:text-amber-300 transition-colors font-mono text-gray-700 dark:text-gray-300"
-            title="Inline Code (`text`)"
+            title={l10n('Inline Code (`text`)')}
           >
             <Code size={15} />
           </button>
@@ -122,7 +123,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('quote')}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-sky-600 dark:hover:text-sky-300 transition-colors text-gray-700 dark:text-gray-300"
-            title="Blockquote (> text)"
+            title={l10n('Blockquote (> text)')}
           >
             <Quote size={15} />
           </button>
@@ -131,7 +132,7 @@ export function FloatingSelectionToolbar({
             type="button"
             onClick={() => setIsLinkInputOpen(true)}
             className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors text-gray-700 dark:text-gray-300"
-            title="Add Link ([text](url))"
+            title={l10n('Add Link ([text](url))')}
           >
             <LinkIcon size={15} />
           </button>
@@ -155,7 +156,7 @@ export function FloatingSelectionToolbar({
           <button
             type="submit"
             className="p-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors cursor-pointer"
-            title="Apply"
+            title={l10n('Apply')}
           >
             <Check size={14} />
           </button>
@@ -166,7 +167,7 @@ export function FloatingSelectionToolbar({
               setLinkUrl('');
             }}
             className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors cursor-pointer"
-            title="Cancel"
+            title={l10n('Cancel')}
           >
             <X size={14} />
           </button>

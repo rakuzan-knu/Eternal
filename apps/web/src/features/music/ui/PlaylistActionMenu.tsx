@@ -31,6 +31,7 @@ import { MusicShareToChatModal } from './MusicShareToChatModal';
 import { EditPlaylistDetailsModal } from './EditPlaylistDetailsModal';
 import { DeletePlaylistConfirmModal } from './DeletePlaylistConfirmModal';
 import { PlaylistCollaboratorsModal } from './PlaylistCollaboratorsModal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PlaylistActionMenuProps {
   isOpen: boolean;
@@ -399,7 +400,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                     size={16}
                     className="text-gray-500 dark:text-gray-400 group-hover:text-gray-950 dark:group-hover:text-white shrink-0"
                   />
-                  <span>Unpin playlist</span>
+                  <span>{l10n('Unpin playlist')}</span>
                 </>
               ) : (
                 <>
@@ -407,7 +408,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                     size={16}
                     className="text-gray-500 dark:text-gray-400 group-hover:text-gray-950 dark:group-hover:text-white shrink-0 rotate-45"
                   />
-                  <span>Pin playlist</span>
+                  <span>{l10n('Pin playlist')}</span>
                 </>
               )}
             </div>
@@ -420,7 +421,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
               className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
             >
               <ListPlus size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-              <span>Add to Queue</span>
+              <span>{l10n('Add to Queue')}</span>
             </div>
 
             {/* 2. Set as Profile Anthem */}
@@ -429,7 +430,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
               className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
             >
               <User size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-              <span>Set as Profile Anthem</span>
+              <span>{l10n('Set as Profile Anthem')}</span>
             </div>
 
             <div className="my-1 border-t border-black/10 dark:border-white/5" />
@@ -445,7 +446,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
                 >
                   <Edit3 size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                  <span>Edit Details</span>
+                  <span>{l10n('Edit Details')}</span>
                 </div>
 
                 {/* Delete */}
@@ -467,12 +468,12 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                   {playlist.isPrivate ? (
                     <>
                       <Globe size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                      <span>Make Public</span>
+                      <span>{l10n('Make Public')}</span>
                     </>
                   ) : (
                     <>
                       <Lock size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                      <span>Make Private</span>
+                      <span>{l10n('Make Private')}</span>
                     </>
                   )}
                 </div>
@@ -486,7 +487,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                     className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
                   >
                     <UserPlus size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                    <span>Invite Collaborators</span>
+                    <span>{l10n('Invite Collaborators')}</span>
                   </div>
                 )}
               </>
@@ -499,7 +500,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                     className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-red-500/10 cursor-pointer transition-colors text-xs font-semibold text-red-600 dark:text-red-400"
                   >
                     <Trash2 size={16} className="text-red-600 dark:text-red-400 shrink-0" />
-                    <span>Remove from Library</span>
+                    <span>{l10n('Remove from Library')}</span>
                   </div>
                 ) : (
                   <div
@@ -514,7 +515,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                     className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
                   >
                     <Plus size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                    <span>Add to Library</span>
+                    <span>{l10n('Add to Library')}</span>
                   </div>
                 )}
 
@@ -524,7 +525,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
                 >
                   <AlertOctagon size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                  <span className="flex-1">Report</span>
+                  <span className="flex-1">{l10n('Report')}</span>
                   <ExternalLink size={12} className="text-gray-400" />
                 </div>
               </>
@@ -540,7 +541,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
             >
               <div className="flex items-center gap-3">
                 <Folder size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                <span>Move to Folder</span>
+                <span>{l10n('Move to Folder')}</span>
               </div>
               <ChevronRight
                 size={14}
@@ -556,7 +557,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
             >
               <div className="flex items-center gap-3">
                 <Share2 size={16} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                <span>Share</span>
+                <span>{l10n('Share')}</span>
               </div>
               <ChevronRight
                 size={14}
@@ -587,7 +588,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
               className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer text-xs font-semibold text-purple-600 dark:text-purple-400"
             >
               <FolderPlus size={15} />
-              <span>+ Create New Folder</span>
+              <span>{l10n('+ Create New Folder')}</span>
             </div>
 
             {musicFolders.length > 0 && (
@@ -639,7 +640,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
               className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white"
             >
               <Copy size={15} className="text-gray-500 dark:text-gray-400 shrink-0" />
-              <span>Copy Link</span>
+              <span>{l10n('Copy Link')}</span>
             </div>
 
             {/* Share to chat */}
@@ -651,7 +652,7 @@ export const PlaylistActionMenu: React.FC<PlaylistActionMenuProps> = ({
               className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer text-xs font-semibold text-purple-600 dark:text-purple-400"
             >
               <MessageCircle size={15} className="shrink-0" />
-              <span>Share to Chat</span>
+              <span>{l10n('Share to Chat')}</span>
             </div>
           </div>,
           document.body,

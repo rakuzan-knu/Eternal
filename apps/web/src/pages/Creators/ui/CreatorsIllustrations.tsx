@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const CreatorHeroWandIllustration: React.FC<{ className?: string }> = ({
   className = 'w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72',
@@ -13,7 +14,7 @@ export const CreatorHeroWandIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform -rotate-12 hover:rotate-0 hover:scale-105 transition-all duration-500">
         <img
           src="/images/creators/hero-wand-3d.png"
-          alt="3D Creator Magic Wand"
+          alt={l10n('3D Creator Magic Wand')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)] drop-shadow-[0_0_30px_rgba(34,197,94,0.4)] pointer-events-none select-none"
           loading="eager"
         />
@@ -35,7 +36,7 @@ export const CreatorHeroCameraIllustration: React.FC<{ className?: string }> = (
       <div className="relative w-full h-full flex items-center justify-center transform rotate-12 hover:rotate-0 hover:scale-105 transition-all duration-500">
         <img
           src="/images/creators/hero-camera-3d.png"
-          alt="3D Creator Studio Camera"
+          alt={l10n('3D Creator Studio Camera')}
           className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)] drop-shadow-[0_0_35px_rgba(168,85,247,0.4)] pointer-events-none select-none"
           loading="eager"
         />

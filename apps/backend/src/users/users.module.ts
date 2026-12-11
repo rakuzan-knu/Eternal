@@ -8,6 +8,7 @@ import { USERS_REPOSITORY } from './interfaces/users-repository.interface';
 import { UsersRepository } from './repositories/users.repository';
 import { UsersController } from './users.controller';
 import { SearchController } from './search.controller';
+import { LanguageController } from './language.controller';
 import { UsersService } from './users.service';
 import { PrivacyController } from './privacy/privacy.controller';
 import { PrivacyService } from './privacy/privacy.service';
@@ -19,7 +20,12 @@ import { LastSeenCoalescerService } from './coalescing/last-seen-coalescer.servi
 
 @Module({
   imports: [PrismaModule, PublicSearchModule, FamilySafetyModule, forwardRef(() => PostsModule)],
-  controllers: roleControllers('core', [UsersController, SearchController, PrivacyController]),
+  controllers: roleControllers('core', [
+    LanguageController,
+    UsersController,
+    SearchController,
+    PrivacyController,
+  ]),
   providers: [
     UsersService,
     LastSeenCoalescerService,

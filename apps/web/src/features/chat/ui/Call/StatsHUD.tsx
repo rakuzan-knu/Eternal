@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { LiveConnectionStats } from '../../lib/webrtc/statsCollector';
 import { useCallStore } from '../../model/callStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface StatsHUDProps {
   stats: LiveConnectionStats | null;
@@ -123,7 +124,7 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
   return (
     <div
       role="region"
-      aria-label="WebRTC Live Stream Stats HUD"
+      aria-label={l10n('WebRTC Live Stream Stats HUD')}
       className="absolute top-16 right-4 z-50 w-80 sm:w-96 bg-neutral-950/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden text-neutral-200 font-sans transition-all duration-200"
     >
       {/* HUD Header */}
@@ -131,10 +132,10 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
         <div className="flex items-center gap-2">
           <Activity className="w-4 h-4 text-cyan-400 animate-pulse" />
           <span className="text-xs font-semibold tracking-wide uppercase text-neutral-300">
-            WebRTC Live Stream HUD
+            {l10n('WebRTC Live Stream HUD')}
           </span>
           <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded font-mono border border-cyan-500/30">
-            Ctrl+Shift+D
+            {l10n('Ctrl+Shift+D')}
           </span>
         </div>
         <div className="flex items-center gap-1">
@@ -155,8 +156,8 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
             type="button"
             onClick={onClose}
             className="p-1 text-neutral-400 hover:text-rose-400 rounded hover:bg-white/10 transition-colors"
-            title="Close"
-            aria-label="Close HUD"
+            title={l10n('Close')}
+            aria-label={l10n('Close HUD')}
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -171,15 +172,16 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
             <div className="flex items-center justify-between text-[11px] mb-1 font-mono text-neutral-400">
               <span className="flex items-center gap-1.5 text-cyan-400">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 inline-block" />
-                In: {stats.bitrateInKbps} kbps
+                {l10n('In:')} {stats.bitrateInKbps} {l10n('kbps')}
               </span>
               <span className="flex items-center gap-1.5 text-purple-400">
                 <span className="w-2 h-2 rounded-full bg-purple-400 inline-block" />
-                Out: {stats.bitrateOutKbps} kbps
+                {l10n('Out:')} {stats.bitrateOutKbps} {l10n('kbps')}
               </span>
               <span className="flex items-center gap-1.5 text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-                Jitter: {stats.jitterMs}ms
+                {l10n('Jitter:')} {stats.jitterMs}
+                {l10n('ms')}
               </span>
             </div>
             <canvas ref={canvasRef} width={350} height={90} className="w-full h-20 block" />
@@ -188,15 +190,17 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
           {/* Quick Metrics Grid */}
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="bg-neutral-900/70 border border-white/5 rounded-lg p-2 flex flex-col gap-0.5">
-              <span className="text-[10px] text-neutral-400 uppercase font-medium">Ping / RTT</span>
+              <span className="text-[10px] text-neutral-400 uppercase font-medium">
+                {l10n('Ping / RTT')}
+              </span>
               <span className="font-mono text-sm font-semibold text-emerald-400">
-                {stats.rttMs} ms
+                {stats.rttMs} {l10n('ms')}
               </span>
             </div>
 
             <div className="bg-neutral-900/70 border border-white/5 rounded-lg p-2 flex flex-col gap-0.5">
               <span className="text-[10px] text-neutral-400 uppercase font-medium">
-                Packet Loss
+                {l10n('Packet Loss')}
               </span>
               <span
                 className={`font-mono text-sm font-semibold ${
@@ -213,20 +217,20 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
 
             <div className="bg-neutral-900/70 border border-white/5 rounded-lg p-2 flex flex-col gap-0.5">
               <span className="text-[10px] text-neutral-400 uppercase font-medium">
-                Resolution / FPS
+                {l10n('Resolution / FPS')}
               </span>
               <span className="font-mono text-xs font-semibold text-neutral-200">
-                {stats.resolution} @ {Math.max(stats.fpsIn, stats.fpsOut)} fps
+                {stats.resolution} @ {Math.max(stats.fpsIn, stats.fpsOut)} {l10n('fps')}
               </span>
             </div>
 
             <div className="bg-neutral-900/70 border border-white/5 rounded-lg p-2 flex flex-col gap-0.5">
               <span className="text-[10px] text-neutral-400 uppercase font-medium">
-                Audio Delay
+                {l10n('Audio Delay')}
               </span>
               <span className="font-mono text-xs font-semibold text-neutral-200 flex items-center gap-1">
                 <Clock className="w-3 h-3 text-cyan-400" />
-                {stats.audioBufferDelayMs} ms
+                {stats.audioBufferDelayMs} {l10n('ms')}
               </span>
             </div>
           </div>
@@ -236,7 +240,7 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
             <div className="flex items-center justify-between">
               <span className="text-neutral-400 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-indigo-400" />
-                Video Codec:
+                {l10n('Video Codec:')}
               </span>
               <span className="font-mono font-medium text-cyan-300 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-500/20">
                 {stats.videoCodec || 'AV1 / VP9'}
@@ -246,7 +250,7 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
             <div className="flex items-center justify-between">
               <span className="text-neutral-400 flex items-center gap-1.5">
                 <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
-                Audio Codec:
+                {l10n('Audio Codec:')}
               </span>
               <span className="font-mono font-medium text-neutral-300 bg-neutral-900 px-2 py-0.5 rounded border border-white/5">
                 {stats.audioCodec}
@@ -256,7 +260,7 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
             <div className="flex items-center justify-between">
               <span className="text-neutral-400 flex items-center gap-1.5">
                 <Wifi className="w-3.5 h-3.5 text-amber-400" />
-                Connection Route:
+                {l10n('Connection Route:')}
               </span>
               <span
                 className={`font-mono font-medium px-2 py-0.5 rounded border text-[11px] ${
@@ -272,7 +276,7 @@ export const StatsHUD: React.FC<StatsHUDProps> = ({ stats, onClose }) => {
             <div className="flex items-center justify-between pt-1 text-[11px] text-neutral-400">
               <span className="flex items-center gap-1 text-neutral-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                E2EE:
+                {l10n('E2EE:')}
               </span>
               <span
                 className={`font-mono font-medium ${

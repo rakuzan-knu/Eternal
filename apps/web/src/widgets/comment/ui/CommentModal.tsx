@@ -51,6 +51,7 @@ import {
 import type { FeedPage } from '@/entities/post/api/postsApi';
 import type { CommentType } from '@/entities/comment/model/types';
 import type { PostMedia as PostMediaType } from '@/entities/post/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 const QUICK_EMOJIS = ['🔥', '❤️', '👏', '😂', '😍', '✨', '🚀', '💯'];
 
@@ -468,7 +469,7 @@ export function CommentModal() {
       <button
         onClick={closeCommentModal}
         className="fixed top-4 right-4 text-gray-300 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors z-50 cursor-pointer hidden md:flex items-center justify-center shadow-lg"
-        title="Close (Esc)"
+        title={l10n('Close (Esc)')}
       >
         <X size={24} />
       </button>
@@ -521,7 +522,7 @@ export function CommentModal() {
                   ) : (
                     <img
                       src={item.url}
-                      alt="Post visual"
+                      alt={l10n('Post visual')}
                       className="w-full h-full object-contain"
                     />
                   )}
@@ -538,7 +539,7 @@ export function CommentModal() {
                       setCarouselIndex((prev) => (prev - 1 + media.length) % media.length);
                     }}
                     className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-lg"
-                    title="Previous"
+                    title={l10n('Previous')}
                   >
                     <ChevronLeft size={20} />
                   </button>
@@ -549,7 +550,7 @@ export function CommentModal() {
                       setCarouselIndex((prev) => (prev + 1) % media.length);
                     }}
                     className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-lg"
-                    title="Next"
+                    title={l10n('Next')}
                   >
                     <ChevronRight size={20} />
                   </button>
@@ -704,7 +705,7 @@ export function CommentModal() {
               <button
                 onClick={closeCommentModal}
                 className="text-gray-400 hover:text-gray-900 dark:hover:text-white p-1 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer md:hidden"
-                title="Close"
+                title={l10n('Close')}
               >
                 <X size={18} />
               </button>
@@ -772,20 +773,22 @@ export function CommentModal() {
               {isLoading ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-2 text-gray-500">
                   <div className="w-6 h-6 animate-spin rounded-full border-2 border-purple-500 border-t-transparent" />
-                  <span className="text-xs">Loading comments...</span>
+                  <span className="text-xs">{l10n('Loading comments...')}</span>
                 </div>
               ) : isError ? (
                 <div className="flex flex-col items-center justify-center py-10 px-4 text-center rounded-2xl bg-red-500/[0.04] border border-red-500/20">
-                  <p className="text-red-400 text-xs font-semibold">Failed to load comments</p>
+                  <p className="text-red-400 text-xs font-semibold">
+                    {l10n('Failed to load comments')}
+                  </p>
                   <p className="text-gray-500 text-[11px] mt-1">
-                    Please check your connection and try again.
+                    {l10n('Please check your connection and try again.')}
                   </p>
                   <button
                     type="button"
                     onClick={() => refetch()}
                     className="mt-3 px-3 py-1 text-xs font-medium text-purple-300 bg-purple-500/20 hover:bg-purple-500/30 rounded-xl border border-purple-500/30 transition-colors cursor-pointer"
                   >
-                    Retry
+                    {l10n('Retry')}
                   </button>
                 </div>
               ) : rootComments.length > 0 ? (
@@ -861,10 +864,12 @@ export function CommentModal() {
                     <Sparkles size={22} />
                   </div>
                   <h4 className="text-gray-900 dark:text-white font-bold text-sm">
-                    No comments yet
+                    {l10n('No comments yet')}
                   </h4>
                   <p className="text-gray-500 dark:text-gray-400 text-xs mt-1 max-w-xs">
-                    Start the conversation by sharing your thoughts or dropping a reaction!
+                    {l10n(
+                      'Start the conversation by sharing your thoughts or dropping a reaction!',
+                    )}
                   </p>
 
                   <div className="flex items-center justify-center gap-1.5 flex-wrap mt-4 max-w-sm">
@@ -938,7 +943,7 @@ export function CommentModal() {
                   type="button"
                   onClick={() => openShareModal(activePostForComments)}
                   className="p-1 text-gray-500 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white cursor-pointer transition-transform duration-200 active:scale-125"
-                  title="Share"
+                  title={l10n('Share')}
                 >
                   <Share size={22} />
                 </button>
@@ -979,7 +984,7 @@ export function CommentModal() {
           {/* Sticky Bottom Comment Composer */}
           {activePostForComments.isCommentsDisabled ? (
             <div className="p-4 bg-black/[0.02] dark:bg-white/[0.02] border-t border-black/10 dark:border-white/[0.06] text-center text-xs font-medium text-gray-500 dark:text-gray-400 select-none">
-              Comments are disabled for this post
+              {l10n('Comments are disabled for this post')}
             </div>
           ) : (
             <CommentComposer

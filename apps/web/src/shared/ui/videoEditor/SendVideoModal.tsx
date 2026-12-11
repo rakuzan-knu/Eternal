@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, MoreVertical, Smile, Send, EyeOff, FileText, VolumeX, Check } from 'lucide-react';
 import CircularProgress from '../CircularProgress';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SendVideoModalProps {
   videoSrc: string;
@@ -54,12 +55,12 @@ export default function SendVideoModal({
             type="button"
             onClick={onClose}
             className="p-1 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            title="Close"
+            title={l10n('Close')}
           >
             <X size={20} />
           </button>
 
-          <h2 className="text-base font-bold text-white tracking-tight">Send Video</h2>
+          <h2 className="text-base font-bold text-white tracking-tight">{l10n('Send Video')}</h2>
 
           {/* Three-dots menu */}
           <div className="relative">
@@ -67,7 +68,7 @@ export default function SendVideoModal({
               type="button"
               onClick={() => setIsMenuOpen((prev) => !prev)}
               className="p-1 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              title="More options"
+              title={l10n('More options')}
             >
               <MoreVertical size={20} />
             </button>
@@ -88,7 +89,7 @@ export default function SendVideoModal({
                 >
                   <div className="flex items-center gap-2">
                     <EyeOff size={15} className="text-purple-400" />
-                    <span>Send as spoiler</span>
+                    <span>{l10n('Send as spoiler')}</span>
                   </div>
                   {isSpoiler && <Check size={14} className="text-purple-400 font-bold" />}
                 </button>
@@ -104,7 +105,7 @@ export default function SendVideoModal({
                 >
                   <div className="flex items-center gap-2">
                     <FileText size={15} className="text-blue-400" />
-                    <span>Send as file</span>
+                    <span>{l10n('Send as file')}</span>
                   </div>
                   {sendAsFile && <Check size={14} className="text-blue-400 font-bold" />}
                 </button>
@@ -120,7 +121,7 @@ export default function SendVideoModal({
                 >
                   <div className="flex items-center gap-2">
                     <VolumeX size={15} className="text-amber-400" />
-                    <span>Mute video</span>
+                    <span>{l10n('Mute video')}</span>
                   </div>
                   {isMuted && <Check size={14} className="text-amber-400 font-bold" />}
                 </button>
@@ -144,7 +145,7 @@ export default function SendVideoModal({
           {isSpoiler && (
             <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-black/80 border border-purple-400/40 text-purple-300 text-[11px] font-bold flex items-center gap-1 shadow">
               <EyeOff size={12} />
-              <span>Spoiler</span>
+              <span>{l10n('Spoiler')}</span>
             </div>
           )}
 
@@ -174,7 +175,7 @@ export default function SendVideoModal({
             <button
               type="button"
               className="text-gray-400 hover:text-white transition-colors mr-2 cursor-pointer"
-              title="Emoji"
+              title={l10n('Emoji')}
             >
               <Smile size={19} />
             </button>
@@ -182,7 +183,7 @@ export default function SendVideoModal({
               type="text"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              placeholder="Add a caption..."
+              placeholder={l10n('Add a caption...')}
               className="w-full bg-transparent text-sm text-white placeholder-gray-400 outline-none"
               autoFocus
             />
@@ -192,7 +193,7 @@ export default function SendVideoModal({
             type="submit"
             disabled={isUploading}
             className="w-10 h-10 rounded-full bg-[#8774e1] hover:bg-[#7763db] active:scale-90 text-white flex items-center justify-center shrink-0 shadow-lg shadow-[#8774e1]/30 transition-all cursor-pointer disabled:opacity-50"
-            title="Send"
+            title={l10n('Send')}
           >
             <Send size={18} className="translate-x-0.5" />
           </button>

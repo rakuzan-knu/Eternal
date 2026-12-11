@@ -21,6 +21,8 @@ export interface RoleGrant {
   scopeType: string | null;
   scopeId: string | null;
   expiresAt: Date | string | null;
+  /** Permissions switched off for this grant only. */
+  denied?: readonly string[] | null;
 }
 
 export interface PermissionScope {
@@ -61,13 +63,20 @@ export function resolvePermissions(
 ): EffectivePermissions {
   const now = options.now ?? new Date();
   const roles = new Set<PlatformRole>();
+  const granted = new Set<Permission>();
   const scoped = new Map<string, ScopedPermissionSet>();
   if (options.isOwner) roles.add('owner');
 
   for (const grant of grants) {
     if (!isActive(grant, now)) continue;
     if (grant.scopeType === null || grant.scopeId === null) {
-      if (isPlatformRole(grant.role) && grant.role !== 'owner') roles.add(grant.role);
+      if (isPlatformRole(grant.role) && grant.role !== 'owner') {
+        roles.add(grant.role);
+        const denied = new Set(grant.denied ?? []);
+        for (const permission of PLATFORM_ROLE_PERMISSIONS[grant.role]) {
+          if (!denied.has(permission)) granted.add(permission);
+        }
+      }
       continue;
     }
     if (!isScopedRole(grant.role) || !isRoleScopeType(grant.scopeType)) continue;
@@ -80,9 +89,9 @@ export function resolvePermissions(
     });
   }
 
-  const permissions = new Set<Permission>();
-  for (const role of roles) {
-    for (const permission of PLATFORM_ROLE_PERMISSIONS[role]) permissions.add(permission);
+  const permissions = new Set<Permission>(granted);
+  if (roles.has('owner')) {
+    for (const permission of PLATFORM_ROLE_PERMISSIONS.owner) permissions.add(permission);
   }
   const ordered = [...roles].sort((a, b) => ROLE_RANK[b] - ROLE_RANK[a]);
   return {

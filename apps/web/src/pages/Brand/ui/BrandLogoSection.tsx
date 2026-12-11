@@ -2,6 +2,7 @@ import React from 'react';
 import { Download } from 'lucide-react';
 import { LOGO_SVGS } from '@social-network/shared-content';
 import { downloadSvgFile } from '../lib/downloadSvgFile';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BrandLogoSection: React.FC<{
   heading: string;
@@ -30,7 +31,9 @@ export const BrandLogoSection: React.FC<{
             <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-2xl font-black text-[#07050f] shadow-lg">
               E
             </div>
-            <span className="text-3xl font-black tracking-tight text-white font-sans">Eternal</span>
+            <span className="text-3xl font-black tracking-tight text-white font-sans">
+              {l10n('Eternal')}
+            </span>
           </div>
 
           {/* Download Floating Action Button */}
@@ -38,7 +41,7 @@ export const BrandLogoSection: React.FC<{
             type="button"
             onClick={() => downloadSvgFile(LOGO_SVGS.fullWhite, 'eternal-logo-white.svg')}
             className="absolute bottom-5 right-5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-2 cursor-pointer text-xs font-bold"
-            title="Download White Logo SVG"
+            title={l10n('Download White Logo SVG')}
           >
             <Download size={16} />
             <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -53,7 +56,7 @@ export const BrandLogoSection: React.FC<{
               E
             </div>
             <span className="text-3xl font-black tracking-tight text-[#000000] font-sans">
-              Eternal
+              {l10n('Eternal')}
             </span>
           </div>
 
@@ -62,7 +65,7 @@ export const BrandLogoSection: React.FC<{
             type="button"
             onClick={() => downloadSvgFile(LOGO_SVGS.fullBlack, 'eternal-logo-black.svg')}
             className="absolute bottom-5 right-5 p-3 rounded-2xl bg-black/10 hover:bg-black/20 text-black backdrop-blur-md border border-black/20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-2 cursor-pointer text-xs font-bold"
-            title="Download Black Logo SVG"
+            title={l10n('Download Black Logo SVG')}
           >
             <Download size={16} />
             <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -77,7 +80,7 @@ export const BrandLogoSection: React.FC<{
               E
             </div>
             <span className="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-purple-200 to-pink-200 font-sans">
-              Eternal
+              {l10n('Eternal')}
             </span>
           </div>
 
@@ -86,7 +89,7 @@ export const BrandLogoSection: React.FC<{
             type="button"
             onClick={() => downloadSvgFile(LOGO_SVGS.fullPurple, 'eternal-logo-purple.svg')}
             className="absolute bottom-5 right-5 p-3 rounded-2xl bg-purple-600/30 hover:bg-purple-600/50 text-white backdrop-blur-md border border-purple-400/30 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-2 cursor-pointer text-xs font-bold"
-            title="Download Purple Logo SVG"
+            title={l10n('Download Purple Logo SVG')}
           >
             <Download size={16} />
             <span className="hidden sm:inline">{downloadSvgText}</span>

@@ -14,6 +14,7 @@ import {
 import { formatFileSize } from '@/shared/lib/attachmentLimits';
 import { DeferredMediaLightbox as MediaLightbox } from './DeferredChatOverlays';
 import EmptyState from '@/shared/ui/EmptyState';
+import { l10n } from '@/shared/lib/i18n';
 
 type Tab = 'media' | 'files' | 'links';
 
@@ -127,14 +128,16 @@ export default function MediaFilesLinksModal({
 
             <div className="flex-1 overflow-y-auto custom-scrollbar px-4 py-4">
               {downloadError && (
-                <p role="alert">File could not be downloaded. Select it again to retry.</p>
+                <p role="alert">
+                  {l10n('File could not be downloaded. Select it again to retry.')}
+                </p>
               )}
               {tab === 'media' &&
                 (mediaGroups.length === 0 ? (
                   <EmptyState
                     icon={<ImageIcon size={26} className="text-white" />}
-                    title="No media"
-                    subtitle="Photos and videos from this chat will show up here."
+                    title={l10n('No media')}
+                    subtitle={l10n('Photos and videos from this chat will show up here.')}
                   />
                 ) : (
                   mediaGroups.map((group) => (
@@ -178,8 +181,8 @@ export default function MediaFilesLinksModal({
                 (fileGroups.length === 0 ? (
                   <EmptyState
                     icon={<FileText size={26} className="text-white" />}
-                    title="No files"
-                    subtitle="Files sent in this chat will show up here."
+                    title={l10n('No files')}
+                    subtitle={l10n('Files sent in this chat will show up here.')}
                   />
                 ) : (
                   fileGroups.map((group) => (
@@ -221,8 +224,8 @@ export default function MediaFilesLinksModal({
                 (linkGroups.length === 0 ? (
                   <EmptyState
                     icon={<LinkIcon size={26} className="text-white" />}
-                    title="No links"
-                    subtitle="Links shared in this chat will show up here."
+                    title={l10n('No links')}
+                    subtitle={l10n('Links shared in this chat will show up here.')}
                   />
                 ) : (
                   linkGroups.map((group) => (

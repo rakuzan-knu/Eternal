@@ -36,7 +36,7 @@ describe('Privacy Page Language Switching', () => {
     expect(useLanguageStore.getState().currentLanguage).toBe('Українська');
   });
 
-  it('does not include Russian in the available language choices', () => {
+  it('offers every interface language, including Russian', () => {
     render(
       <BrowserRouter>
         <PrivacyPage />
@@ -46,6 +46,6 @@ describe('Privacy Page Language Switching', () => {
     const langBtn = screen.getByRole('button', { name: /English/i });
     fireEvent.click(langBtn);
 
-    expect(screen.queryByText('Русский')).toBeNull();
+    expect(screen.getByText('Русский')).toBeTruthy();
   });
 });

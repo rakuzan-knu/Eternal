@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import ExpandedReactionPicker from './ExpandedReactionPicker';
 import MessageReactionDock from './MessageReactionDock';
+import { l10n } from '@/shared/lib/i18n';
 
 const isTestEnv = typeof process !== 'undefined' && process.env?.NODE_ENV === 'test';
 
@@ -199,7 +200,7 @@ export default function MessageReactionPicker({
     <div
       ref={containerRef}
       role="dialog"
-      aria-label="Reaction Dock"
+      aria-label={l10n('Reaction Dock')}
       style={
         isPortaled
           ? {

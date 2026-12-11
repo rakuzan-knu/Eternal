@@ -1,5 +1,6 @@
 import React, { useId, useRef } from 'react';
 import { Bookmark, Film, Grid, Repeat } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export type ProfileTabType = 'posts' | 'reposts' | 'reels' | 'saved';
 
@@ -71,7 +72,7 @@ export default function ProfileTabs({
   return (
     <div
       role="tablist"
-      aria-label="Profile content"
+      aria-label={l10n('Profile content')}
       className={`flex overflow-x-auto tabs-scrollbar ${hasProfileTheme ? 'bg-black/35 backdrop-blur-xl border-t border-white/10' : 'border-t border-black/10 dark:border-white/5'}`}
     >
       <button
@@ -83,7 +84,7 @@ export default function ProfileTabs({
         )}`}
       >
         <Grid size={15} />
-        <span>Posts</span>
+        <span>{l10n('Posts')}</span>
         {activeTab === 'posts' && <div className={indicatorClass} />}
       </button>
 
@@ -96,7 +97,7 @@ export default function ProfileTabs({
         )}`}
       >
         <Repeat size={15} />
-        <span>Reposts</span>
+        <span>{l10n('Reposts')}</span>
         {activeTab === 'reposts' && <div className={indicatorClass} />}
       </button>
 
@@ -110,7 +111,7 @@ export default function ProfileTabs({
           )}`}
         >
           <Film size={15} />
-          <span>Reels</span>
+          <span>{l10n('Reels')}</span>
           {activeTab === 'reels' && <div className={indicatorClass} />}
         </button>
       )}
@@ -134,7 +135,7 @@ export default function ProfileTabs({
                 : ''
             }
           />
-          <span>Saved</span>
+          <span>{l10n('Saved')}</span>
           {activeTab === 'saved' && <div className={indicatorClass} />}
         </button>
       )}

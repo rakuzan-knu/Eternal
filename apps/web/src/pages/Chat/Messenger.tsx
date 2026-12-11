@@ -17,6 +17,7 @@ import type { ConversationView } from '../../entities/chat/model/types';
 import { SEOHead } from '../../shared/seo';
 import { recordRecentVisitedChat } from '../../features/chat/lib/recentVisitedChats';
 import { ensureMessageIdentityRegistered } from '../../features/chat/lib/e2ee/messageE2ee';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function MessengerPage() {
   const { conversationId } = useParams<{ conversationId?: string }>();
@@ -76,8 +77,8 @@ export default function MessengerPage() {
   return (
     <div ref={workspaceRef} className="fixed inset-0 flex bg-transparent overflow-hidden">
       <SEOHead
-        title="Messages • Direct Chats on Eternal"
-        description="Direct and group messaging on Eternal."
+        title={l10n('Messages • Direct Chats on Eternal')}
+        description={l10n('Direct and group messaging on Eternal.')}
         noindex={true}
       />
       <div className="max-md:hidden">
@@ -103,12 +104,12 @@ export default function MessengerPage() {
               onClick={() => navigate('/messages')}
               className="md:hidden min-h-11 px-4 flex items-center gap-2 text-sm text-gray-300 bg-[#16161a] border-b border-white/5"
             >
-              <ArrowLeft size={18} aria-hidden="true" /> Back to chats
+              <ArrowLeft size={18} aria-hidden="true" /> {l10n('Back to chats')}
             </button>
           )}
           {isResolvingActiveChat ? (
             <div className="flex-1 flex flex-col justify-end gap-3 bg-[#0d111a]/40 py-5">
-              <span className="sr-only">Loading conversation...</span>
+              <span className="sr-only">{l10n('Loading conversation...')}</span>
               <MessageThreadSkeleton />
             </div>
           ) : activeConversation ? (
@@ -116,24 +117,24 @@ export default function MessengerPage() {
           ) : conversationId ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-3 text-gray-500 bg-[#0d111a]/40">
               <MessageSquare size={40} className="text-gray-600" />
-              <p className="text-lg font-medium text-white">Conversation not found</p>
+              <p className="text-lg font-medium text-white">{l10n('Conversation not found')}</p>
               <p className="text-sm text-gray-400">
-                This chat may have been deleted or is unavailable.
+                {l10n('This chat may have been deleted or is unavailable.')}
               </p>
               <button
                 type="button"
                 onClick={() => navigate('/messages')}
                 className="mt-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium text-white transition-colors"
               >
-                Back to messages
+                {l10n('Back to messages')}
               </button>
             </div>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-500 animate-fadeIn select-none">
               <MessageSquare size={40} />
-              <p className="text-lg font-medium">Select a chat to start messaging</p>
+              <p className="text-lg font-medium">{l10n('Select a chat to start messaging')}</p>
               <a href="/search" className="text-sm font-medium hover:underline text-sky-400">
-                Find friends
+                {l10n('Find friends')}
               </a>
             </div>
           )}

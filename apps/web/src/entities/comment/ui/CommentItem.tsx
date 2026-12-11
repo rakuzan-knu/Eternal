@@ -6,6 +6,7 @@ import { CommentType } from '../model/types';
 import { FormattedText } from '@/shared/ui/FormattedText';
 import { sanitizeImageUrl } from '@/shared/lib/urlSecurity';
 import StyledDisplayName from '@/shared/ui/StyledDisplayName';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CommentItemProps {
   comment: CommentType;
@@ -249,7 +250,7 @@ export function CommentItem({
               <svg
                 viewBox="0 0 24 24"
                 className="w-3.5 h-3.5 fill-[#0095F6] shrink-0"
-                aria-label="Verified"
+                aria-label={l10n('Verified')}
               >
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
               </svg>
@@ -258,7 +259,7 @@ export function CommentItem({
             {/* Author Pill Badge */}
             {isAuthor && (
               <span className="bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-[10px] px-1.5 py-0.2 rounded-full font-medium select-none">
-                Author
+                {l10n('Author')}
               </span>
             )}
 
@@ -266,7 +267,7 @@ export function CommentItem({
             {comment.isPinned && (
               <span className="bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/40 text-[10px] px-1.5 py-0.2 rounded-full font-semibold flex items-center gap-1 shadow-[0_0_10px_rgba(168,85,247,0.3)]">
                 <Pin size={10} className="fill-purple-400 text-purple-400" />
-                Pinned
+                {l10n('Pinned')}
               </span>
             )}
 
@@ -288,7 +289,7 @@ export function CommentItem({
                   setIsMenuOpen((prev) => !prev);
                 }}
                 className="opacity-0 group-hover:opacity-100 p-1 text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-lg transition-all cursor-pointer"
-                title="Options"
+                title={l10n('Options')}
               >
                 <MoreHorizontal size={15} />
               </button>
@@ -296,7 +297,7 @@ export function CommentItem({
               {isMenuOpen && (
                 <div
                   role="menu"
-                  aria-label="Comment actions"
+                  aria-label={l10n('Comment actions')}
                   className="absolute right-0 top-full mt-1 min-w-36 w-max max-w-60 glass-modal bg-white dark:bg-[#161619] border border-black/10 dark:border-white/10 rounded-2xl p-1 shadow-2xl flex flex-col gap-0.5 z-40 backdrop-blur-xl animate-fadeIn text-gray-900 dark:text-white"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -337,7 +338,7 @@ export function CommentItem({
                       className="flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
                     >
                       <Flag size={13} />
-                      <span>Report</span>
+                      <span>{l10n('Report')}</span>
                     </button>
                   )}
 
@@ -351,7 +352,7 @@ export function CommentItem({
                       className="flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
                     >
                       <Trash2 size={13} />
-                      <span>Delete</span>
+                      <span>{l10n('Delete')}</span>
                     </button>
                   )}
 
@@ -420,7 +421,7 @@ export function CommentItem({
                 }}
                 className="text-gray-500 hover:text-purple-600 dark:text-gray-400 dark:hover:text-purple-400 font-semibold transition-colors cursor-pointer"
               >
-                Reply
+                {l10n('Reply')}
               </button>
             )}
 
@@ -428,7 +429,7 @@ export function CommentItem({
             {comment.isLikedByAuthor && (
               <span className="flex items-center gap-1 text-[11px] text-purple-600 dark:text-purple-400 font-medium">
                 <Heart size={11} className="fill-purple-400 text-purple-400" />
-                Liked by author
+                {l10n('Liked by author')}
               </span>
             )}
 

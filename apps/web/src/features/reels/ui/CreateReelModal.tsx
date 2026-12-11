@@ -4,6 +4,7 @@ import { X, UploadCloud, Film, Loader2, Zap } from 'lucide-react';
 import { useCreateReel } from '../api/reelsApi';
 import { compressVideo } from '../lib/videoCompressor';
 import { sanitizeMediaUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CreateReelModalProps {
   isOpen: boolean;
@@ -142,14 +143,14 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
               <Film className="w-4 h-4" />
             </div>
             <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
-              Create New Reel
+              {l10n('Create New Reel')}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Close"
+            aria-label={l10n('Close')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -173,10 +174,10 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
                 <UploadCloud className="w-6 h-6 sm:w-7 sm:h-7 text-pink-500" />
               </div>
               <p className="font-semibold text-gray-900 dark:text-white text-xs sm:text-sm text-center">
-                Select vertical video to upload
+                {l10n('Select vertical video to upload')}
               </p>
               <p className="text-[11px] sm:text-xs text-zinc-500 mt-1 text-center">
-                MP4, WebM up to 20 MiB · 60 seconds · 1920 px
+                {l10n('MP4, WebM up to 20 MiB · 60 seconds · 1920 px')}
               </p>
             </div>
           ) : (
@@ -211,12 +212,12 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
           <div className="space-y-3">
             <div>
               <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                Caption
+                {l10n('Caption')}
               </label>
               <textarea
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
-                placeholder="Write a catchy caption..."
+                placeholder={l10n('Write a catchy caption...')}
                 rows={3}
                 className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-pink-500 transition-colors resize-none"
               />
@@ -229,7 +230,7 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
               <div className="flex items-center justify-between text-xs font-semibold text-indigo-500 dark:text-indigo-300">
                 <span className="flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-pink-500 animate-pulse" />
-                  Optimizing video before uploading to Cloudflare...
+                  {l10n('Optimizing video before uploading to Cloudflare...')}
                 </span>
                 <span className="font-mono">{compressionPercent}%</span>
               </div>
@@ -246,11 +247,12 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
             <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center justify-between text-xs font-medium text-emerald-600 dark:text-emerald-300">
               <span className="flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5 text-emerald-500" />
-                Compressed for fast streaming:
+                {l10n('Compressed for fast streaming:')}
               </span>
               <span className="font-mono font-bold">
-                {(compressionStats.originalSize / (1024 * 1024)).toFixed(1)}MB →{' '}
-                {(compressionStats.compressedSize / (1024 * 1024)).toFixed(1)}MB (-
+                {(compressionStats.originalSize / (1024 * 1024)).toFixed(1)}
+                {l10n('MB →')} {(compressionStats.compressedSize / (1024 * 1024)).toFixed(1)}
+                {l10n('MB (-')}
                 {compressionStats.savingsPercent}%)
               </span>
             </div>
@@ -263,7 +265,7 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
               disabled={isCompressing || createReelMutation.isPending}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-50 transition-colors cursor-pointer"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="submit"
@@ -273,12 +275,13 @@ export const CreateReelModal: React.FC<CreateReelModalProps> = ({ isOpen, onClos
               {isCompressing ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Compressing ({compressionPercent}%)...
+                  {l10n('Compressing (')}
+                  {compressionPercent}%)...
                 </>
               ) : createReelMutation.isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Uploading to Cloudflare...
+                  {l10n('Uploading to Cloudflare...')}
                 </>
               ) : (
                 'Post Reel'

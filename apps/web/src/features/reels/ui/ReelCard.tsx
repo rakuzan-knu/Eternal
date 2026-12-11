@@ -30,6 +30,7 @@ import {
 import { followApi } from '@/entities/user';
 import { useAuthStore } from '@/shared/model/useAuthStore';
 import { BlurHashImage } from '@/shared/ui/BlurHashImage';
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { ReelCommentsDrawer } from './ReelCommentsDrawer';
 import { ReelShareModal } from './ReelShareModal';
 import type { ReelDirectMessageSender } from './ReelSendFriendsModal';
@@ -45,6 +46,7 @@ import {
   type SubtitleLanguage,
   translateCaption,
 } from '../lib/reelSubtitles';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ReelCardProps {
   sendMessage?: ReelDirectMessageSender;
@@ -77,6 +79,10 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
   onRemoveReel,
   renderMenuExtras,
 }) => {
+  const reelLikesOn = useFeatureEnabled('reel_likes');
+  const reelCommentsOn = useFeatureEnabled('reel_comments');
+  const reelSavesOn = useFeatureEnabled('reel_saves');
+  const reelSharesOn = useFeatureEnabled('reel_shares');
   const locale = useLocale();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const captionRef = useRef<HTMLParagraphElement | null>(null);
@@ -389,94 +395,102 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
         </div>
 
         {/* 2. Like Button with Heart and Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleLikeMutation.mutate(reel.id);
-          }}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label={reel.isLiked ? 'Unlike' : 'Like'}
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
-              reel.isLiked
-                ? 'bg-[#fe2c55]/20 text-[#fe2c55] border border-[#fe2c55]/40'
-                : unselectedBtnClass
-            }`}
+        {reelLikesOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleLikeMutation.mutate(reel.id);
+            }}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label={reel.isLiked ? 'Unlike' : 'Like'}
           >
-            <Heart
-              className={`w-6 h-6 transition-transform duration-200 ${
-                reel.isLiked ? 'fill-[#fe2c55] text-[#fe2c55] scale-110' : 'text-current'
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
+                reel.isLiked
+                  ? 'bg-[#fe2c55]/20 text-[#fe2c55] border border-[#fe2c55]/40'
+                  : unselectedBtnClass
               }`}
-            />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.likesCount)}</span>
-        </button>
+            >
+              <Heart
+                className={`w-6 h-6 transition-transform duration-200 ${
+                  reel.isLiked ? 'fill-[#fe2c55] text-[#fe2c55] scale-110' : 'text-current'
+                }`}
+              />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.likesCount)}</span>
+          </button>
+        )}
 
         {/* 3. Comment Button with Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setShowComments(true);
-          }}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label="View comments"
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+        {reelCommentsOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowComments(true);
+            }}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label={l10n('View comments')}
           >
-            <MessageCircle className="w-6 h-6 text-current fill-current/15" />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.commentsCount)}</span>
-        </button>
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+            >
+              <MessageCircle className="w-6 h-6 text-current fill-current/15" />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.commentsCount)}</span>
+          </button>
+        )}
 
         {/* 4. Bookmark / Favorite Button with Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleSave();
-          }}
-          disabled={toggleSaveMutation.isPending}
-          aria-busy={toggleSaveMutation.isPending}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label={reel.isSaved ? 'Remove from saved' : 'Save to favorites'}
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
-              reel.isSaved
-                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
-                : unselectedBtnClass
-            }`}
+        {reelSavesOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleSave();
+            }}
+            disabled={toggleSaveMutation.isPending}
+            aria-busy={toggleSaveMutation.isPending}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label={reel.isSaved ? 'Remove from saved' : 'Save to favorites'}
           >
-            <Bookmark
-              className={`w-6 h-6 transition-transform duration-200 ${
-                reel.isSaved ? 'fill-amber-400 text-amber-400 scale-110' : 'text-current'
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${
+                reel.isSaved
+                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
+                  : unselectedBtnClass
               }`}
-            />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.savedCount ?? 0)}</span>
-        </button>
+            >
+              <Bookmark
+                className={`w-6 h-6 transition-transform duration-200 ${
+                  reel.isSaved ? 'fill-amber-400 text-amber-400 scale-110' : 'text-current'
+                }`}
+              />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.savedCount ?? 0)}</span>
+          </button>
+        )}
 
         {/* 5. Share Button with Count */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsShareModalOpen(true);
-          }}
-          className="flex flex-col items-center group cursor-pointer"
-          aria-label="Share"
-        >
-          <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+        {reelSharesOn && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsShareModalOpen(true);
+            }}
+            className="flex flex-col items-center group cursor-pointer"
+            aria-label={l10n('Share')}
           >
-            <Share2 className="w-6 h-6 text-current" />
-          </div>
-          <span className={countBadgeClass}>{formatCount(reel.sharesCount)}</span>
-        </button>
+            <div
+              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}
+            >
+              <Share2 className="w-6 h-6 text-current" />
+            </div>
+            <span className={countBadgeClass}>{formatCount(reel.sharesCount)}</span>
+          </button>
+        )}
 
         {/* 6. Rotating Audio Vinyl Disc */}
         <div className="pt-1.5 flex flex-col items-center">
@@ -492,7 +506,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
             {reel.author.avatar ? (
               <img
                 src={reel.author.avatar}
-                alt="Sound"
+                alt={l10n('Sound')}
                 className="w-full h-full rounded-full object-cover"
               />
             ) : (
@@ -535,8 +549,10 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
         {hasPlaybackError && (
           <div className="absolute inset-0 z-35 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center animate-in fade-in">
             <AlertCircle className="w-12 h-12 text-red-400 mb-3" />
-            <p className="text-white font-bold text-sm mb-1">Video playback error</p>
-            <p className="text-zinc-400 text-xs mb-4">Check your connection or try reloading</p>
+            <p className="text-white font-bold text-sm mb-1">{l10n('Video playback error')}</p>
+            <p className="text-zinc-400 text-xs mb-4">
+              {l10n('Check your connection or try reloading')}
+            </p>
             <button
               type="button"
               onClick={(e) => {
@@ -546,7 +562,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
               className="flex items-center gap-2 px-4 py-2 bg-white/15 hover:bg-white/25 rounded-xl text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
-              Retry
+              {l10n('Retry')}
             </button>
           </div>
         )}
@@ -576,7 +592,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
                 handleTogglePlay();
               }}
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-black/65 hover:bg-black/85 border border-white/40 flex items-center justify-center text-white shadow-[0_12px_48px_rgba(0,0,0,0.85)] hover:scale-105 active:scale-95 transition-all duration-200 pointer-events-auto cursor-pointer animate-in zoom-in-75 fade-in duration-200 group/play"
-              aria-label="Resume playback"
+              aria-label={l10n('Resume playback')}
             >
               <div className="flex items-center justify-center w-full h-full">
                 <Play className="w-10 h-10 sm:w-12 sm:h-12 fill-white text-white drop-shadow-lg group-hover/play:scale-105 transition-transform" />
@@ -679,7 +695,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
                   }
                 }}
                 className="w-full h-1 bg-white/30 accent-pink-500 rounded-full cursor-pointer appearance-none"
-                aria-label="Volume"
+                aria-label={l10n('Volume')}
               />
             </div>
           </div>
@@ -750,7 +766,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
             role="status"
             className="absolute top-28 inset-x-4 z-40 rounded-xl bg-black/90 px-4 py-3 text-sm text-white"
           >
-            Updating your preference...
+            {l10n('Updating your preference...')}
           </p>
         )}
         {actionError && (
@@ -769,7 +785,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
               onClick={actionError === 'save' ? handleSave : handleNotInterested}
               className="mt-2 rounded-lg border border-white/30 px-3 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-white"
             >
-              Try again
+              {l10n('Try again')}
             </button>
           </div>
         )}

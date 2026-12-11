@@ -22,6 +22,10 @@ import {
   auditExportQuerySchema,
   auditQuerySchema,
   grantRoleSchema,
+  revokeSessionsSchema,
+  setRolePermissionsSchema,
+  type RevokeSessionsDto,
+  type SetRolePermissionsDto,
   moderateContentSchema,
   moderationContentTypeSchema,
   restrictionsQuerySchema,
@@ -55,6 +59,8 @@ import { RequireStepUp, StepUpGuard } from '../access/step-up.guard';
 import { AdminContentService } from './admin-content.service';
 import type { ContentOperation } from './admin-content.repository';
 import { AdminStatsService } from './admin-stats.service';
+import { AdminBusinessService } from './admin-business.service';
+import { AdminSecurityService } from './admin-security.service';
 import { AdminUsersService } from './admin-users.service';
 
 const contentOperationSchema = z.enum(['hide', 'unhide', 'delete', 'restore']);
@@ -90,6 +96,8 @@ export class AdminController {
     private readonly roles: RolesService,
     private readonly audit: AuditService,
     private readonly stats: AdminStatsService,
+    private readonly business: AdminBusinessService,
+    private readonly security: AdminSecurityService,
   ) {}
 
   @Get('overview')
@@ -97,7 +105,15 @@ export class AdminController {
   @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Moderation queue, feature state and daily metrics' })
   overview(@Query(new ZodValidationPipe(statsQuerySchema)) query: StatsQueryDto) {
-    return this.stats.overview(query.days);
+    return this.stats.overview(query.days, query.window);
+  }
+
+  @Get('business')
+  @RequirePermission('business.read')
+  @Header('Cache-Control', 'private, no-store')
+  @ApiOperation({ summary: 'Totals, audience and revenue for owners and investors' })
+  businessOverview(@Query(new ZodValidationPipe(statsQuerySchema)) query: StatsQueryDto) {
+    return this.business.overview(query.days);
   }
 
   @Get('stats')
@@ -212,6 +228,20 @@ export class AdminController {
     return this.roles.grant(actor, body);
   }
 
+  @Post('roles/:id/permissions')
+  @RequirePermission('roles.grant')
+  @UseGuards(StepUpGuard)
+  @RequireStepUp()
+  @Throttle({ sensitive: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Switch individual permissions off for a staff role' })
+  setRolePermissions(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(new ZodValidationPipe(setRolePermissionsSchema)) body: SetRolePermissionsDto,
+    @Actor() actor: AccessActor,
+  ) {
+    return this.roles.setPermissions(actor, id, body);
+  }
+
   @Post('roles/:id/revoke')
   @RequirePermission('roles.grant')
   @UseGuards(StepUpGuard)
@@ -225,6 +255,39 @@ export class AdminController {
     @Actor() actor: AccessActor,
   ): Promise<void> {
     await this.roles.revoke(actor, id, body.reason);
+  }
+
+  @Get('security')
+  @RequirePermission('security.read')
+  @Header('Cache-Control', 'private, no-store')
+  @ApiOperation({ summary: 'Security posture, privileged activity and session anomalies' })
+  securityOverview() {
+    return this.security.overview();
+  }
+
+  @Get('security/staff-sessions')
+  @RequirePermission('security.sessions.read')
+  @UseGuards(StepUpGuard)
+  @RequireStepUp()
+  @Header('Cache-Control', 'private, no-store')
+  @Throttle({ sensitive: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Exact IP and city of staff sessions (audited)' })
+  staffSessions(@Actor() actor: AccessActor) {
+    return this.security.staffSessions(actor);
+  }
+
+  @Post('security/users/:id/revoke-sessions')
+  @RequirePermission('security.sessions.revoke')
+  @UseGuards(StepUpGuard)
+  @RequireStepUp()
+  @Throttle({ sensitive: { limit: 10, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Sign a user out of every device' })
+  revokeSessions(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(new ZodValidationPipe(revokeSessionsSchema)) body: RevokeSessionsDto,
+    @Actor() actor: AccessActor,
+  ) {
+    return this.security.revokeSessions(actor, id, body.reason);
   }
 
   @Get('audit')

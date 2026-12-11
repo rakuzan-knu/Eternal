@@ -16,6 +16,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { VerifiedCheckmark } from '../../../entities/profile/ui/VerifiedCheckmark';
+import { l10n } from '@/shared/lib/i18n';
 
 interface GallerySlide {
   id: string;
@@ -36,12 +37,12 @@ export const CareersGallery: React.FC = () => {
           {/* Mock Feed Top Bar */}
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
             <div className="flex items-center gap-2">
-              <span className="font-black text-sm text-white">For You</span>
-              <span className="text-sm font-semibold text-gray-400">Following</span>
+              <span className="font-black text-sm text-white">{l10n('For You')}</span>
+              <span className="text-sm font-semibold text-gray-400">{l10n('Following')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 rounded-full bg-purple-950/80 text-purple-300 text-[11px] font-bold border border-purple-800/40">
-                ✨ Live Updates
+                {l10n('✨ Live Updates')}
               </span>
             </div>
           </div>
@@ -57,17 +58,17 @@ export const CareersGallery: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-xs text-white">Nikolaj Agh</span>
+                    <span className="font-bold text-xs text-white">{l10n('Nikolaj Agh')}</span>
                     <VerifiedCheckmark isVerified={true} size="xs" />
                   </div>
-                  <span className="text-[10px] text-gray-400">@nikolaj • 15m</span>
+                  <span className="text-[10px] text-gray-400">{l10n('@nikolaj • 15m')}</span>
                 </div>
               </div>
               <button
                 type="button"
                 className="px-2.5 py-1 rounded-full bg-white text-black font-bold text-[10px]"
               >
-                Following
+                {l10n('Following')}
               </button>
             </div>
 
@@ -79,7 +80,7 @@ export const CareersGallery: React.FC = () => {
             <div className="relative aspect-[16/9] rounded-xl bg-gradient-to-br from-purple-900 via-indigo-900 to-black flex flex-col justify-end p-3 overflow-hidden border border-white/10">
               <div className="relative z-10 flex items-center gap-2 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] w-fit font-mono border border-white/10">
                 <Music className="w-3 h-3 text-purple-400 animate-pulse" />
-                <span>Resonance — HOME</span>
+                <span>{l10n('Resonance — HOME')}</span>
               </div>
             </div>
 
@@ -114,14 +115,15 @@ export const CareersGallery: React.FC = () => {
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center font-bold text-xs text-white">
-                EF
+                {l10n('EF')}
               </div>
               <div>
                 <span className="font-bold text-xs text-white block leading-tight">
                   Eternal Core & Devs
                 </span>
                 <span className="text-[10px] text-green-400 flex items-center gap-1 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /> 5 online
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />{' '}
+                  {l10n('5 online')}
                 </span>
               </div>
             </div>
@@ -142,14 +144,18 @@ export const CareersGallery: React.FC = () => {
                 I
               </div>
               <div className="p-3 rounded-2xl rounded-tl-sm bg-purple-950/60 border border-purple-800/30 text-xs text-neutral-200 max-w-[80%]">
-                <span className="font-bold text-purple-300 block text-[10px] mb-0.5">Ilya P.</span>
-                WebSocket connection benchmark passed: 100k messages with sub-10ms latency! 🔥
+                <span className="font-bold text-purple-300 block text-[10px] mb-0.5">
+                  {l10n('Ilya P.')}
+                </span>
+                {l10n(
+                  'WebSocket connection benchmark passed: 100k messages with sub-10ms latency! 🔥',
+                )}
               </div>
             </div>
 
             <div className="flex gap-2 items-start justify-end">
               <div className="p-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-purple-700 to-indigo-700 text-white text-xs flex flex-col gap-1.5 max-w-[80%] shadow-lg">
-                <span className="font-bold text-pink-200 text-[10px]">Mihal Agh</span>
+                <span className="font-bold text-pink-200 text-[10px]">{l10n('Mihal Agh')}</span>
                 {/* Voice Note Waveform */}
                 <div className="flex items-center gap-2 bg-black/30 rounded-full px-3 py-1">
                   <div className="w-5 h-5 rounded-full bg-white text-purple-900 flex items-center justify-center shrink-0">
@@ -165,7 +171,7 @@ export const CareersGallery: React.FC = () => {
                   </div>
                   <span className="text-[9px] font-mono text-purple-200">0:24</span>
                 </div>
-                <span>Voice notes are now synced in all rooms! 🎙️</span>
+                <span>{l10n('Voice notes are now synced in all rooms! 🎙️')}</span>
               </div>
             </div>
           </div>
@@ -190,10 +196,10 @@ export const CareersGallery: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-sm text-white">Mihal Agh</span>
+                  <span className="font-bold text-sm text-white">{l10n('Mihal Agh')}</span>
                   <VerifiedCheckmark isVerified={true} size="sm" />
                 </div>
-                <span className="text-xs text-gray-400">@mihalagh</span>
+                <span className="text-xs text-gray-400">{l10n('@mihalagh')}</span>
                 <span className="text-[10px] text-purple-300 font-semibold mt-0.5">
                   Co-founder & Product Lead
                 </span>
@@ -204,15 +210,15 @@ export const CareersGallery: React.FC = () => {
             <div className="grid grid-cols-3 gap-2 bg-white/[0.04] rounded-xl border border-white/[0.08] p-2.5 text-center">
               <div>
                 <span className="font-extrabold text-xs text-white block">24</span>
-                <span className="text-[10px] text-gray-400">posts</span>
+                <span className="text-[10px] text-gray-400">{l10n('posts')}</span>
               </div>
               <div className="border-x border-white/[0.08]">
                 <span className="font-extrabold text-xs text-white block">18.6K</span>
-                <span className="text-[10px] text-gray-400">followers</span>
+                <span className="text-[10px] text-gray-400">{l10n('followers')}</span>
               </div>
               <div>
                 <span className="font-extrabold text-xs text-white block">340</span>
-                <span className="text-[10px] text-gray-400">following</span>
+                <span className="text-[10px] text-gray-400">{l10n('following')}</span>
               </div>
             </div>
 
@@ -221,13 +227,13 @@ export const CareersGallery: React.FC = () => {
                 type="button"
                 className="py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs text-center"
               >
-                Edit Profile
+                {l10n('Edit Profile')}
               </button>
               <button
                 type="button"
                 className="py-1.5 rounded-xl bg-white/[0.08] text-white font-semibold text-xs text-center border border-white/10"
               >
-                Share Profile
+                {l10n('Share Profile')}
               </button>
             </div>
           </div>
@@ -245,33 +251,41 @@ export const CareersGallery: React.FC = () => {
           {/* Search Bar */}
           <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-xs text-neutral-300">
             <Search size={14} className="text-purple-400" />
-            <span>Search people, music, and topics...</span>
+            <span>{l10n('Search people, music, and topics...')}</span>
           </div>
 
           {/* Filter Pills */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-[11px] font-bold">
-            <span className="px-3 py-1 rounded-full bg-purple-600 text-white shadow-md">Top</span>
-            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-gray-300">People</span>
-            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-gray-300">
-              Audio Rooms
+            <span className="px-3 py-1 rounded-full bg-purple-600 text-white shadow-md">
+              {l10n('Top')}
             </span>
-            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-gray-300">Tags</span>
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-gray-300">
+              {l10n('People')}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-gray-300">
+              {l10n('Audio Rooms')}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-gray-300">
+              {l10n('Tags')}
+            </span>
           </div>
 
           {/* Trending Suggestions */}
           <div className="flex flex-col gap-2">
             <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
               <div>
-                <span className="text-xs font-bold text-white block">#EternalAudio</span>
-                <span className="text-[10px] text-gray-400">12.4K posts this week</span>
+                <span className="text-xs font-bold text-white block">{l10n('#EternalAudio')}</span>
+                <span className="text-[10px] text-gray-400">{l10n('12.4K posts this week')}</span>
               </div>
               <Sparkles size={14} className="text-purple-400" />
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
               <div>
-                <span className="text-xs font-bold text-white block">#KyivTechCommunity</span>
-                <span className="text-[10px] text-gray-400">8.9K active discussions</span>
+                <span className="text-xs font-bold text-white block">
+                  {l10n('#KyivTechCommunity')}
+                </span>
+                <span className="text-[10px] text-gray-400">{l10n('8.9K active discussions')}</span>
               </div>
               <Users size={14} className="text-indigo-400" />
             </div>
@@ -288,8 +302,10 @@ export const CareersGallery: React.FC = () => {
       renderContent: () => (
         <div className="w-full h-full bg-[#090a0f] p-4 sm:p-6 flex flex-col gap-3 text-left select-none overflow-hidden font-sans">
           <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
-            <span className="font-bold text-xs text-white">Activity</span>
-            <span className="text-[10px] text-purple-400 font-bold">Mark all as read</span>
+            <span className="font-bold text-xs text-white">{l10n('Activity')}</span>
+            <span className="text-[10px] text-purple-400 font-bold">
+              {l10n('Mark all as read')}
+            </span>
           </div>
 
           <div className="flex flex-col gap-2">
@@ -298,8 +314,9 @@ export const CareersGallery: React.FC = () => {
                 <Heart size={13} className="fill-pink-400" />
               </div>
               <div className="text-[11px] text-neutral-200">
-                <strong className="text-white">Elena Voronina</strong> liked your post
-                <span className="text-[9px] text-gray-400 block">2 minutes ago</span>
+                <strong className="text-white">{l10n('Elena Voronina')}</strong>{' '}
+                {l10n('liked your post')}
+                <span className="text-[9px] text-gray-400 block">{l10n('2 minutes ago')}</span>
               </div>
             </div>
 
@@ -308,8 +325,9 @@ export const CareersGallery: React.FC = () => {
                 <Volume2 size={13} />
               </div>
               <div className="text-[11px] text-neutral-200">
-                <strong className="text-white">Nikolaj Agh</strong> invited you to Voice Room
-                <span className="text-[9px] text-gray-400 block">15 minutes ago</span>
+                <strong className="text-white">{l10n('Nikolaj Agh')}</strong>{' '}
+                {l10n('invited you to Voice Room')}
+                <span className="text-[9px] text-gray-400 block">{l10n('15 minutes ago')}</span>
               </div>
             </div>
 
@@ -318,8 +336,9 @@ export const CareersGallery: React.FC = () => {
                 <Users size={13} />
               </div>
               <div className="text-[11px] text-neutral-200">
-                <strong className="text-white">Ilya Podorozhnyi</strong> started following you
-                <span className="text-[9px] text-gray-400 block">1 hour ago</span>
+                <strong className="text-white">{l10n('Ilya Podorozhnyi')}</strong>{' '}
+                {l10n('started following you')}
+                <span className="text-[9px] text-gray-400 block">{l10n('1 hour ago')}</span>
               </div>
             </div>
           </div>
@@ -468,7 +487,7 @@ export const CareersGallery: React.FC = () => {
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="region"
-      aria-label="Platform Showcase Carousel"
+      aria-label={l10n('Platform Showcase Carousel')}
     >
       {/* Main Carousel Display Viewport with Mouse Drag & Touch Support */}
       <div
@@ -504,7 +523,7 @@ export const CareersGallery: React.FC = () => {
                 e.stopPropagation();
                 prevSlide();
               }}
-              aria-label="Previous Slide"
+              aria-label={l10n('Previous Slide')}
               className="md:hidden p-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 text-white transition-all flex items-center justify-center cursor-pointer"
             >
               <ChevronLeft size={16} />
@@ -549,7 +568,7 @@ export const CareersGallery: React.FC = () => {
                 e.stopPropagation();
                 nextSlide();
               }}
-              aria-label="Next Slide"
+              aria-label={l10n('Next Slide')}
               className="md:hidden p-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 text-white transition-all flex items-center justify-center cursor-pointer"
             >
               <ChevronRight size={16} />
@@ -578,7 +597,7 @@ export const CareersGallery: React.FC = () => {
             prevSlide();
           }}
           className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/65 hover:bg-purple-600/90 text-white border border-white/15 backdrop-blur-md items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-xl z-30 cursor-pointer"
-          aria-label="Previous Slide"
+          aria-label={l10n('Previous Slide')}
         >
           <ChevronLeft size={22} />
         </button>
@@ -591,7 +610,7 @@ export const CareersGallery: React.FC = () => {
             nextSlide();
           }}
           className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/65 hover:bg-purple-600/90 text-white border border-white/15 backdrop-blur-md items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-xl z-30 cursor-pointer"
-          aria-label="Next Slide"
+          aria-label={l10n('Next Slide')}
         >
           <ChevronRight size={22} />
         </button>
@@ -602,7 +621,7 @@ export const CareersGallery: React.FC = () => {
         <span className="hidden md:inline">
           ✨ Click & drag with mouse or use arrows to explore
         </span>
-        <span className="md:hidden">← Swipe to explore platform features →</span>
+        <span className="md:hidden">{l10n('← Swipe to explore platform features →')}</span>
       </span>
     </div>
   );

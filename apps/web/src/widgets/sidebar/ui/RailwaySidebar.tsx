@@ -31,6 +31,7 @@ import { useUnreadNotificationsCount } from '../model/useUnreadNotificationsCoun
 import { Nameplate } from '@/shared/ui/Nameplate';
 import { useActiveDecorationStore } from '@/shared/model/useActiveDecorationStore';
 import { useVisibleNavItems } from '@/shared/model/useFeatureSwitchesStore';
+import { l10n } from '@/shared/lib/i18n';
 
 const menuItems = [
   { to: '/', icon: <Home size={22} />, label: 'Home' },
@@ -169,7 +170,7 @@ export default function MessengerSidebar() {
                 : 'opacity-0 -translate-x-2 absolute pointer-events-none'
             }`}
           >
-            Eternal
+            {l10n('Eternal')}
           </span>
 
           <Tooltip
@@ -386,7 +387,7 @@ export default function MessengerSidebar() {
               className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer"
             >
               <FileText size={16} className="text-purple-500 dark:text-purple-400" />
-              <span>Create Post</span>
+              <span>{l10n('Create Post')}</span>
             </button>
             <button
               type="button"
@@ -394,7 +395,7 @@ export default function MessengerSidebar() {
               className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer mt-1"
             >
               <Zap size={16} className="text-pink-500 dark:text-pink-400" />
-              <span>Create Story</span>
+              <span>{l10n('Create Story')}</span>
             </button>
             <button
               type="button"
@@ -402,7 +403,7 @@ export default function MessengerSidebar() {
               className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer mt-1"
             >
               <Film size={16} className="text-cyan-500 dark:text-cyan-400" />
-              <span>Create Reel</span>
+              <span>{l10n('Create Reel')}</span>
             </button>
           </div>,
           document.body,

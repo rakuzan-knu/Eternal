@@ -6,6 +6,7 @@ import { CommentItem } from './CommentItem';
 import { CommentType } from '../model/types';
 import { commentsApi, CommentListPage } from '../api/commentsApi';
 import { COMMENT_REPLIES_KEY } from '@/shared/api/queryKeys';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CommentThreadProps {
   comment: CommentType;
@@ -105,7 +106,7 @@ export function CommentThread({
               {isLoading ? (
                 <div className="flex items-center gap-2 py-3 px-2 text-xs text-gray-500 dark:text-gray-400">
                   <div className="w-3.5 h-3.5 border-2 border-purple-500/50 border-t-transparent rounded-full animate-spin" />
-                  <span>Loading replies...</span>
+                  <span>{l10n('Loading replies...')}</span>
                 </div>
               ) : (
                 <>

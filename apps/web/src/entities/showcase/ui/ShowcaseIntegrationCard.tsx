@@ -37,6 +37,7 @@ import {
   sanitizeImageUrl,
   sanitizePlatformUrl,
 } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ShowcaseIntegrationCardProps {
   platform: string;
@@ -101,7 +102,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
             onClick={onConfigureClick}
             className="opacity-0 group-hover:opacity-100 text-[10px] font-bold px-2.5 py-1 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-gray-300 hover:text-white transition-all cursor-pointer"
           >
-            Configure
+            {l10n('Configure')}
           </button>
         )}
       </div>
@@ -115,9 +116,9 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
             <div className="flex items-center gap-2.5">
               <SteamLevelBadge level={data.level ?? 0} size="md" />
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-white">Steam Profile</span>
+                <span className="text-xs font-bold text-white">{l10n('Steam Profile')}</span>
                 <span className="text-[10px] text-gray-400">
-                  {(data.gamesCount ?? 0).toLocaleString()} Games
+                  {(data.gamesCount ?? 0).toLocaleString()} {l10n('Games')}
                 </span>
               </div>
             </div>
@@ -134,7 +135,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                   <div className="flex items-center gap-3">
                     <Dota2BrandIcon size={38} />
                     <div className="flex flex-col">
-                      <span className="text-xs font-bold text-white">Dota 2</span>
+                      <span className="text-xs font-bold text-white">{l10n('Dota 2')}</span>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <DotaRankMedal
                           rankIcon={data.dota2?.rankIcon}
@@ -150,12 +151,13 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                   <div className="flex flex-col text-right">
                     {data.dota2?.winRate && (
                       <span className="text-[10px] text-emerald-400 font-bold">
-                        {data.dota2.winRate}% WR
+                        {data.dota2.winRate}
+                        {l10n('% WR')}
                       </span>
                     )}
                     {data.dota2?.hours && data.dota2.hours > 0 ? (
                       <span className="text-[9px] text-gray-400">
-                        {data.dota2.hours.toLocaleString()} hrs
+                        {data.dota2.hours.toLocaleString()} {l10n('hrs')}
                       </span>
                     ) : null}
                   </div>
@@ -172,14 +174,16 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                   <div className="flex items-center gap-3">
                     <CS2BrandIcon size={38} />
                     <div className="flex flex-col">
-                      <span className="text-xs font-bold text-white">Counter-Strike 2</span>
+                      <span className="text-xs font-bold text-white">
+                        {l10n('Counter-Strike 2')}
+                      </span>
                       {data.cs2?.premierRating ? (
                         <div className="mt-1">
                           <CS2PremierBadge rating={data.cs2.premierRating} />
                         </div>
                       ) : data.cs2?.hours && data.cs2.hours > 0 ? (
                         <span className="text-[10px] text-gray-400 font-medium">
-                          {data.cs2.hours.toLocaleString()} hrs played
+                          {data.cs2.hours.toLocaleString()} {l10n('hrs played')}
                         </span>
                       ) : null}
                     </div>
@@ -187,7 +191,8 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                   <div className="flex flex-col text-right">
                     {data.cs2?.winRate ? (
                       <span className="text-[10px] text-emerald-400 font-bold">
-                        {data.cs2.winRate}% WR
+                        {data.cs2.winRate}
+                        {l10n('% WR')}
                       </span>
                     ) : (
                       <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-gray-400 font-semibold">
@@ -212,25 +217,28 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
               <div className="flex items-center gap-3">
                 <img
                   src={sanitizeImageUrl(data.lol.rankIcon)}
-                  alt="LoL Rank"
+                  alt={l10n('LoL Rank')}
                   loading="lazy"
                   decoding="async"
                   className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(99,102,241,0.6)]"
                 />
                 <div className="flex flex-col">
                   <span className="text-xs font-extrabold text-indigo-300">
-                    League of Legends: {data.lol.tier}
+                    {l10n('League of Legends:')} {data.lol.tier}
                   </span>
                   <span className="text-[10px] text-amber-300 font-bold">
-                    {data.lol.lp} LP • Lvl {data.lol.level}
+                    {data.lol.lp} {l10n('LP • Lvl')} {data.lol.level}
                   </span>
                 </div>
               </div>
               <div className="flex flex-col text-right">
                 <span className="text-[10px] text-emerald-400 font-bold">
-                  {data.lol.winRate}% WR
+                  {data.lol.winRate}
+                  {l10n('% WR')}
                 </span>
-                <span className="text-[9px] text-gray-400">{data.lol.hours} hrs</span>
+                <span className="text-[9px] text-gray-400">
+                  {data.lol.hours} {l10n('hrs')}
+                </span>
               </div>
             </div>
           ) : (
@@ -241,25 +249,28 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                     data.valorant?.rankIcon,
                     'https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/23/largeicon.png',
                   )}
-                  alt="Valorant Rank"
+                  alt={l10n('Valorant Rank')}
                   loading="lazy"
                   decoding="async"
                   className="w-9 h-9 object-contain drop-shadow-[0_0_10px_rgba(244,63,94,0.6)]"
                 />
                 <div className="flex flex-col">
                   <span className="text-xs font-extrabold text-rose-300">
-                    VALORANT: {data.valorant?.tier || 'Immortal 3'}
+                    {l10n('VALORANT:')} {data.valorant?.tier || 'Immortal 3'}
                   </span>
                   <span className="text-[10px] text-white font-bold">
-                    {data.valorant?.rr || 185} RR • Lvl {data.valorant?.level || 215}
+                    {data.valorant?.rr || 185} {l10n('RR • Lvl')} {data.valorant?.level || 215}
                   </span>
                 </div>
               </div>
               <div className="flex flex-col text-right">
                 <span className="text-[10px] text-emerald-400 font-bold">
-                  {data.valorant?.winRate || 59.2}% WR
+                  {data.valorant?.winRate || 59.2}
+                  {l10n('% WR')}
                 </span>
-                <span className="text-[9px] text-gray-400">{data.valorant?.hours || 1120} hrs</span>
+                <span className="text-[9px] text-gray-400">
+                  {data.valorant?.hours || 1120} {l10n('hrs')}
+                </span>
               </div>
             </div>
           )}
@@ -272,7 +283,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
           <div className="flex items-center gap-3">
             <img
               src={sanitizeImageUrl(data.wow.classIcon)}
-              alt="WoW Class"
+              alt={l10n('WoW Class')}
               loading="lazy"
               decoding="async"
               className="w-9 h-9 rounded-xl object-cover border border-red-500/40 shadow-md"
@@ -283,12 +294,14 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 <span style={{ color: data.wow.classColor }}>{data.wow.class}</span>
               </span>
               <span className="text-[10px] text-gray-400">
-                Lvl {data.wow.level} • {data.wow.realm} • &lt;{data.wow.guild}&gt;
+                {l10n('Lvl')} {data.wow.level} • {data.wow.realm} • &lt;{data.wow.guild}&gt;
               </span>
             </div>
           </div>
           <div className="flex flex-col text-right">
-            <span className="text-[10px] font-bold text-amber-300">ilvl {data.wow.ilvl}</span>
+            <span className="text-[10px] font-bold text-amber-300">
+              {l10n('ilvl')} {data.wow.ilvl}
+            </span>
             <span className="text-[9px] text-indigo-300 font-semibold">
               {data.wow.mythicPlusScore} M+
             </span>
@@ -307,7 +320,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
             {data.showReposCount !== false && typeof data.reposCount === 'number' && (
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[10px] text-gray-300">
                 <Code2 size={11} className="text-indigo-400 shrink-0" />
-                <span className="font-bold text-white">{data.reposCount}</span> repos
+                <span className="font-bold text-white">{data.reposCount}</span> {l10n('repos')}
               </div>
             )}
 
@@ -316,7 +329,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
               data.starsCount > 0 && (
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-300">
                   <Star size={11} className="fill-amber-400 text-amber-400 shrink-0" />
-                  <span className="font-bold text-white">{data.starsCount}</span> stars
+                  <span className="font-bold text-white">{data.starsCount}</span> {l10n('stars')}
                 </div>
               )}
 
@@ -325,7 +338,8 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
               data.followersCount > 0 && (
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[10px] text-gray-300">
                   <Users size={11} className="text-emerald-400 shrink-0" />
-                  <span className="font-bold text-white">{data.followersCount}</span> followers
+                  <span className="font-bold text-white">{data.followersCount}</span>{' '}
+                  {l10n('followers')}
                 </div>
               )}
 
@@ -340,7 +354,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 rel="noopener noreferrer"
                 className="ml-auto flex items-center gap-1 text-[10px] font-semibold text-[#5865F2] hover:text-[#7983f5] hover:underline transition-colors cursor-pointer py-1"
               >
-                <span>GitHub Profile</span>
+                <span>{l10n('GitHub Profile')}</span>
                 <ExternalLink size={10} />
               </a>
             )}
@@ -404,7 +418,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 <span className="font-bold text-white">
                   {data.subscribersCount.toLocaleString()}
                 </span>{' '}
-                subscribers
+                {l10n('subscribers')}
               </div>
             )}
 
@@ -414,7 +428,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 <span className="font-bold text-white">
                   {data.totalViews.toLocaleString()}
                 </span>{' '}
-                views
+                {l10n('views')}
               </div>
             )}
 
@@ -434,7 +448,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 rel="noopener noreferrer"
                 className="ml-auto flex items-center gap-1 text-[11px] font-semibold text-red-400 hover:text-red-300 hover:underline transition-colors py-0.5"
               >
-                <span>Channel</span>
+                <span>{l10n('Channel')}</span>
                 <ExternalLink size={10} />
               </a>
             )}
@@ -444,7 +458,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
           {data.showRecentVideos !== false && data.videos && data.videos.length > 0 && (
             <div className="flex flex-col gap-1.5">
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                Recent Uploads
+                {l10n('Recent Uploads')}
               </span>
               <div className="grid grid-cols-3 gap-2.5">
                 {data.videos.slice(0, 3).map((v: any, idx: number) => (
@@ -534,7 +548,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                     <span className="font-bold text-white">
                       {data.friendsCount.toLocaleString()}
                     </span>
-                    <span>friends</span>
+                    <span>{l10n('friends')}</span>
                   </div>
                 )}
                 {typeof data.followersCount === 'number' && (
@@ -543,7 +557,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                     <span className="font-bold text-white">
                       {data.followersCount.toLocaleString()}
                     </span>
-                    <span>followers</span>
+                    <span>{l10n('followers')}</span>
                   </div>
                 )}
               </div>
@@ -564,7 +578,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-gray-400 hover:text-white transition-colors"
-                title="View Roblox Profile"
+                title={l10n('View Roblox Profile')}
               >
                 <ExternalLink size={12} />
               </a>
@@ -698,7 +712,9 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                       typeof data.followersCount === 'number' && (
                         <span className="text-[10px] text-gray-400 flex items-center gap-1 mt-0.5">
                           <Users size={10} className="text-purple-400 shrink-0" />
-                          <span>{data.followersCount.toLocaleString()} followers</span>
+                          <span>
+                            {data.followersCount.toLocaleString()} {l10n('followers')}
+                          </span>
                         </span>
                       )}
                   </div>
@@ -708,7 +724,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="px-2 py-0.5 rounded-md bg-[#eb0400] text-[9px] font-black tracking-wider text-white uppercase flex items-center gap-1 shadow-[0_0_12px_rgba(235,4,0,0.5)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-                    LIVE
+                    {l10n('LIVE')}
                   </span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-gray-200 flex items-center gap-1">
                     <Users size={10} className="text-red-400" />
@@ -750,7 +766,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#9146FF] hover:bg-[#772ce8] transition-all rounded-xl py-2 px-3 shadow-[0_4px_14px_rgba(145,70,255,0.35)] hover:scale-101 active:scale-99 cursor-pointer"
               >
-                <span>Watch Stream on Twitch</span>
+                <span>{l10n('Watch Stream on Twitch')}</span>
                 <ExternalLink size={12} />
               </a>
             </div>
@@ -774,7 +790,9 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                       typeof data.followersCount === 'number' && (
                         <span className="text-[10px] text-gray-400 flex items-center gap-1 mt-0.5">
                           <Users size={10} className="text-gray-400 shrink-0" />
-                          <span>{data.followersCount.toLocaleString()} followers</span>
+                          <span>
+                            {data.followersCount.toLocaleString()} {l10n('followers')}
+                          </span>
                         </span>
                       )}
                   </div>
@@ -783,7 +801,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 {/* Offline Badge */}
                 <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[10px] font-semibold text-gray-400 flex items-center gap-1.5 shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-gray-500" />
-                  Offline
+                  {l10n('Offline')}
                 </span>
               </div>
 
@@ -803,7 +821,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 text-xs font-semibold text-purple-300 hover:text-white bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-xl py-2 px-3 transition-colors cursor-pointer"
               >
-                <span>Visit Twitch Channel</span>
+                <span>{l10n('Visit Twitch Channel')}</span>
                 <ExternalLink size={11} />
               </a>
             </div>
@@ -848,14 +866,16 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                     <span className="flex items-center gap-1 text-[#1DB954]">
-                      <Music size={11} /> Favorite Tracks
+                      <Music size={11} /> {l10n('Favorite Tracks')}
                     </span>
-                    <span>{displayTracks.length} of 3</span>
+                    <span>
+                      {displayTracks.length} {l10n('of 3')}
+                    </span>
                   </div>
 
                   {displayTracks.length === 0 ? (
                     <div className="p-3 rounded-xl bg-white/[0.02] border border-dashed border-white/10 text-center text-xs text-gray-400">
-                      No favorite tracks selected.
+                      {l10n('No favorite tracks selected.')}
                     </div>
                   ) : (
                     displayTracks.map((track) => (
@@ -904,14 +924,16 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                     <span className="flex items-center gap-1 text-[#1DB954]">
-                      <Layers size={11} /> Featured Playlists
+                      <Layers size={11} /> {l10n('Featured Playlists')}
                     </span>
-                    <span>{displayPlaylists.length} of 3</span>
+                    <span>
+                      {displayPlaylists.length} {l10n('of 3')}
+                    </span>
                   </div>
 
                   {displayPlaylists.length === 0 ? (
                     <div className="p-3 rounded-xl bg-white/[0.02] border border-dashed border-white/10 text-center text-xs text-gray-400">
-                      No featured playlists selected.
+                      {l10n('No featured playlists selected.')}
                     </div>
                   ) : (
                     displayPlaylists.map((pl) => (
@@ -950,7 +972,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                               {pl.name}
                             </span>
                             <span className="text-[10px] text-gray-400">
-                              {pl.tracksCount || 0} tracks
+                              {pl.tracksCount || 0} {l10n('tracks')}
                             </span>
                           </div>
                         </div>
@@ -968,7 +990,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
               {/* Spotify Footer Stats & Profile Link */}
               <div className="flex items-center justify-between pt-2 border-t border-white/[0.05] text-[10px] text-gray-400">
                 <span>
-                  {likedSongs.length} Liked Songs • {playlists.length} Playlists
+                  {likedSongs.length} {l10n('Liked Songs •')} {playlists.length} {l10n('Playlists')}
                 </span>
                 {data.spotifyUrl && (
                   <a
@@ -981,7 +1003,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 font-semibold text-[#1DB954] hover:underline"
                   >
-                    <span>Open Spotify</span>
+                    <span>{l10n('Open Spotify')}</span>
                     <ExternalLink size={10} />
                   </a>
                 )}
@@ -1003,7 +1025,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
             </span>
           </div>
           <span className="text-[10px] px-2 py-0.5 rounded-lg bg-white/10 text-gray-300 font-semibold">
-            {data.playlistsCount || 12} Playlists
+            {data.playlistsCount || 12} {l10n('Playlists')}
           </span>
         </div>
       )}
@@ -1017,7 +1039,7 @@ export const ShowcaseIntegrationCard: React.FC<ShowcaseIntegrationCardProps> = (
               : `${data.followersCount || data.friendsCount || 480} ${p === 'facebook' ? 'Friends' : 'Followers'}`}
           </span>
           <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-            <Check size={12} /> Connected
+            <Check size={12} /> {l10n('Connected')}
           </span>
         </div>
       )}

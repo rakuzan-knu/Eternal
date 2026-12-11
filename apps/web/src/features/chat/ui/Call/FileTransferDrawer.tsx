@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useCallStore } from '../../model/callStore';
 import type { FileTransferItem } from '../../lib/webrtc/p2pFileTransfer';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FileTransferDrawerProps {
   onClose: () => void;
@@ -90,7 +91,7 @@ export function FileTransferDrawer({
           <div className="flex items-center gap-2">
             <UploadCloud size={20} className="text-indigo-400" />
             <h3 className="text-base font-semibold text-white tracking-wide">
-              P2P File Transfer ($0 Cloud Cost)
+              {l10n('P2P File Transfer ($0 Cloud Cost)')}
             </h3>
           </div>
           <button
@@ -122,7 +123,7 @@ export function FileTransferDrawer({
             Click or drag & drop files here
           </p>
           <p className="text-[11px] text-gray-400 text-center">
-            Files stream directly peer-to-peer via RTCDataChannel with unlimited size.
+            {l10n('Files stream directly peer-to-peer via RTCDataChannel with unlimited size.')}
           </p>
         </div>
 
@@ -130,7 +131,7 @@ export function FileTransferDrawer({
         <div className="flex-1 overflow-y-auto space-y-2.5 pr-1">
           {transferList.length === 0 ? (
             <div className="text-center py-8 text-gray-500 text-xs">
-              No active or completed P2P transfers yet.
+              {l10n('No active or completed P2P transfers yet.')}
             </div>
           ) : (
             transferList.map((item: FileTransferItem) => (
@@ -155,7 +156,7 @@ export function FileTransferDrawer({
                           <>
                             <span>•</span>
                             <span className="text-indigo-400 font-mono font-medium">
-                              {item.speedMb} MB/s
+                              {item.speedMb} {l10n('MB/s')}
                             </span>
                           </>
                         )}
@@ -172,31 +173,31 @@ export function FileTransferDrawer({
                         className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-medium transition-colors shadow-sm"
                       >
                         <Download size={13} />
-                        <span>Save</span>
+                        <span>{l10n('Save')}</span>
                       </a>
                     )}
                     {item.status === 'completed' && !item.blobUrl && (
                       <span className="flex items-center gap-1 text-emerald-400 text-xs font-medium">
                         <CheckCircle2 size={14} />
-                        <span>Sent</span>
+                        <span>{l10n('Sent')}</span>
                       </span>
                     )}
                     {item.status === 'transferring' && (
                       <button
                         onClick={() => onCancelTransfer(item.id)}
                         className="text-gray-400 hover:text-rose-400 transition-colors"
-                        title="Cancel"
+                        title={l10n('Cancel')}
                       >
                         <XCircle size={18} />
                       </button>
                     )}
                     {item.status === 'cancelled' && (
-                      <span className="text-gray-400 text-xs italic">Cancelled</span>
+                      <span className="text-gray-400 text-xs italic">{l10n('Cancelled')}</span>
                     )}
                     {item.status === 'error' && (
                       <span className="flex items-center gap-1 text-rose-400 text-xs font-medium">
                         <AlertCircle size={14} />
-                        <span>Failed</span>
+                        <span>{l10n('Failed')}</span>
                       </span>
                     )}
                   </div>
@@ -206,7 +207,7 @@ export function FileTransferDrawer({
                 {item.status === 'transferring' && (
                   <div className="space-y-1">
                     <div className="flex justify-between text-[10px] text-gray-400">
-                      <span>Progress</span>
+                      <span>{l10n('Progress')}</span>
                       <span>{item.progress}%</span>
                     </div>
                     <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
@@ -228,7 +229,7 @@ export function FileTransferDrawer({
             onClick={onClose}
             className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-colors"
           >
-            Close
+            {l10n('Close')}
           </button>
         </div>
       </div>

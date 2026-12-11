@@ -7,6 +7,7 @@ import Modal from '../../../shared/ui/Modal';
 import { ConversationView, ConversationParticipantView } from '../../../entities/chat/model/types';
 import { VerifiedCheckmark } from '@/entities/profile/ui/VerifiedCheckmark';
 import AdminPermissionsModal from './AdminPermissionsModal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface GroupParticipantsModalProps {
   conversation: ConversationView;
@@ -96,7 +97,10 @@ export default function GroupParticipantsModal({
                             size="sm"
                           />
                           {isSelf && (
-                            <span className="text-gray-500 font-normal shrink-0"> (you)</span>
+                            <span className="text-gray-500 font-normal shrink-0">
+                              {' '}
+                              {l10n('(you)')}
+                            </span>
                           )}
                         </div>
                         {(p.role === 'OWNER' || p.role === 'ADMIN') && (
@@ -121,7 +125,7 @@ export default function GroupParticipantsModal({
                           setSelectedAdminForPermissions(p);
                         }}
                         className="p-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 text-gray-400 hover:text-purple-300 border border-white/5 hover:border-purple-500/30 transition-all active:scale-90"
-                        title="Configure Admin Permissions"
+                        title={l10n('Configure Admin Permissions')}
                       >
                         <SlidersHorizontal size={14} />
                       </button>

@@ -10,33 +10,58 @@ import { SearchInput } from '@/ui/Field';
 import { PageHeader } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { UserCell } from '@/ui/UserCell';
+import { tr } from '@/i18n';
 
 const STATUSES = [
-  { value: 'all', label: 'Все' },
-  { value: 'banned', label: 'Заблокированные' },
-  { value: 'restricted', label: 'С ограничениями' },
-  { value: 'staff', label: 'Команда' },
+  { value: 'all', label: tr('All') },
+  { value: 'banned', label: tr('Banned') },
+  { value: 'restricted', label: tr('Restricted') },
+  { value: 'staff', label: tr('Team') },
 ] as const;
 
 const columns: Column<AdminUserListItem>[] = [
-  { id: 'user', header: 'Пользователь', enableSorting: false, cell: ({ row }) => <UserCell user={row.original} link={false} /> },
-  { id: 'email', header: 'Email', enableSorting: false, cell: ({ row }) => <span className="text-muted">{row.original.email ?? '—'}</span> },
+  {
+    id: 'user',
+    accessorFn: (r) => r.username,
+    header: tr('User'),
+    cell: ({ row }) => <UserCell user={row.original} link={false} />,
+  },
+  {
+    id: 'email',
+    accessorFn: (r) => r.email ?? '',
+    header: 'Email',
+    cell: ({ row }) => <span className="text-muted">{row.original.email ?? '—'}</span>,
+  },
   {
     id: 'state',
-    header: 'Статус',
-    enableSorting: false,
+    accessorFn: (r) => (r.isBanned ? 2 : r.activeRestrictions ? 1 : 0),
+    header: tr('Status'),
     cell: ({ row }) => {
       const user = row.original;
       return (
         <span className="flex flex-wrap gap-1">
           {user.role !== 'user' && <Badge tone="accent">{ROLE_LABEL[user.role]}</Badge>}
-          {user.isBanned && <Badge tone="danger">{user.bannedUntil ? `Бан до ${formatDate(user.bannedUntil)}` : 'Бан'}</Badge>}
-          {user.activeRestrictions > 0 && <Badge tone="warn">Ограничений: {user.activeRestrictions}</Badge>}
+          {user.isBanned && (
+            <Badge tone="danger">
+              {user.bannedUntil
+                ? tr('Banned until {{v0}}', { v0: formatDate(user.bannedUntil) })
+                : tr('Ban')}
+            </Badge>
+          )}
+          {user.activeRestrictions > 0 && (
+            <Badge tone="warn">{tr('Restrictions: {{v0}}', { v0: user.activeRestrictions })}</Badge>
+          )}
         </span>
       );
     },
   },
-  { accessorKey: 'createdAt', header: 'Регистрация', cell: ({ row }) => <span className="text-muted tabular-nums">{formatDate(row.original.createdAt)}</span> },
+  {
+    accessorKey: 'createdAt',
+    header: tr('Signed up'),
+    cell: ({ row }) => (
+      <span className="text-muted tabular-nums">{formatDate(row.original.createdAt)}</span>
+    ),
+  },
 ];
 
 export default function Users() {
@@ -64,10 +89,25 @@ export default function Users() {
 
   return (
     <>
-      <PageHeader title="Пользователи" description="Поиск по имени, @username или email." />
+      <PageHeader
+        icon="users"
+        eyebrow={tr('Moderation')}
+        title={tr('Users')}
+        description={tr('Search by name, @username or email.')}
+      />
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <SearchInput label="Поиск пользователей" placeholder="Поиск" value={text} onChange={(e) => setText(e.target.value)} className="max-w-xs" />
-        <div role="group" aria-label="Фильтр" className="flex rounded-xl border border-line p-0.5">
+        <SearchInput
+          label={tr('Search users')}
+          placeholder={tr('Search')}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          className="max-w-xs"
+        />
+        <div
+          role="group"
+          aria-label={tr('Filter')}
+          className="flex rounded-xl border border-line bg-black/30 p-0.5"
+        >
           {STATUSES.map((item) => (
             <button
               key={item.value}
@@ -90,12 +130,17 @@ export default function Users() {
         <TableSkeleton />
       ) : (
         <DataTable
-          label="Пользователи"
+          label={tr('Users')}
+          exportName="eternal-users"
           columns={columns}
           data={list.items}
           rowKey={(row) => row.id}
           onRowClick={(row) => navigate(`/users/${row.id}`)}
-          empty={<EmptyState title="Никого не нашли">Проверьте написание или смените фильтр.</EmptyState>}
+          empty={
+            <EmptyState title={tr('No one found')}>
+              {tr('Check the spelling or change the filter.')}
+            </EmptyState>
+          }
           hasMore={list.hasNextPage}
           loadingMore={list.isFetchingNextPage}
           onLoadMore={() => void list.fetchNextPage()}

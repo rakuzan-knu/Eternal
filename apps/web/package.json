@@ -49,6 +49,7 @@
     "@social-network/shared-contracts": "workspace:*",
     "@social-network/shared-crypto": "workspace:*",
     "@social-network/shared-features": "workspace:*",
+    "@social-network/shared-i18n": "workspace:*",
     "@social-network/shared-permissions": "workspace:*",
     "@social-network/shared-socket": "workspace:*",
     "@social-network/shared-stores": "workspace:*",

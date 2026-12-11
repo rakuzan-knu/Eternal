@@ -8,6 +8,7 @@ import { CreateCollectionModal } from './CreateCollectionModal';
 import { CollectionCardCover } from './CollectionCardCover';
 import { SAVED_POSTS_KEY } from '@/shared/api/queryKeys';
 import Modal from '@/shared/ui/Modal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SavedPostsViewProps {
   userId: string;
@@ -70,14 +71,14 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
         className="rounded-2xl border border-red-500/20 p-6 space-y-3 text-gray-900 dark:text-white"
       >
         <p className="text-sm">
-          Saved posts could not be loaded. Your collections have not been changed.
+          {l10n('Saved posts could not be loaded. Your collections have not been changed.')}
         </p>
         <button
           type="button"
           onClick={() => void savedQuery.refetch()}
           className="min-h-11 px-4 rounded-xl border border-purple-500/30 cursor-pointer hover:bg-purple-500/10"
         >
-          Try again
+          {l10n('Try again')}
         </button>
       </div>
     );
@@ -105,7 +106,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
             <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/10 transition-colors">
               <ArrowLeft size={16} />
             </div>
-            <span>Back to collections</span>
+            <span>{l10n('Back to collections')}</span>
           </button>
 
           <div className="flex items-center gap-3">
@@ -117,7 +118,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
                 type="button"
                 onClick={() => setIsDeleteOpen(true)}
                 className="p-2 rounded-xl text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-all cursor-pointer"
-                title="Delete collection"
+                title={l10n('Delete collection')}
               >
                 <Trash2 size={16} />
               </button>
@@ -130,10 +131,13 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
             {(close) => (
               <div className="w-full max-w-md rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 shadow-2xl text-gray-900 dark:text-white">
                 <h2 id={deleteTitleId} className="text-lg font-bold">
-                  Delete collection “{activeCollection.name}”?
+                  {l10n('Delete collection “')}
+                  {activeCollection.name}”?
                 </h2>
                 <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-                  This removes the collection from this browser. The posts will remain in All posts.
+                  {l10n(
+                    'This removes the collection from this browser. The posts will remain in All posts.',
+                  )}
                 </p>
                 <div className="mt-6 flex justify-end gap-3">
                   <button
@@ -142,7 +146,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
                     onClick={close}
                     className="min-h-11 px-4 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
                   >
-                    Keep collection
+                    {l10n('Keep collection')}
                   </button>
                   <button
                     type="button"
@@ -153,7 +157,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
                     }}
                     className="min-h-11 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold cursor-pointer"
                   >
-                    Delete collection
+                    {l10n('Delete collection')}
                   </button>
                 </div>
               </div>
@@ -164,7 +168,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
         <div>
           <h2 className="text-xl font-bold text-white mb-1">{activeTitle}</h2>
           <p className="text-xs text-gray-500 flex items-center gap-1.5">
-            <Lock size={12} /> Only you can see what you've saved
+            <Lock size={12} /> {l10n("Only you can see what you've saved")}
           </p>
         </div>
 
@@ -187,10 +191,10 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
               <Bookmark size={28} />
             </div>
             <p className="text-white font-semibold text-base mb-1">
-              No saved posts in this collection
+              {l10n('No saved posts in this collection')}
             </p>
             <p className="text-gray-500 text-xs max-w-xs">
-              Save posts by clicking the bookmark icon on any post in your feed.
+              {l10n('Save posts by clicking the bookmark icon on any post in your feed.')}
             </p>
           </div>
         )}
@@ -205,7 +209,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <Lock size={13} className="text-gray-400" />
-          <span>Only you can see saved posts · Collections stay in this browser</span>
+          <span>{l10n('Only you can see saved posts · Collections stay in this browser')}</span>
         </div>
 
         <button
@@ -214,7 +218,7 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
           className="flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md"
         >
           <Plus size={15} />
-          <span>Create a new collection</span>
+          <span>{l10n('Create a new collection')}</span>
         </button>
       </div>
 
@@ -223,17 +227,18 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
           <div className="w-20 h-20 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center mb-5 text-gray-400 shadow-xl">
             <Bookmark size={36} />
           </div>
-          <h3 className="text-lg font-bold text-white mb-2">Your collections</h3>
+          <h3 className="text-lg font-bold text-white mb-2">{l10n('Your collections')}</h3>
           <p className="text-gray-400 text-xs max-w-sm leading-relaxed mb-6">
-            Create a new collection of your favorite posts. Your collections will be safely stored
-            here.
+            {l10n(
+              'Create a new collection of your favorite posts. Your collections will be safely stored here.',
+            )}
           </p>
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
             className="flex items-center gap-2 bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:via-violet-500 hover:to-indigo-500 text-white font-semibold text-xs px-6 py-2.5 rounded-full transition-all duration-300 shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-[1.02] active:scale-95 cursor-pointer"
           >
-            <Plus size={16} /> Create a new collection
+            <Plus size={16} /> {l10n('Create a new collection')}
           </button>
         </div>
       ) : (
@@ -262,7 +267,9 @@ export function SavedPostsView({ userId }: SavedPostsViewProps) {
 
             {/* Content Info */}
             <div className="relative z-10 flex flex-col">
-              <span className="text-sm font-bold text-white drop-shadow-md">All posts</span>
+              <span className="text-sm font-bold text-white drop-shadow-md">
+                {l10n('All posts')}
+              </span>
               <span className="text-[11px] text-gray-400 font-medium">
                 {allSavedPosts.length} {allSavedPosts.length === 1 ? 'post' : 'posts'}
               </span>

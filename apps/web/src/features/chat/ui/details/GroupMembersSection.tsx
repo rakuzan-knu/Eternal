@@ -4,6 +4,7 @@ import { Crown, ShieldCheck, UserPlus } from 'lucide-react';
 import Avatar from '../../../../shared/ui/Avatar';
 import OnlineStatusIndicator from '../../../../shared/ui/OnlineStatusIndicator';
 import { ConversationView } from '../../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface GroupMembersSectionProps {
   conversation: ConversationView;
@@ -23,11 +24,11 @@ export default function GroupMembersSection({
       <div className="h-px bg-white/5 my-2" />
       <div className="flex items-center justify-between px-3 pt-1 pb-1">
         <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-          {conversation.participants.length} participants
+          {conversation.participants.length} {l10n('participants')}
         </p>
         <button
           onClick={onAddMembers}
-          title="Add more users"
+          title={l10n('Add more users')}
           className="w-6 h-6 flex items-center justify-center rounded-full text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
         >
           <UserPlus size={14} />
@@ -75,7 +76,7 @@ export default function GroupMembersSection({
             onClick={onViewAll}
             className="text-left px-3 py-2 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors"
           >
-            View all {conversation.participants.length} participants
+            {l10n('View all')} {conversation.participants.length} {l10n('participants')}
           </button>
         )}
       </div>

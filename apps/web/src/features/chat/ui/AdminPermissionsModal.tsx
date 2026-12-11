@@ -11,6 +11,7 @@ import {
   togglePermission as bitwiseToggle,
 } from '@/shared/lib/permissions';
 import { chatApi } from '../api/chatApi';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface AdminPermissions {
   canEditGroup: boolean;
@@ -138,7 +139,9 @@ export default function AdminPermissionsModal({
         <div className="bg-[#181926]/95 border border-white/10 rounded-3xl shadow-2xl p-5 flex flex-col gap-4 backdrop-blur-2xl text-white select-none">
           {/* Header */}
           <div className="flex items-center justify-between pb-1">
-            <h3 className="text-lg font-bold text-white tracking-tight">Admin Permissions</h3>
+            <h3 className="text-lg font-bold text-white tracking-tight">
+              {l10n('Admin Permissions')}
+            </h3>
             <button
               type="button"
               onClick={close}
@@ -164,7 +167,7 @@ export default function AdminPermissionsModal({
 
             <div className="min-w-0 flex-1">
               <h4 className="text-sm font-bold text-white truncate">{name}</h4>
-              <p className="text-xs text-purple-400 font-medium">Administrator</p>
+              <p className="text-xs text-purple-400 font-medium">{l10n('Administrator')}</p>
             </div>
           </div>
 
@@ -175,7 +178,7 @@ export default function AdminPermissionsModal({
           )}
 
           <div className="text-xs text-gray-400 font-medium leading-relaxed">
-            What can this administrator do in this group?
+            {l10n('What can this administrator do in this group?')}
           </div>
 
           {/* Permission Toggle Matrix */}
@@ -237,7 +240,7 @@ export default function AdminPermissionsModal({
               disabled={isSaving}
               className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-gray-200 transition-colors disabled:opacity-50"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
 
             <button
@@ -250,7 +253,7 @@ export default function AdminPermissionsModal({
                 <Loader2 size={15} className="animate-spin" />
               ) : saveSuccess ? (
                 <span className="flex items-center gap-1">
-                  <Check size={15} /> Saved
+                  <Check size={15} /> {l10n('Saved')}
                 </span>
               ) : (
                 'Save'

@@ -7,6 +7,7 @@ import {
 } from '@/shared/model/useThemeStore';
 import { triggerCircularRippleTransition } from '@/features/chat/lib/themeRippleTransition';
 import { playPresetSelectSound, playToggleSound } from '@/shared/lib/themeSoundFx';
+import { l10n } from '@/shared/lib/i18n';
 
 const PRESET_ANGLES = [45, 90, 135, 180];
 
@@ -50,10 +51,10 @@ export function GradientThemesSection() {
         <div>
           <h4 className="text-sm font-semibold text-gray-950 dark:text-gray-100 flex items-center gap-2">
             <Sparkles size={16} className="text-purple-600 dark:text-purple-400" />
-            Gradient Themes
+            {l10n('Gradient Themes')}
           </h4>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-            Curated palettes and custom gradient mixer
+            {l10n('Curated palettes and custom gradient mixer')}
           </p>
         </div>
 
@@ -116,7 +117,7 @@ export function GradientThemesSection() {
               style={{ background: previewGradientCss }}
             >
               <span className="text-xs font-semibold text-white/90 drop-shadow-md bg-black/30 px-2 py-1 rounded-lg backdrop-blur-sm">
-                Preview
+                {l10n('Preview')}
               </span>
             </div>
 
@@ -126,7 +127,7 @@ export function GradientThemesSection() {
                 {/* Color From */}
                 <div className="flex flex-col gap-1">
                   <label className="text-[10px] text-gray-400 font-medium uppercase">
-                    Start Color
+                    {l10n('Start Color')}
                   </label>
                   <div className="flex items-center gap-2">
                     <input
@@ -147,7 +148,7 @@ export function GradientThemesSection() {
                 {/* Color To */}
                 <div className="flex flex-col gap-1">
                   <label className="text-[10px] text-gray-400 font-medium uppercase">
-                    End Color
+                    {l10n('End Color')}
                   </label>
                   <div className="flex items-center gap-2">
                     <input
@@ -168,7 +169,7 @@ export function GradientThemesSection() {
 
               {/* Angle Selector Pills */}
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-gray-400 font-medium">Angle:</span>
+                <span className="text-[11px] text-gray-400 font-medium">{l10n('Angle:')}</span>
                 <div className="flex items-center gap-1.5">
                   {PRESET_ANGLES.map((angle) => (
                     <button
@@ -195,7 +196,7 @@ export function GradientThemesSection() {
             className="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-md shadow-purple-600/30 flex items-center justify-center gap-1.5"
           >
             <Check size={14} />
-            Apply custom gradient
+            {l10n('Apply custom gradient')}
           </button>
         </div>
       )}

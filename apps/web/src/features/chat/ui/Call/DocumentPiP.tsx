@@ -5,6 +5,7 @@ import Avatar from '@/shared/ui/Avatar';
 import { useCallStore } from '../../model/callStore';
 import { useCall } from '../../model/CallContext';
 import { isDocumentPiPSupported } from '../../lib/documentPiP';
+import { l10n } from '@/shared/lib/i18n';
 
 function formatDuration(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds || 0));
@@ -151,7 +152,7 @@ export function DocumentPiP() {
   return createPortal(
     <div
       role="region"
-      aria-label="Picture in Picture Call"
+      aria-label={l10n('Picture in Picture Call')}
       className="relative w-screen h-screen flex flex-col justify-between bg-zinc-950 select-none overflow-hidden"
     >
       {/* Media Layer */}
@@ -189,8 +190,8 @@ export function DocumentPiP() {
               pipWindow.close();
               setIsPiP(false);
             }}
-            title="Expand to main window (Tab focusable)"
-            aria-label="Expand to main window"
+            title={l10n('Expand to main window (Tab focusable)')}
+            aria-label={l10n('Expand to main window')}
             className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-300 hover:text-white hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-400"
           >
             <Maximize2 size={14} />
@@ -200,7 +201,7 @@ export function DocumentPiP() {
         {/* Bottom Accessible Interactive Controls */}
         <div
           role="toolbar"
-          aria-label="Call Controls"
+          aria-label={l10n('Call Controls')}
           className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-black/75 backdrop-blur-md px-4 py-2 rounded-full border border-white/15 shadow-2xl z-20"
         >
           {/* Microphone Mute Toggle */}
@@ -239,8 +240,8 @@ export function DocumentPiP() {
               pipWindow.close();
               endCall();
             }}
-            title="End Call"
-            aria-label="End Call"
+            title={l10n('End Call')}
+            aria-label={l10n('End Call')}
             className="w-9 h-9 flex items-center justify-center rounded-full bg-rose-600 hover:bg-rose-700 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-rose-400"
           >
             <PhoneOff size={16} />

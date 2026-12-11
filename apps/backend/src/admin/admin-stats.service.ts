@@ -75,11 +75,11 @@ export class AdminStatsService {
     return result;
   }
 
-  async overview(days: number): Promise<AdminOverviewView> {
+  async overview(days: number, windowDays?: number): Promise<AdminOverviewView> {
     const now = Date.now();
     const today = startOfUtcDay(now);
     const tomorrow = new Date(today.getTime() + DAY_MS);
-    const [series, queue, activeRestrictions, todayCounts] = await Promise.all([
+    const [series, queue, activeRestrictions, todayCounts, window] = await Promise.all([
       this.series(days),
       this.repository.queueCounts(new Date(now)),
       this.restrictions.countActive(),
@@ -89,6 +89,7 @@ export class AdminStatsService {
             [metric, await this.repository.countForDay(metric, today, tomorrow)] as const,
         ),
       ),
+      windowDays ? this.rollingWindow(now, windowDays) : Promise.resolve(undefined),
     ]);
     const snapshot = this.switches.snapshot();
     const disabled = FEATURES.filter((feature) => !this.switches.isEnabled(feature.key)).map(
@@ -117,7 +118,35 @@ export class AdminStatsService {
       queue: { ...queue, activeRestrictions },
       services,
       disabledFeatures: disabled,
+      ...(window ? { window } : {}),
     };
+  }
+
+  /**
+   * Exact totals for the last N days counted up to this moment. Active users are
+   * unique people seen in the window; there is no fair previous value for them because
+   * only the latest visit is stored.
+   */
+  private async rollingWindow(
+    now: number,
+    windowDays: number,
+  ): Promise<NonNullable<AdminOverviewView['window']>> {
+    const span = windowDays * DAY_MS;
+    const end = new Date(now);
+    const start = new Date(now - span);
+    const before = new Date(now - span * 2);
+    const entries = await Promise.all(
+      STAT_METRICS.map(async (metric) => {
+        const [value, previous] = await Promise.all([
+          this.repository.countForDay(metric, start, end),
+          metric === 'users.active'
+            ? Promise.resolve(null)
+            : this.repository.countForDay(metric, before, start),
+        ]);
+        return [metric, { value, previous }] as const;
+      }),
+    );
+    return { days: windowDays, metrics: Object.fromEntries(entries) };
   }
 
   private async checkModerationSpike(now: number): Promise<void> {

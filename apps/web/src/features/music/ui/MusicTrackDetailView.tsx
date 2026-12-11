@@ -19,6 +19,7 @@ import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { TrackActionMenu } from './TrackActionMenu';
 import { isSoundCloudUrl } from '@/shared/lib/urlSecurity';
 import { useThemeStore, isCurrentThemeLight } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MusicTrackDetailViewProps {
   trackId: string;
@@ -455,16 +456,16 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
     return (
       <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
         <Music size={48} className="text-gray-600 mb-4" />
-        <h3 className="text-xl font-bold text-white mb-2">Track Not Found</h3>
+        <h3 className="text-xl font-bold text-white mb-2">{l10n('Track Not Found')}</h3>
         <p className="text-sm text-gray-400 mb-6">
-          This track may have been moved or removed from the catalog.
+          {l10n('This track may have been moved or removed from the catalog.')}
         </p>
         <button
           type="button"
           onClick={() => navigate('/music')}
           className="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all"
         >
-          Back to Home
+          {l10n('Back to Home')}
         </button>
       </div>
     );
@@ -563,7 +564,7 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
           {/* Track Header Meta */}
           <div className="flex-1 min-w-0">
             <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 bg-purple-500/15 px-2.5 py-0.5 rounded-full border border-purple-500/25">
-              Song
+              {l10n('Song')}
             </span>
 
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white tracking-tight mt-2.5 mb-3 line-clamp-2">
@@ -610,7 +611,9 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
               <span>{formatDuration(track.durationMs)}</span>
 
               <span className="text-gray-400 dark:text-gray-500">•</span>
-              <span className="text-gray-500 dark:text-gray-400">{pseudoPlays} plays</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                {pseudoPlays} {l10n('plays')}
+              </span>
             </div>
           </div>
         </div>
@@ -669,14 +672,14 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
         {/* SECTION 1: LYRICS */}
         <div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-            <span>Lyrics</span>
+            <span>{l10n('Lyrics')}</span>
           </h2>
 
           <div className="glass-panel rounded-3xl border border-black/10 dark:border-white/10 p-6 md:p-8 relative">
             {isLoadingLyrics ? (
               <div className="py-8 flex items-center justify-center text-purple-600 dark:text-purple-400 gap-2 text-xs">
                 <Loader2 size={16} className="animate-spin" />
-                <span>Loading lyrics...</span>
+                <span>{l10n('Loading lyrics...')}</span>
               </div>
             ) : lyricsLines.length === 0 ? (
               <div className="py-6 flex flex-col items-center justify-center text-center">
@@ -684,10 +687,10 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
                   <Mic2 size={22} />
                 </div>
                 <p className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
-                  Lyrics are not available for this track yet
+                  {l10n('Lyrics are not available for this track yet')}
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm">
-                  Lyrics are automatically synchronized for verified catalog entries.
+                  {l10n('Lyrics are automatically synchronized for verified catalog entries.')}
                 </p>
               </div>
             ) : (
@@ -740,7 +743,7 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
 
             <div className="flex-1 min-w-0">
               <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                Artist
+                {l10n('Artist')}
               </span>
               <h3 className="text-xl font-bold text-gray-900 dark:text-white truncate mt-0.5 group-hover:underline">
                 {track.artist}
@@ -755,17 +758,23 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
 
         {/* SECTION 3: RECOMMENDATIONS */}
         <div>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Recommended</h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Based on this song</p>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+            {l10n('Recommended')}
+          </h2>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
+            {l10n('Based on this song')}
+          </p>
 
           <div className="space-y-1">
             {isLoadingRecs ? (
               <div className="py-6 flex items-center justify-center text-xs text-gray-500 gap-2">
                 <Loader2 size={16} className="animate-spin text-purple-600 dark:text-purple-400" />
-                <span>Finding recommendations...</span>
+                <span>{l10n('Finding recommendations...')}</span>
               </div>
             ) : recommendations.length === 0 ? (
-              <div className="text-xs text-gray-500 py-4">No recommendations available</div>
+              <div className="text-xs text-gray-500 py-4">
+                {l10n('No recommendations available')}
+              </div>
             ) : (
               recommendations.map((rec, idx) => {
                 const isRecPlaying = isPlaying && currentTrack?.id === rec.id;
@@ -868,7 +877,7 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
         <div>
           <div className="mb-4">
             <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-              Popular tracks:
+              {l10n('Popular tracks:')}
             </span>
             <h2 className="text-2xl font-black text-gray-900 dark:text-white mt-0.5">
               {track.artist}
@@ -879,10 +888,10 @@ export const MusicTrackDetailView: React.FC<MusicTrackDetailViewProps> = ({ trac
             {isLoadingAuthorTracks ? (
               <div className="py-6 flex items-center justify-center text-xs text-gray-500 gap-2">
                 <Loader2 size={16} className="animate-spin text-purple-600 dark:text-purple-400" />
-                <span>Loading artist tracks...</span>
+                <span>{l10n('Loading artist tracks...')}</span>
               </div>
             ) : authorTracks.length === 0 ? (
-              <div className="text-xs text-gray-500 py-4">No other tracks found yet</div>
+              <div className="text-xs text-gray-500 py-4">{l10n('No other tracks found yet')}</div>
             ) : (
               visibleAuthorTracks.map((item, idx) => {
                 const isItemPlaying = isPlaying && currentTrack?.id === item.id;

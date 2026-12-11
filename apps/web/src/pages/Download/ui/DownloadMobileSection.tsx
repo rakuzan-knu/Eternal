@@ -11,6 +11,7 @@ import {
   Signal,
   Wifi,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const DownloadMobileSection: React.FC<{
   heading: string;
@@ -65,8 +66,12 @@ export const DownloadMobileSection: React.FC<{
                   <div className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-green-500 border border-[#0e0a22]" />
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-xs font-bold text-white leading-tight">Nikolaj Agh</span>
-                  <span className="text-[10px] text-green-400 font-medium">Active now</span>
+                  <span className="text-xs font-bold text-white leading-tight">
+                    {l10n('Nikolaj Agh')}
+                  </span>
+                  <span className="text-[10px] text-green-400 font-medium">
+                    {l10n('Active now')}
+                  </span>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 text-neutral-300">
@@ -79,7 +84,7 @@ export const DownloadMobileSection: React.FC<{
             <div className="p-3.5 flex flex-col gap-3 bg-[#090615] flex-1 text-left overflow-y-auto">
               {/* Date Separator */}
               <div className="self-center px-3 py-0.5 rounded-full bg-white/[0.04] text-[9px] font-bold text-neutral-400">
-                Today
+                {l10n('Today')}
               </div>
 
               {/* Received Message 1 */}
@@ -89,7 +94,7 @@ export const DownloadMobileSection: React.FC<{
                 </div>
                 <div className="flex flex-col gap-1">
                   <div className="p-3 rounded-2xl rounded-tl-sm bg-[#16161c] border border-white/[0.08] text-neutral-200 text-[11px] leading-relaxed shadow-md">
-                    Hey! Check out this new update for our mobile messenger 🔥
+                    {l10n('Hey! Check out this new update for our mobile messenger 🔥')}
                   </div>
                   <span className="text-[9px] text-neutral-500 pl-1">14:15</span>
                 </div>
@@ -123,7 +128,7 @@ export const DownloadMobileSection: React.FC<{
               {/* Sent Message 1 */}
               <div className="flex flex-col items-end max-w-[85%] self-end text-right">
                 <div className="p-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#5822b4] to-[#7c3aed] text-white text-[11px] leading-relaxed shadow-md font-medium">
-                  Love catching up with everyone here! 💜
+                  {l10n('Love catching up with everyone here! 💜')}
                 </div>
                 <div className="flex items-center gap-1 text-[9px] text-neutral-400 mt-0.5 pr-1">
                   <span>14:16</span>
@@ -134,7 +139,7 @@ export const DownloadMobileSection: React.FC<{
               {/* Sent Message 2 */}
               <div className="flex flex-col items-end max-w-[85%] self-end text-right">
                 <div className="p-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#5822b4] to-[#7c3aed] text-white text-[11px] leading-relaxed shadow-md font-medium">
-                  Can’t wait for everyone to try it 🚀
+                  {l10n('Can’t wait for everyone to try it 🚀')}
                 </div>
                 <div className="flex items-center gap-1 text-[9px] text-neutral-400 mt-0.5 pr-1">
                   <span>14:18</span>
@@ -159,7 +164,7 @@ export const DownloadMobileSection: React.FC<{
                 <Plus size={14} />
               </div>
               <div className="flex-1 px-3 py-1.5 rounded-full bg-[#16161c] border border-white/[0.06] text-[11px] text-neutral-400 text-left flex items-center justify-between">
-                <span>Message...</span>
+                <span>{l10n('Message...')}</span>
                 <Smile size={14} className="text-neutral-400 hover:text-white cursor-pointer" />
               </div>
               <div className="w-7 h-7 rounded-full bg-[#5822b4] text-white flex items-center justify-center cursor-pointer shadow-md">

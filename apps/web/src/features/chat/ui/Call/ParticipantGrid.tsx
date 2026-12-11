@@ -8,6 +8,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useQueryOnlineStatus } from '../../model/usePresence';
 import { useDominantSpeakerTracker } from '../../lib/webrtc/dominantSpeakerHysteresis';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ParticipantGridProps {
   compact?: boolean;
@@ -165,7 +166,7 @@ export function ParticipantGrid({ compact = false, className = '' }: Participant
     return (
       <div
         role="region"
-        aria-label="WebGL Virtualized Video Grid"
+        aria-label={l10n('WebGL Virtualized Video Grid')}
         className="relative w-full h-full flex items-center justify-center p-2 sm:p-4 pt-14 sm:pt-16 pb-20 sm:pb-24 overflow-hidden"
       >
         <div className="w-full h-full max-w-6xl max-h-[82vh] relative flex items-center justify-center">
@@ -279,7 +280,7 @@ export function ParticipantGrid({ compact = false, className = '' }: Participant
   return (
     <div
       role="region"
-      aria-label="Call participants grid stage"
+      aria-label={l10n('Call participants grid stage')}
       tabIndex={0}
       onKeyDown={handleGridKeyDown}
       className={`relative w-full h-full flex items-center justify-center overflow-hidden outline-none ${

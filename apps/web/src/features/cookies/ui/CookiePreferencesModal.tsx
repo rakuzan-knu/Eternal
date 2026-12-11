@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Cookie, ShieldCheck, Check, Sliders, ExternalLink } from 'lucide-react';
 import { useCookieConsentStore } from '../model/useCookieConsentStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export const CookiePreferencesModal: React.FC = () => {
   const {
@@ -44,10 +45,10 @@ export const CookiePreferencesModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                Cookie Preferences
+                {l10n('Cookie Preferences')}
               </h2>
               <p className="text-xs text-neutral-400">
-                Manage your data collection preferences across Eternal
+                {l10n('Manage your data collection preferences across Eternal')}
               </p>
             </div>
           </div>
@@ -55,7 +56,7 @@ export const CookiePreferencesModal: React.FC = () => {
             type="button"
             onClick={closePreferences}
             className="p-2 rounded-full text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
-            aria-label="Close"
+            aria-label={l10n('Close')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -63,15 +64,15 @@ export const CookiePreferencesModal: React.FC = () => {
 
         {/* Intro */}
         <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-          We use strictly necessary local storage to authenticate your sessions and optional cookies
-          to remember your interface preferences and measure latency. You can customize your
-          preferences below or read our{' '}
+          {l10n(
+            'We use strictly necessary local storage to authenticate your sessions and optional cookies to remember your interface preferences and measure latency. You can customize your preferences below or read our',
+          )}{' '}
           <Link
             to="/terms/cookie-policy"
             onClick={closePreferences}
             className="text-purple-400 hover:text-purple-300 font-semibold underline inline-flex items-center gap-1"
           >
-            Cookie Policy
+            {l10n('Cookie Policy')}
             <ExternalLink className="w-3 h-3" />
           </Link>
           .
@@ -84,14 +85,15 @@ export const CookiePreferencesModal: React.FC = () => {
             <div className="flex-1 flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="text-sm font-bold text-white">Strictly Necessary</span>
+                <span className="text-sm font-bold text-white">{l10n('Strictly Necessary')}</span>
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  Always Active
+                  {l10n('Always Active')}
                 </span>
               </div>
               <p className="text-xs text-neutral-400 leading-normal">
-                Essential for maintaining secure user sessions, token encryption, and anti-tampering
-                defenses. Cannot be disabled.
+                {l10n(
+                  'Essential for maintaining secure user sessions, token encryption, and anti-tampering defenses. Cannot be disabled.',
+                )}
               </p>
             </div>
             <div className="pt-1">
@@ -106,11 +108,14 @@ export const CookiePreferencesModal: React.FC = () => {
             <div className="flex-1 flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-purple-400 shrink-0" />
-                <span className="text-sm font-bold text-white">Functional Preferences</span>
+                <span className="text-sm font-bold text-white">
+                  {l10n('Functional Preferences')}
+                </span>
               </div>
               <p className="text-xs text-neutral-400 leading-normal">
-                Saves your selected UI language, Dark/Light theme, audio volume levels, and
-                connected device configurations.
+                {l10n(
+                  'Saves your selected UI language, Dark/Light theme, audio volume levels, and connected device configurations.',
+                )}
               </p>
             </div>
             <div className="pt-1">
@@ -135,8 +140,9 @@ export const CookiePreferencesModal: React.FC = () => {
                 <span className="text-sm font-bold text-white">Performance & Analytics</span>
               </div>
               <p className="text-xs text-neutral-400 leading-normal">
-                Helps us diagnose WebRTC network latency, reel loading speeds, and crash telemetry
-                without cross-site ad profiling.
+                {l10n(
+                  'Helps us diagnose WebRTC network latency, reel loading speeds, and crash telemetry without cross-site ad profiling.',
+                )}
               </p>
             </div>
             <div className="pt-1">
@@ -161,7 +167,7 @@ export const CookiePreferencesModal: React.FC = () => {
             onClick={rejectNonEssential}
             className="w-full sm:w-auto px-4 py-2.5 rounded-full text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 border border-white/10 transition-colors"
           >
-            Decline Optional
+            {l10n('Decline Optional')}
           </button>
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
@@ -169,7 +175,7 @@ export const CookiePreferencesModal: React.FC = () => {
               onClick={handleSave}
               className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full text-xs font-bold bg-[#1e153d] hover:bg-[#281c52] text-white border border-purple-600/40 transition-colors"
             >
-              Save Preferences
+              {l10n('Save Preferences')}
             </button>
             <button
               type="button"
@@ -177,7 +183,7 @@ export const CookiePreferencesModal: React.FC = () => {
               className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-[0_0_20px_rgba(147,51,234,0.4)] transition-all inline-flex items-center justify-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" />
-              <span>Accept All</span>
+              <span>{l10n('Accept All')}</span>
             </button>
           </div>
         </div>

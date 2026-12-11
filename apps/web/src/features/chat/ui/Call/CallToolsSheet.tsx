@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Compass, UploadCloud, Film, PenTool, Radio, Bot, Settings, X } from 'lucide-react';
 import { useCallStore } from '../../model/callStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CallToolsSheetProps {
   isOpen: boolean;
@@ -134,7 +135,7 @@ export function CallToolsSheet({ isOpen, onClose, onOpenSettings }: CallToolsShe
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Call tools and features"
+      aria-label={l10n('Call tools and features')}
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-md animate-fadeIn select-none"
       onClick={onClose}
     >
@@ -148,13 +149,15 @@ export function CallToolsSheet({ isOpen, onClose, onOpenSettings }: CallToolsShe
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 shrink-0">
           <div>
-            <h3 className="text-base font-semibold text-white">Call Tools</h3>
-            <p className="text-xs text-zinc-400">Quick toggles for media features and effects</p>
+            <h3 className="text-base font-semibold text-white">{l10n('Call Tools')}</h3>
+            <p className="text-xs text-zinc-400">
+              {l10n('Quick toggles for media features and effects')}
+            </p>
           </div>
           <button
             onClick={onClose}
             className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-            aria-label="Close"
+            aria-label={l10n('Close')}
           >
             <X size={18} />
           </button>

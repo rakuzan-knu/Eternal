@@ -1369,7 +1369,7 @@ const ZHS_UI: LegalUITranslation = {
 };
 
 // Map of all language resources
-const TRANSLATION_MAP: Record<SupportedLanguage, LegalUITranslation> = {
+const TRANSLATION_MAP: Partial<Record<SupportedLanguage, LegalUITranslation>> = {
   English: EN_UI,
   'English (UK)': {
     ...EN_UI,

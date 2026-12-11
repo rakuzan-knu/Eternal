@@ -11,6 +11,7 @@ import { Select } from '@/shared/ui/Select';
 import { communityButton, communityInput } from './communityStyles';
 import { CommunityChannelArchiveDialog } from './CommunityChannelArchiveDialog';
 import { CommunityChannelAccessDialog } from './CommunityChannelAccessDialog';
+import { l10n } from '@/shared/lib/i18n';
 
 export function CommunityChannelLayoutDialog({
   layout,
@@ -121,17 +122,18 @@ export function CommunityChannelLayoutDialog({
           <header className="flex items-start justify-between gap-3">
             <div>
               <h2 id={title} className="text-xl font-bold">
-                Manage channels
+                {l10n('Manage channels')}
               </h2>
               <p className="mt-2 text-sm">
-                Organize conversations and manage channel access. Categories are visible to all
-                community members; private channels are visible only to authorized members.
+                {l10n(
+                  'Organize conversations and manage channel access. Categories are visible to all community members; private channels are visible only to authorized members.',
+                )}
               </p>
             </div>
             <button
               type="button"
               className={communityButton}
-              aria-label="Close channel management"
+              aria-label={l10n('Close channel management')}
               disabled={mutation.isPending}
               onClick={close}
             >
@@ -140,30 +142,34 @@ export function CommunityChannelLayoutDialog({
           </header>
           {discard ? (
             <div role="alert" className="space-y-4">
-              <p>Discard your unsaved channel changes?</p>
+              <p>{l10n('Discard your unsaved channel changes?')}</p>
               <button
                 autoFocus
                 type="button"
                 className={communityButton}
                 onClick={() => setDiscard(false)}
               >
-                Keep editing
+                {l10n('Keep editing')}
               </button>{' '}
               <button type="button" className={communityButton} onClick={onClose}>
-                Discard changes
+                {l10n('Discard changes')}
               </button>
             </div>
           ) : (
             <>
               <fieldset disabled={mutation.isPending} className="space-y-4 min-w-0">
-                <legend className="font-semibold mb-3">Categories</legend>
+                <legend className="font-semibold mb-3">{l10n('Categories')}</legend>
                 {draft.categories.length === 0 && (
-                  <p className="text-sm">No categories yet. Channels stay under Uncategorized.</p>
+                  <p className="text-sm">
+                    {l10n('No categories yet. Channels stay under Uncategorized.')}
+                  </p>
                 )}
                 {draft.categories.map((category, index) => (
                   <div key={category.id} className="community-layout-category">
                     <label className="min-w-0 flex-1">
-                      <span className="sr-only">Category {index + 1} name</span>
+                      <span className="sr-only">
+                        {l10n('Category')} {index + 1} {l10n('name')}
+                      </span>
                       <input
                         name={`categories.${index}.name`}
                         aria-invalid={Boolean(validation) && !category.name.trim()}
@@ -233,17 +239,18 @@ export function CommunityChannelLayoutDialog({
                     }))
                   }
                 >
-                  <Plus size={16} /> Add category
+                  <Plus size={16} /> {l10n('Add category')}
                 </button>
                 <p className="text-sm">
-                  Removing a category keeps its channels under Uncategorized. Changes apply when you
-                  save.
+                  {l10n(
+                    'Removing a category keeps its channels under Uncategorized. Changes apply when you save.',
+                  )}
                 </p>
               </fieldset>
               <fieldset disabled={mutation.isPending} className="space-y-3 min-w-0">
-                <legend className="font-semibold mb-3">Channels</legend>
+                <legend className="font-semibold mb-3">{l10n('Channels')}</legend>
                 {!draft.channels.length && (
-                  <p>No channels yet. Create a channel from community navigation.</p>
+                  <p>{l10n('No channels yet. Create a channel from community navigation.')}</p>
                 )}
                 <ol className="community-layout-channel-order">
                   {draft.channels.map((item, index) => (
@@ -280,7 +287,7 @@ export function CommunityChannelLayoutDialog({
                 {channel && (
                   <div className="space-y-3">
                     <label className="block">
-                      Channel name
+                      {l10n('Channel name')}
                       <input
                         name={`channels.${draft.channels.indexOf(channel)}.name`}
                         className={communityInput}
@@ -292,7 +299,7 @@ export function CommunityChannelLayoutDialog({
                       />
                     </label>
                     <label className="block">
-                      Description
+                      {l10n('Description')}
                       <textarea
                         className={`${communityInput} resize-none`}
                         rows={3}
@@ -302,7 +309,7 @@ export function CommunityChannelLayoutDialog({
                       />
                     </label>
                     <Select
-                      aria-label="Channel category"
+                      aria-label={l10n('Channel category')}
                       value={channel.categoryId ?? ''}
                       options={[
                         { value: '', label: 'Uncategorized' },
@@ -322,7 +329,7 @@ export function CommunityChannelLayoutDialog({
                           disabled={dirty || mutation.isPending}
                           onClick={() => setAccessOpen(true)}
                         >
-                          Manage channel access
+                          {l10n('Manage channel access')}
                         </button>
                         <button
                           type="button"
@@ -334,8 +341,9 @@ export function CommunityChannelLayoutDialog({
                         </button>
                         {dirty && (
                           <p className="text-sm">
-                            Save your layout changes before changing access, archiving or restoring
-                            a channel.
+                            {l10n(
+                              'Save your layout changes before changing access, archiving or restoring a channel.',
+                            )}
                           </p>
                         )}
                       </>
@@ -358,7 +366,7 @@ export function CommunityChannelLayoutDialog({
                   onClick={close}
                   disabled={mutation.isPending}
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="submit"

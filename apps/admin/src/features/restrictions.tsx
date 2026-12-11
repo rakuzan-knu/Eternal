@@ -14,6 +14,7 @@ import { useStepUp } from '@/lib/stepUp';
 import { SelectField } from '@/ui/Field';
 import { toast } from '@/ui/Toast';
 import { ReasonDialog } from './ReasonDialog';
+import { tr } from '@/i18n';
 
 export function invalidateUser(client: ReturnType<typeof useQueryClient>, userId: string) {
   void client.invalidateQueries({ queryKey: ['admin', 'user', userId] });
@@ -49,7 +50,7 @@ export function RestrictDialog({
   const mutation = useMutation({
     mutationFn: (dto: RestrictUserDto) => api.post(`/admin/users/${userId}/restrictions`, dto),
     onSuccess: () => {
-      toast('Ограничение выдано');
+      toast(tr('Restriction applied'));
       invalidateUser(client, userId);
     },
   });
@@ -57,21 +58,21 @@ export function RestrictDialog({
   return (
     <ReasonDialog
       open={open}
-      title="Ограничить пользователя"
-      description={`@${username} получит уведомление с причиной и сроком.`}
-      confirmLabel="Ограничить"
+      title={tr('Restrict user')}
+      description={tr('@{{v0}} will be notified with the reason and duration.', { v0: username })}
+      confirmLabel={tr('Restrict')}
       onClose={onClose}
       onConfirm={(reason) => mutation.mutateAsync({ type, duration, reason })}
     >
       <div className="grid grid-cols-2 gap-3">
         <SelectField
-          label="Что запретить"
+          label={tr('What to block')}
           value={type}
           onChange={(e) => setType(e.target.value as RestrictionType)}
           options={types.map((value) => ({ value, label: RESTRICTION_LABEL[value] }))}
         />
         <SelectField
-          label="Срок"
+          label={tr('Duration')}
           value={duration}
           onChange={(e) => setDuration(e.target.value as RestrictionDuration)}
           options={durations.map((value) => ({ value, label: DURATION_LABEL[value] }))}
@@ -110,7 +111,7 @@ export function BanDialog({
         ? stepUp(() => api.post(`/admin/users/${userId}/ban`, { reason }))
         : api.post(`/admin/users/${userId}/temp-ban`, { duration, reason }),
     onSuccess: () => {
-      toast('Пользователь заблокирован');
+      toast(tr('User banned'));
       invalidateUser(client, userId);
     },
   });
@@ -119,18 +120,22 @@ export function BanDialog({
     <ReasonDialog
       open={open}
       danger
-      title="Заблокировать аккаунт"
-      description={`@${username} будет разлогинен на всех устройствах.`}
-      confirmLabel="Заблокировать"
+      title={tr('Ban account')}
+      description={tr('@{{v0}} will be signed out on all devices.', { v0: username })}
+      confirmLabel={tr('Ban')}
       onClose={onClose}
       onConfirm={(reason) => mutation.mutateAsync({ reason })}
     >
       <SelectField
-        label="Срок"
+        label={tr('Duration')}
         value={duration}
         onChange={(e) => setDuration(e.target.value as RestrictionDuration)}
         options={durations.map((value) => ({ value, label: DURATION_LABEL[value] }))}
-        hint={duration === 'permanent' ? 'Бессрочный бан требует подтверждения входа.' : undefined}
+        hint={
+          duration === 'permanent'
+            ? tr('A permanent ban requires sign-in verification.')
+            : undefined
+        }
       />
     </ReasonDialog>
   );
@@ -148,7 +153,7 @@ export function RevokeRestrictionDialog({
     mutationFn: ({ id, reason }: { id: string; reason: string }) =>
       api.post(`/admin/restrictions/${id}/revoke`, { reason }),
     onSuccess: () => {
-      toast('Ограничение снято');
+      toast(tr('Restriction lifted'));
       if (restriction) invalidateUser(client, restriction.userId);
     },
   });
@@ -156,13 +161,16 @@ export function RevokeRestrictionDialog({
     <ReasonDialog
       open={restriction !== null}
       presets={false}
-      title="Снять ограничение досрочно"
+      title={tr('Lift restriction early')}
       description={
         restriction
-          ? `${RESTRICTION_LABEL[restriction.type]} для @${restriction.user.username}`
+          ? tr('{{v0}} for @{{v1}}', {
+              v0: RESTRICTION_LABEL[restriction.type],
+              v1: restriction.user.username,
+            })
           : undefined
       }
-      confirmLabel="Снять"
+      confirmLabel={tr('Lift')}
       onClose={onClose}
       onConfirm={(reason) => mutation.mutateAsync({ id: restriction!.id, reason })}
     />

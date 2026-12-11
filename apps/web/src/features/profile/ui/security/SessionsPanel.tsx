@@ -2,6 +2,7 @@ import { Monitor, Smartphone, Globe, Loader2, LogOut } from 'lucide-react';
 import SlideOverPanel from '@/shared/ui/SlideOverPanel';
 import { useSessions, useRevokeSession, useRevokeAllSessions } from '../../model/useSessions';
 import type { SessionView } from '../../model/privacyTypes';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SessionsPanelProps {
   onClose: () => void;
@@ -38,29 +39,29 @@ export default function SessionsPanel({ onClose }: SessionsPanelProps) {
   const others = sessions?.filter((s: SessionView) => !s.isCurrent) ?? [];
 
   return (
-    <SlideOverPanel title="Active sessions" onClose={onClose}>
+    <SlideOverPanel title={l10n('Active sessions')} onClose={onClose}>
       {isLoading ? (
         <div
           role="status"
-          aria-label="Loading sessions"
+          aria-label={l10n('Loading sessions')}
           className="flex items-center justify-center py-10 text-gray-500"
         >
           <Loader2 size={20} className="animate-spin" />
         </div>
       ) : isError ? (
         <div role="alert" className="py-10 text-center text-gray-300 text-sm">
-          <p>Sessions could not load</p>
+          <p>{l10n('Sessions could not load')}</p>
           <button
             type="button"
             onClick={() => void refetch()}
             disabled={isFetching}
             className="mt-3 px-4 py-2 rounded-xl bg-purple-600 text-white disabled:opacity-50"
           >
-            Retry sessions
+            {l10n('Retry sessions')}
           </button>
         </div>
       ) : sessions?.length === 0 ? (
-        <p className="py-10 text-center text-gray-300 text-sm">No active sessions</p>
+        <p className="py-10 text-center text-gray-300 text-sm">{l10n('No active sessions')}</p>
       ) : (
         <>
           {sessions?.map((s: SessionView) => {
@@ -78,7 +79,7 @@ export default function SessionsPanel({ onClose }: SessionsPanelProps) {
                     {s.deviceName ?? 'Unknown device'}
                     {s.isCurrent && (
                       <span className="ml-2 text-[10px] font-semibold uppercase tracking-wide text-emerald-500 dark:text-emerald-400">
-                        This device
+                        {l10n('This device')}
                       </span>
                     )}
                   </p>
@@ -93,7 +94,7 @@ export default function SessionsPanel({ onClose }: SessionsPanelProps) {
                     disabled={revoke.isPending && revoke.variables === s.id}
                     className="flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-900 bg-black/5 hover:bg-black/10 border border-black/10 dark:border-transparent dark:text-white dark:bg-white/10 dark:hover:bg-white/15 transition-colors active:scale-95 disabled:opacity-50"
                   >
-                    Revoke
+                    {l10n('Revoke')}
                   </button>
                 )}
               </div>
@@ -112,7 +113,7 @@ export default function SessionsPanel({ onClose }: SessionsPanelProps) {
               ) : (
                 <LogOut size={16} />
               )}
-              Terminate all other sessions
+              {l10n('Terminate all other sessions')}
             </button>
           )}
         </>

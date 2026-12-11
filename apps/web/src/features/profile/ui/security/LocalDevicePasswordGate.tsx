@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Lock } from 'lucide-react';
 import { useDevicePasswordStore } from '../../model/useDevicePasswordStore';
 import DevicePasswordSetupModal from './DevicePasswordSetupModal';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function LocalDevicePasswordGate() {
   const stored = useDevicePasswordStore((s) => s.stored);
@@ -16,7 +17,7 @@ export default function LocalDevicePasswordGate() {
           <Lock size={17} />
         </span>
         <div>
-          <h4 className="font-medium text-gray-200">Device passcode</h4>
+          <h4 className="font-medium text-gray-200">{l10n('Device passcode')}</h4>
           <p className="text-sm text-gray-500">
             {enabled ? 'Required to open the app on this device.' : 'Lock the app on this device.'}
           </p>
@@ -29,7 +30,7 @@ export default function LocalDevicePasswordGate() {
             onClick={disable}
             className="px-4 py-2 rounded-full text-xs font-semibold text-red-400 bg-red-500/10 hover:bg-red-500/15 transition"
           >
-            Remove
+            {l10n('Remove')}
           </button>
         )}
         <button

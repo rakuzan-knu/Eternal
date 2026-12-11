@@ -29,6 +29,7 @@ import {
   triggerCallPiPTransition,
   getPiPLastCenter,
 } from '@/features/chat/lib/webrtc/callPiPTransition';
+import { l10n } from '@/shared/lib/i18n';
 
 const formatTime = (ms: number): string => {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -335,7 +336,7 @@ export const SpotifyGameModePlayer: React.FC = () => {
                   isSoundCloud ? 'text-[#FF5500]' : 'text-[#1DB954]'
                 }`}
               />
-              <span className="font-medium tracking-wide">Search</span>
+              <span className="font-medium tracking-wide">{l10n('Search')}</span>
             </button>
           </div>
 
@@ -345,15 +346,15 @@ export const SpotifyGameModePlayer: React.FC = () => {
               type="button"
               onClick={handleClose}
               className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-2xl text-xs font-semibold text-white/90 shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
-              title="Game Mode"
-              aria-label="Game Mode"
+              title={l10n('Game Mode')}
+              aria-label={l10n('Game Mode')}
             >
               <Gamepad2
                 className={`w-3.5 h-3.5 transition-colors duration-300 ${
                   isSoundCloud ? 'text-[#FF5500]' : 'text-[#1DB954]'
                 }`}
               />
-              <span className="tracking-wide">Game Mode</span>
+              <span className="tracking-wide">{l10n('Game Mode')}</span>
             </button>
           </div>
 
@@ -374,8 +375,8 @@ export const SpotifyGameModePlayer: React.FC = () => {
               type="button"
               onClick={handleClose}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.22] text-white/90 hover:text-white border border-white/20 backdrop-blur-2xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-lg group"
-              title="Exit Game Mode (Esc)"
-              aria-label="Exit Game Mode"
+              title={l10n('Exit Game Mode (Esc)')}
+              aria-label={l10n('Exit Game Mode')}
             >
               <X className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-200" />
             </button>
@@ -470,12 +471,12 @@ export const SpotifyGameModePlayer: React.FC = () => {
                     {isSoundCloud ? (
                       <span className="text-[10px] sm:text-[11px] font-bold text-[#FF5500] bg-[#FF5500]/15 border border-[#FF5500]/30 px-2 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
                         <SoundCloudBrandIcon size={12} />
-                        SoundCloud
+                        {l10n('SoundCloud')}
                       </span>
                     ) : (
                       <span className="text-[10px] sm:text-[11px] font-bold text-[#1DB954] bg-[#1DB954]/15 border border-[#1DB954]/30 px-2 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
                         <SpotifyBrandIcon size={12} />
-                        Spotify
+                        {l10n('Spotify')}
                       </span>
                     )}
                   </div>
@@ -546,7 +547,7 @@ export const SpotifyGameModePlayer: React.FC = () => {
                     : 'bg-[#1DB954]/25 text-[#1DB954] shadow-[0_0_16px_rgba(29,185,84,0.35)]'
                   : 'bg-white/[0.06] text-white/70 hover:text-white hover:bg-white/15'
               }`}
-              title="Lyrics (Karaoke)"
+              title={l10n('Lyrics (Karaoke)')}
             >
               <Mic2 className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
@@ -572,7 +573,7 @@ export const SpotifyGameModePlayer: React.FC = () => {
               type="button"
               onClick={prevTrack}
               className="p-2 sm:p-2.5 text-white/80 hover:text-white hover:scale-110 active:scale-95 transition-all cursor-pointer"
-              title="Previous track"
+              title={l10n('Previous track')}
             >
               <SkipBack className="w-6 h-6 sm:w-7 sm:h-7 fill-current" />
             </button>
@@ -596,7 +597,7 @@ export const SpotifyGameModePlayer: React.FC = () => {
               type="button"
               onClick={nextTrack}
               className="p-2 sm:p-2.5 text-white/80 hover:text-white hover:scale-110 active:scale-95 transition-all cursor-pointer"
-              title="Next track"
+              title={l10n('Next track')}
             >
               <SkipForward className="w-6 h-6 sm:w-7 sm:h-7 fill-current" />
             </button>
@@ -643,7 +644,7 @@ export const SpotifyGameModePlayer: React.FC = () => {
                     ? 'bg-white/25 text-white shadow-[0_0_16px_rgba(255,255,255,0.3)]'
                     : 'bg-white/[0.06] text-white/70 hover:text-white hover:bg-white/15'
                 }`}
-                title="Playback queue"
+                title={l10n('Playback queue')}
               >
                 <ListMusic className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>

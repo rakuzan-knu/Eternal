@@ -24,6 +24,7 @@ import { useMusicHubStore } from '../model/useMusicHubStore';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import { TrackDetailsModal } from './TrackDetailsModal';
 import { MusicShareToChatModal } from './MusicShareToChatModal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface TrackActionMenuProps {
   isOpen: boolean;
@@ -436,7 +437,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
           >
             <div className="flex items-center gap-3">
               <Plus size={16} className="text-gray-500 dark:text-gray-400" />
-              <span>Add to Playlist</span>
+              <span>{l10n('Add to Playlist')}</span>
             </div>
             <ChevronRight
               size={14}
@@ -468,12 +469,12 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
             {isInQueue ? (
               <>
                 <ListMinus size={16} className="text-purple-600 dark:text-purple-400" />
-                <span>Remove from Queue</span>
+                <span>{l10n('Remove from Queue')}</span>
               </>
             ) : (
               <>
                 <ListMusic size={16} className="text-gray-500 dark:text-gray-400" />
-                <span>Add to Queue</span>
+                <span>{l10n('Add to Queue')}</span>
               </>
             )}
           </div>
@@ -486,7 +487,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
             className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
           >
             <Disc size={16} className="text-purple-600 dark:text-purple-400" />
-            <span>Go to Song</span>
+            <span>{l10n('Go to Song')}</span>
           </div>
 
           {/* 5. Credits */}
@@ -495,7 +496,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
             className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-semibold text-gray-700 dark:text-gray-200"
           >
             <Info size={16} className="text-gray-500 dark:text-gray-400" />
-            <span>View Credits</span>
+            <span>{l10n('View Credits')}</span>
           </div>
 
           {/* 6. Share */}
@@ -510,7 +511,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
           >
             <div className="flex items-center gap-3">
               <Share2 size={16} className="text-gray-500 dark:text-gray-400" />
-              <span>Share</span>
+              <span>{l10n('Share')}</span>
             </div>
             <ChevronRight
               size={14}
@@ -546,7 +547,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
                 type="text"
                 value={playlistSearch}
                 onChange={(e) => setPlaylistSearch(e.target.value)}
-                placeholder="Search playlist"
+                placeholder={l10n('Search playlist')}
                 className="w-full pl-8 pr-2 py-1.5 rounded-lg bg-black/5 dark:bg-black/40 border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/60"
               />
             </div>
@@ -557,7 +558,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
               className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-medium text-purple-600 dark:text-purple-400"
             >
               <FolderPlus size={14} />
-              <span>+ New Playlist</span>
+              <span>{l10n('+ New Playlist')}</span>
             </div>
 
             <div className="h-px bg-black/10 dark:bg-white/10 my-0.5" />
@@ -565,7 +566,9 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
             {/* Existing playlists and folders list */}
             <div className="max-h-48 overflow-y-auto space-y-0.5 pr-1 custom-scrollbar">
               {rootPlaylists.length === 0 && filteredFoldersList.length === 0 ? (
-                <div className="text-[11px] text-gray-500 text-center py-2">No playlists found</div>
+                <div className="text-[11px] text-gray-500 text-center py-2">
+                  {l10n('No playlists found')}
+                </div>
               ) : (
                 <>
                   {/* Root Playlists */}
@@ -655,7 +658,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
               className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-medium text-purple-600 dark:text-purple-400"
             >
               <FolderPlus size={13} />
-              <span>+ New Playlist</span>
+              <span>{l10n('+ New Playlist')}</span>
             </div>
 
             <div className="h-px bg-black/10 dark:bg-white/10 my-0.5" />
@@ -664,7 +667,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
             <div className="max-h-40 overflow-y-auto space-y-0.5 pr-1 custom-scrollbar">
               {activeHoveredFolderPlaylists.length === 0 ? (
                 <div className="text-[11px] text-gray-500 text-center py-2">
-                  No playlists in folder
+                  {l10n('No playlists in folder')}
                 </div>
               ) : (
                 activeHoveredFolderPlaylists.map((pl: MusicPlaylist, idx: number) => (
@@ -705,7 +708,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
               className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white"
             >
               <Copy size={14} className="text-gray-500 dark:text-gray-400" />
-              <span>Copy Link</span>
+              <span>{l10n('Copy Link')}</span>
             </div>
 
             <div
@@ -716,7 +719,7 @@ export const TrackActionMenu: React.FC<TrackActionMenuProps> = ({
               className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors text-xs font-medium text-purple-600 dark:text-purple-400"
             >
               <MessageCircle size={14} className="shrink-0" />
-              <span>Send in Chat</span>
+              <span>{l10n('Send in Chat')}</span>
             </div>
           </div>,
           document.body,

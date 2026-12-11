@@ -1,4 +1,5 @@
 import React, { useState, useRef, useId } from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface NotFoundMilkyWayMascotProps {
   className?: string;
@@ -156,7 +157,7 @@ export const NotFoundMilkyWayMascot: React.FC<NotFoundMilkyWayMascotProps> = ({
         <div className="relative w-72 sm:w-84 md:w-92 aspect-[1/1] flex items-center justify-center z-10 anim-60fps-walk">
           <img
             src="/images/mascot/eternal_robot_transparent.png"
-            alt="3D Eternal Robot Mascot Walking smoothly on the Milky Way"
+            alt={l10n('3D Eternal Robot Mascot Walking smoothly on the Milky Way')}
             className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(168,85,247,0.4)] select-none pointer-events-none"
             loading="eager"
           />

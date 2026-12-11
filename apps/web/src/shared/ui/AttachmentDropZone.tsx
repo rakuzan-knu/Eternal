@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { UploadCloud } from 'lucide-react';
 import { MAX_ATTACHMENTS_PER_MESSAGE } from '@/shared/lib/attachmentLimits';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AttachmentDropZoneProps {
   disabled?: boolean;
@@ -23,9 +24,12 @@ function DefaultDropzoneOverlay({ isDragging }: { isDragging: boolean }) {
           <UploadCloud size={32} />
         </div>
         <div>
-          <p className="text-base font-bold text-white tracking-tight">Drop files here to send</p>
+          <p className="text-base font-bold text-white tracking-tight">
+            {l10n('Drop files here to send')}
+          </p>
           <p className="text-xs text-gray-300 mt-1">
-            Photos, videos, and documents up to 50MB (max {MAX_ATTACHMENTS_PER_MESSAGE} files)
+            {l10n('Photos, videos, and documents up to 50MB (max')} {MAX_ATTACHMENTS_PER_MESSAGE}{' '}
+            {l10n('files)')}
           </p>
         </div>
       </div>

@@ -45,6 +45,7 @@ export class PermissionsService {
           scopeType: grant.scopeType === 'platform' ? null : grant.scopeType,
           scopeId: grant.scopeType === 'platform' ? null : grant.scopeId,
           expiresAt: grant.expiresAt ? grant.expiresAt.toISOString() : null,
+          denied: grant.deniedPermissions,
         })),
     );
     return resolvePermissions(Array.isArray(grants) ? grants : [], {

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLanguageStore } from '../../shared/lib/language/languageStore';
 import { COPYRIGHT_POLICY_DATA } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   ShieldCheck: <ShieldCheck className="w-4 h-4" />,
@@ -254,7 +255,9 @@ export const CopyrightPolicyPage: React.FC = () => {
                     <span className="w-5 h-5 rounded-md bg-purple-950/80 border border-purple-800/50 flex items-center justify-center text-[10px]">
                       {section.number}
                     </span>
-                    <span>SECTION {section.number}</span>
+                    <span>
+                      {l10n('SECTION')} {section.number}
+                    </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                     {section.title}
