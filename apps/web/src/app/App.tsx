@@ -497,7 +497,7 @@ function AppContent() {
         <CursorVfxOverlay />
         <ScrollToTop />
         <Suspense fallback={<PageFallback />}>
-          {featureGatePending ? (
+          {featureGatePending && location.pathname !== '/' ? (
             <PageFallback />
           ) : blockedFeature ? (
             <FeatureUnavailablePage feature={blockedFeature} />
