@@ -21,7 +21,7 @@ vi.mock('@tanstack/react-query', () => ({ onlineManager: { isOnline: () => mocks
 vi.mock('@social-network/shared-api-client', () => ({
   createApiClient: (options: ApiClientOptions) => {
     mocks.options.push(options);
-    return {};
+    return { interceptors: { request: { use: vi.fn() }, response: { use: vi.fn() } } };
   },
   setApiClient: vi.fn(),
 }));
