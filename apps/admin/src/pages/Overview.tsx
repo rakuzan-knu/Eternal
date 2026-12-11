@@ -11,7 +11,6 @@ import { Button } from '@/ui/Button';
 import { SERIES, StatCard } from '@/ui/Charts';
 import { Icon, type IconName } from '@/ui/Icon';
 import { LineChart, type ChartSeries } from '@/ui/LineChart';
-import { Mascot } from '@/ui/Mascot';
 import { PageHeader, Panel, Segmented } from '@/ui/Page';
 import { ErrorState, Skeleton } from '@/ui/States';
 
@@ -74,7 +73,7 @@ function QueueCard({
   label,
   value,
   to,
-  icon,
+  icon: _icon,
   urgent,
   hint,
 }: {
@@ -89,21 +88,14 @@ function QueueCard({
   return (
     <Link
       to={to}
-      className={`card card-interactive group flex items-center gap-4 p-4 ${hot ? 'border-amber-400/30' : ''}`}
+      className={`card card-interactive group flex items-center gap-4 p-5 ${hot ? 'border-amber-400/40' : ''}`}
     >
-      <span
-        className={`grid h-11 w-11 place-items-center rounded-2xl ${
-          hot ? 'bg-amber-400/15 text-amber-300' : 'bg-white/[0.04] text-violet-200'
-        }`}
-      >
-        <Icon name={icon} size={20} />
-      </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-muted">{label}</span>
-        <span className={`block text-2xl font-semibold tabular-nums ${hot ? 'text-amber-200' : 'text-ink'}`}>
+        <span className="block text-[13px] text-muted">{label}</span>
+        <span className={`mt-1 block text-[34px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${hot ? 'text-amber-300' : 'text-ink'}`}>
           {formatNumber(value)}
         </span>
-        <span className="block text-[11px] text-faint">{hint}</span>
+        <span className="mt-1.5 block text-xs text-faint">{hint}</span>
       </span>
       <Icon name="chevron" size={16} className="text-faint transition-transform group-hover:translate-x-1" />
     </Link>
@@ -122,20 +114,14 @@ export default function Overview() {
   const growth = useChart(data, GROWTH);
   const content = useChart(data, CONTENT);
   const safety = useChart(data, SAFETY);
-  const calm = data && data.queue.pendingReports === 0;
 
   return (
     <>
       <PageHeader
-        eyebrow={greeting()}
-        icon="overview"
-        title={user?.displayName ?? user?.username ?? 'Обзор'}
+        title={`${greeting()}, ${user?.displayName ?? user?.username ?? ''}`}
         description={
           data ? (
-            <span className="flex items-center gap-2">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400" />
-              Данные обновлены {formatRelative(data.generatedAt)}, автообновление каждую минуту
-            </span>
+            `Обновлено ${formatRelative(data.generatedAt)}. Обновляется каждую минуту.`
           ) : (
             'Состояние сети за выбранный период.'
           )
@@ -166,26 +152,6 @@ export default function Overview() {
       )}
       {data && (
         <div className="flex flex-col gap-5">
-          <div className="card relative flex items-center gap-5 overflow-hidden p-5">
-            <div className="pointer-events-none absolute -top-20 -left-10 h-48 w-72 rounded-full bg-violet-600/20 blur-3xl" />
-            <Mascot mood={calm ? 'happy' : 'watch'} size={84} />
-            <div className="relative min-w-0 flex-1">
-              <p className="font-medium text-ink">
-                {calm ? 'Очередь пуста, всё спокойно.' : `В очереди ${formatNumber(data.queue.pendingReports)} жалоб.`}
-              </p>
-              <p className="mt-0.5 text-sm text-muted">
-                {calm
-                  ? 'Вечик на посту. Загляните в аналитику или проверьте рубильники.'
-                  : 'Начните со старых: они дольше всего ждут решения.'}
-              </p>
-            </div>
-            {!calm && (
-              <Link to="/reports" className="relative">
-                <Button variant="primary">Разобрать очередь</Button>
-              </Link>
-            )}
-          </div>
-
           <div className="stagger grid gap-3 md:grid-cols-3">
             <QueueCard label="Жалобы в очереди" value={data.queue.pendingReports} to="/reports" icon="reports" urgent hint="Ожидают решения" />
             <QueueCard label="Активные ограничения" value={data.queue.activeRestrictions} to="/restrictions" icon="restrictions" hint="Запреты на действия" />
@@ -193,7 +159,7 @@ export default function Overview() {
           </div>
 
           <div>
-            <h2 className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-muted">
+            <h2 className="mb-3 flex items-baseline gap-2 text-[17px] font-semibold tracking-tight text-ink">
               Сегодня
               <span className="text-xs font-normal text-faint">по UTC, рядом изменение ко вчера</span>
             </h2>

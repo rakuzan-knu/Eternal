@@ -1,50 +1,31 @@
 import { useId } from 'react';
 
-/** Eternal mark: an endless loop with a spark at the crossing point. */
-export function LogoMark({ size = 32, animated = true }: { size?: number; animated?: boolean }) {
+/** Eternal app icon: the gradient tile with the E, same as the main site. */
+export function LogoMark({ size = 32 }: { size?: number; animated?: boolean }) {
   const id = useId();
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" fill="none">
+    <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" fill="none">
       <defs>
-        <linearGradient id={`${id}-g`} x1="4" y1="8" x2="44" y2="40" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#c4b5fd" />
-          <stop offset="0.5" stopColor="#8b5cf6" />
-          <stop offset="1" stopColor="#22d3ee" />
+        <linearGradient id={`${id}-g`} x1="4" y1="4" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6366f1" />
+          <stop offset="50%" stopColor="#8b5cf6" />
+          <stop offset="100%" stopColor="#ec4899" />
         </linearGradient>
-        <radialGradient id={`${id}-bg`} cx="0.3" cy="0.2" r="1">
-          <stop stopColor="#2a1f4d" />
-          <stop offset="1" stopColor="#0d0b18" />
-        </radialGradient>
       </defs>
-      <rect x="1" y="1" width="46" height="46" rx="13" fill={`url(#${id}-bg)`} />
-      <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#ffffff1f" />
-      <path
-        pathLength={120}
-        className={animated ? 'logo-loop' : undefined}
-        d="M24 24c-3.6-4.6-6.4-7-10-7a7 7 0 1 0 0 14c3.6 0 6.4-2.4 10-7s6.4-7 10-7a7 7 0 1 1 0 14c-3.6 0-6.4-2.4-10-7Z"
-        stroke={`url(#${id}-g)`}
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        className={animated ? 'logo-spark' : undefined}
-        d="M24 20.6l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9Z"
-        fill="#fff"
-      />
+      <rect width="112" height="112" x="4" y="4" rx="34" fill={`url(#${id}-g)`} />
+      <text x="60" y="86" fontFamily="system-ui, -apple-system, sans-serif" fontSize="76" fontWeight="900" textAnchor="middle" fill="#fff">
+        E
+      </text>
     </svg>
   );
 }
 
-export function Wordmark({ subtitle = 'Control' }: { subtitle?: string }) {
+export function Wordmark({ subtitle = 'Admin' }: { subtitle?: string }) {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark size={30} />
-      <span className="flex flex-col leading-none">
-        <span className="text-[15px] font-semibold tracking-tight text-ink">Eternal</span>
-        <span className="mt-0.5 text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
-          {subtitle}
-        </span>
+      <LogoMark size={28} />
+      <span className="text-[15px] font-semibold tracking-tight text-ink">
+        Eternal {subtitle && <span className="font-normal text-faint">{subtitle}</span>}
       </span>
     </span>
   );
@@ -57,8 +38,7 @@ export function Backdrop({ subtle = false }: { subtle?: boolean }) {
       <div className="blob blob-a" />
       <div className="blob blob-b" />
       <div className="blob blob-c" />
-      <div className="grid-lines" />
-      {!subtle && <div className="stars" />}
+      {!subtle && <div className="grid-lines" />}
       <div className="grain" />
     </div>
   );

@@ -55,7 +55,7 @@ function NotFound() {
   return (
     <div className="flex animate-fade-up flex-col items-center py-16 text-center">
       <Mascot mood="sad" size={150} />
-      <p className="mt-4 text-6xl font-semibold tracking-tight text-gradient">404</p>
+      <p className="mt-4 text-6xl font-semibold tracking-tight text-ink">404</p>
       <p className="mt-2 text-lg font-semibold">Вечик обыскал всё, но страницы тут нет</p>
       <p className="mt-1 text-sm text-muted">Возможно, ссылка устарела или раздел переехал.</p>
       <Link to="/" className="mt-6">

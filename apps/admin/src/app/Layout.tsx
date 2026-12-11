@@ -27,13 +27,9 @@ function StepUpIndicator() {
     <NavLink
       to="/security"
       title={active ? 'Опасные действия подтверждены' : 'Подтверждение личности не активно'}
-      className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs sm:flex ${
-        active
-          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
-          : 'border-white/10 bg-white/5 text-muted hover:text-ink'
-      }`}
+      className="hidden items-center gap-2 text-xs text-muted hover:text-ink sm:flex"
     >
-      <Icon name={active ? 'check' : 'security'} size={13} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-faint'}`} />
       {active
         ? `Подтверждено до ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`
         : 'Не подтверждено'}
@@ -49,11 +45,7 @@ function Clock() {
   }, []);
   return (
     <span className="hidden items-center gap-1.5 text-xs text-faint tabular-nums md:flex" title="UTC">
-      <Icon name="clock" size={13} />
-      {now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
-      <span className="text-faint/70">
-        · UTC {now.toISOString().slice(11, 16)}
-      </span>
+            {now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
     </span>
   );
 }
@@ -254,7 +246,7 @@ export function Layout() {
                 <LogoMark size={32} />
               </span>
             ) : (
-              <Wordmark subtitle="Control" />
+              <Wordmark />
             )}
             <button
               type="button"
@@ -290,7 +282,7 @@ export function Layout() {
               return (
                 <div key={group} className="flex flex-col gap-0.5">
                   {!collapsed && (
-                    <p className="px-2.5 pb-1.5 text-[10px] font-semibold tracking-[0.14em] text-faint uppercase">
+                    <p className="px-2.5 pb-1.5 text-[11px] font-medium text-faint">
                       {group}
                     </p>
                   )}
@@ -307,20 +299,17 @@ export function Layout() {
                             collapsed ? 'justify-center' : ''
                           } ${
                             isActive
-                              ? 'bg-gradient-to-r from-violet-500/20 to-violet-500/[0.03] font-medium text-ink shadow-[inset_0_0_0_1px_#8b5cf633]'
+                              ? 'bg-white/[0.06] font-medium text-ink'
                               : 'text-muted hover:bg-white/[0.04] hover:text-ink'
                           }`
                         }
                       >
                         {({ isActive }) => (
                           <>
-                            {isActive && (
-                              <span className="absolute top-2 bottom-2 -left-3 w-[3px] rounded-r-full bg-gradient-to-b from-violet-400 to-cyan-400" />
-                            )}
                             <Icon
                               name={item.icon}
                               size={17}
-                              className={isActive ? 'text-violet-300' : 'text-faint group-hover:text-muted'}
+                              className={isActive ? 'text-ink' : 'text-faint group-hover:text-muted'}
                             />
                             {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
                             {!!count && (
@@ -344,7 +333,7 @@ export function Layout() {
 
           <div className="border-t border-white/[0.06] p-3">
             <div className={`flex items-center gap-3 rounded-xl p-1.5 ${collapsed ? 'justify-center' : ''}`}>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_#8b5cf6]">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-semibold text-ink">
                 {initials(name)}
               </span>
               {!collapsed && (
@@ -409,10 +398,6 @@ export function Layout() {
             <div className="ml-auto flex items-center gap-3">
               <Clock />
               <StepUpIndicator />
-              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-2.5 py-1 text-xs text-emerald-200 lg:flex">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400" />
-                Прод
-              </span>
             </div>
           </header>
           <main className="px-4 py-7 md:px-8">

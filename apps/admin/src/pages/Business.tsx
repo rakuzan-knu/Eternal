@@ -87,6 +87,7 @@ function download(data: BusinessOverviewView) {
 
 export default function Business() {
   const [days, setDays] = useState<number>(30);
+  const [sort, setSort] = useState<{ key: 'cents' | 'purchases' | 'name'; desc: boolean }>({ key: 'cents', desc: true });
   const query = useQuery({
     queryKey: ['business', days],
     queryFn: ({ signal }) => api.get<BusinessOverviewView>('/admin/business', { days }, signal),
@@ -121,9 +122,7 @@ export default function Business() {
   return (
     <>
       <PageHeader
-        eyebrow="Для владельцев и инвесторов"
-        icon="business"
-        title="Бизнес-метрики"
+        title="Бизнес"
         description={
           data
             ? `Рост, вовлечённость и выручка. Сравнение с предыдущими ${data.days} дн. Обновлено ${formatRelative(data.generatedAt)}.`
@@ -155,11 +154,9 @@ export default function Business() {
           {/* Hero */}
           <div className="stagger grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
             <div className="card relative overflow-hidden p-6">
-              <div className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-violet-600/30 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-24 left-10 h-48 w-48 rounded-full bg-cyan-500/15 blur-3xl" />
-              <p className="relative text-xs font-medium tracking-wide text-muted uppercase">Выручка за период</p>
+              <p className="relative text-[13px] text-muted">Выручка за {data.days} дн.</p>
               <div className="relative mt-2 flex flex-wrap items-end gap-3">
-                <span className="text-gradient text-5xl font-semibold tracking-tight tabular-nums">
+                <span className="text-[56px] leading-none font-semibold tracking-[-0.04em] text-ink tabular-nums">
                   <CountUp value={data.revenue.periodCents} format={money} />
                 </span>
                 <DeltaBadge value={delta(data.revenue.periodCents, data.revenue.previousCents)} />
@@ -197,7 +194,7 @@ export default function Business() {
                   ] as const
                 ).map(([k, v, hint]) => (
                   <div key={k} className="rounded-xl bg-white/[0.03] p-2.5">
-                    <dt className="text-[11px] font-semibold text-violet-200">{k}</dt>
+                    <dt className="text-[11px] font-medium text-muted">{k}</dt>
                     <dd className="text-lg font-semibold tabular-nums">
                       <CountUp value={v} />
                     </dd>
@@ -212,7 +209,7 @@ export default function Business() {
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/5">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-700"
+                    className="h-full rounded-full bg-[#9887ef] transition-all duration-700"
                     style={{ width: `${Math.min(100, derived.stickiness)}%` }}
                   />
                 </div>
@@ -284,8 +281,7 @@ export default function Business() {
                 <div key={t.key} className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-xs text-muted">
-                      <Icon name={TOTALS[t.key].icon} size={14} className="text-violet-300" />
-                      {TOTALS[t.key].label}
+                                            {TOTALS[t.key].label}
                     </span>
                     <DeltaBadge value={delta(t.period, t.previous)} />
                   </div>
@@ -311,14 +307,31 @@ export default function Business() {
                   <thead>
                     <tr className="text-left text-[11px] tracking-wide text-faint uppercase">
                       <th className="px-5 py-2.5 font-medium">#</th>
-                      <th className="py-2.5 font-medium">Товар</th>
+                      <th className="py-2.5 font-medium" aria-sort={sort.key === 'name' ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+                        <button type="button" className="uppercase hover:text-ink" onClick={() => setSort((p) => ({ key: 'name', desc: p.key === 'name' ? !p.desc : true }))}>
+                          Товар{sort.key === 'name' ? (sort.desc ? ' ↓' : ' ↑') : ''}
+                        </button>
+                      </th>
                       <th className="py-2.5 font-medium">Категория</th>
-                      <th className="py-2.5 text-right font-medium">Покупок</th>
-                      <th className="px-5 py-2.5 text-right font-medium">Выручка</th>
+                      <th className="py-2.5 text-right font-medium" aria-sort={sort.key === 'purchases' ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+                        <button type="button" className="uppercase hover:text-ink" onClick={() => setSort((p) => ({ key: 'purchases', desc: p.key === 'purchases' ? !p.desc : true }))}>
+                          Покупок{sort.key === 'purchases' ? (sort.desc ? ' ↓' : ' ↑') : ''}
+                        </button>
+                      </th>
+                      <th className="px-5 py-2.5 text-right font-medium" aria-sort={sort.key === 'cents' ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+                        <button type="button" className="uppercase hover:text-ink" onClick={() => setSort((p) => ({ key: 'cents', desc: p.key === 'cents' ? !p.desc : true }))}>
+                          Выручка{sort.key === 'cents' ? (sort.desc ? ' ↓' : ' ↑') : ''}
+                        </button>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {data.revenue.topItems.map((item, i) => (
+                    {[...data.revenue.topItems]
+                      .sort((a, b) => {
+                        const d = sort.key === 'name' ? a.name.localeCompare(b.name, 'ru') : a[sort.key] - b[sort.key];
+                        return sort.desc ? -d : d;
+                      })
+                      .map((item, i) => (
                       <tr key={`${item.category}-${item.name}`} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
                         <td className="px-5 py-3 text-faint tabular-nums">{i + 1}</td>
                         <td className="py-3">

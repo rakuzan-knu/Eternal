@@ -44,25 +44,19 @@ export function delta(current: number, previous: number): number | null {
 }
 
 export function DeltaBadge({ value, invert = false }: { value: number | null; invert?: boolean }) {
-  if (value === null) {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-md bg-violet-500/15 px-1.5 py-0.5 text-[11px] font-medium text-violet-200">
-        <Icon name="spark" size={11} /> новое
-      </span>
-    );
-  }
+  if (value === null) return <span className="text-xs text-faint">нет базы</span>;
   const up = value > 0.05;
   const down = value < -0.05;
   const good = invert ? down : up;
   const bad = invert ? up : down;
+  const word = up ? 'рост' : down ? 'падение' : 'без изменений';
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums ${
-        good ? 'bg-emerald-500/12 text-emerald-300' : bad ? 'bg-red-500/12 text-red-300' : 'bg-white/5 text-muted'
-      }`}
+      className={`text-xs font-medium tabular-nums ${good ? 'text-emerald-400' : bad ? 'text-red-400' : 'text-faint'}`}
+      title={`${word} к прошлому периоду`}
     >
-      {up && <Icon name="up" size={11} strokeWidth={2.4} />}
-      {down && <Icon name="down" size={11} strokeWidth={2.4} />}
+      <span aria-hidden="true">{up ? '▲ ' : down ? '▼ ' : ''}</span>
+      <span className="sr-only">{word} </span>
       {up ? '+' : ''}
       {value.toFixed(Math.abs(value) < 10 ? 1 : 0)}%
     </span>
@@ -114,8 +108,6 @@ export function Sparkline({
       <path d={path.area} fill={`url(#${id}-f)`} />
       <path
         d={path.line}
-        pathLength={1}
-        className="line-draw"
         fill="none"
         stroke={color}
         strokeWidth="2"
@@ -276,7 +268,7 @@ export function StatCard({
   label,
   value,
   previous,
-  icon,
+  icon: _icon,
   trend,
   hint,
   format,
@@ -294,20 +286,13 @@ export function StatCard({
   color?: string;
 }) {
   return (
-    <div className="card card-interactive flex flex-col gap-2 overflow-hidden p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2 text-xs font-medium text-muted">
-          {icon && (
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/[0.04] text-violet-200">
-              <Icon name={icon} size={15} />
-            </span>
-          )}
-          {label}
+    <div className="card flex flex-col gap-2 overflow-hidden p-5">
+      <span className="text-[13px] text-muted">{label}</span>
+      <span className="flex items-baseline gap-2.5">
+        <span className="text-[30px] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums">
+          <CountUp value={value} format={format} />
         </span>
         {previous !== undefined && <DeltaBadge value={delta(value, previous)} invert={invert} />}
-      </div>
-      <span className="text-[28px] leading-tight font-semibold tracking-tight text-ink tabular-nums">
-        <CountUp value={value} format={format} />
       </span>
       {hint && <span className="text-xs text-faint">{hint}</span>}
       {trend && trend.length > 1 && (
