@@ -8,6 +8,7 @@ import { AppMotion } from '@/shared/ui/AppMotion';
 import './index.css';
 import App from '@/app/App';
 import { initI18n, useI18nRevision } from '@/shared/lib/i18n';
+import { initAccountLanguageSync } from '@/shared/lib/language/accountLanguage';
 import { syncSentryConsent } from '@/shared/config/sentry';
 import { useCookieConsentStore } from '@/features/cookies/model/useCookieConsentStore';
 import { ErrorFallback } from '@/shared/ui/ErrorFallback';
@@ -42,6 +43,7 @@ function LocalizedApp() {
   return <App key={revision} />;
 }
 
+initAccountLanguageSync();
 void initI18n().finally(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

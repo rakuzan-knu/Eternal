@@ -9,12 +9,12 @@ import { STEP_UP_KEY, StepUpCancelled, useStepUp } from '@/lib/stepUp';
 import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
 import { InputField } from '@/ui/Field';
-import { PageHeader, Panel, Segmented } from '@/ui/Page';
+import { PageHeader, Panel } from '@/ui/Page';
 import { ErrorState, TableSkeleton, errorText } from '@/ui/States';
 import { toast } from '@/ui/Toast';
 import { useAccess } from '@/lib/access';
 import { SecurityCenter } from './SecurityCenter';
-import { LANGUAGES, language, setLanguage, tr } from '@/i18n';
+import { tr } from '@/i18n';
 
 interface PasskeyView {
   id: string;
@@ -106,19 +106,6 @@ export default function Security() {
         </>
       )}
       <div className="flex flex-col gap-4">
-        <Panel title={tr('Interface language')}>
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4">
-            <p className="text-sm text-muted">
-              {tr('The panel is in English by default. The choice is saved in this browser.')}
-            </p>
-            <Segmented
-              label={tr('Interface language')}
-              value={language}
-              options={LANGUAGES.map((l) => ({ value: l.code, label: l.label }))}
-              onChange={setLanguage}
-            />
-          </div>
-        </Panel>
         <Panel title={tr('Sign-in verification')}>
           {status.isPending ? (
             <TableSkeleton rows={1} />

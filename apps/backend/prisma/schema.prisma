@@ -87,6 +87,8 @@ model User {
   lastSeenAt       DateTime?
   autoDeletePeriod AutoDeletePeriod @default(OFF)
   defaultChatTheme String?          @map("default_chat_theme")
+  /// Interface language (BCP 47, e.g. "uk"); null means English.
+  language         String?          @db.VarChar(16)
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 

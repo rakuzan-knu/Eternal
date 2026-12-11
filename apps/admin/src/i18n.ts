@@ -41,7 +41,7 @@ export function tr(key: string, values?: Record<string, unknown>): string {
   return i18next.t(key, values ?? {}) as string;
 }
 
-/** Labels are resolved at import time, so switching reloads the panel. */
+/** Labels are resolved at import time, so switching reloads the panel. The browser copy only avoids a flash before the account language arrives. */
 export function setLanguage(next: Language) {
   if (next === language) return;
   localStorage.setItem(STORAGE_KEY, next);

@@ -10,6 +10,7 @@ import { ThemeLivePreviewCard } from './ThemeLivePreviewCard';
 import { TypographySection } from './TypographySection';
 import { InterfaceSettingsSection } from './InterfaceSettingsSection';
 import { CursorsSection } from './CursorsSection';
+import { LanguageSection } from './LanguageSection';
 import { playToggleSound } from '@/shared/lib/themeSoundFx';
 import { l10n } from '@/shared/lib/i18n';
 
@@ -46,6 +47,8 @@ export default function AppearanceTab() {
 
   return (
     <div className="text-gray-950 dark:text-white flex flex-col gap-9 animate-fadeIn pb-6">
+      <LanguageSection />
+
       {/* Section 1: Color Theme & System Sync */}
       <div id="sec-theme" className="flex flex-col gap-6">
         <div className="flex items-center justify-between border-b border-black/10 dark:border-white/[0.06] pb-3.5">
