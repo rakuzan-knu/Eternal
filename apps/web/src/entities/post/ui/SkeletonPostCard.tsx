@@ -1,5 +1,6 @@
 import React from 'react';
 import SkeletonBone from '@/shared/ui/SkeletonBone';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SkeletonPostCardProps {
   withMedia?: boolean;
@@ -41,7 +42,7 @@ export function SkeletonPostCard({ withMedia = false }: SkeletonPostCardProps) {
 
 export function SkeletonFeed({ count = 3 }: { count?: number }) {
   return (
-    <div className="flex flex-col gap-4" role="status" aria-label="Loading the feed">
+    <div className="flex flex-col gap-4" role="status" aria-label={l10n('Loading the feed')}>
       {Array.from({ length: count }).map((_, i) => (
         <SkeletonPostCard key={i} withMedia={i % 3 === 1} />
       ))}

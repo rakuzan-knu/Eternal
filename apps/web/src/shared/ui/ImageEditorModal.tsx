@@ -18,6 +18,7 @@ import { useUndoRedoStack } from '../model/useUndoRedoStack';
 import { useCanvasEditor } from './imageEditor/useCanvasEditor';
 import { DrawTool, Snapshot, ToolMode } from './imageEditor/types';
 import TextDraftOverlay from './imageEditor/TextDraftOverlay';
+import { l10n } from '@/shared/lib/i18n';
 
 const EmojiPicker = lazy(() => import('emoji-picker-react'));
 
@@ -133,7 +134,7 @@ export default function ImageEditorModal({
   if (!current) {
     const loadingContent = (
       <div className="fixed inset-0 z-[99990] flex items-center justify-center bg-black/80">
-        <p className="text-gray-400 text-sm">Loading image…</p>
+        <p className="text-gray-400 text-sm">{l10n('Loading image…')}</p>
       </div>
     );
     if (typeof document === 'undefined') return loadingContent;
@@ -147,7 +148,7 @@ export default function ImageEditorModal({
           onClick={onCancel}
           className="px-4 py-2 rounded-full text-sm font-semibold text-gray-200 bg-white/5 hover:bg-white/10 transition-colors"
         >
-          Cancel
+          {l10n('Cancel')}
         </button>
 
         <div className="flex items-center gap-3">
@@ -162,21 +163,21 @@ export default function ImageEditorModal({
             }`}
           >
             <EyeOff size={14} className={isSpoiler ? 'text-purple-300' : 'text-gray-400'} />
-            <span>Hide under spoiler</span>
+            <span>{l10n('Hide under spoiler')}</span>
           </button>
 
           <div className="w-px h-5 bg-white/10" />
 
           <button
             onClick={handleMirror}
-            title="Mirror 180°"
+            title={l10n('Mirror 180°')}
             className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
           >
             <FlipHorizontal size={18} />
           </button>
           <button
             onClick={handleRotate}
-            title="Rotate 90°"
+            title={l10n('Rotate 90°')}
             className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
           >
             <RotateCw size={18} />
@@ -187,7 +188,7 @@ export default function ImageEditorModal({
           onClick={handleDone}
           className="px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white shadow-lg shadow-purple-500/25 transition-all active:scale-95 cursor-pointer"
         >
-          Done
+          {l10n('Done')}
         </button>
       </div>
 
@@ -284,7 +285,7 @@ export default function ImageEditorModal({
                 />
               ))}
               <label
-                title="Custom color"
+                title={l10n('Custom color')}
                 className="relative w-6 h-6 rounded-full border border-white/20 flex items-center justify-center cursor-pointer overflow-hidden bg-white/5 hover:scale-110 transition-transform"
               >
                 <Pipette size={12} className="text-gray-300 pointer-events-none" />
@@ -311,14 +312,14 @@ export default function ImageEditorModal({
                 onClick={() => setEmojiPickerOpen((v) => !v)}
                 className="px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-500/20 border border-purple-400/30 text-purple-300 hover:bg-purple-500/30 transition-colors"
               >
-                Choose emoji
+                {l10n('Choose emoji')}
               </button>
               {isEmojiPickerOpen && (
                 <div className="absolute bottom-full right-0 mb-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-2xl bg-[#1c1d29]/95 rounded-2xl overflow-hidden border border-white/10 animate-fadeIn">
                   <Suspense
                     fallback={
                       <div className="w-[300px] h-[350px] flex items-center justify-center text-gray-500 text-sm">
-                        Loading…
+                        {l10n('Loading…')}
                       </div>
                     }
                   >
@@ -343,7 +344,9 @@ export default function ImageEditorModal({
 
         {toolMode === 'text' && (
           <div className="flex items-center gap-4 px-6 pt-4">
-            <p className="text-xs text-gray-400 flex-shrink-0">Click on the image to add text</p>
+            <p className="text-xs text-gray-400 flex-shrink-0">
+              {l10n('Click on the image to add text')}
+            </p>
             <input
               type="range"
               min={10}

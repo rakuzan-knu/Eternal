@@ -14,6 +14,7 @@ import type {
   PrivacyDimension,
   PrivacyExceptionUser,
 } from '../../model/privacyTypes';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ExceptionPickerProps {
   dimension: PrivacyDimension;
@@ -60,7 +61,7 @@ export default function ExceptionPicker({ dimension, mode }: ExceptionPickerProp
               <button
                 onClick={() => removeException.mutate(u.id)}
                 disabled={removeException.isPending && removeException.variables === u.id}
-                aria-label="Remove"
+                aria-label={l10n('Remove')}
                 className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all active:scale-90 disabled:opacity-40"
               >
                 <X size={15} />
@@ -75,7 +76,7 @@ export default function ExceptionPicker({ dimension, mode }: ExceptionPickerProp
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search people to add"
+          placeholder={l10n('Search people to add')}
           className="w-full h-10 pl-10 pr-4 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/25 transition-colors"
         />
         {isSearching && (
@@ -87,7 +88,7 @@ export default function ExceptionPicker({ dimension, mode }: ExceptionPickerProp
       </div>
 
       {query.trim() && !isSearching && filtered.length === 0 && (
-        <p className="text-center text-xs text-gray-500 mt-4">No users found</p>
+        <p className="text-center text-xs text-gray-500 mt-4">{l10n('No users found')}</p>
       )}
 
       {filtered.length > 0 && (

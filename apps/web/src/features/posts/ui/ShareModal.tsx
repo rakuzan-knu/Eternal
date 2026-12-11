@@ -31,6 +31,7 @@ import {
 } from '@/shared/api/queryKeys';
 import { sendDirectMessage } from '@/features/chat';
 import Avatar from '@/shared/ui/Avatar';
+import { l10n } from '@/shared/lib/i18n';
 
 export function ShareModal() {
   const isShareModalOpen = useUIStore((s) => s.isShareModalOpen);
@@ -434,14 +435,14 @@ export function ShareModal() {
               closeShareModal();
               useUIStore.setState({ isShareModalOpen: false, activePostForShare: null });
             }}
-            aria-label="Close"
+            aria-label={l10n('Close')}
             data-testid="close-button"
             className="absolute left-4 p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
           >
             <X size={20} />
           </button>
           <h2 className="text-base font-bold text-gray-900 dark:text-white tracking-wide">
-            Spread
+            {l10n('Spread')}
           </h2>
         </div>
 
@@ -456,7 +457,7 @@ export function ShareModal() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search"
+              placeholder={l10n('Search')}
               className="w-full bg-black/5 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 rounded-2xl pl-10 pr-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 transition-colors"
             />
           </div>
@@ -468,7 +469,7 @@ export function ShareModal() {
             <div
               className="grid grid-cols-4 gap-y-4 gap-x-2 py-4"
               role="status"
-              aria-label="Loading recipients"
+              aria-label={l10n('Loading recipients')}
             >
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="flex flex-col items-center gap-1.5">
@@ -545,7 +546,7 @@ export function ShareModal() {
                   }}
                   rows={2}
                   maxLength={1000}
-                  placeholder="Write a message..."
+                  placeholder={l10n('Write a message...')}
                   className="w-full bg-black/5 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 rounded-2xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 resize-none transition-colors max-h-32"
                 />
                 {messageText.length > 0 && (

@@ -6,6 +6,7 @@ import { triggerCircularRippleTransition } from '@/features/chat/lib/themeRipple
 import { playToggleSound } from '@/shared/lib/themeSoundFx';
 import { MenuItem } from './MenuItem';
 import { HoverFlyout } from './HoverFlyout';
+import { l10n } from '@/shared/lib/i18n';
 
 export function ThemeMenuItem() {
   const syncWithSystem = useThemeStore((s) => s.syncWithSystem);
@@ -60,12 +61,12 @@ export function ThemeMenuItem() {
   return (
     <HoverFlyout
       trigger={({ toggle }) => (
-        <MenuItem icon={Moon} label="Change appearance" hasChevron onClick={toggle} />
+        <MenuItem icon={Moon} label={l10n('Change appearance')} hasChevron onClick={toggle} />
       )}
     >
       <div className="flex flex-col gap-1 p-1">
         <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 select-none">
-          Theme
+          {l10n('Theme')}
         </div>
 
         {/* System */}
@@ -93,7 +94,7 @@ export function ThemeMenuItem() {
                 : 'text-gray-500 dark:text-gray-400'
             }`}
           />
-          <span className="flex-1 text-left relative z-10">System</span>
+          <span className="flex-1 text-left relative z-10">{l10n('System')}</span>
           <AnimatePresence>
             {isSystemActive && (
               <motion.span
@@ -135,7 +136,7 @@ export function ThemeMenuItem() {
                 : 'text-gray-500 dark:text-gray-400'
             }`}
           />
-          <span className="flex-1 text-left relative z-10">Dark</span>
+          <span className="flex-1 text-left relative z-10">{l10n('Dark')}</span>
           <AnimatePresence>
             {isDarkActive && (
               <motion.span
@@ -177,7 +178,7 @@ export function ThemeMenuItem() {
                 : 'text-gray-500 dark:text-gray-400'
             }`}
           />
-          <span className="flex-1 text-left relative z-10">Light</span>
+          <span className="flex-1 text-left relative z-10">{l10n('Light')}</span>
           <AnimatePresence>
             {isLightActive && (
               <motion.span
@@ -223,7 +224,7 @@ export function ThemeMenuItem() {
                 }`}
               />
               <div className="flex flex-col text-left min-w-0 flex-1 relative z-10">
-                <span className="truncate text-xs font-semibold">Previous theme</span>
+                <span className="truncate text-xs font-semibold">{l10n('Previous theme')}</span>
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
                   {previousThemeSnapshot.label}
                 </span>

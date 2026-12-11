@@ -6,6 +6,7 @@ import { SoundCloudBrandIcon, SpotifyBrandIcon } from '@/shared/ui/BrandIcons';
 import { useSpotifyPlayerStore } from '@/shared/model/useSpotifyPlayerStore';
 import { unescapeHtml, isSoundCloudUrl } from '@/shared/lib/spotifyUrl';
 import { useLiquidGlassTheme } from '@/shared/lib/useLiquidGlassTheme';
+import { l10n } from '@/shared/lib/i18n';
 
 const DEFAULT_ARTWORK_FALLBACK =
   'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80';
@@ -175,7 +176,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                   isLight ? 'text-gray-950' : 'text-white'
                 }`}
               >
-                Queue
+                {l10n('Queue')}
               </span>
             </div>
 
@@ -190,7 +191,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                 } ${
                   isSoundCloud ? 'hover:text-[#FF5500]' : 'hover:text-[#1DB954]'
                 } transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center shrink-0`}
-                title="Refresh recommendations (next 10)"
+                title={l10n('Refresh recommendations (next 10)')}
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 shrink-0 ${
@@ -210,9 +211,9 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                       ? 'text-gray-600 hover:text-red-600 hover:bg-black/5'
                       : 'text-gray-400 hover:text-red-400 hover:bg-white/5'
                   } transition-colors cursor-pointer`}
-                  title="Clear queue"
+                  title={l10n('Clear queue')}
                 >
-                  Clear
+                  {l10n('Clear')}
                 </button>
               )}
 
@@ -224,7 +225,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     ? 'text-gray-600 hover:text-gray-950 hover:bg-black/8'
                     : 'text-gray-400 hover:text-white hover:bg-white/10'
                 } transition-colors cursor-pointer`}
-                title="Close"
+                title={l10n('Close')}
               >
                 <X className="w-4 h-4 shrink-0" />
               </button>
@@ -249,7 +250,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     isLight ? 'text-gray-600' : 'text-gray-400'
                   }`}
                 >
-                  Now Playing
+                  {l10n('Now Playing')}
                 </span>
                 <div
                   className={`flex items-center gap-3 p-2.5 rounded-2xl ${
@@ -279,11 +280,11 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     </h5>
                     <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
                       {isSoundCloud ? (
-                        <span className="text-[#FF5500] shrink-0" title="SoundCloud">
+                        <span className="text-[#FF5500] shrink-0" title={l10n('SoundCloud')}>
                           <SoundCloudBrandIcon size={12} />
                         </span>
                       ) : (
-                        <span className="text-[#1DB954] shrink-0" title="Spotify">
+                        <span className="text-[#1DB954] shrink-0" title={l10n('Spotify')}>
                           <SpotifyBrandIcon size={11} />
                         </span>
                       )}
@@ -297,7 +298,10 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     </div>
                   </div>
                   {/* Live equalizer bars */}
-                  <div className="flex items-end gap-0.5 h-3.5 px-1 shrink-0" title="Playing">
+                  <div
+                    className="flex items-end gap-0.5 h-3.5 px-1 shrink-0"
+                    title={l10n('Playing')}
+                  >
                     <span
                       className={`w-0.5 rounded-full h-full animate-[liveEqualizer_0.9s_ease-in-out_infinite] ${
                         isSoundCloud ? 'bg-[#FF5500]' : 'bg-[#1DB954]'
@@ -326,7 +330,8 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     isLight ? 'text-gray-600' : 'text-gray-400'
                   }`}
                 >
-                  Next up ({displayedQueue.length}
+                  {l10n('Next up (')}
+                  {displayedQueue.length}
                   {queue.length > 10 ? ` of ${queue.length}` : ''})
                 </span>
                 {queueSource === 'playlist' && queue.length > 0 && (
@@ -335,7 +340,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                       isLight ? 'text-gray-600' : 'text-gray-400'
                     }`}
                   >
-                    From playlist
+                    {l10n('From playlist')}
                   </span>
                 )}
               </div>
@@ -351,7 +356,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                       isSoundCloud ? 'text-[#FF5500]' : 'text-[#1DB954]'
                     }`}
                   />
-                  <span>Loading Infinite Audio recommendations...</span>
+                  <span>{l10n('Loading Infinite Audio recommendations...')}</span>
                 </div>
               ) : displayedQueue.length === 0 ? (
                 <div
@@ -360,7 +365,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                   }`}
                 >
                   <Music className={`w-5 h-5 ${isLight ? 'text-gray-400' : 'text-gray-600'}`} />
-                  <span>Queue is empty</span>
+                  <span>{l10n('Queue is empty')}</span>
                   <button
                     type="button"
                     onClick={() => loadInfiniteAudioQueue(false)}
@@ -373,7 +378,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     <Sparkles
                       className={`w-3 h-3 ${isSoundCloud ? 'text-[#FF5500]' : 'text-[#1DB954]'}`}
                     />
-                    Generate Infinite Audio
+                    {l10n('Generate Infinite Audio')}
                   </button>
                 </div>
               ) : (
@@ -439,11 +444,14 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                             </p>
                             <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
                               {itemIsSoundCloud ? (
-                                <span className="text-[#FF5500] shrink-0" title="SoundCloud">
+                                <span
+                                  className="text-[#FF5500] shrink-0"
+                                  title={l10n('SoundCloud')}
+                                >
                                   <SoundCloudBrandIcon size={10} />
                                 </span>
                               ) : (
-                                <span className="text-[#1DB954] shrink-0" title="Spotify">
+                                <span className="text-[#1DB954] shrink-0" title={l10n('Spotify')}>
                                   <SpotifyBrandIcon size={9} />
                                 </span>
                               )}
@@ -470,7 +478,7 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                                 ? 'text-gray-500 hover:text-red-600 hover:bg-black/5'
                                 : 'text-gray-400 hover:text-red-400 hover:bg-white/10'
                             }`}
-                            title="Remove from queue"
+                            title={l10n('Remove from queue')}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -528,7 +536,8 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                     isLight ? 'text-gray-600' : 'text-gray-400'
                   }`}
                 >
-                  Recently Played ({displayedHistory.length})
+                  {l10n('Recently Played (')}
+                  {displayedHistory.length})
                 </span>
                 <div className="space-y-1">
                   {displayedHistory.map((track, idx) => {
@@ -580,11 +589,17 @@ export const SpotifyQueuePopover: React.FC<SpotifyQueuePopoverProps> = ({
                             </p>
                             <div className="flex items-center gap-1 mt-0.5 min-w-0">
                               {itemIsSoundCloud ? (
-                                <span className="text-[#FF5500]/80 shrink-0" title="SoundCloud">
+                                <span
+                                  className="text-[#FF5500]/80 shrink-0"
+                                  title={l10n('SoundCloud')}
+                                >
                                   <SoundCloudBrandIcon size={9} />
                                 </span>
                               ) : (
-                                <span className="text-[#1DB954]/80 shrink-0" title="Spotify">
+                                <span
+                                  className="text-[#1DB954]/80 shrink-0"
+                                  title={l10n('Spotify')}
+                                >
                                   <SpotifyBrandIcon size={8} />
                                 </span>
                               )}

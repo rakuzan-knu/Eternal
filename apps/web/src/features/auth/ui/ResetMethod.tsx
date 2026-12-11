@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Avatar from '../../../shared/ui/Avatar';
 import { Button } from '../../../shared/ui/Button';
 import { FoundUserResponse } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ResetMethodProps {
   user: FoundUserResponse;
@@ -36,7 +37,8 @@ export const ResetMethod: React.FC<ResetMethodProps> = ({ user, onCancel }) => {
       <div className="flex flex-col gap-2">
         <label className="flex items-center justify-between p-3.5 bg-[#121214]/40 border border-neutral-800/60 rounded-xl cursor-pointer hover:bg-neutral-800/20 transition-all select-none">
           <span className="text-sm font-medium text-neutral-300">
-            Send code to Email ({user.maskedEmail})
+            {l10n('Send code to Email (')}
+            {user.maskedEmail})
           </span>
           <input
             type="radio"
@@ -49,7 +51,8 @@ export const ResetMethod: React.FC<ResetMethodProps> = ({ user, onCancel }) => {
 
         <label className="flex items-center justify-between p-3.5 bg-[#121214]/40 border border-neutral-800/60 rounded-xl cursor-pointer hover:bg-neutral-800/20 transition-all select-none">
           <span className="text-sm font-medium text-neutral-300">
-            Send code via SMS ({user.maskedPhone})
+            {l10n('Send code via SMS (')}
+            {user.maskedPhone})
           </span>
           <input
             type="radio"
@@ -66,7 +69,7 @@ export const ResetMethod: React.FC<ResetMethodProps> = ({ user, onCancel }) => {
           {isSending ? 'Sending...' : 'Continue'}
         </Button>
         <Button variant="secondary" onClick={onCancel} disabled={isSending}>
-          Isn't that you?
+          {l10n("Isn't that you?")}
         </Button>
       </div>
     </div>

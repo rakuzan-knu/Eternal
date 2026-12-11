@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLanguageStore } from '../../shared/lib/language/languageStore';
 import { LAW_ENFORCEMENT_DATA } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   Scale: <Scale className="w-4 h-4" />,
@@ -130,7 +131,7 @@ export const LawEnforcementPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-[#E0E0E6] font-sans antialiased selection:bg-purple-600 selection:text-white flex flex-col justify-between">
       <SEOHead
-        title="Law Enforcement Guidelines • Legal Process Requirements"
+        title={l10n('Law Enforcement Guidelines • Legal Process Requirements')}
         description={data.hero.description}
         canonical="/safety/law-enforcement"
         structuredData={{
@@ -253,7 +254,9 @@ export const LawEnforcementPage: React.FC = () => {
                     <span className="w-5 h-5 rounded-md bg-purple-950/80 border border-purple-800/50 flex items-center justify-center text-[10px]">
                       {section.number}
                     </span>
-                    <span>SECTION {section.number}</span>
+                    <span>
+                      {l10n('SECTION')} {section.number}
+                    </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                     {section.title}

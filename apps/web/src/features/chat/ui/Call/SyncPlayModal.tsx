@@ -42,6 +42,7 @@ import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useCallStore } from '../../model/callStore';
 import { useWatchTogetherStore, type WatchTogetherViewer } from '../../model/useWatchTogetherStore';
 import { watchTogetherApi, type WatchTogetherVideoItem } from '../../api/watchTogetherApi';
+import { l10n } from '@/shared/lib/i18n';
 
 declare global {
   interface Window {
@@ -1162,7 +1163,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Watch Together"
+      aria-label={l10n('Watch Together')}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-xl animate-in fade-in duration-200"
     >
       <div
@@ -1179,7 +1180,9 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-white tracking-tight">Watch Together</h3>
+                <h3 className="text-sm font-semibold text-white tracking-tight">
+                  {l10n('Watch Together')}
+                </h3>
               </div>
               <p className="text-xs text-neutral-400 truncate max-w-xs sm:max-w-md">
                 {viewMode === 'player' && activeMedia ? activeMedia.title : 'Room Media Hub'}
@@ -1191,12 +1194,14 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
             {/* Live Viewers Avatar Stack ("Who is watching this video right now") */}
             {viewMode === 'player' && (
               <div
-                title="Watch Together participants"
+                title={l10n('Watch Together participants')}
                 className="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white/5 border border-white/10"
               >
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="hidden sm:inline">{storeViewers.length || 1} watching</span>
+                  <span className="hidden sm:inline">
+                    {storeViewers.length || 1} {l10n('watching')}
+                  </span>
                 </span>
                 <div className="flex items-center -space-x-2">
                   {storeViewers.slice(0, 4).map((viewer) => (
@@ -1231,8 +1236,8 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   }`}
                 >
                   <FolderSearch className="w-3.5 h-3.5 text-purple-300" />
-                  <span className="hidden sm:inline">Catalog / Queue</span>
-                  <span className="sm:hidden">Hub</span>
+                  <span className="hidden sm:inline">{l10n('Catalog / Queue')}</span>
+                  <span className="sm:hidden">{l10n('Hub')}</span>
                   {storeRoomQueue.length > 0 && (
                     <span className="px-1.5 py-0.2 bg-purple-500/30 text-purple-200 rounded-full text-[10px] font-bold">
                       {storeRoomQueue.length}
@@ -1248,7 +1253,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   }}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-neutral-800/60 hover:bg-neutral-700 text-neutral-300 transition-colors border border-white/5"
                 >
-                  Back to Hub
+                  {l10n('Back to Hub')}
                 </button>
               </>
             )}
@@ -1256,7 +1261,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close Watch Together"
+              aria-label={l10n('Close Watch Together')}
               className="p-1.5 text-neutral-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors ml-1"
             >
               <X className="w-5 h-5" />
@@ -1280,7 +1285,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                 </div>
               ) : activeMedia.source === 'twitch' ? (
                 <iframe
-                  title="Twitch Player"
+                  title={l10n('Twitch Player')}
                   src={`https://player.twitch.tv/?channel=${activeMedia.id}&parent=${window.location.hostname}&autoplay=true`}
                   sandbox="allow-scripts allow-same-origin allow-popups"
                   className="w-full h-full border-0"
@@ -1331,7 +1336,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                     step={0.1}
                     value={currentTime}
                     onChange={(e) => handleSeek(parseFloat(e.target.value))}
-                    aria-label="Seek video"
+                    aria-label={l10n('Seek video')}
                     className="w-full h-1.5 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-purple-500 transition-all hover:h-2"
                   />
                 </div>
@@ -1346,7 +1351,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSkipTime(-10)}
-                    aria-label="Back 10 seconds"
+                    aria-label={l10n('Back 10 seconds')}
                     className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
@@ -1368,7 +1373,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSkipTime(10)}
-                    aria-label="Forward 10 seconds"
+                    aria-label={l10n('Forward 10 seconds')}
                     className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
                   >
                     <RotateCw className="w-4 h-4" />
@@ -1378,13 +1383,13 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                     <button
                       type="button"
                       onClick={handlePlayNextInQueue}
-                      aria-label="Next video in queue"
+                      aria-label={l10n('Next video in queue')}
                       title={`Up next: ${storeRoomQueue[0].title}`}
                       className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition-colors border border-white/5"
                     >
                       <SkipForward className="w-3.5 h-3.5 text-purple-400" />
                       <span className="hidden md:inline">
-                        Next: {storeRoomQueue[0].title.slice(0, 16)}...
+                        {l10n('Next:')} {storeRoomQueue[0].title.slice(0, 16)}...
                       </span>
                     </button>
                   )}
@@ -1410,7 +1415,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                         setVolume(val);
                         setIsMuted(val === 0);
                       }}
-                      aria-label="Volume"
+                      aria-label={l10n('Volume')}
                       className="w-16 sm:w-24 h-1 bg-neutral-800 rounded appearance-none cursor-pointer accent-purple-500"
                     />
                   </div>
@@ -1423,7 +1428,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   <button
                     type="button"
                     onClick={toggleFullscreen}
-                    aria-label="Full screen"
+                    aria-label={l10n('Full screen')}
                     className="p-2 text-neutral-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
                   >
                     {isFullscreen ? (
@@ -1463,7 +1468,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   }`}
                 >
                   <YoutubeIcon className="w-3.5 h-3.5 text-red-400" />
-                  YouTube
+                  {l10n('YouTube')}
                 </button>
 
                 <button
@@ -1476,7 +1481,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   }`}
                 >
                   <Link2 className="w-3.5 h-3.5 text-cyan-400" />
-                  Direct Link / Stream
+                  {l10n('Direct Link / Stream')}
                 </button>
 
                 <button
@@ -1489,7 +1494,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   }`}
                 >
                   <ListMusic className="w-3.5 h-3.5 text-amber-400" />
-                  Room Queue
+                  {l10n('Room Queue')}
                   {storeRoomQueue.length > 0 && (
                     <span className="ml-1 px-1.5 py-0.2 bg-purple-500/20 text-purple-300 rounded-full text-[10px]">
                       {storeRoomQueue.length}
@@ -1504,7 +1509,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                   <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
-                    placeholder="Search YouTube videos..."
+                    placeholder={l10n('Search YouTube videos...')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full bg-black/40 border border-white/10 rounded-xl pl-9 pr-8 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500 transition-colors"
@@ -1674,13 +1679,13 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                                     className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-medium transition-colors shadow-[0_0_10px_rgba(168,85,247,0.25)]"
                                   >
                                     <Play className="w-3.5 h-3.5 fill-current" />
-                                    Play
+                                    {l10n('Play')}
                                   </button>
 
                                   <button
                                     type="button"
                                     onClick={() => handleAddToQueue(video)}
-                                    title="Add to room queue"
+                                    title={l10n('Add to room queue')}
                                     className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors border border-white/5"
                                   >
                                     <Plus className="w-4 h-4" />
@@ -1698,9 +1703,9 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                           <div className="inline-flex p-3 rounded-2xl bg-neutral-900 text-neutral-500">
                             <YoutubeIcon className="w-8 h-8" />
                           </div>
-                          <p className="text-sm text-neutral-400">No videos found</p>
+                          <p className="text-sm text-neutral-400">{l10n('No videos found')}</p>
                           <p className="text-xs text-neutral-500">
-                            Try changing your search query or choose another category
+                            {l10n('Try changing your search query or choose another category')}
                           </p>
                         </div>
                       )}
@@ -1717,10 +1722,10 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                       <Link2 className="w-6 h-6" />
                     </div>
                     <h4 className="text-base font-semibold text-white">
-                      Direct Video Stream or Broadcast
+                      {l10n('Direct Video Stream or Broadcast')}
                     </h4>
                     <p className="text-xs text-neutral-400">
-                      Paste a direct link to a video or supported platform
+                      {l10n('Paste a direct link to a video or supported platform')}
                     </p>
                   </div>
 
@@ -1728,7 +1733,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                     <div className="relative">
                       <input
                         type="url"
-                        placeholder="https://example.com/video.mp4 or .m3u8, Twitch..."
+                        placeholder={l10n('https://example.com/video.mp4 or .m3u8, Twitch...')}
                         value={directUrlInput}
                         onChange={(e) => setDirectUrlInput(e.target.value)}
                         className="w-full bg-neutral-900/90 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-cyan-500 transition-colors"
@@ -1749,16 +1754,16 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="px-1.5 py-0.5 rounded bg-white/5 font-mono text-[10px]">
-                          .mp4
+                          {l10n('.mp4')}
                         </span>
                         <span className="px-1.5 py-0.5 rounded bg-white/5 font-mono text-[10px]">
-                          .webm
+                          {l10n('.webm')}
                         </span>
                         <span className="px-1.5 py-0.5 rounded bg-white/5 font-mono text-[10px]">
-                          .m3u8 (HLS)
+                          {l10n('.m3u8 (HLS)')}
                         </span>
                         <span className="px-1.5 py-0.5 rounded bg-white/5 font-mono text-[10px]">
-                          Twitch
+                          {l10n('Twitch')}
                         </span>
                       </div>
                     </div>
@@ -1771,12 +1776,12 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                       {isResolvingDirectUrl ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          Checking and resolving stream...
+                          {l10n('Checking and resolving stream...')}
                         </>
                       ) : (
                         <>
                           <Play className="w-4 h-4 fill-current" />
-                          Verify and launch for everyone
+                          {l10n('Verify and launch for everyone')}
                         </>
                       )}
                     </button>
@@ -1789,9 +1794,11 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-semibold text-white">Room Playback Queue</h4>
+                      <h4 className="text-sm font-semibold text-white">
+                        {l10n('Room Playback Queue')}
+                      </h4>
                       <p className="text-xs text-neutral-400">
-                        Videos will automatically play in order for all participants
+                        {l10n('Videos will automatically play in order for all participants')}
                       </p>
                     </div>
                     {storeRoomQueue.length > 0 && (
@@ -1803,7 +1810,7 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                         }}
                         className="text-xs text-red-400 hover:text-red-300 transition-colors"
                       >
-                        Clear queue
+                        {l10n('Clear queue')}
                       </button>
                     )}
                   </div>
@@ -1813,16 +1820,16 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                       <div className="inline-flex p-3 rounded-2xl bg-neutral-900 text-neutral-500">
                         <ListMusic className="w-8 h-8" />
                       </div>
-                      <p className="text-sm text-neutral-400">Room queue is empty</p>
+                      <p className="text-sm text-neutral-400">{l10n('Room queue is empty')}</p>
                       <p className="text-xs text-neutral-500">
-                        Add videos from YouTube search or via link using the "+" button
+                        {l10n('Add videos from YouTube search or via link using the "+" button')}
                       </p>
                       <button
                         type="button"
                         onClick={() => setActiveTab('youtube')}
                         className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium transition-colors"
                       >
-                        Go to search
+                        {l10n('Go to search')}
                       </button>
                     </div>
                   ) : (
@@ -1863,12 +1870,12 @@ export const SyncPlayModal: React.FC<SyncPlayModalProps> = ({
                               className="flex items-center gap-1 px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-medium transition-colors"
                             >
                               <Play className="w-3 h-3 fill-current" />
-                              Play
+                              {l10n('Play')}
                             </button>
                             <button
                               type="button"
                               onClick={() => handleRemoveFromQueue(item.id)}
-                              aria-label="Remove from queue"
+                              aria-label={l10n('Remove from queue')}
                               className="p-1.5 text-neutral-400 hover:text-red-400 rounded-lg hover:bg-white/5 transition-colors"
                             >
                               <Trash2 className="w-4 h-4" />

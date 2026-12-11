@@ -9,6 +9,7 @@ import Modal from '@/shared/ui/Modal';
 import { Link } from 'react-router-dom';
 import type { ReelItem } from '../api/reelsApi';
 import { useRecordReelShare } from '../api/reelsApi';
+import { l10n } from '@/shared/lib/i18n';
 
 export type ReelDirectMessageSender = (
   conversationId: string,
@@ -153,7 +154,7 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
       onClose={onClose}
       dismissible={!isSending}
       closeOnInputEscape
-      aria-label="Send reel to friends"
+      aria-label={l10n('Send reel to friends')}
     >
       {() => (
         <div
@@ -166,19 +167,19 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
               type="button"
               onClick={() => setIsSearchOpen((prev) => !prev)}
               className="p-1.5 rounded-full text-gray-600 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Search"
+              aria-label={l10n('Search')}
             >
               <Search className="w-5 h-5" />
             </button>
             <h2 className="text-gray-900 dark:text-white font-bold text-base sm:text-lg tracking-tight">
-              Share
+              {l10n('Share')}
             </h2>
             <button
               type="button"
               onClick={onClose}
               disabled={isSending}
               className="p-1.5 rounded-full text-gray-600 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Close"
+              aria-label={l10n('Close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -193,8 +194,8 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label="Search connections"
-                  placeholder="Search friends..."
+                  aria-label={l10n('Search connections')}
+                  placeholder={l10n('Search friends...')}
                   className="w-full pl-9 pr-3 py-1.5 bg-black/5 dark:bg-zinc-800/80 rounded-xl text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-zinc-400 focus:outline-hidden focus:ring-1 focus:ring-rose-500 border border-black/10 dark:border-white/10"
                   autoFocus
                 />
@@ -210,7 +211,7 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
               </div>
             ) : followingQuery.isError || followersQuery.isError ? (
               <div role="alert" className="text-sm text-center w-full space-y-2">
-                <p>Connections could not be loaded.</p>
+                <p>{l10n('Connections could not be loaded.')}</p>
                 <button
                   type="button"
                   className="underline cursor-pointer"
@@ -219,14 +220,14 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
                     void followersQuery.refetch();
                   }}
                 >
-                  Try again
+                  {l10n('Try again')}
                 </button>
               </div>
             ) : filteredFriends.length === 0 ? (
               <p className="text-gray-500 dark:text-zinc-500 text-xs text-center w-full py-4">
-                No connections found. Follow people to share with them here.
+                {l10n('No connections found. Follow people to share with them here.')}
                 <Link to="/search" className="block mt-2 text-purple-500 underline">
-                  Find people
+                  {l10n('Find people')}
                 </Link>
               </p>
             ) : (
@@ -279,9 +280,9 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
             <textarea
               value={messageText}
               onChange={(e) => setMessageText(e.target.value)}
-              aria-label="Message to include"
+              aria-label={l10n('Message to include')}
               disabled={isSending}
-              placeholder="Write a message..."
+              placeholder={l10n('Write a message...')}
               rows={2}
               className="w-full bg-transparent text-gray-900 dark:text-white text-sm placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-hidden resize-none px-1"
             />
@@ -305,10 +306,10 @@ export const ReelSendFriendsModal: React.FC<ReelSendFriendsModalProps> = ({
                 {isSending ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Sending...</span>
+                    <span>{l10n('Sending...')}</span>
                   </>
                 ) : (
-                  <span>Send</span>
+                  <span>{l10n('Send')}</span>
                 )}
               </button>
             </div>

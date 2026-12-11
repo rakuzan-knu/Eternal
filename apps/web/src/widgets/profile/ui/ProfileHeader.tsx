@@ -13,6 +13,7 @@ import { getBadgeById, Badge } from '@/entities/profile/model/badges';
 import { chatApi } from '@/features/chat/api/chatApi';
 import { ProfileSafetyMenu } from './ProfileSafetyMenu';
 import { useLocale } from '@/shared/lib/language/locale';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ProfileHeaderProps {
   decoration?: AvatarDecorationDto | null | undefined;
@@ -192,7 +193,7 @@ export default function ProfileHeader({
               }
             >
               <Edit3 size={14} />
-              <span>Edit</span>
+              <span>{l10n('Edit')}</span>
             </button>
           ) : (
             <>
@@ -208,7 +209,7 @@ export default function ProfileHeader({
                 }
               >
                 <MessageSquare size={14} />
-                <span>Message</span>
+                <span>{l10n('Message')}</span>
               </button>
               <FollowButton
                 authorId={userId}
@@ -224,7 +225,7 @@ export default function ProfileHeader({
 
         {chatError && (
           <p role="alert" className="mt-3 text-sm text-red-500 dark:text-red-400">
-            Could not open this conversation. Select Message to try again.
+            {l10n('Could not open this conversation. Select Message to try again.')}
           </p>
         )}
 
@@ -268,7 +269,7 @@ export default function ProfileHeader({
                       : 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300 border border-black/10 dark:border-white/5 tracking-tight'
                   }
                 >
-                  Follows You
+                  {l10n('Follows You')}
                 </span>
               )}
               {mappedBadges.length > 0 && (
@@ -298,7 +299,7 @@ export default function ProfileHeader({
                   hasProfileTheme ? 'text-gray-300' : 'text-gray-500 dark:text-gray-400'
                 }`}
               >
-                BIO
+                {l10n('BIO')}
               </span>
               {bio ? (
                 <div
@@ -315,8 +316,9 @@ export default function ProfileHeader({
                       : 'text-gray-500 dark:text-gray-400 italic'
                   }
                 >
-                  There is no bio yet. You can add a bio to your profile to let others know more
-                  about you.
+                  {l10n(
+                    'There is no bio yet. You can add a bio to your profile to let others know more about you.',
+                  )}
                 </p>
               )}
             </div>
@@ -333,7 +335,9 @@ export default function ProfileHeader({
               size={14}
               className={hasProfileTheme ? 'text-gray-300' : 'text-gray-400 dark:text-gray-500'}
             />
-            <span>Joined {formatJoinedDate(createdAt, locale)}</span>
+            <span>
+              {l10n('Joined')} {formatJoinedDate(createdAt, locale)}
+            </span>
           </div>
 
           <div
@@ -364,7 +368,7 @@ export default function ProfileHeader({
                     : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200 text-xs sm:text-sm font-medium transition-colors'
                 }
               >
-                Followers
+                {l10n('Followers')}
               </span>
             </button>
 
@@ -389,7 +393,7 @@ export default function ProfileHeader({
                     : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200 text-xs sm:text-sm font-medium transition-colors'
                 }
               >
-                Following
+                {l10n('Following')}
               </span>
             </button>
           </div>

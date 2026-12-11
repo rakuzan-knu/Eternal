@@ -4,6 +4,7 @@ import Modal from '@/shared/ui/Modal';
 import { useMusicHubStore } from '../model/useMusicHubStore';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import type { MusicPlaylist } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface EditPlaylistDetailsModalProps {
   isOpen: boolean;
@@ -88,7 +89,7 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/5">
             <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-              Edit details
+              {l10n('Edit details')}
             </h2>
             <button
               type="button"
@@ -126,7 +127,9 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
                   {/* Hover overlay: Spotify style pencil */}
                   <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-2 text-white transition-opacity">
                     <Edit3 size={24} className="text-white drop-shadow" />
-                    <span className="text-xs font-bold text-center px-2">Choose photo</span>
+                    <span className="text-xs font-bold text-center px-2">
+                      {l10n('Choose photo')}
+                    </span>
                   </div>
                 </div>
 
@@ -141,7 +144,7 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
                     className="flex items-center justify-center gap-1.5 text-xs text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition-colors py-1 cursor-pointer"
                   >
                     <Trash2 size={13} />
-                    <span>Remove cover</span>
+                    <span>{l10n('Remove cover')}</span>
                   </button>
                 )}
 
@@ -164,12 +167,12 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
                   {isPrivate ? (
                     <>
                       <Lock size={13} className="text-purple-600 dark:text-purple-400 shrink-0" />
-                      <span className="truncate">Make public</span>
+                      <span className="truncate">{l10n('Make public')}</span>
                     </>
                   ) : (
                     <>
                       <Globe size={13} className="text-gray-500 dark:text-gray-400 shrink-0" />
-                      <span className="truncate">Make private</span>
+                      <span className="truncate">{l10n('Make private')}</span>
                     </>
                   )}
                 </button>
@@ -179,13 +182,13 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs font-bold text-gray-700 dark:text-gray-300 tracking-wide">
-                    Name
+                    {l10n('Name')}
                   </label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="My Playlist"
+                    placeholder={l10n('My Playlist')}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-black/5 focus:bg-black/10 dark:bg-[#3e3e3e]/70 dark:focus:bg-[#333338] border border-black/10 dark:border-transparent dark:focus:border-white/30 text-sm font-semibold text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-none transition-all"
                     autoFocus
                   />
@@ -193,12 +196,12 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
 
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs font-bold text-gray-700 dark:text-gray-300 tracking-wide">
-                    Description
+                    {l10n('Description')}
                   </label>
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Add an optional description"
+                    placeholder={l10n('Add an optional description')}
                     rows={4}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-black/5 focus:bg-black/10 dark:bg-[#3e3e3e]/70 dark:focus:bg-[#333338] border border-black/10 dark:border-transparent dark:focus:border-white/30 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-none resize-none transition-all"
                   />
@@ -210,7 +213,7 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
                     disabled={!title.trim()}
                     className="px-8 py-3 rounded-full bg-gray-900 hover:bg-gray-800 text-white dark:bg-white dark:hover:bg-gray-100 dark:text-black text-sm font-bold shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    Save
+                    {l10n('Save')}
                   </button>
                 </div>
               </div>
@@ -219,8 +222,9 @@ export const EditPlaylistDetailsModal: React.FC<EditPlaylistDetailsModalProps> =
             {/* Bottom Disclaimer */}
             <div className="pt-4 mt-5 border-t border-black/10 dark:border-white/5">
               <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-snug">
-                By continuing, you agree to grant Eternal access to the selected image. Make sure
-                you have the right to use it.
+                {l10n(
+                  'By continuing, you agree to grant Eternal access to the selected image. Make sure you have the right to use it.',
+                )}
               </p>
             </div>
           </form>

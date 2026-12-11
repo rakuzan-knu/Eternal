@@ -11,6 +11,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { highlightMatches } from '@/shared/lib/highlightMatches';
 import { formatMessageTime } from '../lib/groupMessagesByDate';
 import type { MessageView, ConversationView } from '../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MessageSearchPanelProps {
   conversationId: string;
@@ -176,11 +177,11 @@ export default function MessageSearchPanel({
           <button
             onClick={requestClose}
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition-colors active:scale-90 cursor-pointer"
-            title="Close search"
+            title={l10n('Close search')}
           >
             <X size={18} />
           </button>
-          <h2 className="text-base font-bold text-white">Search</h2>
+          <h2 className="text-base font-bold text-white">{l10n('Search')}</h2>
         </div>
 
         {onOpenDatePicker && (
@@ -191,7 +192,7 @@ export default function MessageSearchPanel({
               onOpenDatePicker(rect);
             }}
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-purple-400 hover:bg-white/10 transition-colors cursor-pointer"
-            title="Jump to date"
+            title={l10n('Jump to date')}
           >
             <CalendarIcon size={17} />
           </button>
@@ -211,7 +212,7 @@ export default function MessageSearchPanel({
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search in chat..."
+              placeholder={l10n('Search in chat...')}
               className="w-full h-10 pl-10 pr-24 rounded-full bg-white/5 border border-white/5 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/20 transition-colors"
             />
             {trimmed && (
@@ -234,7 +235,7 @@ export default function MessageSearchPanel({
       {/* "Search messages in" Chat Selector Row */}
       <div className="relative px-4 pb-2 z-20">
         <div className="flex items-center justify-between text-[11px] font-medium text-gray-400 mb-1 px-1">
-          <span>Search messages in</span>
+          <span>{l10n('Search messages in')}</span>
         </div>
 
         {/* Trigger Button */}
@@ -282,7 +283,7 @@ export default function MessageSearchPanel({
                   setSelectedConversationId(conversationId);
                   closeChatMenu();
                 }}
-                title="Reset to this chat"
+                title={l10n('Reset to this chat')}
                 className="w-5 h-5 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <X size={12} />
@@ -307,7 +308,7 @@ export default function MessageSearchPanel({
                     type="text"
                     value={chatFilterQuery}
                     onChange={(e) => setChatFilterQuery(e.target.value)}
-                    placeholder="Filter chats..."
+                    placeholder={l10n('Filter chats...')}
                     className="w-full h-7 px-2.5 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/5 text-xs text-gray-900 dark:text-white placeholder:text-gray-500 focus:outline-none focus:border-primary-500/40 transition-colors"
                   />
                 </div>
@@ -354,10 +355,10 @@ export default function MessageSearchPanel({
                       )}
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold truncate text-gray-900 dark:text-white">
-                          This Chat
+                          {l10n('This Chat')}
                         </p>
                         <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">
-                          Current conversation
+                          {l10n('Current conversation')}
                         </p>
                       </div>
                     </div>
@@ -436,14 +437,14 @@ export default function MessageSearchPanel({
             <div className="relative mb-4 flex items-center justify-center">
               <TelegramAppleEmoji emoji="🔍" size={80} playAnimation={true} />
             </div>
-            <p className="text-sm font-medium text-gray-400">Search for messages</p>
+            <p className="text-sm font-medium text-gray-400">{l10n('Search for messages')}</p>
           </div>
         )}
 
         {/* State B: Loading state -> Telegram style skeleton shimmer rows */}
         {isLoading && (
           <div className="space-y-3 px-2 py-2 animate-fadeIn">
-            <p className="text-xs text-gray-400 font-medium px-2 mb-1">Loading...</p>
+            <p className="text-xs text-gray-400 font-medium px-2 mb-1">{l10n('Loading...')}</p>
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
@@ -481,7 +482,9 @@ export default function MessageSearchPanel({
             <div className="relative mb-4 flex items-center justify-center">
               <TelegramAppleEmoji emoji="🦆" size={88} playAnimation={true} />
             </div>
-            <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">No Results</h3>
+            <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">
+              {l10n('No Results')}
+            </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 max-w-[240px] leading-relaxed">
               There were no results for &ldquo;{trimmed}&rdquo;.
             </p>
@@ -492,7 +495,8 @@ export default function MessageSearchPanel({
         {trimmed && !isLoading && results.length > 0 && (
           <div className="px-1 pb-4 animate-fadeIn">
             <p className="text-xs text-gray-400 font-medium px-2 mb-2">
-              {results.length} message{results.length === 1 ? '' : 's'} found
+              {results.length} {l10n('message')}
+              {results.length === 1 ? '' : 's'} {l10n('found')}
             </p>
 
             <div className="flex flex-col gap-0.5">

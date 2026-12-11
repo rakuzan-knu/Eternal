@@ -31,6 +31,7 @@ import Avatar from '../../../shared/ui/Avatar';
 import DeleteMessageModal from './DeleteMessageModal';
 import { formatFullMessageDate } from '../lib/groupMessagesByDate';
 import { isVideoAttachment, formatVideoTime } from '../lib/chatMediaUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface MediaLightboxProps {
   items: MediaItem[];
@@ -711,7 +712,7 @@ export default function MediaLightbox({
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(true)}
-              title="Delete"
+              title={l10n('Delete')}
               className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
             >
               <Trash2 size={18} />
@@ -723,7 +724,7 @@ export default function MediaLightbox({
             <button
               type="button"
               onClick={() => onForward(current.message)}
-              title="Forward"
+              title={l10n('Forward')}
               className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
             >
               <CornerUpRight size={18} />
@@ -753,7 +754,7 @@ export default function MediaLightbox({
           <button
             type="button"
             onClick={handleDownload}
-            title="Download"
+            title={l10n('Download')}
             className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
           >
             <Download size={18} />
@@ -763,7 +764,7 @@ export default function MediaLightbox({
           <button
             type="button"
             onClick={handleRotate}
-            title="Turn 90°"
+            title={l10n('Turn 90°')}
             className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
           >
             <RotateCw size={18} />
@@ -783,7 +784,7 @@ export default function MediaLightbox({
           <button
             type="button"
             onClick={requestClose}
-            title="Close"
+            title={l10n('Close')}
             className="w-9 h-9 flex items-center justify-center rounded-full text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
           >
             <X size={18} />
@@ -803,7 +804,7 @@ export default function MediaLightbox({
           <button
             type="button"
             onClick={() => onIndexChange(index - 1)}
-            title="Previous"
+            title={l10n('Previous')}
             className="absolute left-4 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 text-white transition-all active:scale-90"
           >
             <ChevronLeft size={22} />
@@ -874,7 +875,7 @@ export default function MediaLightbox({
                 <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-3">
                   <ImageOff size={28} className="text-gray-400" />
                 </div>
-                <p className="text-sm font-semibold text-white">Image unavailable</p>
+                <p className="text-sm font-semibold text-white">{l10n('Image unavailable')}</p>
                 <p className="text-xs text-gray-400 mt-1 max-w-[220px] truncate">
                   {current.attachment.fileName || 'Media file not found'}
                 </p>
@@ -910,7 +911,7 @@ export default function MediaLightbox({
           <button
             type="button"
             onClick={() => onIndexChange(index + 1)}
-            title="Next"
+            title={l10n('Next')}
             className="absolute right-4 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 text-white transition-all active:scale-90"
           >
             <ChevronRight size={22} />
@@ -1029,7 +1030,7 @@ export default function MediaLightbox({
                 <button
                   type="button"
                   onClick={() => setIsSpeedMenuOpen((prev) => !prev)}
-                  title="Playback Speed"
+                  title={l10n('Playback Speed')}
                   className={`px-1.5 py-0.5 rounded border text-[11px] font-bold transition-all active:scale-90 cursor-pointer ${
                     playbackRate !== 1
                       ? 'border-[#8774e1] text-[#a898f8] bg-[#8774e1]/15'
@@ -1109,7 +1110,7 @@ export default function MediaLightbox({
         >
           <button
             type="button"
-            title="Zoom out"
+            title={l10n('Zoom out')}
             onClick={() => {
               setZoom((prev) => {
                 const next = Math.max(1, Math.round((prev - 0.25) * 100) / 100);
@@ -1138,7 +1139,7 @@ export default function MediaLightbox({
 
           <button
             type="button"
-            title="Zoom in"
+            title={l10n('Zoom in')}
             onClick={() => {
               setZoom((prev) => Math.min(3.5, Math.round((prev + 0.25) * 100) / 100));
             }}

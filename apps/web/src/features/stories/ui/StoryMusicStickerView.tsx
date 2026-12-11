@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Music } from 'lucide-react';
 import type { AudioOverlay } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface StoryMusicStickerViewProps {
   overlay: AudioOverlay;
@@ -34,7 +35,7 @@ export const StoryMusicStickerView: React.FC<StoryMusicStickerViewProps> = ({
           <Music size={11} className="text-white" />
         </div>
         <div className="flex items-center gap-1.5 text-xs font-bold text-white/90">
-          <span>Audio only</span>
+          <span>{l10n('Audio only')}</span>
           <span className="text-white/40">•</span>
           <span className="truncate max-w-[120px] font-medium text-white/70">{overlay.title}</span>
         </div>

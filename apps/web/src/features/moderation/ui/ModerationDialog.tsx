@@ -20,6 +20,7 @@ import {
   REASON_PRESETS,
   RESTRICTION_LABEL,
 } from '../model/labels';
+import { l10n } from '@/shared/lib/i18n';
 
 const MIN_REASON = 3;
 const MAX_REASON = 500;
@@ -168,7 +169,7 @@ function ModerationDialogBody({
             <button
               type="button"
               onClick={requestClose}
-              aria-label="Close"
+              aria-label={l10n('Close')}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
             >
               <X size={16} />
@@ -177,7 +178,9 @@ function ModerationDialogBody({
 
           {target.kind === 'restrict' && (
             <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 text-xs font-medium text-slate-300">What to restrict</legend>
+              <legend className="mb-2 text-xs font-medium text-slate-300">
+                {l10n('What to restrict')}
+              </legend>
               <div className="grid grid-cols-2 gap-2">
                 {restrictionTypes.map((type) => (
                   <label
@@ -205,10 +208,12 @@ function ModerationDialogBody({
 
           {target.kind !== 'content' && (
             <fieldset>
-              <legend className="mb-2 text-xs font-medium text-slate-300">For how long</legend>
+              <legend className="mb-2 text-xs font-medium text-slate-300">
+                {l10n('For how long')}
+              </legend>
               {durations.length === 0 ? (
                 <p className="text-sm text-slate-400">
-                  Your role has no durations for this action.
+                  {l10n('Your role has no durations for this action.')}
                 </p>
               ) : (
                 <div className="flex flex-wrap gap-2">
@@ -239,9 +244,9 @@ function ModerationDialogBody({
 
           <div className="flex flex-col gap-2">
             <label htmlFor={reasonId} className="text-xs font-medium text-slate-300">
-              Reason{' '}
+              {l10n('Reason')}{' '}
               <span className="text-slate-500">
-                (shown to the person and kept in the audit log)
+                {l10n('(shown to the person and kept in the audit log)')}
               </span>
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -264,7 +269,7 @@ function ModerationDialogBody({
               required
               minLength={MIN_REASON}
               maxLength={MAX_REASON}
-              placeholder="Describe what rule was broken"
+              placeholder={l10n('Describe what rule was broken')}
               className="resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
             />
           </div>
@@ -281,7 +286,7 @@ function ModerationDialogBody({
               onClick={requestClose}
               className="rounded-xl px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="submit"

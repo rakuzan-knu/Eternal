@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, Users } from 'lucide-react';
 import Avatar from '../../../shared/ui/Avatar';
 import { usePollVoters, type PollVoterGroup } from '../model/usePollVoters';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PollVotersModalProps {
   postId: string | number;
@@ -33,12 +34,12 @@ export function PollVotersModal({ postId, options, onClose }: PollVotersModalPro
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] shrink-0">
           <div className="flex items-center gap-2">
             <Users size={18} className="text-purple-400" />
-            <h3 className="text-white font-bold text-base">Who voted</h3>
+            <h3 className="text-white font-bold text-base">{l10n('Who voted')}</h3>
           </div>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
-            title="Close"
+            title={l10n('Close')}
           >
             <X size={18} />
           </button>
@@ -46,7 +47,7 @@ export function PollVotersModal({ postId, options, onClose }: PollVotersModalPro
 
         <div className="overflow-y-auto mt-4 pr-1 space-y-5 flex-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-white/10 [&::-webkit-scrollbar-thumb]:rounded-full">
           {isLoading ? (
-            <p className="text-gray-500 text-sm text-center py-8">Loading voters...</p>
+            <p className="text-gray-500 text-sm text-center py-8">{l10n('Loading voters...')}</p>
           ) : (
             options.map((option) => {
               const voters =
@@ -65,7 +66,9 @@ export function PollVotersModal({ postId, options, onClose }: PollVotersModalPro
                     </span>
                   </div>
                   {voters.length === 0 ? (
-                    <p className="text-xs text-gray-500 italic py-1">No one voted yet..</p>
+                    <p className="text-xs text-gray-500 italic py-1">
+                      {l10n('No one voted yet..')}
+                    </p>
                   ) : (
                     <div className="flex flex-col gap-2 pt-1">
                       {voters.map((v: PollVoterGroup['voters'][number]) => (

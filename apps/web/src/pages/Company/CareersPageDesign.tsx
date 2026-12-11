@@ -11,6 +11,7 @@ import { JobDetailsModal } from './ui/JobDetailsModal';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 
 import { ExperienceSection, FunPartySection, FAQSection } from './ui/CareersExtraSections';
+import { l10n } from '@/shared/lib/i18n';
 
 export const CareersPageDesign: React.FC = () => {
   const { currentLanguage } = useLanguageStore();
@@ -143,14 +144,17 @@ export const CareersPageDesign: React.FC = () => {
                   E
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-white">Global Social Synchrony</h4>
+                  <h4 className="font-bold text-base text-white">
+                    {l10n('Global Social Synchrony')}
+                  </h4>
                   <span className="text-xs text-purple-300 font-mono">Kyiv & Remote Team</span>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 text-xs text-neutral-200 leading-relaxed">
-                "Building with passionate contributors who truly love social media and want to push
-                the boundaries of real-time communication."
+                {l10n(
+                  '"Building with passionate contributors who truly love social media and want to push the boundaries of real-time communication."',
+                )}
               </div>
             </div>
           </div>
@@ -186,12 +190,18 @@ export const CareersPageDesign: React.FC = () => {
 
               <div className="flex flex-col gap-2.5">
                 <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-200">
-                  <strong className="text-white block mb-0.5">Community-Driven Roadmap</strong>
-                  Every feature, audio room format, and reaction starts with contributor ideas.
+                  <strong className="text-white block mb-0.5">
+                    {l10n('Community-Driven Roadmap')}
+                  </strong>
+                  {l10n(
+                    'Every feature, audio room format, and reaction starts with contributor ideas.',
+                  )}
                 </div>
                 <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-200">
-                  <strong className="text-white block mb-0.5">Transparent Development</strong>
-                  Open codebase discussions and peer code reviews for all team members.
+                  <strong className="text-white block mb-0.5">
+                    {l10n('Transparent Development')}
+                  </strong>
+                  {l10n('Open codebase discussions and peer code reviews for all team members.')}
                 </div>
               </div>
             </div>

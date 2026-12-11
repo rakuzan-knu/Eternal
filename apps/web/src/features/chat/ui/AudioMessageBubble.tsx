@@ -6,6 +6,7 @@ import { samplePeaks, formatVoiceDuration, formatVoiceTime } from '../lib/wavefo
 import { WaveformRenderer } from './WaveformRenderer';
 import type { ChatThemeConfig } from '../model/chatTheme';
 import type { ContrastTheme } from '../lib/themeUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface AudioMessageBubbleProps {
   attachment: (AttachmentView | (Partial<AttachmentView> & { id: string; url: string })) & {
@@ -220,7 +221,7 @@ export function AudioMessageBubble({
                   ? 'bg-black/10 hover:bg-black/20 text-slate-900'
                   : 'bg-white/10 hover:bg-white/20 text-purple-200'
               }`}
-              title="Toggle playback speed"
+              title={l10n('Toggle playback speed')}
             >
               {storePlaybackRate}x
             </button>

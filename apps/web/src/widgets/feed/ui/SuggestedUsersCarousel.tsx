@@ -12,6 +12,7 @@ import {
   useDismissSuggestedUser,
 } from '@/entities/user/model/useSuggestedUsers';
 import type { FollowUserSummary } from '@/features/follow/api/followApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SuggestedUsersCarouselProps {
   title?: string;
@@ -104,7 +105,7 @@ export function SuggestedUsersCarousel({
       <div
         className="w-full py-4 flex flex-col gap-3"
         role="status"
-        aria-label="Loading suggested users"
+        aria-label={l10n('Loading suggested users')}
       >
         <div className="flex items-center justify-between px-2">
           <SkeletonBone className="h-4 w-32 rounded-lg" />
@@ -145,7 +146,7 @@ export function SuggestedUsersCarousel({
           className="text-xs text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white flex items-center gap-1 transition-colors"
         >
           <Compass className="w-3.5 h-3.5 text-purple-400" />
-          <span>See all</span>
+          <span>{l10n('See all')}</span>
         </Link>
       </div>
 
@@ -156,7 +157,7 @@ export function SuggestedUsersCarousel({
           <button
             type="button"
             onClick={() => scrollByAmount(-220)}
-            aria-label="Scroll left"
+            aria-label={l10n('Scroll left')}
             className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white dark:bg-[#111115]/90 dark:hover:bg-black/95 border border-black/10 dark:border-white/15 backdrop-blur-xl text-gray-800 dark:text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -168,7 +169,7 @@ export function SuggestedUsersCarousel({
           <button
             type="button"
             onClick={() => scrollByAmount(220)}
-            aria-label="Scroll right"
+            aria-label={l10n('Scroll right')}
             className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white dark:bg-[#111115]/90 dark:hover:bg-black/95 border border-black/10 dark:border-white/15 backdrop-blur-xl text-gray-800 dark:text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all"
           >
             <ChevronRight className="w-4 h-4" />
@@ -228,7 +229,7 @@ function SuggestedCreatorCard({
       <button
         type="button"
         onClick={onDismiss}
-        title="Hide recommendation"
+        title={l10n('Hide recommendation')}
         aria-label={`Hide recommendation for ${user.username}`}
         className="absolute top-3 right-3 p-1 rounded-full text-gray-400 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-90 transition-all z-10"
       >

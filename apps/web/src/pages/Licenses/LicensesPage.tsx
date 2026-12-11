@@ -5,6 +5,7 @@ import { SEOHead } from '../../shared/seo';
 import { LICENSES_DATA, FONTS_DATA, LicenseGroup } from './data/licensesData';
 import { useLanguageStore } from '../../shared/lib/language/languageStore';
 import { ExternalLink, Search, Copy, Check, FileCode2, Type, Code2, X } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 const TRANSLATIONS: Record<
   string,
@@ -260,7 +261,7 @@ export const LicensesPage: React.FC = () => {
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white"
-                title="Clear search"
+                title={l10n('Clear search')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -311,7 +312,7 @@ export const LicensesPage: React.FC = () => {
                         {group.licenseName}
                       </h3>
                       <span className="text-xs text-neutral-400 font-mono">
-                        {group.packages.length} packages under this license
+                        {group.packages.length} {l10n('packages under this license')}
                       </span>
                     </div>
                   </div>
@@ -322,9 +323,9 @@ export const LicensesPage: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-800/40 text-xs font-bold text-purple-300 transition-all hover:text-white"
-                      title="View Official OSI License"
+                      title={l10n('View Official OSI License')}
                     >
-                      <span>Official License</span>
+                      <span>{l10n('Official License')}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
 
@@ -332,7 +333,7 @@ export const LicensesPage: React.FC = () => {
                       type="button"
                       onClick={() => handleCopyLicense(group.licenseName, group.licenseText)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-800/40 text-xs font-bold text-purple-200 transition-all active:scale-95"
-                      title="Copy full license text"
+                      title={l10n('Copy full license text')}
                     >
                       {copiedLicense === group.licenseName ? (
                         <>
@@ -418,9 +419,9 @@ export const LicensesPage: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-800/40 text-xs font-bold text-purple-300 transition-all hover:text-white"
-                      title="View Official OFL FAQ & License"
+                      title={l10n('View Official OFL FAQ & License')}
                     >
-                      <span>OFL FAQ</span>
+                      <span>{l10n('OFL FAQ')}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
 
@@ -428,7 +429,7 @@ export const LicensesPage: React.FC = () => {
                       type="button"
                       onClick={() => handleCopyLicense('OFL-1.1', filteredFonts.licenseText)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-800/40 text-xs font-bold text-purple-200 transition-all active:scale-95"
-                      title="Copy full SIL OFL license text"
+                      title={l10n('Copy full SIL OFL license text')}
                     >
                       {copiedLicense === 'OFL-1.1' ? (
                         <>

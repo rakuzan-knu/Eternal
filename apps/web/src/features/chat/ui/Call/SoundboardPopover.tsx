@@ -31,6 +31,7 @@ import { useCall } from '../../model/CallContext';
 import { useCallStore } from '../../model/callStore';
 import { Slider } from '@/shared/ui/Slider';
 import { TelegramAppleEmoji } from './TelegramAppleEmoji';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SoundboardPopoverProps {
   isOpen: boolean;
@@ -292,7 +293,7 @@ export function SoundboardPopover({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search sounds..."
+              placeholder={l10n('Search sounds...')}
               className="w-full h-9 pl-9 pr-7 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-purple-500/50 focus:bg-white/10 transition"
             />
             {searchQuery && (
@@ -326,7 +327,7 @@ export function SoundboardPopover({
             {isVolumeSliderOpen && (
               <div className="absolute right-0 top-full mt-2 w-48 p-3 rounded-2xl bg-zinc-950/95 border border-white/10 shadow-2xl backdrop-blur-xl z-30 animate-in fade-in zoom-in-95">
                 <div className="flex items-center justify-between text-xs text-zinc-300 mb-2">
-                  <span>Volume</span>
+                  <span>{l10n('Volume')}</span>
                   <span className="font-mono text-zinc-400">
                     {isSoundboardMuted ? '0%' : `${Math.round(soundboardVolume * 100)}%`}
                   </span>
@@ -341,7 +342,7 @@ export function SoundboardPopover({
                     setSoundboardVolume(val / 100);
                   }}
                   formatTooltip={(v) => `${v}%`}
-                  aria-label="Soundboard volume"
+                  aria-label={l10n('Soundboard volume')}
                 />
                 <button
                   type="button"
@@ -401,11 +402,15 @@ export function SoundboardPopover({
             {searchResults !== null ? (
               <div>
                 <div className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2.5 flex items-center justify-between">
-                  <span>Search results ({searchResults.length})</span>
+                  <span>
+                    {l10n('Search results (')}
+                    {searchResults.length})
+                  </span>
                 </div>
                 {searchResults.length === 0 ? (
                   <div className="py-12 text-center text-xs text-zinc-500">
-                    No results found for "{searchQuery}"
+                    {l10n('No results found for "')}
+                    {searchQuery}"
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
@@ -448,13 +453,16 @@ export function SoundboardPopover({
                         }`}
                       />
                       <Star size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>Favorites ({favoriteItems.length})</span>
+                      <span>
+                        {l10n('Favorites (')}
+                        {favoriteItems.length})
+                      </span>
                     </button>
                   </div>
                   {!collapsedSections['favorites'] &&
                     (favoriteItems.length === 0 ? (
                       <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center text-xs text-zinc-500">
-                        Click the star on any sound to add it here
+                        {l10n('Click the star on any sound to add it here')}
                       </div>
                     ) : (
                       <div className="grid grid-cols-2 gap-2 animate-in fade-in duration-150">
@@ -490,7 +498,10 @@ export function SoundboardPopover({
                           }`}
                         />
                         <Clock size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                        <span>Recent ({recentItems.length})</span>
+                        <span>
+                          {l10n('Recent (')}
+                          {recentItems.length})
+                        </span>
                       </button>
                     </div>
                     {!collapsedSections['recent'] && (
@@ -531,7 +542,7 @@ export function SoundboardPopover({
                         className="text-zinc-400 group-hover:text-zinc-200"
                       />
                       <span>
-                        Chat Sounds {conversationTitle ? `"${conversationTitle}"` : ''} (
+                        {l10n('Chat Sounds')} {conversationTitle ? `"${conversationTitle}"` : ''} (
                         {currentChatSounds.length})
                       </span>
                     </button>
@@ -545,14 +556,14 @@ export function SoundboardPopover({
                         className="flex items-center gap-1 text-[11px] font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded-lg border border-white/10 transition"
                       >
                         <Plus size={12} />
-                        <span>Add sound</span>
+                        <span>{l10n('Add sound')}</span>
                       </button>
                     )}
                   </div>
                   {!collapsedSections['chat'] &&
                     (currentChatSounds.length === 0 ? (
                       <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 text-center text-xs text-zinc-400">
-                        <p>This chat has no custom sounds yet.</p>
+                        <p>{l10n('This chat has no custom sounds yet.')}</p>
                         <button
                           type="button"
                           onClick={() => {
@@ -561,7 +572,7 @@ export function SoundboardPopover({
                           }}
                           className="mt-2 text-[11px] text-zinc-300 hover:text-white font-semibold underline underline-offset-2"
                         >
-                          Upload a sound for this chat
+                          {l10n('Upload a sound for this chat')}
                         </button>
                       </div>
                     ) : (
@@ -602,7 +613,10 @@ export function SoundboardPopover({
                         }`}
                       />
                       <User size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>My Sounds ({mySounds.length})</span>
+                      <span>
+                        {l10n('My Sounds (')}
+                        {mySounds.length})
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -613,13 +627,13 @@ export function SoundboardPopover({
                       className="flex items-center gap-1 text-[11px] font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded-lg border border-white/10 transition"
                     >
                       <Plus size={12} />
-                      <span>Add sound</span>
+                      <span>{l10n('Add sound')}</span>
                     </button>
                   </div>
                   {!collapsedSections['my'] &&
                     (mySounds.length === 0 ? (
                       <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 text-center text-xs text-zinc-400">
-                        <p>Your personal sound library is empty.</p>
+                        <p>{l10n('Your personal sound library is empty.')}</p>
                         <button
                           type="button"
                           onClick={() => {
@@ -628,7 +642,7 @@ export function SoundboardPopover({
                           }}
                           className="mt-2 text-[11px] text-zinc-300 hover:text-white font-semibold underline underline-offset-2"
                         >
-                          Upload your sound (MP3, WAV, OGG)
+                          {l10n('Upload your sound (MP3, WAV, OGG)')}
                         </button>
                       </div>
                     ) : (
@@ -665,7 +679,7 @@ export function SoundboardPopover({
                         }`}
                       />
                       <Smile size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>Memes</span>
+                      <span>{l10n('Memes')}</span>
                     </button>
                   </div>
                   {!collapsedSections['memes'] && (
@@ -703,7 +717,7 @@ export function SoundboardPopover({
                         }`}
                       />
                       <Sparkles size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>Anime</span>
+                      <span>{l10n('Anime')}</span>
                     </button>
                   </div>
                   {!collapsedSections['anime'] && (
@@ -741,7 +755,7 @@ export function SoundboardPopover({
                         }`}
                       />
                       <Gamepad2 size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>Gaming</span>
+                      <span>{l10n('Gaming')}</span>
                     </button>
                   </div>
                   {!collapsedSections['gaming'] && (
@@ -779,7 +793,7 @@ export function SoundboardPopover({
                         }`}
                       />
                       <Flame size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>Reactions</span>
+                      <span>{l10n('Reactions')}</span>
                     </button>
                   </div>
                   {!collapsedSections['reactions'] && (
@@ -817,7 +831,7 @@ export function SoundboardPopover({
                         }`}
                       />
                       <Film size={13} className="text-zinc-400 group-hover:text-zinc-200" />
-                      <span>Cinematic SFX</span>
+                      <span>{l10n('Cinematic SFX')}</span>
                     </button>
                   </div>
                   {!collapsedSections['cinema'] && (
@@ -969,7 +983,7 @@ function SoundCard({
           {/* Preview Tooltip */}
           {showPreviewTooltip && (
             <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/15 text-[10px] font-semibold text-white whitespace-nowrap shadow-2xl pointer-events-none z-50 animate-in fade-in zoom-in-95">
-              Preview {sound.name}
+              {l10n('Preview')} {sound.name}
               <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-zinc-900" />
             </div>
           )}
@@ -1004,7 +1018,7 @@ function SoundCard({
               e.stopPropagation();
               onDelete();
             }}
-            title="Delete sound"
+            title={l10n('Delete sound')}
             className="opacity-0 group-hover:opacity-100 p-1 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/10 transition"
           >
             <Trash2 size={13} />
@@ -1176,7 +1190,9 @@ function AddSoundModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 border-b border-white/10">
-          <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">Add sound</h3>
+          <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">
+            {l10n('Add sound')}
+          </h3>
           <button
             type="button"
             onClick={onClose}
@@ -1199,7 +1215,7 @@ function AddSoundModal({
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Chat sounds
+                {l10n('Chat sounds')}
               </button>
               <button
                 type="button"
@@ -1210,7 +1226,7 @@ function AddSoundModal({
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                My sounds
+                {l10n('My sounds')}
               </button>
             </div>
           )}
@@ -1241,20 +1257,25 @@ function AddSoundModal({
                     {isPlayingPreview ? <Pause size={14} /> : <Play size={14} className="ml-0.5" />}
                   </button>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold truncate text-white">Audio ready</p>
+                    <p className="text-xs font-semibold truncate text-white">
+                      {l10n('Audio ready')}
+                    </p>
                     <p className="text-[10px] text-zinc-400 font-mono">
-                      {durationSec.toFixed(1)}s (up to 120s)
+                      {durationSec.toFixed(1)}
+                      {l10n('s (up to 120s)')}
                     </p>
                   </div>
                 </div>
-                <span className="text-[11px] text-purple-400 font-medium">Replace</span>
+                <span className="text-[11px] text-purple-400 font-medium">{l10n('Replace')}</span>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-1 text-zinc-400">
                 <UploadCloud size={24} className="text-purple-400" />
-                <span className="text-xs font-medium text-white mt-1">Click to select audio</span>
+                <span className="text-xs font-medium text-white mt-1">
+                  {l10n('Click to select audio')}
+                </span>
                 <span className="text-[10px] text-zinc-500">
-                  MP3, WAV, OGG up to 5MB, up to 2 min
+                  {l10n('MP3, WAV, OGG up to 5MB, up to 2 min')}
                 </span>
               </div>
             )}
@@ -1263,13 +1284,13 @@ function AddSoundModal({
           {/* Sound Name */}
           <div>
             <label className="block text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-1">
-              Sound Name
+              {l10n('Sound Name')}
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Bruh, Victory..."
+              placeholder={l10n('e.g. Bruh, Victory...')}
               maxLength={24}
               className="w-full h-9 px-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-purple-500 transition"
             />
@@ -1278,7 +1299,7 @@ function AddSoundModal({
           {/* Emoji Picker */}
           <div>
             <label className="block text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
-              Emoji
+              {l10n('Emoji')}
             </label>
             <div className="flex items-center gap-2">
               <div className="relative flex items-center">
@@ -1319,14 +1340,14 @@ function AddSoundModal({
               onClick={onClose}
               className="px-3.5 py-1.5 text-xs text-zinc-400 hover:text-white transition"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="submit"
               className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-xl transition shadow-lg shadow-purple-600/25 active:scale-95 flex items-center gap-1.5"
             >
               <Check size={14} />
-              <span>Save</span>
+              <span>{l10n('Save')}</span>
             </button>
           </div>
         </form>

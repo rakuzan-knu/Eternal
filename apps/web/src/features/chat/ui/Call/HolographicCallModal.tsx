@@ -7,6 +7,7 @@ import {
   WebGLGaussianSplatRenderer,
   GaussianSplat3D,
 } from '../../lib/webrtc/gaussianSplatStreamer';
+import { l10n } from '@/shared/lib/i18n';
 
 interface HolographicCallModalProps {
   isOpen: boolean;
@@ -175,14 +176,15 @@ export function HolographicCallModal({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-semibold text-white tracking-wide">
-                  3D Holographic Call (WebXR Gaussian Splatting)
+                  {l10n('3D Holographic Call (WebXR Gaussian Splatting)')}
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
-                  LiDAR 3D Stream
+                  {l10n('LiDAR 3D Stream')}
                 </span>
               </div>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Volumetric 3D avatar of {userName} with true head-tracking parallax
+                {l10n('Volumetric 3D avatar of')} {userName}{' '}
+                {l10n('with true head-tracking parallax')}
               </p>
             </div>
           </div>
@@ -209,7 +211,7 @@ export function HolographicCallModal({
             <button
               type="button"
               onClick={handleResetParallax}
-              title="Reset angle"
+              title={l10n('Reset angle')}
               className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 transition-colors"
             >
               <RotateCcw size={16} />
@@ -255,13 +257,14 @@ export function HolographicCallModal({
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-xs font-mono text-cyan-300">
               <Sparkles size={13} className="text-cyan-400" />
               <span>
-                Yaw: {(yaw * (180 / Math.PI)).toFixed(1)}° • Pitch:{' '}
-                {(pitch * (180 / Math.PI)).toFixed(1)}°
+                {l10n('Yaw:')} {(yaw * (180 / Math.PI)).toFixed(1)}
+                {l10n('° • Pitch:')} {(pitch * (180 / Math.PI)).toFixed(1)}°
               </span>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-xs font-mono text-emerald-300">
               <span>
-                {splatDensity} Gaussian Splats • ~20 KB/frame ({bandwidthKbps} kbps)
+                {splatDensity} {l10n('Gaussian Splats • ~20 KB/frame (')}
+                {bandwidthKbps} {l10n('kbps)')}
               </span>
             </div>
           </div>
@@ -271,7 +274,7 @@ export function HolographicCallModal({
             <div className="flex items-center gap-3">
               <span className="text-xs text-zinc-400 font-medium flex items-center gap-1.5">
                 <Sliders size={13} />
-                <span>Splat Density:</span>
+                <span>{l10n('Splat Density:')}</span>
               </span>
               <input
                 type="range"
@@ -286,7 +289,7 @@ export function HolographicCallModal({
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-xs text-zinc-400 font-medium">Zoom:</span>
+              <span className="text-xs text-zinc-400 font-medium">{l10n('Zoom:')}</span>
               <input
                 type="range"
                 min={0.6}

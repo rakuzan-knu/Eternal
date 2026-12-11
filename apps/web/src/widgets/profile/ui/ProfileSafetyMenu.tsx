@@ -4,6 +4,7 @@ import { useUserBlockStatus } from '@/entities/chat';
 import { useBlockUser, useUnblockUser, ReportConversationModal } from '@/features/chat';
 import DropdownMenu from '@/shared/ui/DropdownMenu';
 import Modal from '@/shared/ui/Modal';
+import { l10n } from '@/shared/lib/i18n';
 
 export function ProfileSafetyMenu({ userId, username }: { userId: string; username: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -44,7 +45,7 @@ export function ProfileSafetyMenu({ userId, username }: { userId: string; userna
         {menuOpen && (
           <DropdownMenu
             align="right"
-            aria-label="Profile actions"
+            aria-label={l10n('Profile actions')}
             onClose={() => setMenuOpen(false)}
             items={[
               {
@@ -86,7 +87,7 @@ export function ProfileSafetyMenu({ userId, username }: { userId: string; userna
               </p>
               {error && (
                 <p role="alert" className="mt-3 text-sm text-red-500">
-                  Could not update this account. Try again.
+                  {l10n('Could not update this account. Try again.')}
                 </p>
               )}
               <div className="flex justify-end gap-3 mt-6">
@@ -97,7 +98,7 @@ export function ProfileSafetyMenu({ userId, username }: { userId: string; userna
                   onClick={close}
                   className="min-h-11 px-4 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-50"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"

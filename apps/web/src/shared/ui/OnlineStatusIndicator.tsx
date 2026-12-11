@@ -10,6 +10,7 @@ import {
   getActivityMusicCover,
   formatActivityText,
 } from './activityIcons';
+import { l10n } from '@/shared/lib/i18n';
 
 interface OnlineStatusIndicatorProps {
   userId: string;
@@ -66,7 +67,9 @@ export default function OnlineStatusIndicator({
           title={`Playing ${formatted.fullText}`}
         >
           {showIcon && getActivityGameIcon(activity, 13)}
-          <span className="truncate max-w-[200px]">Playing {formatted.title}</span>
+          <span className="truncate max-w-[200px]">
+            {l10n('Playing')} {formatted.title}
+          </span>
         </span>
       );
     }
@@ -116,7 +119,7 @@ export default function OnlineStatusIndicator({
           : 'p-0.5 -bottom-1 -right-1';
     return (
       <span
-        aria-label="Playing a game"
+        aria-label={l10n('Playing a game')}
         title={`Playing ${activity?.title || 'game'}`}
         className={`${isStatic ? 'inline-flex' : `absolute ${badgePadding} bg-[#16161a] rounded-full`} flex items-center justify-center pointer-events-none drop-shadow-[0_0_6px_rgba(35,165,90,0.85)] z-10 ${className}`}
       >

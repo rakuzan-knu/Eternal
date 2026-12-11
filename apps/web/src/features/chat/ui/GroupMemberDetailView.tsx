@@ -21,6 +21,7 @@ import {
   useDemoteMember,
   useRemoveMember,
 } from '../model/useConversationMutations';
+import { l10n } from '@/shared/lib/i18n';
 
 interface GroupMemberDetailViewProps {
   conversation: ConversationView;
@@ -109,7 +110,7 @@ export default function GroupMemberDetailView({
             <span className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10">
               <MessageCircle size={17} />
             </span>
-            <span className="text-[11px] font-medium">Message</span>
+            <span className="text-[11px] font-medium">{l10n('Message')}</span>
           </button>
           <a
             href={`/${participant.user.username}`}
@@ -118,7 +119,7 @@ export default function GroupMemberDetailView({
             <span className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10">
               <UserRound size={17} />
             </span>
-            <span className="text-[11px] font-medium">Profile</span>
+            <span className="text-[11px] font-medium">{l10n('Profile')}</span>
           </a>
         </div>
 
@@ -139,7 +140,7 @@ export default function GroupMemberDetailView({
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors"
                 >
                   <ShieldOff size={17} className="text-gray-400" />
-                  <span className="text-sm font-medium">Remove as admin</span>
+                  <span className="text-sm font-medium">{l10n('Remove as admin')}</span>
                 </button>
               ) : (
                 <button
@@ -154,7 +155,7 @@ export default function GroupMemberDetailView({
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-gray-200 hover:bg-white/5 transition-colors"
                 >
                   <ShieldCheck size={17} className="text-gray-400" />
-                  <span className="text-sm font-medium">Make admin</span>
+                  <span className="text-sm font-medium">{l10n('Make admin')}</span>
                 </button>
               )}
               <button
@@ -170,7 +171,7 @@ export default function GroupMemberDetailView({
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-red-400 hover:bg-red-500/10 transition-colors"
               >
                 <UserX size={17} />
-                <span className="text-sm font-medium">Remove from group</span>
+                <span className="text-sm font-medium">{l10n('Remove from group')}</span>
               </button>
             </div>
           </>

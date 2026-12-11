@@ -20,6 +20,7 @@ import { authApi } from '@/features/auth/api/authApi';
 import Modal from '@/shared/ui/Modal';
 import { MenuItem } from './MenuItem';
 import { useExitPresence } from '@/shared/lib/useExitPresence';
+import { l10n } from '@/shared/lib/i18n';
 const ThemeMenuItem = lazy(() =>
   import('./ThemeSubmenu').then((m) => ({ default: m.ThemeMenuItem })),
 );
@@ -150,7 +151,7 @@ export function ProfileMenu({
             isSidebarExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 absolute'
           }`}
         >
-          More
+          {l10n('More')}
         </span>
       </button>
 
@@ -164,7 +165,7 @@ export function ProfileMenu({
         >
           <MenuItem
             icon={Settings}
-            label="Settings"
+            label={l10n('Settings')}
             onClick={() => {
               openEditProfile();
               setIsOpen(false);
@@ -172,7 +173,7 @@ export function ProfileMenu({
           />
           <MenuItem
             icon={Bookmark}
-            label="Saved"
+            label={l10n('Saved')}
             onClick={() => {
               setIsOpen(false);
               if (currentUser?.username) {
@@ -187,7 +188,7 @@ export function ProfileMenu({
           </Suspense>
           <MenuItem
             icon={AlertTriangle}
-            label="Problem report"
+            label={l10n('Problem report')}
             onClick={() => openModal('reportStep1')}
           />
 
@@ -195,7 +196,7 @@ export function ProfileMenu({
 
           <MenuItem
             icon={HelpCircle}
-            label="Help & Safety"
+            label={l10n('Help & Safety')}
             onClick={() => {
               navigate('/safety');
               setIsOpen(false);
@@ -203,7 +204,7 @@ export function ProfileMenu({
           />
           <MenuItem
             icon={FileText}
-            label="Terms of use"
+            label={l10n('Terms of use')}
             onClick={() => {
               navigate('/terms');
               setIsOpen(false);
@@ -211,7 +212,7 @@ export function ProfileMenu({
           />
           <MenuItem
             icon={ShieldCheck}
-            label="Privacy Policy"
+            label={l10n('Privacy Policy')}
             onClick={() => {
               navigate('/privacy');
               setIsOpen(false);
@@ -231,7 +232,7 @@ export function ProfileMenu({
 
           <MenuItem
             icon={LogOut}
-            label="Log out"
+            label={l10n('Log out')}
             danger
             onClick={() => openModal('logoutConfirm')}
           />
@@ -266,7 +267,7 @@ export function ProfileMenu({
                     <LogOut size={20} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold">Log out</h3>
+                    <h3 className="text-base font-bold">{l10n('Log out')}</h3>
                     <p className="text-xs text-gray-400">@{currentUser?.username || 'account'}</p>
                   </div>
                 </div>
@@ -274,15 +275,16 @@ export function ProfileMenu({
                   type="button"
                   onClick={close}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-                  aria-label="Close"
+                  aria-label={l10n('Close')}
                 >
                   <X size={16} />
                 </button>
               </div>
 
               <p className="text-sm text-gray-300 leading-relaxed">
-                Are you sure you want to log out? You can sign back in or switch to another account
-                at any time.
+                {l10n(
+                  'Are you sure you want to log out? You can sign back in or switch to another account at any time.',
+                )}
               </p>
 
               <div className="flex items-center justify-end gap-3 pt-2">
@@ -291,14 +293,14 @@ export function ProfileMenu({
                   onClick={close}
                   className="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/10 transition-colors cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmLogout}
                   className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-sm font-bold transition-all shadow-lg shadow-red-600/20 cursor-pointer"
                 >
-                  Log out
+                  {l10n('Log out')}
                 </button>
               </div>
             </div>

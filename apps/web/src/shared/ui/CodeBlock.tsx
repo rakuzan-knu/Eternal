@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import CodeSandboxPreview from './CodeSandboxPreview';
 import { isRunnableLanguage } from '../lib/codeSandboxUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CodeBlockProps {
   language?: string;
@@ -322,7 +323,7 @@ export default function CodeBlock({ language = '', value, className = '' }: Code
                 }`}
               >
                 <CodeIcon size={11} />
-                <span>Code</span>
+                <span>{l10n('Code')}</span>
               </button>
               <button
                 type="button"
@@ -334,7 +335,7 @@ export default function CodeBlock({ language = '', value, className = '' }: Code
                 }`}
               >
                 <Eye size={11} />
-                <span>Preview</span>
+                <span>{l10n('Preview')}</span>
               </button>
             </div>
           )}
@@ -358,17 +359,17 @@ export default function CodeBlock({ language = '', value, className = '' }: Code
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                 : 'text-gray-300 hover:text-white hover:bg-white/10 border border-transparent'
             }`}
-            title="Copy raw code"
+            title={l10n('Copy raw code')}
           >
             {isCopied ? (
               <>
                 <Check size={12} className="text-emerald-400 stroke-[2.5]" />
-                <span className="text-emerald-300">Copied!</span>
+                <span className="text-emerald-300">{l10n('Copied!')}</span>
               </>
             ) : (
               <>
                 <Copy size={12} />
-                <span>Copy</span>
+                <span>{l10n('Copy')}</span>
               </>
             )}
           </button>
@@ -458,12 +459,15 @@ export default function CodeBlock({ language = '', value, className = '' }: Code
                   {isExpanded ? (
                     <>
                       <ChevronUp size={13} />
-                      <span>Collapse code</span>
+                      <span>{l10n('Collapse code')}</span>
                     </>
                   ) : (
                     <>
                       <ChevronDown size={13} />
-                      <span>Show full code ({lineCount} lines)</span>
+                      <span>
+                        {l10n('Show full code (')}
+                        {lineCount} {l10n('lines)')}
+                      </span>
                     </>
                   )}
                 </button>

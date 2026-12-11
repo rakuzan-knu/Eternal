@@ -15,6 +15,7 @@ import { useTypingStore } from '../model/useTypingStore';
 import { useChatDraftsStore } from '../model/useChatDraftsStore';
 import { VerifiedCheckmark } from '@/entities/profile/ui/VerifiedCheckmark';
 import { TelegramAppleEmoji, parseEmojiSegments } from './Call/TelegramAppleEmoji';
+import { l10n } from '@/shared/lib/i18n';
 
 function renderChatListSnippet(rawText: string, emojiSize = 16): React.ReactNode {
   if (!rawText) return null;
@@ -199,7 +200,7 @@ export default function ChatListItem({
           {hasDraft ? (
             <p className="text-[13px] truncate flex items-center gap-1">
               <span className="text-red-400 font-semibold drop-shadow-[0_0_8px_rgba(248,113,113,0.4)] flex-shrink-0">
-                Draft:
+                {l10n('Draft:')}
               </span>
               <span className="text-gray-300 truncate">
                 {renderChatListSnippet(draft!.text, 16)}

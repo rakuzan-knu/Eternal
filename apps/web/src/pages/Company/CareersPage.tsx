@@ -3,6 +3,7 @@ import { PrivacyNavbar } from '../Privacy/ui/PrivacyNavbar';
 import { EternalFooter } from '@/widgets/footer';
 import { SEOHead } from '@/shared/seo';
 import { useLanguageStore } from '@/shared/lib/language/languageStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export const CareersPage = () => {
   const { currentLanguage } = useLanguageStore();
@@ -23,7 +24,7 @@ export const CareersPage = () => {
             className="mt-2 inline-block text-purple-300 underline underline-offset-4 break-all"
             href="mailto:eternalnet.support@proton.me"
           >
-            eternalnet.support@proton.me
+            {l10n('eternalnet.support@proton.me')}
           </a>
         </section>
       </main>

@@ -3,6 +3,7 @@ import { Phone, PhoneOff, Video, ShieldCheck } from 'lucide-react';
 import Avatar from '@/shared/ui/Avatar';
 import { useCallStore } from '../../model/callStore';
 import { useCall } from '../../model/CallContext';
+import { l10n } from '@/shared/lib/i18n';
 
 export function IncomingCallToast() {
   const incomingCall = useCallStore((s) => s.incomingCall);
@@ -37,12 +38,14 @@ export function IncomingCallToast() {
             ) : (
               <Phone size={13} className="text-emerald-400 shrink-0" />
             )}
-            <span className="truncate">Incoming {isVideo ? 'video' : 'voice'} call…</span>
+            <span className="truncate">
+              {l10n('Incoming')} {isVideo ? 'video' : 'voice'} {l10n('call…')}
+            </span>
           </div>
           {incomingCall.zkpProof && (
             <div className="flex items-center gap-1 mt-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full w-fit">
               <ShieldCheck size={12} className="text-emerald-300" />
-              <span>ZK-Verified Anonymous</span>
+              <span>{l10n('ZK-Verified Anonymous')}</span>
             </div>
           )}
         </div>
@@ -51,8 +54,8 @@ export function IncomingCallToast() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => rejectCall('DECLINED')}
-            title="Decline"
-            aria-label="Decline Call"
+            title={l10n('Decline')}
+            aria-label={l10n('Decline Call')}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 transition-all duration-200"
           >
             <PhoneOff size={18} />
@@ -60,8 +63,8 @@ export function IncomingCallToast() {
 
           <button
             onClick={() => void acceptCall()}
-            title="Accept"
-            aria-label="Accept Call"
+            title={l10n('Accept')}
+            aria-label={l10n('Accept Call')}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:scale-105"
           >
             <Phone size={18} />

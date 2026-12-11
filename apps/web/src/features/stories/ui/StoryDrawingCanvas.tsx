@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { Pencil, Highlighter, Eraser, Undo2, Redo2, Trash2, Check, X, Sliders } from 'lucide-react';
 import type { DrawingStroke } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface StoryDrawingCanvasProps {
   initialStrokes?: DrawingStroke[];
@@ -324,7 +325,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
           type="button"
           onClick={onCancel}
           className="w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 cursor-pointer shadow-lg active:scale-95 transition-all"
-          title="Cancel"
+          title={l10n('Cancel')}
         >
           <X size={20} />
         </button>
@@ -338,7 +339,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
               tool === 'pencil' ? 'bg-white text-black shadow-md' : 'text-white/70 hover:text-white'
             }`}
-            title="Pencil"
+            title={l10n('Pencil')}
           >
             <Pencil size={18} />
           </button>
@@ -350,7 +351,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
               tool === 'marker' ? 'bg-white text-black shadow-md' : 'text-white/70 hover:text-white'
             }`}
-            title="Marker"
+            title={l10n('Marker')}
           >
             <Highlighter size={18} />
           </button>
@@ -362,7 +363,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
               tool === 'eraser' ? 'bg-white text-black shadow-md' : 'text-white/70 hover:text-white'
             }`}
-            title="Eraser"
+            title={l10n('Eraser')}
           >
             <Eraser size={18} />
           </button>
@@ -376,7 +377,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
               showSizeSlider ? 'bg-white/20 text-white' : 'text-white/70 hover:text-white'
             }`}
-            title="Brush size"
+            title={l10n('Brush size')}
           >
             <Sliders size={17} />
           </button>
@@ -391,7 +392,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
                 ? 'text-white/25 cursor-not-allowed'
                 : 'text-white/80 hover:text-white'
             }`}
-            title="Undo (Ctrl+Z)"
+            title={l10n('Undo (Ctrl+Z)')}
           >
             <Undo2 size={18} />
           </button>
@@ -406,7 +407,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
                 ? 'text-white/25 cursor-not-allowed'
                 : 'text-white/80 hover:text-white'
             }`}
-            title="Redo (Ctrl+Y)"
+            title={l10n('Redo (Ctrl+Y)')}
           >
             <Redo2 size={18} />
           </button>
@@ -421,7 +422,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
                 ? 'text-white/25 cursor-not-allowed'
                 : 'text-red-400 hover:bg-red-500/20'
             }`}
-            title="Clear all"
+            title={l10n('Clear all')}
           >
             <Trash2 size={17} />
           </button>
@@ -432,7 +433,7 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
           type="button"
           onClick={() => onSave(strokes)}
           className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center cursor-pointer shadow-lg active:scale-95 transition-all font-bold"
-          title="Done"
+          title={l10n('Done')}
         >
           <Check size={20} />
         </button>
@@ -442,7 +443,8 @@ export const StoryDrawingCanvas: React.FC<StoryDrawingCanvasProps> = ({
       {showSizeSlider && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 bg-black/80 backdrop-blur-2xl border border-white/15 rounded-2xl px-4 py-2 flex items-center gap-3 shadow-2xl animate-fadeIn">
           <span className="text-xs font-semibold text-gray-300 w-12">
-            {tool === 'eraser' ? 'Eraser' : 'Brush'}: {size}px
+            {tool === 'eraser' ? 'Eraser' : 'Brush'}: {size}
+            {l10n('px')}
           </span>
           <input
             type="range"

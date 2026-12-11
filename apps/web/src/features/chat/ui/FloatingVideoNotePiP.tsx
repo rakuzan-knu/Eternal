@@ -3,6 +3,7 @@ import { MediaVideo } from '@/shared/lib/privateMediaView';
 import { Play, Pause, Volume2, VolumeX, X, Maximize2, Trash2 } from 'lucide-react';
 import { useActiveMediaPlaybackStore } from '@/shared/model/useActiveMediaPlaybackStore';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { l10n } from '@/shared/lib/i18n';
 
 function formatTimer(sec: number): string {
   if (isNaN(sec) || sec < 0) return '0:00';
@@ -227,7 +228,7 @@ export default function FloatingVideoNotePiP() {
             <Trash2 size={22} className={isHoveredOverTrash ? 'animate-bounce' : ''} />
           </div>
           <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
-            Fling down to dismiss
+            {l10n('Fling down to dismiss')}
           </span>
         </div>
       )}
@@ -250,7 +251,7 @@ export default function FloatingVideoNotePiP() {
         className={`fixed top-0 left-0 z-[400] rounded-full overflow-hidden border-2 border-purple-500/50 bg-black shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_20px_rgba(168,85,247,0.35)] cursor-grab active:cursor-grabbing select-none group touch-none backdrop-blur-xl ${
           isDismissing ? 'opacity-0' : 'opacity-100'
         }`}
-        title="Drag to reposition, Double-tap to resize"
+        title={l10n('Drag to reposition, Double-tap to resize')}
       >
         <MediaVideo
           ref={videoRef}
@@ -296,7 +297,7 @@ export default function FloatingVideoNotePiP() {
               type="button"
               onClick={handleReturnToChat}
               className="w-6 h-6 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 transition active:scale-90"
-              title="Return to chat"
+              title={l10n('Return to chat')}
             >
               <Maximize2 size={11} />
             </button>
@@ -308,7 +309,7 @@ export default function FloatingVideoNotePiP() {
                 stopAll();
               }}
               className="w-6 h-6 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-red-500/80 transition active:scale-90"
-              title="Close PiP"
+              title={l10n('Close PiP')}
             >
               <X size={12} />
             </button>

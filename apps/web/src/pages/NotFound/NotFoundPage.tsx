@@ -7,6 +7,7 @@ import { SEOHead } from '../../shared/seo';
 import { useLanguageStore } from '../../shared/lib/language/languageStore';
 import { useAuthStore } from '../../shared/model/useAuthStore';
 import { ArrowLeft, Home, MessageSquare, Download, Sparkles } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const NotFoundPage: React.FC = () => {
   const navigate = useNavigate();
@@ -35,8 +36,8 @@ export const NotFoundPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-[#E0E0E6] font-sans antialiased selection:bg-purple-600 selection:text-white flex flex-col justify-between overflow-x-hidden relative">
       <SEOHead
-        title="404 Not Found • Lost in the Milky Way"
-        description="The page you are looking for does not exist on Eternal."
+        title={l10n('404 Not Found • Lost in the Milky Way')}
+        description={l10n('The page you are looking for does not exist on Eternal.')}
         noindex={true}
       />
       {/* Background Starfield Ambient Highlights */}

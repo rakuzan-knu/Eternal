@@ -11,6 +11,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { ConsoleMessage } from '../lib/codeSandboxUtils';
+import { l10n } from '@/shared/lib/i18n';
 export type { ConsoleMessage };
 
 interface CodeSandboxPreviewProps {
@@ -317,7 +318,8 @@ export default function CodeSandboxPreview({
         <div className="flex items-center gap-1.5 font-medium">
           <Play size={11} className="text-emerald-400 fill-emerald-400/30" />
           <span className="text-[11px] text-gray-300 font-mono">
-            Live Sandbox ({language.toUpperCase()})
+            {l10n('Live Sandbox (')}
+            {language.toUpperCase()})
           </span>
         </div>
 
@@ -333,10 +335,10 @@ export default function CodeSandboxPreview({
                   ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30 hover:bg-purple-500/30'
                   : 'hover:bg-white/10 text-gray-400 hover:text-gray-200'
             }`}
-            title="Toggle Console Output"
+            title={l10n('Toggle Console Output')}
           >
             <Terminal size={12} />
-            <span>Console</span>
+            <span>{l10n('Console')}</span>
             {consoleMessages.length > 0 && (
               <span className="px-1 py-0.2 rounded-full text-[9px] bg-white/15 font-mono">
                 {consoleMessages.length}
@@ -350,7 +352,7 @@ export default function CodeSandboxPreview({
             type="button"
             onClick={handleReload}
             className="p-1 rounded-md hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
-            title="Reload sandbox preview"
+            title={l10n('Reload sandbox preview')}
           >
             <RotateCw size={12} />
           </button>
@@ -362,7 +364,7 @@ export default function CodeSandboxPreview({
         <iframe
           ref={iframeRef}
           key={reloadKey}
-          title="Code Sandbox Preview"
+          title={l10n('Code Sandbox Preview')}
           sandbox="allow-scripts"
           srcDoc={srcDoc}
           className="w-full h-full border-0 bg-[#0f1015]"
@@ -375,24 +377,29 @@ export default function CodeSandboxPreview({
           <div className="flex items-center justify-between px-3 py-1 bg-white/3 border-b border-white/5 text-[10.5px] font-mono text-gray-400">
             <span className="flex items-center gap-1.5">
               <Terminal size={11} className="text-purple-400" />
-              <span>Console Output ({consoleMessages.length})</span>
+              <span>
+                {l10n('Console Output (')}
+                {consoleMessages.length})
+              </span>
             </span>
             {consoleMessages.length > 0 && (
               <button
                 type="button"
                 onClick={() => setConsoleMessages([])}
                 className="flex items-center gap-1 text-gray-500 hover:text-rose-400 transition-colors cursor-pointer"
-                title="Clear console"
+                title={l10n('Clear console')}
               >
                 <Trash2 size={10} />
-                <span>Clear</span>
+                <span>{l10n('Clear')}</span>
               </button>
             )}
           </div>
 
           <div className="p-2 overflow-y-auto custom-scrollbar font-mono text-[11.5px] space-y-1">
             {consoleMessages.length === 0 ? (
-              <div className="text-gray-600 italic py-1 px-1">No console output recorded yet.</div>
+              <div className="text-gray-600 italic py-1 px-1">
+                {l10n('No console output recorded yet.')}
+              </div>
             ) : (
               consoleMessages.map((msg) => (
                 <div

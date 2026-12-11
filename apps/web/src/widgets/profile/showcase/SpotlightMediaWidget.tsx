@@ -6,6 +6,7 @@ import { chatApi } from '@/features/chat/api/chatApi';
 import { useChatDraftsStore } from '@/features/chat/model/useChatDraftsStore';
 import { useMediaDetailModalStore } from '@/entities/showcase/model/useMediaDetailModalStore';
 import { sanitizeImageUrl, sanitizeExternalUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SpotlightMediaWidgetProps {
   showcase: ProfileShowcaseDto;
@@ -66,7 +67,7 @@ export const SpotlightMediaWidget: React.FC<SpotlightMediaWidgetProps> = ({
         <div className="flex items-center gap-2">
           <Flame size={15} className="text-amber-400" />
           <span className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-            Favorite
+            {l10n('Favorite')}
           </span>
         </div>
 
@@ -75,7 +76,7 @@ export const SpotlightMediaWidget: React.FC<SpotlightMediaWidgetProps> = ({
             type="button"
             onClick={onEditClick}
             className="opacity-0 group-hover:opacity-100 p-1.5 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-all cursor-pointer"
-            title="Edit Favorite"
+            title={l10n('Edit Favorite')}
           >
             <Pencil size={13} />
           </button>
@@ -134,7 +135,7 @@ export const SpotlightMediaWidget: React.FC<SpotlightMediaWidgetProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:scale-105 transition-all shadow-md"
-                title="Open title page"
+                title={l10n('Open title page')}
               >
                 <ExternalLink size={12} />
               </a>
@@ -154,7 +155,7 @@ export const SpotlightMediaWidget: React.FC<SpotlightMediaWidgetProps> = ({
                       type="button"
                       onClick={() => handleQuickInvite(tag, spotlightMedia.title)}
                       className="flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 ring-1 ring-emerald-400/30 hover:bg-emerald-500/25 hover:ring-emerald-400/60 transition-all cursor-pointer shadow-sm"
-                      title="Click to invite to play 🎮"
+                      title={l10n('Click to invite to play 🎮')}
                     >
                       <Gamepad2 size={12} className="text-emerald-300 shrink-0" />
                       <span>{tag}</span>
@@ -181,9 +182,9 @@ export const SpotlightMediaWidget: React.FC<SpotlightMediaWidgetProps> = ({
           className="py-6 border border-dashed border-white/10 rounded-2xl text-xs text-gray-400 hover:text-white hover:border-white/20 transition-all flex flex-col items-center justify-center gap-1.5 bg-white/[0.01] relative z-10"
         >
           <Sparkles size={18} className="text-amber-400/80" />
-          <span className="font-semibold text-gray-300">Set your favorite title</span>
+          <span className="font-semibold text-gray-300">{l10n('Set your favorite title')}</span>
           <span className="text-[10px] text-gray-500">
-            Showcase your top game, anime, or series hero card
+            {l10n('Showcase your top game, anime, or series hero card')}
           </span>
         </button>
       ) : null}

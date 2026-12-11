@@ -9,6 +9,7 @@ import {
 } from '@/features/chat/model/chatTheme';
 import { playPresetSelectSound, playToggleSound } from '@/shared/lib/themeSoundFx';
 import { preloadTextTabFonts } from '@/features/chat/lib/fontLoader';
+import { l10n } from '@/shared/lib/i18n';
 
 export function TypographySection() {
   useEffect(() => {
@@ -99,18 +100,18 @@ export function TypographySection() {
             Typography & Text Styling
           </h3>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-            Choose fonts, visual effects, and color accents with styles from chat themes
+            {l10n('Choose fonts, visual effects, and color accents with styles from chat themes')}
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleResetTypography}
-          title="Reset typography settings"
+          title={l10n('Reset typography settings')}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] hover:bg-black/[0.07] dark:hover:bg-white/[0.07] text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white text-xs font-medium border border-black/10 dark:border-white/10 transition cursor-pointer"
         >
           <RotateCcw size={13} />
-          <span className="hidden sm:inline">Reset font</span>
+          <span className="hidden sm:inline">{l10n('Reset font')}</span>
         </button>
       </div>
 
@@ -118,7 +119,7 @@ export function TypographySection() {
       <div className="flex flex-col gap-3">
         <span className="text-xs font-semibold text-gray-800 dark:text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
           <Sparkles size={14} className="text-purple-500" />
-          Font Application Scope
+          {l10n('Font Application Scope')}
         </span>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -178,7 +179,7 @@ export function TypographySection() {
         <div className="flex items-center justify-between text-xs font-semibold text-gray-800 dark:text-gray-300">
           <span className="flex items-center gap-1.5 uppercase tracking-wider text-[11px] text-gray-500 dark:text-gray-400">
             <Sparkles size={13} className="text-purple-500" />
-            Message Preview
+            {l10n('Message Preview')}
           </span>
           <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400">
             {selectedFont.name}
@@ -188,7 +189,7 @@ export function TypographySection() {
         {/* Chat Message Preview */}
         <div className="p-3.5 rounded-xl bg-white/60 dark:bg-black/40 border border-black/5 dark:border-white/5 flex items-start gap-3">
           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-xs">
-            NA
+            {l10n('NA')}
           </div>
 
           <div className="flex flex-col min-w-0 flex-1">
@@ -205,9 +206,11 @@ export function TypographySection() {
                     : ''
                 }`}
               >
-                Nikolaj Agh
+                {l10n('Nikolaj Agh')}
               </span>
-              <span className="text-[11px] text-gray-400 dark:text-gray-500">today at 5:14 PM</span>
+              <span className="text-[11px] text-gray-400 dark:text-gray-500">
+                {l10n('today at 5:14 PM')}
+              </span>
             </div>
 
             <p
@@ -221,8 +224,9 @@ export function TypographySection() {
                   : 'text-gray-700 dark:text-gray-300'
               }`}
             >
-              Hey! This is how text renders across the interface. The quick brown fox jumps over the
-              lazy dog.
+              {l10n(
+                'Hey! This is how text renders across the interface. The quick brown fox jumps over the lazy dog.',
+              )}
             </p>
           </div>
         </div>
@@ -232,7 +236,8 @@ export function TypographySection() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-gray-800 dark:text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
-            Font Collection ({CHAT_FONTS.length})
+            {l10n('Font Collection (')}
+            {CHAT_FONTS.length})
           </span>
         </div>
 
@@ -312,16 +317,16 @@ export function TypographySection() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-gray-800 dark:text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
-            Text Effects
+            {l10n('Text Effects')}
           </span>
           <button
             type="button"
             onClick={() => handleSelectEffect('minimal')}
-            title="Reset effect"
+            title={l10n('Reset effect')}
             className="p-1 text-gray-500 hover:text-gray-950 dark:hover:text-white rounded-lg transition hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-1 text-xs cursor-pointer"
           >
             <RotateCcw size={13} />
-            <span>Default</span>
+            <span>{l10n('Default')}</span>
           </button>
         </div>
 
@@ -369,16 +374,16 @@ export function TypographySection() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-gray-800 dark:text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
-            Text Color Selection
+            {l10n('Text Color Selection')}
           </span>
           <button
             type="button"
             onClick={() => handleSelectColor('auto')}
-            title="Reset color (Auto)"
+            title={l10n('Reset color (Auto)')}
             className="p-1 text-gray-500 hover:text-gray-950 dark:hover:text-white rounded-lg transition hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-1 text-xs cursor-pointer"
           >
             <RotateCcw size={13} />
-            <span>Auto contrast</span>
+            <span>{l10n('Auto contrast')}</span>
           </button>
         </div>
 
@@ -393,7 +398,7 @@ export function TypographySection() {
             {(!appTextColor || appTextColor === 'auto') && (
               <div className="absolute inset-0 bg-linear-to-tr from-gray-900 to-gray-500 flex items-center justify-center">
                 <span className="text-[10px] font-bold text-white uppercase tracking-wider">
-                  Auto
+                  {l10n('Auto')}
                 </span>
               </div>
             )}
@@ -408,7 +413,7 @@ export function TypographySection() {
                 colorPickerRef.current?.click();
               }}
               className="w-12 h-12 rounded-2xl bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-md border border-red-400/40 transition active:scale-95 cursor-pointer"
-              title="Choose custom color"
+              title={l10n('Choose custom color')}
             >
               <Pencil size={18} className="stroke-[2.5]" />
             </button>

@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Bookmark, X, Ban } from 'lucide-react';
 import { STORY_FILTERS, type StoryFilterPreset } from '../lib/storyFilterUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export type { StoryFilterPreset };
 
@@ -142,7 +143,7 @@ export const StoryFiltersCarousel: React.FC<StoryFiltersCarouselProps> = ({
           type="button"
           onClick={handleResetFilter}
           className="p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          title="Reset filter"
+          title={l10n('Reset filter')}
         >
           <X size={18} />
         </button>

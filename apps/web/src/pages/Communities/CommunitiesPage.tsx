@@ -7,6 +7,7 @@ import { SEOHead } from '@/shared/seo';
 import { useCommunityDirectory, useMyCommunities } from '@/features/communities';
 import { CommunityCreateDialog, CommunityJoinDialog } from '@/widgets/communities';
 import type { CommunitySummary } from '@social-network/shared-contracts';
+import { l10n } from '@/shared/lib/i18n';
 
 const focus =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--app-accent-color)]';
@@ -65,7 +66,7 @@ function CommunityCard({ community }: { community: CommunitySummary }) {
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-current/10 pt-4">
         <MemberCount count={community.memberCount} />
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-color)]">
-          Open community <ArrowRight size={15} aria-hidden="true" />
+          {l10n('Open community')} <ArrowRight size={15} aria-hidden="true" />
         </span>
       </div>
     </Link>
@@ -129,8 +130,10 @@ export default function CommunitiesPage() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 text-[var(--app-text-primary)] sm:px-6">
       <SEOHead
-        title="Communities • Eternal"
-        description="Discover communities on Eternal. Meet your people and join by invitation."
+        title={l10n('Communities • Eternal')}
+        description={l10n(
+          'Discover communities on Eternal. Meet your people and join by invitation.',
+        )}
         canonical="/communities"
       />
       <header className="flex flex-wrap items-center justify-between gap-4">
@@ -143,10 +146,10 @@ export default function CommunitiesPage() {
               to="/"
               className={`text-xs font-semibold text-[var(--app-text-secondary)] hover:text-[var(--app-text-primary)] ${focus}`}
             >
-              Eternal / Communities
+              {l10n('Eternal / Communities')}
             </Link>
             <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-              Find your people.
+              {l10n('Find your people.')}
             </h1>
           </div>
         </div>
@@ -154,7 +157,7 @@ export default function CommunitiesPage() {
           <div className="flex flex-wrap gap-2">
             {invitesOn && (
               <button className={button} onClick={() => setJoinOpen(true)}>
-                Join with a link
+                {l10n('Join with a link')}
               </button>
             )}
             {createOn && (
@@ -163,13 +166,13 @@ export default function CommunitiesPage() {
                 onClick={() => setCreateOpen(true)}
               >
                 <Plus size={18} aria-hidden="true" />
-                Create community
+                {l10n('Create community')}
               </button>
             )}
           </div>
         ) : (
           <Link to="/login" state={{ from: '/communities' }} className={button}>
-            Sign in to create
+            {l10n('Sign in to create')}
           </Link>
         )}
       </header>
@@ -184,7 +187,7 @@ export default function CommunitiesPage() {
         className="space-y-2"
       >
         <label htmlFor="community-search" className="block text-sm font-semibold">
-          Search communities
+          {l10n('Search communities')}
         </label>
         <div className="flex items-center gap-2 rounded-2xl border border-current/15 bg-[var(--app-surface-card)] px-3 focus-within:border-[var(--app-accent-color)] sm:gap-3 sm:px-4">
           <Search
@@ -196,7 +199,7 @@ export default function CommunitiesPage() {
             ref={inputRef}
             id="community-search"
             type="search"
-            placeholder="Search by name or topic"
+            placeholder={l10n('Search by name or topic')}
             value={search}
             maxLength={100}
             onChange={(event) => {
@@ -220,7 +223,7 @@ export default function CommunitiesPage() {
           {search && (
             <button
               type="button"
-              aria-label="Clear search"
+              aria-label={l10n('Clear search')}
               onClick={clearSearch}
               className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-elevated)] ${focus}`}
             >
@@ -228,36 +231,38 @@ export default function CommunitiesPage() {
             </button>
           )}
           <button className={`${button} my-2 px-3`} type="submit">
-            Search
+            {l10n('Search')}
           </button>
         </div>
       </form>
 
       {authenticated && (
-        <section aria-label="Your communities" className="space-y-3">
+        <section aria-label={l10n('Your communities')} className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-base font-bold">Your communities</h2>
-            <p className="text-xs text-[var(--app-text-secondary)]">Pick up where you left off</p>
+            <h2 className="text-base font-bold">{l10n('Your communities')}</h2>
+            <p className="text-xs text-[var(--app-text-secondary)]">
+              {l10n('Pick up where you left off')}
+            </p>
           </div>
           {mine.isPending && (
             <p role="status" className="py-4 text-sm text-[var(--app-text-secondary)]">
-              Loading your communities…
+              {l10n('Loading your communities…')}
             </p>
           )}
           {mine.isError && (
             <p role="alert" className="text-sm text-red-500">
-              Your communities could not be loaded.{' '}
+              {l10n('Your communities could not be loaded.')}{' '}
               <button
                 className={`cursor-pointer underline ${focus}`}
                 onClick={() => void mine.refetch()}
               >
-                Try again
+                {l10n('Try again')}
               </button>
             </p>
           )}
           {mine.data?.data.length === 0 && (
             <div className="rounded-2xl border border-dashed border-current/15 p-5 text-sm text-[var(--app-text-secondary)]">
-              Create a community or open an invitation from someone you know.
+              {l10n('Create a community or open an invitation from someone you know.')}
             </div>
           )}
           <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -281,13 +286,13 @@ export default function CommunitiesPage() {
             ))}
           </div>
           {(mineCursors.length > 1 || mine.data?.nextCursor) && (
-            <nav aria-label="Your communities pages" className="flex gap-3">
+            <nav aria-label={l10n('Your communities pages')} className="flex gap-3">
               <button
                 className={button}
                 disabled={mineCursors.length === 1 || mine.isFetching}
                 onClick={() => setMineCursors((previous) => previous.slice(0, -1))}
               >
-                Previous
+                {l10n('Previous')}
               </button>
               <button
                 className={button}
@@ -297,7 +302,7 @@ export default function CommunitiesPage() {
                   if (cursor) setMineCursors((previous) => [...previous, cursor]);
                 }}
               >
-                Next
+                {l10n('Next')}
               </button>
             </nav>
           )}
@@ -305,7 +310,7 @@ export default function CommunitiesPage() {
       )}
 
       <section
-        aria-label="Discover communities"
+        aria-label={l10n('Discover communities')}
         className="space-y-4"
         aria-busy={directory.isFetching}
       >
@@ -314,18 +319,18 @@ export default function CommunitiesPage() {
             {query ? `Results for “${query}”` : 'Discover communities'}
           </h2>
           <p className="text-sm text-[var(--app-text-secondary)]">
-            Explore public profiles. You’ll need an invitation to join the conversation.
+            {l10n('Explore public profiles. You’ll need an invitation to join the conversation.')}
           </p>
         </div>
         {directory.isPending ? (
           <p role="status" className="py-12 text-center text-[var(--app-text-secondary)]">
-            Finding communities…
+            {l10n('Finding communities…')}
           </p>
         ) : directory.isError ? (
           <div role="alert" className="space-y-3 rounded-2xl border border-red-500/20 p-6">
-            <p>Communities could not be loaded.</p>
+            <p>{l10n('Communities could not be loaded.')}</p>
             <button className={button} onClick={() => void directory.refetch()}>
-              Try again
+              {l10n('Try again')}
             </button>
           </div>
         ) : directory.data.data.length ? (
@@ -351,21 +356,26 @@ export default function CommunitiesPage() {
             </p>
             {query && (
               <button className={button} onClick={clearSearch}>
-                Clear search
+                {l10n('Clear search')}
               </button>
             )}
           </div>
         )}
         {(cursors.length > 1 || directory.data?.nextCursor) && (
-          <nav aria-label="Community pages" className="flex items-center justify-between gap-4">
+          <nav
+            aria-label={l10n('Community pages')}
+            className="flex items-center justify-between gap-4"
+          >
             <button
               className={button}
               disabled={cursors.length === 1 || directory.isFetching}
               onClick={() => setPaging({ query, cursors: cursors.slice(0, -1) })}
             >
-              Previous
+              {l10n('Previous')}
             </button>
-            <span className="text-sm text-[var(--app-text-secondary)]">Page {cursors.length}</span>
+            <span className="text-sm text-[var(--app-text-secondary)]">
+              {l10n('Page')} {cursors.length}
+            </span>
             <button
               className={button}
               disabled={!directory.data?.nextCursor || directory.isFetching}
@@ -374,7 +384,7 @@ export default function CommunitiesPage() {
                   setPaging({ query, cursors: [...cursors, directory.data.nextCursor] });
               }}
             >
-              Next
+              {l10n('Next')}
             </button>
           </nav>
         )}

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Headphones, Play, X } from 'lucide-react';
 import { useJamStore } from '@/features/music/model/useJamStore';
 import { useSpotifyPlayerStore } from '@/shared/model/useSpotifyPlayerStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export const JamAutoplayBanner: React.FC = () => {
   const isAutoplayBlocked = useJamStore((s) => s.isAutoplayBlocked);
@@ -42,10 +43,11 @@ export const JamAutoplayBanner: React.FC = () => {
 
           <div className="flex flex-col min-w-0 pr-1">
             <span className="text-xs font-bold text-white tracking-wide truncate">
-              You joined the Jam room{hostUsername ? ` (@${hostUsername})` : ''}
+              {l10n('You joined the Jam room')}
+              {hostUsername ? ` (@${hostUsername})` : ''}
             </span>
             <span className="text-[11px] text-gray-400 truncate">
-              Browser interaction required. Click to listen together!
+              {l10n('Browser interaction required. Click to listen together!')}
             </span>
           </div>
 
@@ -58,7 +60,7 @@ export const JamAutoplayBanner: React.FC = () => {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-black font-bold text-xs shrink-0 transition-transform active:scale-95 shadow-md cursor-pointer ml-1"
           >
             <Play size={13} className="fill-black" />
-            <span>Play</span>
+            <span>{l10n('Play')}</span>
           </button>
 
           <button
@@ -68,7 +70,7 @@ export const JamAutoplayBanner: React.FC = () => {
               setAutoplayBlocked(false);
             }}
             className="p-1 rounded-lg text-gray-400 hover:text-white transition-colors cursor-pointer"
-            title="Dismiss"
+            title={l10n('Dismiss')}
           >
             <X size={14} />
           </button>

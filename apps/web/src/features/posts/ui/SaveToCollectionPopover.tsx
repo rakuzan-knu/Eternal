@@ -4,6 +4,7 @@ import { Bookmark, Check, Plus, Folder, X } from 'lucide-react';
 import { useSavedCollectionsStore } from '@/entities/post/model/useSavedCollectionsStore';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { resolveOverlayLayer } from '@/shared/lib/overlayLayer';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SaveToCollectionPopoverProps {
   postId: string | number;
@@ -115,7 +116,7 @@ export function SaveToCollectionPopover({
         <div
           ref={containerRef}
           role="dialog"
-          aria-label="Save to collection"
+          aria-label={l10n('Save to collection')}
           data-modal-owner={
             anchorRef.current?.closest<HTMLElement>('[data-modal-id]')?.dataset.modalId
           }
@@ -131,7 +132,7 @@ export function SaveToCollectionPopover({
           <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/[0.08]">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-900 dark:text-white">
               <Bookmark size={14} className="fill-current text-gray-900 dark:text-white" />
-              <span>Save to collection</span>
+              <span>{l10n('Save to collection')}</span>
             </div>
             <button
               type="button"
@@ -146,7 +147,7 @@ export function SaveToCollectionPopover({
           <div className="flex flex-col gap-1 max-h-40 overflow-y-auto pr-0.5 custom-scrollbar">
             {collections.length === 0 ? (
               <p className="text-[11px] text-gray-500 dark:text-gray-400 py-1 text-center italic">
-                No custom collections yet
+                {l10n('No custom collections yet')}
               </p>
             ) : (
               collections.map((col) => {
@@ -199,7 +200,7 @@ export function SaveToCollectionPopover({
               <input
                 type="text"
                 autoFocus
-                placeholder="Collection name"
+                placeholder={l10n('Collection name')}
                 value={newColName}
                 onChange={(e) => setNewColName(e.target.value)}
                 className="w-full bg-black/5 dark:bg-white/[0.05] border border-black/10 dark:border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50"
@@ -210,14 +211,14 @@ export function SaveToCollectionPopover({
                   onClick={() => setIsCreating(false)}
                   className="px-2 py-1 text-[11px] text-gray-500 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white rounded hover:bg-black/5 dark:hover:bg-white/10"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={!newColName.trim()}
                   className="px-3 py-1 text-[11px] font-semibold bg-gray-900 text-white dark:bg-white dark:text-black rounded-lg hover:bg-gray-800 dark:hover:bg-gray-200 disabled:opacity-40 cursor-pointer"
                 >
-                  Save
+                  {l10n('Save')}
                 </button>
               </div>
             </form>
@@ -228,7 +229,7 @@ export function SaveToCollectionPopover({
               className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-xs font-medium text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors border-t border-black/10 dark:border-white/[0.08] cursor-pointer"
             >
               <Plus size={14} />
-              <span>New collection</span>
+              <span>{l10n('New collection')}</span>
             </button>
           )}
         </div>,

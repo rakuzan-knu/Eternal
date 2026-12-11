@@ -20,6 +20,7 @@ import {
   ExtinguisherIllustration,
   GearIllustration,
 } from './ui/FamilyCenterIllustrations';
+import { l10n } from '@/shared/lib/i18n';
 
 export const FamilyCenterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -55,7 +56,7 @@ export const FamilyCenterPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-neutral-200 font-sans selection:bg-purple-500 selection:text-white flex flex-col justify-between">
       <SEOHead
-        title="Family Center • Parental Controls & Teen Safeguards"
+        title={l10n('Family Center • Parental Controls & Teen Safeguards')}
         description={t.hero.subtitle}
         canonical="/safety/family-center"
         structuredData={{

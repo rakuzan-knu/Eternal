@@ -37,6 +37,7 @@ import { useCallKeyboardShortcuts } from '../../model/useCallKeyboardShortcuts';
 import { LiveSummaryModal } from './LiveSummaryModal';
 import { DualCameraModal } from './DualCameraModal';
 import { HolographicCallModal } from './HolographicCallModal';
+import { l10n } from '@/shared/lib/i18n';
 
 export function CallModal() {
   const watchTogetherOn = useFeatureEnabled('watch_together');
@@ -270,7 +271,7 @@ export function CallModal() {
       {callStatus === 'connected' && isAudioOnlyFallbackActive && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-3.5 py-1.5 bg-amber-950/85 border border-amber-500/30 text-amber-200 text-xs rounded-full backdrop-blur-md shadow-lg animate-fadeIn select-none pointer-events-none max-w-[calc(100vw-32px)] text-center">
           <span className="w-2 h-2 shrink-0 rounded-full bg-amber-400 animate-ping" />
-          <span className="truncate">Poor connection: video temporarily paused</span>
+          <span className="truncate">{l10n('Poor connection: video temporarily paused')}</span>
           {audioOnlyFallbackReason && (
             <span className="text-[10px] text-amber-300/70 font-mono hidden sm:inline">
               ({audioOnlyFallbackReason})
@@ -299,7 +300,9 @@ export function CallModal() {
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-wide truncate max-w-xs">
               {remoteParticipant?.displayName || remoteParticipant?.username || 'Calling…'}
             </h2>
-            <p className="text-sm text-indigo-300 animate-pulse capitalize">Calling {callType}…</p>
+            <p className="text-sm text-indigo-300 animate-pulse capitalize">
+              {l10n('Calling')} {callType}…
+            </p>
           </div>
 
           <button
@@ -307,7 +310,7 @@ export function CallModal() {
             className="mt-4 sm:mt-6 flex items-center justify-center gap-2 min-h-12 px-8 py-3 rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-medium shadow-xl shadow-rose-600/30 transition-all hover:scale-105 cursor-pointer"
           >
             <PhoneOff size={18} />
-            <span>Cancel</span>
+            <span>{l10n('Cancel')}</span>
           </button>
         </div>
       )}
@@ -337,13 +340,13 @@ export function CallModal() {
                 <Phone size={16} />
               )}
               <span className="capitalize">
-                Incoming {String(incomingCall.callType).toLowerCase()} call…
+                {l10n('Incoming')} {String(incomingCall.callType).toLowerCase()} {l10n('call…')}
               </span>
             </div>
             {incomingCall.zkpProof && (
               <div className="flex items-center justify-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full mx-auto w-fit shadow-md">
                 <ShieldCheck size={14} className="text-emerald-300" />
-                <span>ZK-Verified Identity (Anonymous)</span>
+                <span>{l10n('ZK-Verified Identity (Anonymous)')}</span>
               </div>
             )}
           </div>
@@ -352,14 +355,14 @@ export function CallModal() {
             <button
               onClick={() => rejectCall('DECLINED')}
               className="w-14 h-14 flex items-center justify-center rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-xl shadow-rose-600/30 transition-all hover:scale-105 cursor-pointer"
-              title="Decline"
+              title={l10n('Decline')}
             >
               <PhoneOff size={22} />
             </button>
             <button
               onClick={() => void acceptCall()}
               className="w-14 h-14 flex items-center justify-center rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white shadow-xl shadow-emerald-500/30 transition-all hover:scale-105 cursor-pointer"
-              title="Accept"
+              title={l10n('Accept')}
             >
               <Phone size={22} />
             </button>
@@ -403,7 +406,9 @@ export function CallModal() {
                   You&apos;ve popped out the player to another window
                 </h3>
                 <p className="text-sm text-zinc-400 max-w-md mb-6 leading-relaxed">
-                  Call and controls have been moved to a separate window for maximum performance.
+                  {l10n(
+                    'Call and controls have been moved to a separate window for maximum performance.',
+                  )}
                 </p>
                 <button
                   type="button"
@@ -411,7 +416,7 @@ export function CallModal() {
                   className="px-5 py-2.5 rounded-full bg-[#7059f6] hover:bg-[#5f46f5] active:scale-95 text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-[#7059f6]/30 transition-all cursor-pointer"
                 >
                   <SquareArrowDownLeft size={17} />
-                  <span>Return to this window</span>
+                  <span>{l10n('Return to this window')}</span>
                 </button>
               </div>
             </>

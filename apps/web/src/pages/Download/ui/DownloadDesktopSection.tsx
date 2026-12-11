@@ -17,6 +17,7 @@ import {
   Bell,
   PlusSquare,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const DownloadDesktopSection: React.FC<{
   heading: string;
@@ -66,9 +67,9 @@ export const DownloadDesktopSection: React.FC<{
                 <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
               </div>
               <div className="flex items-center gap-1.5 text-xs text-neutral-300 font-medium">
-                <span className="font-bold text-white">Eternal Messenger</span>
+                <span className="font-bold text-white">{l10n('Eternal Messenger')}</span>
                 <span className="text-neutral-500">•</span>
-                <span className="text-[11px] text-neutral-400">Nikolaj Agh</span>
+                <span className="text-[11px] text-neutral-400">{l10n('Nikolaj Agh')}</span>
               </div>
               <div className="w-10" />
             </div>
@@ -116,7 +117,9 @@ export const DownloadDesktopSection: React.FC<{
               <div className="col-span-5 sm:col-span-4 bg-[#0e0e12] border-r border-white/[0.06] p-3 flex flex-col gap-3 overflow-hidden">
                 {/* Header */}
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-sm text-white tracking-tight">Chats</span>
+                  <span className="font-extrabold text-sm text-white tracking-tight">
+                    {l10n('Chats')}
+                  </span>
                   <div className="flex items-center gap-1.5 text-neutral-400">
                     <Plus size={15} className="cursor-pointer hover:text-white" />
                   </div>
@@ -125,26 +128,28 @@ export const DownloadDesktopSection: React.FC<{
                 {/* Search Bar */}
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-xs text-neutral-400">
                   <Search size={13} className="text-neutral-500 shrink-0" />
-                  <span className="truncate text-[11px]">Search in Messenger</span>
+                  <span className="truncate text-[11px]">{l10n('Search in Messenger')}</span>
                 </div>
 
                 {/* Filter Pills */}
                 <div className="flex items-center gap-1.5 text-[10px] font-bold">
-                  <span className="px-2.5 py-1 rounded-full bg-[#5822b4] text-white">All</span>
-                  <span className="px-2 py-1 rounded-full bg-white/[0.04] text-neutral-400 hover:text-white flex items-center gap-1">
-                    <Folder size={10} />
-                    <span>Unread</span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#5822b4] text-white">
+                    {l10n('All')}
                   </span>
                   <span className="px-2 py-1 rounded-full bg-white/[0.04] text-neutral-400 hover:text-white flex items-center gap-1">
                     <Folder size={10} />
-                    <span>Groups</span>
+                    <span>{l10n('Unread')}</span>
+                  </span>
+                  <span className="px-2 py-1 rounded-full bg-white/[0.04] text-neutral-400 hover:text-white flex items-center gap-1">
+                    <Folder size={10} />
+                    <span>{l10n('Groups')}</span>
                   </span>
                 </div>
 
                 {/* Conversations List */}
                 <div
                   role="region"
-                  aria-label="Conversation preview"
+                  aria-label={l10n('Conversation preview')}
                   className="flex flex-col gap-1 overflow-y-auto pr-0.5"
                 >
                   {/* Chat 1 (Active / Selected) */}
@@ -157,11 +162,13 @@ export const DownloadDesktopSection: React.FC<{
                     </div>
                     <div className="flex flex-col min-w-0 flex-1 text-left">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-xs text-white truncate">Nikolaj Agh</span>
+                        <span className="font-bold text-xs text-white truncate">
+                          {l10n('Nikolaj Agh')}
+                        </span>
                         <span className="text-[9px] text-purple-300 font-medium">14:20</span>
                       </div>
                       <p className="text-[10px] text-neutral-300 truncate font-medium">
-                        Ready for the public rollout! 🚀
+                        {l10n('Ready for the public rollout! 🚀')}
                       </p>
                     </div>
                   </div>
@@ -176,11 +183,13 @@ export const DownloadDesktopSection: React.FC<{
                     </div>
                     <div className="flex flex-col min-w-0 flex-1 text-left">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-xs text-white truncate">Elena Rostova</span>
+                        <span className="font-bold text-xs text-white truncate">
+                          {l10n('Elena Rostova')}
+                        </span>
                         <span className="text-[9px] text-neutral-500">13:58</span>
                       </div>
                       <p className="text-[10px] text-neutral-400 truncate">
-                        🎙️ Voice message (0:42)
+                        {l10n('🎙️ Voice message (0:42)')}
                       </p>
                     </div>
                   </div>
@@ -194,11 +203,13 @@ export const DownloadDesktopSection: React.FC<{
                     </div>
                     <div className="flex flex-col min-w-0 flex-1 text-left">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-xs text-white truncate">Mihal Core</span>
+                        <span className="font-bold text-xs text-white truncate">
+                          {l10n('Mihal Core')}
+                        </span>
                         <span className="text-[9px] text-neutral-500">12:15</span>
                       </div>
                       <p className="text-[10px] text-neutral-400 truncate">
-                        Check out the new design system
+                        {l10n('Check out the new design system')}
                       </p>
                     </div>
                   </div>
@@ -213,12 +224,12 @@ export const DownloadDesktopSection: React.FC<{
                     <div className="flex flex-col min-w-0 flex-1 text-left">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-xs text-white truncate">
-                          Core Engineers
+                          {l10n('Core Engineers')}
                         </span>
                         <span className="text-[9px] text-neutral-500">11:40</span>
                       </div>
                       <p className="text-[10px] text-neutral-400 truncate">
-                        Ilya: Pushed the latest build
+                        {l10n('Ilya: Pushed the latest build')}
                       </p>
                     </div>
                   </div>
@@ -237,8 +248,10 @@ export const DownloadDesktopSection: React.FC<{
                       <div className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-green-500 border border-[#070709]" />
                     </div>
                     <div className="flex flex-col text-left">
-                      <span className="font-bold text-xs text-white">Nikolaj Agh</span>
-                      <span className="text-[9px] text-green-400 font-medium">Online</span>
+                      <span className="font-bold text-xs text-white">{l10n('Nikolaj Agh')}</span>
+                      <span className="text-[9px] text-green-400 font-medium">
+                        {l10n('Online')}
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 text-neutral-400">
@@ -251,12 +264,12 @@ export const DownloadDesktopSection: React.FC<{
                 {/* Message Stream */}
                 <div
                   role="region"
-                  aria-label="Message preview"
+                  aria-label={l10n('Message preview')}
                   className="flex flex-col gap-3 py-3 overflow-y-auto"
                 >
                   {/* Date Pill */}
                   <div className="self-center px-3 py-0.5 rounded-full bg-white/[0.04] text-[9px] font-bold text-neutral-400">
-                    Today, August 28
+                    {l10n('Today, August 28')}
                   </div>
 
                   {/* Received Message 1 */}
@@ -311,7 +324,7 @@ export const DownloadDesktopSection: React.FC<{
                   {/* Sent Message 1 */}
                   <div className="flex flex-col items-end max-w-[85%] self-end text-right">
                     <div className="p-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#5822b4] to-[#7c3aed] text-white text-xs leading-relaxed shadow-md font-medium">
-                      Looks incredible! Super smooth animations and lightning-fast audio.
+                      {l10n('Looks incredible! Super smooth animations and lightning-fast audio.')}
                     </div>
                     <div className="flex items-center gap-1 text-[9px] text-neutral-400 mt-1 pr-1">
                       <span>14:18</span>
@@ -322,7 +335,7 @@ export const DownloadDesktopSection: React.FC<{
                   {/* Sent Message 2 */}
                   <div className="flex flex-col items-end max-w-[85%] self-end text-right">
                     <div className="p-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#5822b4] to-[#7c3aed] text-white text-xs leading-relaxed shadow-md font-medium">
-                      Ready for the public rollout! 🚀
+                      {l10n('Ready for the public rollout! 🚀')}
                     </div>
                     <div className="flex items-center gap-1 text-[9px] text-neutral-400 mt-1 pr-1">
                       <span>14:20</span>
@@ -337,7 +350,7 @@ export const DownloadDesktopSection: React.FC<{
                     <Plus size={14} />
                   </div>
                   <div className="flex-1 text-[11px] text-neutral-400 text-left px-2">
-                    Message Nikolaj Agh...
+                    {l10n('Message Nikolaj Agh...')}
                   </div>
                   <div className="flex items-center gap-1.5 text-neutral-400">
                     <Smile size={16} className="cursor-pointer hover:text-white" />

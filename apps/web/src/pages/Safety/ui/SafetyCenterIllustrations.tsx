@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const SafetyHeroShieldIllustration: React.FC<{ className?: string }> = ({
   className = 'w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72',
@@ -13,7 +14,7 @@ export const SafetyHeroShieldIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform -rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/shield-3d.png"
-          alt="3D Safety Shield"
+          alt={l10n('3D Safety Shield')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(236,72,153,0.35)] pointer-events-none select-none"
           loading="eager"
         />
@@ -35,7 +36,7 @@ export const SafetyHeroEggIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/egg-3d.png"
-          alt="3D Safety Mascot Egg"
+          alt={l10n('3D Safety Mascot Egg')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(236,72,153,0.35)] pointer-events-none select-none"
           loading="eager"
         />
@@ -57,7 +58,7 @@ export const SafetyLibraryBookIllustration: React.FC<{ className?: string }> = (
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/library-book-3d.png"
-          alt="Safety Library 3D Book"
+          alt={l10n('Safety Library 3D Book')}
           className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)] drop-shadow-[0_0_30px_rgba(168,85,247,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -221,7 +222,7 @@ export const ParentHubIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/parents-3d.png"
-          alt="Parent Hub 3D Composition"
+          alt={l10n('Parent Hub 3D Composition')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(139,92,246,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -243,7 +244,7 @@ export const TransparencyHubIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/safety-controls-3d.png"
-          alt="Transparency Hub 3D Console"
+          alt={l10n('Transparency Hub 3D Console')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(6,182,212,0.35)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -265,7 +266,7 @@ export const SafetyNewsMicIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/mic-3d.png"
-          alt="Safety News Hub 3D Microphone"
+          alt={l10n('Safety News Hub 3D Microphone')}
           className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)] drop-shadow-[0_0_30px_rgba(99,102,241,0.35)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -287,7 +288,7 @@ export const PolicyLaptopIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/laptop-3d.png"
-          alt="Policy Hub 3D Laptop"
+          alt={l10n('Policy Hub 3D Laptop')}
           className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)] drop-shadow-[0_0_30px_rgba(244,63,94,0.35)] pointer-events-none select-none"
           loading="lazy"
         />

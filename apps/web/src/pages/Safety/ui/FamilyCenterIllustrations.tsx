@@ -1,5 +1,6 @@
 import React from 'react';
 import { Volume2 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const HourglassIllustration: React.FC<{ className?: string }> = ({
   className = 'w-64 h-64 sm:w-72 sm:h-72',
@@ -14,7 +15,7 @@ export const HourglassIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform -rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/hourglass-3d.png"
-          alt="3D Crystal Hourglass"
+          alt={l10n('3D Crystal Hourglass')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] drop-shadow-[0_0_30px_rgba(168,85,247,0.35)] pointer-events-none select-none"
           loading="eager"
         />
@@ -36,7 +37,7 @@ export const CrestShieldIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/shield-3d.png"
-          alt="3D Eternal Safety Shield"
+          alt={l10n('3D Eternal Safety Shield')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] drop-shadow-[0_0_30px_rgba(236,72,153,0.35)] pointer-events-none select-none"
           loading="eager"
         />
@@ -57,7 +58,7 @@ export const ParentsIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/parents-3d.png"
-          alt="For Parents and Guardians 3D Model"
+          alt={l10n('For Parents and Guardians 3D Model')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(139,92,246,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -114,7 +115,7 @@ export const TeensIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-[1.03]">
         <img
           src="/images/safety/teens-3d.png"
-          alt="For Teens 3D Chat Bubbles Model"
+          alt={l10n('For Teens 3D Chat Bubbles Model')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(168,85,247,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -136,7 +137,7 @@ export const GuidelinesBookIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-105">
         <img
           src="/images/safety/guidelines-3d.png"
-          alt="3D Community Guidelines Book"
+          alt={l10n('3D Community Guidelines Book')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)] drop-shadow-[0_0_25px_rgba(168,85,247,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -158,7 +159,7 @@ export const SafetyControlsIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-105">
         <img
           src="/images/safety/safety-controls-3d.png"
-          alt="3D Safety Controls Console"
+          alt={l10n('3D Safety Controls Console')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)] drop-shadow-[0_0_25px_rgba(6,182,212,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -180,7 +181,7 @@ export const ExtinguisherIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform -rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/extinguisher-3d.png"
-          alt="3D Safety Extinguisher"
+          alt={l10n('3D Safety Extinguisher')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)] drop-shadow-[0_0_25px_rgba(236,72,153,0.3)] pointer-events-none select-none"
           loading="lazy"
         />
@@ -202,7 +203,7 @@ export const GearIllustration: React.FC<{ className?: string }> = ({
       <div className="relative w-full h-full flex items-center justify-center transform rotate-12 hover:rotate-45 transition-transform duration-700">
         <img
           src="/images/safety/gear-3d.png"
-          alt="3D Mechanical Gear"
+          alt={l10n('3D Mechanical Gear')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)] drop-shadow-[0_0_25px_rgba(168,85,247,0.3)] pointer-events-none select-none"
           loading="lazy"
         />

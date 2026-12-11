@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface BrandIconProps {
   size?: number;
@@ -8,7 +9,7 @@ interface BrandIconProps {
 export const SteamBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/steam.png"
-    alt="Steam"
+    alt={l10n('Steam')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -20,7 +21,7 @@ export const SteamBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className 
 export const RiotGamesBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/riotgames.png"
-    alt="Riot Games"
+    alt={l10n('Riot Games')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -32,7 +33,7 @@ export const RiotGamesBrandIcon: React.FC<BrandIconProps> = ({ size = 32, classN
 export const BattleNetBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/battlenet.png"
-    alt="Battle.net"
+    alt={l10n('Battle.net')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -44,7 +45,7 @@ export const BattleNetBrandIcon: React.FC<BrandIconProps> = ({ size = 32, classN
 export const Dota2BrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/dota2.png"
-    alt="Dota 2"
+    alt={l10n('Dota 2')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -56,7 +57,7 @@ export const Dota2BrandIcon: React.FC<BrandIconProps> = ({ size = 32, className 
 export const CS2BrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/cs2.png"
-    alt="Counter-Strike 2"
+    alt={l10n('Counter-Strike 2')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -68,7 +69,7 @@ export const CS2BrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = 
 export const GitHubBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/github.png"
-    alt="GitHub"
+    alt={l10n('GitHub')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -80,7 +81,7 @@ export const GitHubBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className
 export const SpotifyBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/spotify.png"
-    alt="Spotify"
+    alt={l10n('Spotify')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -92,7 +93,7 @@ export const SpotifyBrandIcon: React.FC<BrandIconProps> = ({ size = 32, classNam
 export const YouTubeBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/youtube.png"
-    alt="YouTube"
+    alt={l10n('YouTube')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -104,7 +105,7 @@ export const YouTubeBrandIcon: React.FC<BrandIconProps> = ({ size = 32, classNam
 export const TwitchBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/twitch.png"
-    alt="Twitch"
+    alt={l10n('Twitch')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -116,7 +117,7 @@ export const TwitchBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className
 export const SoundCloudBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/soundcloud.png"
-    alt="SoundCloud"
+    alt={l10n('SoundCloud')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -128,7 +129,7 @@ export const SoundCloudBrandIcon: React.FC<BrandIconProps> = ({ size = 32, class
 export const RobloxBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/roblox.png"
-    alt="Roblox"
+    alt={l10n('Roblox')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -152,7 +153,7 @@ export const XBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = ''
 export const FacebookBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/facebook.png"
-    alt="Facebook"
+    alt={l10n('Facebook')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -164,7 +165,7 @@ export const FacebookBrandIcon: React.FC<BrandIconProps> = ({ size = 32, classNa
 export const EpicGamesBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/epicgames.png"
-    alt="Epic Games"
+    alt={l10n('Epic Games')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -176,7 +177,7 @@ export const EpicGamesBrandIcon: React.FC<BrandIconProps> = ({ size = 32, classN
 export const MinecraftBrandIcon: React.FC<BrandIconProps> = ({ size = 32, className = '' }) => (
   <img
     src="/icons/brands/minecraft.svg"
-    alt="Minecraft"
+    alt={l10n('Minecraft')}
     width={size}
     height={size}
     className={`object-contain shrink-0 select-none ${className}`}
@@ -239,7 +240,7 @@ export const MalBrandIcon: React.FC<BrandIconProps> = ({ size = 20, className = 
       textAnchor="middle"
       letterSpacing="-0.5"
     >
-      MAL
+      {l10n('MAL')}
     </text>
   </svg>
 );
@@ -298,7 +299,7 @@ export const ImdbBrandIcon: React.FC<BrandIconProps> = ({ size = 20, className =
       textAnchor="middle"
       letterSpacing="-0.5"
     >
-      IMDb
+      {l10n('IMDb')}
     </text>
   </svg>
 );
@@ -323,7 +324,7 @@ export const TmdbBrandIcon: React.FC<BrandIconProps> = ({ size = 20, className =
       textAnchor="middle"
       letterSpacing="-0.5"
     >
-      TMDB
+      {l10n('TMDB')}
     </text>
   </svg>
 );

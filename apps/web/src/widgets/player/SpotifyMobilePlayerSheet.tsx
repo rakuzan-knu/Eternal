@@ -17,6 +17,7 @@ import {
 import { useSpotifyPlayerStore } from '@/shared/model/useSpotifyPlayerStore';
 import { SpotifyBrandIcon, SoundCloudBrandIcon } from '@/shared/ui/BrandIcons';
 import { getSafeSpotifyTrackUrl, isSoundCloudUrl } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 export const SpotifyMobilePlayerSheet: React.FC = () => {
   const isMobileExpanded = useSpotifyPlayerStore((s) => s.isMobileExpanded);
@@ -90,7 +91,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileExpanded(false)}
-            aria-label="Close player"
+            aria-label={l10n('Close player')}
             className="p-2 rounded-full bg-white/5 text-gray-400 hover:text-white transition-colors"
           >
             <ChevronDown className="w-6 h-6" />
@@ -101,7 +102,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
               {currentTrack.contextName ||
                 (isSoundCloud ? 'SoundCloud Playing' : 'Spotify Playing')}
             </span>
-            <span className="text-xs font-semibold text-white">Apple Liquid Player</span>
+            <span className="text-xs font-semibold text-white">{l10n('Apple Liquid Player')}</span>
           </div>
 
           <a
@@ -143,7 +144,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
             <button
               type="button"
               onClick={toggleLike}
-              aria-label="Like track"
+              aria-label={l10n('Like track')}
               aria-pressed={isLiked}
               className={`p-3 rounded-full transition-transform active:scale-75 ${
                 isLiked
@@ -165,7 +166,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
           <div className="flex flex-col gap-1.5">
             <input
               type="range"
-              aria-label="Playback position"
+              aria-label={l10n('Playback position')}
               aria-valuetext={`${formatTime(progressMs)} / ${formatTime(durationMs)}`}
               min={0}
               max={Math.max(0, durationMs)}
@@ -190,7 +191,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
             <button
               type="button"
               onClick={toggleShuffle}
-              aria-label="Shuffle"
+              aria-label={l10n('Shuffle')}
               aria-pressed={isShuffled}
               className={`p-2 transition-colors ${
                 isShuffled ? (isSoundCloud ? 'text-[#FF5500]' : 'text-[#1DB954]') : 'text-gray-400'
@@ -203,7 +204,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
             <button
               type="button"
               onClick={prevTrack}
-              aria-label="Previous track"
+              aria-label={l10n('Previous track')}
               className="p-2 text-white hover:opacity-80 active:scale-95 transition-transform"
             >
               <SkipBack className="w-8 h-8 fill-current" />
@@ -227,7 +228,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
             <button
               type="button"
               onClick={nextTrack}
-              aria-label="Next track"
+              aria-label={l10n('Next track')}
               className="p-2 text-white hover:opacity-80 active:scale-95 transition-transform"
             >
               <SkipForward className="w-8 h-8 fill-current" />
@@ -273,7 +274,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
               }`}
             >
               <Mic2 className="w-3.5 h-3.5" />
-              <span>Lyrics</span>
+              <span>{l10n('Lyrics')}</span>
             </button>
 
             {/* Volume slider */}
@@ -292,7 +293,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
               </button>
               <input
                 type="range"
-                aria-label="Volume"
+                aria-label={l10n('Volume')}
                 min="0"
                 max="1"
                 step="0.01"
@@ -308,7 +309,7 @@ export const SpotifyMobilePlayerSheet: React.FC = () => {
               type="button"
               onClick={toggleQueue}
               className="p-2 rounded-full bg-white/5 text-gray-300 hover:text-white border border-white/10"
-              title="Queue"
+              title={l10n('Queue')}
             >
               <ListMusic className="w-4 h-4" />
             </button>

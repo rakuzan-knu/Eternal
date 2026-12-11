@@ -1,4 +1,5 @@
 import { CheckCircle2, XCircle } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 type RequirementStatus = 'empty' | 'partial' | 'complete' | 'error';
 
@@ -70,15 +71,18 @@ export function PasswordRequirements({ password }: { password: string }) {
   return (
     <ul
       id="register-password-requirements"
-      aria-label="Password recommendations"
+      aria-label={l10n('Password recommendations')}
       className="flex flex-col gap-1.5"
     >
       <Requirement
-        label="8+ characters"
+        label={l10n('8+ characters')}
         status={!password ? 'empty' : password.length >= 8 ? 'complete' : 'partial'}
       />
-      <Requirement label="Latin letters (A-Z, a-z)" status={casesStatus} />
-      <Requirement label="Number or symbol" status={hasDigitOrSymbol ? 'complete' : 'empty'} />
+      <Requirement label={l10n('Latin letters (A-Z, a-z)')} status={casesStatus} />
+      <Requirement
+        label={l10n('Number or symbol')}
+        status={hasDigitOrSymbol ? 'complete' : 'empty'}
+      />
     </ul>
   );
 }

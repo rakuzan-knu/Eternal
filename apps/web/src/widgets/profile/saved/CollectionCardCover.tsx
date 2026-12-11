@@ -2,6 +2,7 @@ import React from 'react';
 import { FileText, BarChart2, Bookmark } from 'lucide-react';
 import { PostType } from '@/entities/post/model/types';
 import Avatar from '@/shared/ui/Avatar';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CollectionCardCoverProps {
   coverImg?: string | null;
@@ -14,7 +15,7 @@ export function CollectionCardCover({ coverImg, post, emptyIcon }: CollectionCar
     return (
       <img
         src={coverImg}
-        alt="Collection cover"
+        alt={l10n('Collection cover')}
         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-60"
       />
     );
@@ -39,11 +40,11 @@ export function CollectionCardCover({ coverImg, post, emptyIcon }: CollectionCar
 
           {isPoll ? (
             <span className="shrink-0 flex items-center gap-1 text-[10px] font-semibold text-pink-300 bg-pink-500/20 px-2 py-0.5 rounded-full border border-pink-500/30 shadow-sm">
-              <BarChart2 size={11} /> Poll
+              <BarChart2 size={11} /> {l10n('Poll')}
             </span>
           ) : (
             <span className="shrink-0 flex items-center gap-1 text-[10px] font-semibold text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-full border border-indigo-500/30 shadow-sm">
-              <FileText size={11} /> Post
+              <FileText size={11} /> {l10n('Post')}
             </span>
           )}
         </div>

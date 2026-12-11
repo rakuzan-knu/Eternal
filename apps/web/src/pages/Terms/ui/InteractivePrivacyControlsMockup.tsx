@@ -16,6 +16,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useLanguageStore } from '../../../shared/lib/language/languageStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DimensionSetting {
   id: string;
@@ -148,7 +149,7 @@ export const InteractivePrivacyControlsMockup: React.FC = () => {
                 {isUkrainian ? 'Інтерактивний симулятор' : 'Live Interactive Demo'}
               </span>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 animate-pulse">
-                Active
+                {l10n('Active')}
               </span>
             </div>
             <p className="text-xs text-neutral-300">
@@ -187,7 +188,7 @@ export const InteractivePrivacyControlsMockup: React.FC = () => {
             type="button"
             onClick={handleReset}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white transition-colors border border-white/10"
-            title="Reset to defaults"
+            title={l10n('Reset to defaults')}
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{isUkrainian ? 'Скинути' : 'Reset'}</span>
@@ -221,13 +222,13 @@ export const InteractivePrivacyControlsMockup: React.FC = () => {
               <div className="p-3 rounded-xl bg-white/[0.04] border border-white/5 flex items-center gap-3">
                 <div className="relative">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black text-sm">
-                    EM
+                    {l10n('EM')}
                   </div>
                   <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#0e0a1f]" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-white truncate">Eternal User</p>
-                  <p className="text-xs text-purple-300/70 truncate">@eternal_user</p>
+                  <p className="text-sm font-bold text-white truncate">{l10n('Eternal User')}</p>
+                  <p className="text-xs text-purple-300/70 truncate">{l10n('@eternal_user')}</p>
                 </div>
               </div>
 

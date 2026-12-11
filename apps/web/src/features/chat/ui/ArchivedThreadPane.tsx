@@ -15,6 +15,7 @@ import MessageList from './MessageList';
 import MessageComposer from './MessageComposer';
 import { DeferredForwardMessageModal as ForwardMessageModal } from './DeferredChatOverlays';
 import { useSpotifyDockOffset } from '@/shared/model/useSpotifyDockOffset';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ArchivedThreadPaneProps {
   conversation: ConversationView;
@@ -105,7 +106,7 @@ export default function ArchivedThreadPane({
             <p className="truncate text-sm font-semibold text-white">{display.title}</p>
             <p className="flex items-center gap-1.5 truncate text-[12px] text-gray-500">
               <Lock size={11} className="shrink-0" />
-              Secured archived chat
+              {l10n('Secured archived chat')}
             </p>
           </div>
         </div>
@@ -115,7 +116,7 @@ export default function ArchivedThreadPane({
           className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-semibold text-gray-100 transition-colors hover:bg-white/10 hover:text-white active:scale-95"
         >
           <ArchiveRestore size={15} />
-          Unarchive
+          {l10n('Unarchive')}
         </button>
       </div>
 

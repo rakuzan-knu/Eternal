@@ -7,6 +7,7 @@ import { postsApi } from '@/entities/post/api/postsApi';
 import Avatar from '@/shared/ui/Avatar';
 import { VerifiedCheckmark } from '@/entities/profile/ui/VerifiedCheckmark';
 import { UserBadgeIcon } from '@/entities/profile/ui/UserBadgeIcon';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PostEmbedCardProps {
   postId: string;
@@ -35,7 +36,7 @@ export function PostEmbedCard({ postId, isOwnMessage }: PostEmbedCardProps) {
     return (
       <div
         role="status"
-        aria-label="Loading post preview"
+        aria-label={l10n('Loading post preview')}
         className={`mt-2 p-3 rounded-2xl border flex flex-col gap-2 ${
           isOwnMessage ? 'bg-black/10 border-black/10' : 'bg-white/[0.04] border-white/10'
         }`}
@@ -108,7 +109,7 @@ export function PostEmbedCard({ postId, isOwnMessage }: PostEmbedCardProps) {
         </div>
 
         <div className="shrink-0 flex items-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
-          <span className="text-[10px] font-semibold tracking-wider uppercase">Post</span>
+          <span className="text-[10px] font-semibold tracking-wider uppercase">{l10n('Post')}</span>
           <ExternalLink size={11} />
         </div>
       </div>
@@ -118,7 +119,7 @@ export function PostEmbedCard({ postId, isOwnMessage }: PostEmbedCardProps) {
         <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-2 bg-black/20 border border-white/5">
           <img
             src={firstMedia}
-            alt="Post preview"
+            alt={l10n('Post preview')}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           {post.media && post.media.length > 1 && (

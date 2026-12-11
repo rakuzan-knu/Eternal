@@ -5,6 +5,7 @@ import type { ProfileShowcaseDto } from '@backend/common/contracts';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import Avatar from '@/shared/ui/Avatar';
 import { sanitizeImageUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ExportShowcaseModalProps {
   isOpen: boolean;
@@ -142,7 +143,9 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
               <Share2 size={16} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white tracking-wide">Share Showcase Card</h3>
+              <h3 className="text-base font-bold text-white tracking-wide">
+                {l10n('Share Showcase Card')}
+              </h3>
               <p className="text-[11px] text-gray-400">
                 Export a stylish profile showcase card for Discord, Telegram & social media
               </p>
@@ -163,16 +166,16 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
           {isGenerating ? (
             <div className="flex flex-col items-center justify-center py-16 gap-3 text-gray-400">
               <Loader2 size={32} className="animate-spin text-indigo-400" />
-              <span className="text-xs font-semibold">Generating card...</span>
+              <span className="text-xs font-semibold">{l10n('Generating card...')}</span>
             </div>
           ) : previewUrl ? (
             <img
               src={previewUrl}
-              alt="Showcase Card Preview"
+              alt={l10n('Showcase Card Preview')}
               className="max-h-[50vh] w-auto rounded-2xl shadow-2xl border border-white/10"
             />
           ) : (
-            <div className="text-xs text-gray-500 py-12">Preparing image...</div>
+            <div className="text-xs text-gray-500 py-12">{l10n('Preparing image...')}</div>
           )}
         </div>
 
@@ -197,7 +200,7 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
               {user.banner && sanitizeImageUrl(user.banner) ? (
                 <img
                   src={sanitizeImageUrl(user.banner)}
-                  alt="Banner"
+                  alt={l10n('Banner')}
                   crossOrigin="anonymous"
                   className="absolute inset-0 w-full h-full object-cover opacity-20 blur-xs pointer-events-none"
                 />
@@ -226,7 +229,7 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
               <div className="relative rounded-2xl overflow-hidden bg-white/4 border border-white/8 p-3 flex flex-col gap-2 backdrop-blur-xl">
                 <div className="flex items-center gap-1.5 text-amber-400 text-[11px] font-bold uppercase tracking-wider">
                   <Flame size={13} />
-                  <span>Favorite</span>
+                  <span>{l10n('Favorite')}</span>
                 </div>
 
                 <div className="relative rounded-xl overflow-hidden aspect-video border border-white/10 bg-black/40">
@@ -280,7 +283,7 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
             {topMedia.length > 0 && (
               <div className="flex flex-col gap-1.5">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                  Top Favorites
+                  {l10n('Top Favorites')}
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   {topMedia.map((m, idx) => {
@@ -314,9 +317,9 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
             <div className="pt-2 border-t border-white/8 flex items-center justify-between text-[10px] text-gray-400 font-medium">
               <div className="flex items-center gap-1 text-indigo-300">
                 <Sparkles size={11} />
-                <span className="font-bold">Social Network</span>
+                <span className="font-bold">{l10n('Social Network')}</span>
               </div>
-              <span>Profile Showcase 2.1</span>
+              <span>{l10n('Profile Showcase 2.1')}</span>
             </div>
           </div>
         </div>
@@ -332,12 +335,12 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
             {copied ? (
               <>
                 <Check size={14} className="text-emerald-400" />
-                <span className="text-emerald-300">Copied!</span>
+                <span className="text-emerald-300">{l10n('Copied!')}</span>
               </>
             ) : (
               <>
                 <Copy size={14} />
-                <span>Copy to Clipboard</span>
+                <span>{l10n('Copy to Clipboard')}</span>
               </>
             )}
           </button>
@@ -350,7 +353,7 @@ export const ExportShowcaseModal: React.FC<ExportShowcaseModalProps> = ({
             style={{ backgroundColor: accent }}
           >
             <Download size={14} />
-            <span>Download PNG</span>
+            <span>{l10n('Download PNG')}</span>
           </button>
         </div>
       </div>

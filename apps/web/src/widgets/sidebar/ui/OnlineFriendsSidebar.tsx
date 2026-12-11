@@ -44,6 +44,7 @@ import type {
   FollowUserSummary,
   RecommendationMutualFriend,
 } from '@/features/follow/api/followApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FriendRowItemProps {
   friend: FollowUserSummary;
@@ -208,7 +209,7 @@ const FriendRowItem: React.FC<FriendRowItemProps> = ({
             </div>
             {isPlaying ? (
               <span className="text-[10px] text-emerald-400 font-medium truncate flex items-center gap-1">
-                <span className="text-gray-400 shrink-0">Playing</span>
+                <span className="text-gray-400 shrink-0">{l10n('Playing')}</span>
                 <span
                   onClick={(e) => handleGameClick(e, friend.activityStatus)}
                   className="text-white font-semibold hover:underline cursor-pointer truncate"
@@ -228,7 +229,7 @@ const FriendRowItem: React.FC<FriendRowItemProps> = ({
                 {(friend.activityStatus as any)?.isPaused ? (
                   <span className="text-amber-400 flex items-center gap-1 min-w-0">
                     <Pause size={10} className="shrink-0" />
-                    <span className="shrink-0">Paused:</span>
+                    <span className="shrink-0">{l10n('Paused:')}</span>
                     <span
                       onClick={(e) => handleTrackClick(e, friend.activityStatus)}
                       className="text-white font-semibold hover:underline cursor-pointer truncate"
@@ -239,7 +240,7 @@ const FriendRowItem: React.FC<FriendRowItemProps> = ({
                   </span>
                 ) : (
                   <span className="truncate flex items-center gap-1 min-w-0">
-                    <span className="text-[#1DB954] shrink-0">Listening to</span>
+                    <span className="text-[#1DB954] shrink-0">{l10n('Listening to')}</span>
                     <span
                       onClick={(e) => handleTrackClick(e, friend.activityStatus)}
                       className="text-white font-semibold hover:underline cursor-pointer truncate"
@@ -525,7 +526,7 @@ export function OnlineFriendsSidebar() {
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-purple-400" />
             <span className="text-xs font-bold text-gray-900 dark:text-gray-200 tracking-wider uppercase">
-              Suggested for you
+              {l10n('Suggested for you')}
             </span>
           </div>
         </div>
@@ -535,7 +536,7 @@ export function OnlineFriendsSidebar() {
           <div
             className="flex flex-col gap-3 py-2"
             role="status"
-            aria-label="Loading suggested users"
+            aria-label={l10n('Loading suggested users')}
           >
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex items-center justify-between gap-3">
@@ -651,7 +652,7 @@ export function OnlineFriendsSidebar() {
                         e.stopPropagation();
                         dismissMutation.mutate(user.id);
                       }}
-                      title="Hide recommendation"
+                      title={l10n('Hide recommendation')}
                       aria-label={`Hide recommendation for ${user.username}`}
                       className="opacity-0 group-hover:opacity-100 p-1 rounded-lg text-gray-500 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all cursor-pointer"
                     >
@@ -688,7 +689,7 @@ export function OnlineFriendsSidebar() {
           </div>
         ) : (
           <div className="text-xs text-gray-400 text-center py-4">
-            No suggestions available right now.
+            {l10n('No suggestions available right now.')}
           </div>
         )}
       </div>
@@ -700,7 +701,7 @@ export function OnlineFriendsSidebar() {
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-blue-400" />
             <span className="text-xs font-bold text-gray-900 dark:text-gray-200 tracking-wider uppercase">
-              Friends
+              {l10n('Friends')}
             </span>
           </div>
 
@@ -742,7 +743,7 @@ export function OnlineFriendsSidebar() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search friends..."
+              placeholder={l10n('Search friends...')}
               autoFocus
               className="w-full bg-black/5 dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.08] focus:border-blue-500/50 rounded-xl pl-8 pr-7 py-1.5 text-xs text-gray-900 dark:text-white placeholder:text-gray-500 outline-none transition-colors"
             />
@@ -761,7 +762,11 @@ export function OnlineFriendsSidebar() {
         {/* Scrollable Friends List Container */}
         <div className="flex flex-col gap-3 max-h-[calc(100vh-220px)] overflow-y-auto custom-scrollbar pr-1">
           {isFriendsLoading ? (
-            <div className="flex flex-col gap-2 py-4" role="status" aria-label="Loading friends">
+            <div
+              className="flex flex-col gap-2 py-4"
+              role="status"
+              aria-label={l10n('Loading friends')}
+            >
               {[1, 2].map((i) => (
                 <div key={i} className="flex items-center gap-2.5 p-2">
                   <SkeletonBone className="w-7 h-7 rounded-full" />
@@ -782,13 +787,13 @@ export function OnlineFriendsSidebar() {
                     to="/search"
                     className="min-h-11 inline-flex items-center px-3 rounded-xl border border-purple-500/20 text-purple-500 hover:bg-purple-500/10 focus-visible:outline-2 focus-visible:outline-purple-500"
                   >
-                    Find people
+                    {l10n('Find people')}
                   </Link>
                   <Link
                     to="/messages"
                     className="min-h-11 inline-flex items-center px-3 rounded-xl border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-purple-500"
                   >
-                    Open messages
+                    {l10n('Open messages')}
                   </Link>
                 </div>
               )}
@@ -800,7 +805,7 @@ export function OnlineFriendsSidebar() {
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center justify-between px-2 py-1">
                     <span className="text-[10px] font-bold tracking-wider text-emerald-400/90 uppercase">
-                      Online — {onlineFriends.length}
+                      {l10n('Online —')} {onlineFriends.length}
                     </span>
                   </div>
                   {onlineFriends.map((f: FollowUserSummary) => (
@@ -877,7 +882,7 @@ export function OnlineFriendsSidebar() {
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center justify-between px-2 py-1">
                     <span className="text-[10px] font-bold tracking-wider text-gray-500 dark:text-gray-400 uppercase">
-                      Offline — {offlineFriends.length}
+                      {l10n('Offline —')} {offlineFriends.length}
                     </span>
                   </div>
                   {displayedOffline.map((f: FollowUserSummary) => (

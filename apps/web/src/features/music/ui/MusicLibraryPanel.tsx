@@ -50,6 +50,7 @@ import type { SpotifyTrack } from '@/shared/model/useSpotifyPlayerStore';
 import { useMusicPanelResizer } from '../model/useMusicPanelResizer';
 import { FolderRenameModal } from './FolderRenameModal';
 import { DeleteFolderConfirmModal } from './DeleteFolderConfirmModal';
+import { l10n } from '@/shared/lib/i18n';
 
 export const MusicLibraryPanel: React.FC = () => {
   const playlistsOn = useFeatureEnabled('music_playlists');
@@ -589,10 +590,10 @@ export const MusicLibraryPanel: React.FC = () => {
         {!isLibraryExpanded ? (
           <div className="h-16 flex items-center justify-center w-full shrink-0 border-b border-white/5">
             {/* Top Library Expand Button */}
-            <Tooltip label="Expand library section" position="right">
+            <Tooltip label={l10n('Expand library section')} position="right">
               <button
                 type="button"
-                aria-label="Expand library section"
+                aria-label={l10n('Expand library section')}
                 onClick={toggleLibraryExpanded}
                 onMouseEnter={() => setIsBookHovered(true)}
                 onMouseLeave={() => setIsBookHovered(false)}
@@ -614,10 +615,10 @@ export const MusicLibraryPanel: React.FC = () => {
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <Tooltip label="Collapse library section" position="right">
+              <Tooltip label={l10n('Collapse library section')} position="right">
                 <button
                   type="button"
-                  aria-label="Collapse library section"
+                  aria-label={l10n('Collapse library section')}
                   onClick={toggleLibraryExpanded}
                   onMouseEnter={() => setIsBookHovered(true)}
                   onMouseLeave={() => setIsBookHovered(false)}
@@ -638,7 +639,7 @@ export const MusicLibraryPanel: React.FC = () => {
                   isLibraryFullWidth ? 'text-lg' : 'text-base'
                 }`}
               >
-                Your Library
+                {l10n('Your Library')}
               </h2>
             </div>
 
@@ -663,7 +664,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'rotate-0 text-gray-800 dark:text-white'
                     }`}
                   />
-                  <span>Create</span>
+                  <span>{l10n('Create')}</span>
                 </button>
 
                 {/* Dropdown Menu (Spotify style: 2 buttons only) */}
@@ -699,10 +700,10 @@ export const MusicLibraryPanel: React.FC = () => {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                          Playlist
+                          {l10n('Playlist')}
                         </div>
                         <div className="text-xs text-gray-500 dark:text-gray-400 leading-snug">
-                          Create a playlist with songs
+                          {l10n('Create a playlist with songs')}
                         </div>
                       </div>
                     </button>
@@ -720,10 +721,10 @@ export const MusicLibraryPanel: React.FC = () => {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                          Folder
+                          {l10n('Folder')}
                         </div>
                         <div className="text-xs text-gray-500 dark:text-gray-400 leading-snug">
-                          Organize your playlists
+                          {l10n('Organize your playlists')}
                         </div>
                       </div>
                     </button>
@@ -767,7 +768,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white'
                     }`}
                   >
-                    All
+                    {l10n('All')}
                   </button>
                   <button
                     type="button"
@@ -778,7 +779,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white'
                     }`}
                   >
-                    Playlists
+                    {l10n('Playlists')}
                   </button>
                   <button
                     type="button"
@@ -789,7 +790,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white'
                     }`}
                   >
-                    Tracks
+                    {l10n('Tracks')}
                   </button>
                 </div>
 
@@ -802,7 +803,7 @@ export const MusicLibraryPanel: React.FC = () => {
                       type="text"
                       value={librarySearchQuery}
                       onChange={(e) => setLibrarySearchQuery(e.target.value)}
-                      placeholder="Search in Your Library"
+                      placeholder={l10n('Search in Your Library')}
                       data-no-panel-context="true"
                       className="bg-transparent border-none text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none w-full min-w-0"
                     />
@@ -810,7 +811,7 @@ export const MusicLibraryPanel: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setLibrarySearchQuery('')}
-                        aria-label="Clear search"
+                        aria-label={l10n('Clear search')}
                         className="text-gray-400 hover:text-gray-950 dark:hover:text-white p-0.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 shrink-0 transition-colors cursor-pointer ml-1"
                       >
                         <X size={13} />
@@ -848,7 +849,7 @@ export const MusicLibraryPanel: React.FC = () => {
                       >
                         {/* 1. Sorting Header */}
                         <div className="px-3 pt-1 pb-1 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          Sort by
+                          {l10n('Sort by')}
                         </div>
                         {sortOptions.map((opt) => {
                           const isSelected =
@@ -883,7 +884,7 @@ export const MusicLibraryPanel: React.FC = () => {
 
                         {/* 2. Presentation Header */}
                         <div className="flex items-center justify-between px-3 py-1 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          <span>View</span>
+                          <span>{l10n('View')}</span>
                           <span className="text-gray-700 dark:text-gray-300 font-semibold normal-case">
                             {viewModeLabels[libraryViewMode]}
                           </span>
@@ -936,7 +937,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'bg-black/5 text-gray-600 hover:text-gray-950 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10'
                     }`}
                   >
-                    All
+                    {l10n('All')}
                   </button>
                   <button
                     type="button"
@@ -947,7 +948,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'bg-black/5 text-gray-600 hover:text-gray-950 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10'
                     }`}
                   >
-                    Playlists
+                    {l10n('Playlists')}
                   </button>
                   <button
                     type="button"
@@ -958,7 +959,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         : 'bg-black/5 text-gray-600 hover:text-gray-950 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10'
                     }`}
                   >
-                    Tracks
+                    {l10n('Tracks')}
                   </button>
                 </div>
 
@@ -983,7 +984,7 @@ export const MusicLibraryPanel: React.FC = () => {
                             type="text"
                             value={librarySearchQuery}
                             onChange={(e) => setLibrarySearchQuery(e.target.value)}
-                            placeholder="Search in Your Library..."
+                            placeholder={l10n('Search in Your Library...')}
                             data-no-panel-context="true"
                             className="bg-transparent border-none text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none w-full min-w-0"
                             autoFocus
@@ -1002,7 +1003,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         <motion.button
                           key="search-button"
                           type="button"
-                          aria-label="Search in library"
+                          aria-label={l10n('Search in library')}
                           onClick={() => {
                             setIsSearchOpen(true);
                             setIsSortViewMenuOpen(false);
@@ -1045,7 +1046,7 @@ export const MusicLibraryPanel: React.FC = () => {
                       >
                         {/* 1. Sorting Header */}
                         <div className="px-3 pt-1 pb-1 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          Sort by
+                          {l10n('Sort by')}
                         </div>
                         {sortOptions.map((opt) => {
                           const isSelected =
@@ -1080,7 +1081,7 @@ export const MusicLibraryPanel: React.FC = () => {
 
                         {/* 2. Presentation Header */}
                         <div className="flex items-center justify-between px-3 py-1 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          <span>View</span>
+                          <span>{l10n('View')}</span>
                           <span className="text-gray-700 dark:text-gray-300 font-semibold normal-case">
                             {viewModeLabels[libraryViewMode]}
                           </span>
@@ -1130,11 +1131,11 @@ export const MusicLibraryPanel: React.FC = () => {
             className="flex-1 w-full overflow-y-auto custom-scrollbar flex flex-col items-center gap-2.5 py-3 px-0 select-none"
           >
             {/* Circular + Create Button in collapsed mode */}
-            <Tooltip label="Create" position="right">
+            <Tooltip label={l10n('Create')} position="right">
               <button
                 ref={createButtonRef}
                 type="button"
-                aria-label="Create"
+                aria-label={l10n('Create')}
                 data-menu-trigger="true"
                 onClick={() => setIsCreateMenuOpen((prev) => !prev)}
                 className={`w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0 ${
@@ -1190,10 +1191,10 @@ export const MusicLibraryPanel: React.FC = () => {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                        Playlist
+                        {l10n('Playlist')}
                       </div>
                       <div className="text-xs text-gray-500 dark:text-gray-400 leading-snug">
-                        Create a playlist with songs
+                        {l10n('Create a playlist with songs')}
                       </div>
                     </div>
                   </button>
@@ -1211,10 +1212,10 @@ export const MusicLibraryPanel: React.FC = () => {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                        Folder
+                        {l10n('Folder')}
                       </div>
                       <div className="text-xs text-gray-500 dark:text-gray-400 leading-snug">
-                        Organize your playlists
+                        {l10n('Organize your playlists')}
                       </div>
                     </div>
                   </button>
@@ -1224,7 +1225,7 @@ export const MusicLibraryPanel: React.FC = () => {
 
             {/* 1. Liked Songs Tile */}
             {likedTracks.length > 0 && (
-              <Tooltip label="Liked Songs • Playlist" position="right">
+              <Tooltip label={l10n('Liked Songs • Playlist')} position="right">
                 <div
                   onClick={() => {
                     setSelectedPlaylistId('liked-songs');
@@ -1310,7 +1311,7 @@ export const MusicLibraryPanel: React.FC = () => {
                     {pl.isDeleted && (
                       <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex items-center justify-center">
                         <span className="text-[9px] font-black uppercase tracking-wider text-red-400 bg-red-950/70 px-1 py-0.5 rounded border border-red-500/40">
-                          Del
+                          {l10n('Del')}
                         </span>
                       </div>
                     )}
@@ -1333,9 +1334,9 @@ export const MusicLibraryPanel: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-3 text-gray-400">
                   <BookOpen size={22} />
                 </div>
-                <p className="text-sm font-bold text-gray-200">Your library is empty</p>
+                <p className="text-sm font-bold text-gray-200">{l10n('Your library is empty')}</p>
                 <p className="text-xs text-gray-400 mt-1 max-w-sm leading-relaxed">
-                  Save tracks and playlists from the catalog or create your own.
+                  {l10n('Save tracks and playlists from the catalog or create your own.')}
                 </p>
               </div>
             )}
@@ -1345,9 +1346,11 @@ export const MusicLibraryPanel: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-3 text-gray-400">
                   <Search size={22} />
                 </div>
-                <p className="text-sm font-bold text-gray-200">No results found</p>
+                <p className="text-sm font-bold text-gray-200">{l10n('No results found')}</p>
                 <p className="text-xs text-gray-400 mt-1 max-w-sm leading-relaxed">
-                  For "{librarySearchQuery}" has no matches in your library.
+                  {l10n('For "')}
+                  {librarySearchQuery}
+                  {l10n('" has no matches in your library.')}
                 </p>
               </div>
             )}
@@ -1373,13 +1376,15 @@ export const MusicLibraryPanel: React.FC = () => {
                       <Heart size={16} className="text-purple-400 fill-purple-400 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <span className="text-sm font-semibold text-white truncate block group-hover:text-purple-300 transition-colors">
-                          Liked Songs
+                          {l10n('Liked Songs')}
                         </span>
                         <p className="text-xs text-gray-400 truncate flex items-center gap-1">
                           {isItemPinned('liked-songs') && (
                             <Pin size={11} className="text-purple-400 shrink-0 rotate-45" />
                           )}
-                          <span>Playlist • {formatTracksDeclension(likedTracks.length)}</span>
+                          <span>
+                            {l10n('Playlist •')} {formatTracksDeclension(likedTracks.length)}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -1411,7 +1416,7 @@ export const MusicLibraryPanel: React.FC = () => {
                             <Pin size={11} className="text-purple-400 shrink-0 rotate-45" />
                           )}
                           <span>
-                            Folder •{' '}
+                            {l10n('Folder •')}{' '}
                             {folder.playlistIds.length === 0
                               ? '0 playlists'
                               : `${folder.playlistIds.length} ${formatPlaylistsDeclension(folder.playlistIds.length)}`}
@@ -1478,10 +1483,12 @@ export const MusicLibraryPanel: React.FC = () => {
                             )}
                             {pl.isDeleted ? (
                               <span className="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
-                                Deleted
+                                {l10n('Deleted')}
                               </span>
                             ) : (
-                              <span>Playlist • {pl.creator || 'Eternal'}</span>
+                              <span>
+                                {l10n('Playlist •')} {pl.creator || 'Eternal'}
+                              </span>
                             )}
                           </p>
                         </div>
@@ -1500,7 +1507,7 @@ export const MusicLibraryPanel: React.FC = () => {
                               e.stopPropagation();
                               deletePlaylist(pl.id);
                             }}
-                            title="Delete playlist"
+                            title={l10n('Delete playlist')}
                             className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/10 transition-all cursor-pointer"
                           >
                             <Trash2 size={14} />
@@ -1590,13 +1597,15 @@ export const MusicLibraryPanel: React.FC = () => {
                               : 'text-white group-hover:text-purple-300 transition-colors'
                           }`}
                         >
-                          Liked Songs
+                          {l10n('Liked Songs')}
                         </p>
                         <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5 truncate">
                           {isItemPinned('liked-songs') && (
                             <Pin size={11} className="text-purple-400 shrink-0 rotate-45" />
                           )}
-                          <span>Playlist • {formatTracksDeclension(likedTracks.length)}</span>
+                          <span>
+                            {l10n('Playlist •')} {formatTracksDeclension(likedTracks.length)}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -1647,7 +1656,7 @@ export const MusicLibraryPanel: React.FC = () => {
                             <Pin size={11} className="text-purple-400 shrink-0 rotate-45" />
                           )}
                           <span>
-                            Folder •{' '}
+                            {l10n('Folder •')}{' '}
                             {folder.playlistIds.length === 0
                               ? '0 playlists'
                               : `${folder.playlistIds.length} ${formatPlaylistsDeclension(folder.playlistIds.length)}`}
@@ -1709,7 +1718,7 @@ export const MusicLibraryPanel: React.FC = () => {
                           {pl.isDeleted && (
                             <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px] flex items-center justify-center">
                               <span className="text-[9px] font-black uppercase tracking-wider text-red-400 bg-red-950/80 px-1 py-0.5 rounded border border-red-500/40">
-                                Del
+                                {l10n('Del')}
                               </span>
                             </div>
                           )}
@@ -1733,10 +1742,12 @@ export const MusicLibraryPanel: React.FC = () => {
                             )}
                             {pl.isDeleted ? (
                               <span className="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
-                                Deleted
+                                {l10n('Deleted')}
                               </span>
                             ) : (
-                              <span>Playlist • {pl.creator || 'Eternal'}</span>
+                              <span>
+                                {l10n('Playlist •')} {pl.creator || 'Eternal'}
+                              </span>
                             )}
                           </p>
                         </div>
@@ -1772,7 +1783,7 @@ export const MusicLibraryPanel: React.FC = () => {
                               e.stopPropagation();
                               deletePlaylist(pl.id);
                             }}
-                            title="Delete playlist"
+                            title={l10n('Delete playlist')}
                             className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/10 transition-all cursor-pointer"
                           >
                             <Trash2 size={14} />
@@ -1862,7 +1873,7 @@ export const MusicLibraryPanel: React.FC = () => {
               >
                 {/* Liked Songs */}
                 {isLikedSongsMatching && (
-                  <Tooltip label="Liked Songs • Playlist" position="top">
+                  <Tooltip label={l10n('Liked Songs • Playlist')} position="top">
                     <div
                       onClick={() => {
                         if (isLibraryFullWidth) setLibraryFullWidth(false);
@@ -1960,7 +1971,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         {pl.isDeleted ? (
                           <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex flex-col items-center justify-center gap-1 p-2">
                             <span className="text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-950/80 px-1.5 py-0.5 rounded border border-red-500/40">
-                              Deleted
+                              {l10n('Deleted')}
                             </span>
                           </div>
                         ) : (
@@ -2057,13 +2068,15 @@ export const MusicLibraryPanel: React.FC = () => {
                       </div>
                     </div>
                     <p className="text-sm font-bold text-white truncate group-hover:text-purple-300 transition-colors">
-                      Liked Songs
+                      {l10n('Liked Songs')}
                     </p>
                     <p className="text-xs text-gray-400 truncate mt-0.5 flex items-center gap-1">
                       {isItemPinned('liked-songs') && (
                         <Pin size={11} className="text-purple-400 shrink-0 rotate-45" />
                       )}
-                      <span>Playlist • {likedTracks.length}</span>
+                      <span>
+                        {l10n('Playlist •')} {likedTracks.length}
+                      </span>
                     </p>
                   </div>
                 )}
@@ -2087,7 +2100,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         <Pin size={11} className="text-purple-400 shrink-0 rotate-45" />
                       )}
                       <span>
-                        Folder •{' '}
+                        {l10n('Folder •')}{' '}
                         {folder.playlistIds.length === 0
                           ? '0 playlists'
                           : `${folder.playlistIds.length} ${formatPlaylistsDeclension(folder.playlistIds.length)}`}
@@ -2140,7 +2153,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         {pl.isDeleted && (
                           <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex items-center justify-center">
                             <span className="text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-950/80 px-2 py-0.5 rounded border border-red-500/40">
-                              Deleted
+                              {l10n('Deleted')}
                             </span>
                           </div>
                         )}
@@ -2179,10 +2192,12 @@ export const MusicLibraryPanel: React.FC = () => {
                         )}
                         {pl.isDeleted ? (
                           <span className="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
-                            Deleted
+                            {l10n('Deleted')}
                           </span>
                         ) : (
-                          <span>Playlist • {pl.creator || 'Eternal'}</span>
+                          <span>
+                            {l10n('Playlist •')} {pl.creator || 'Eternal'}
+                          </span>
                         )}
                       </p>
                     </div>
@@ -2255,10 +2270,10 @@ export const MusicLibraryPanel: React.FC = () => {
               <div className="h-16 flex items-center justify-between px-4 border-b border-black/10 dark:border-white/10 shrink-0">
                 <div className="flex items-center gap-2 min-w-0 flex-1">
                   {/* Back button */}
-                  <Tooltip label="Back to Your Library" position="bottom">
+                  <Tooltip label={l10n('Back to Your Library')} position="bottom">
                     <button
                       type="button"
-                      aria-label="Back"
+                      aria-label={l10n('Back')}
                       onClick={() => setActiveFolderId(null)}
                       className="p-2 rounded-xl bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-950 dark:bg-white/5 dark:hover:bg-white/10 dark:text-gray-300 dark:hover:text-white transition-all cursor-pointer active:scale-95 shrink-0 flex items-center justify-center"
                     >
@@ -2267,7 +2282,7 @@ export const MusicLibraryPanel: React.FC = () => {
                   </Tooltip>
 
                   {/* Folder Title (Click to rename modal) */}
-                  <Tooltip label="Click to rename folder" position="bottom">
+                  <Tooltip label={l10n('Click to rename folder')} position="bottom">
                     <button
                       type="button"
                       onClick={() => setRenameModalFolder(activeFolder)}
@@ -2286,7 +2301,7 @@ export const MusicLibraryPanel: React.FC = () => {
 
                 {/* Right Header Actions: + Create & ... Options */}
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <Tooltip label="Create playlist in this folder" position="bottom">
+                  <Tooltip label={l10n('Create playlist in this folder')} position="bottom">
                     {playlistsOn && (
                       <button
                         type="button"
@@ -2310,7 +2325,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 hover:bg-black/10 text-gray-900 border border-black/10 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Plus size={14} />
-                        <span>Create</span>
+                        <span>{l10n('Create')}</span>
                       </button>
                     )}
                   </Tooltip>
@@ -2320,7 +2335,7 @@ export const MusicLibraryPanel: React.FC = () => {
                     <button
                       ref={folderMenuButtonRef}
                       type="button"
-                      aria-label="Folder options"
+                      aria-label={l10n('Folder options')}
                       onClick={() => setIsActiveFolderMenuOpen((prev) => !prev)}
                       className="p-2 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-black/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5 transition-colors cursor-pointer"
                     >
@@ -2344,7 +2359,7 @@ export const MusicLibraryPanel: React.FC = () => {
                             size={14}
                             className="text-gray-500 dark:text-gray-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 shrink-0"
                           />
-                          <span>Rename</span>
+                          <span>{l10n('Rename')}</span>
                         </button>
                         <button
                           type="button"
@@ -2355,7 +2370,7 @@ export const MusicLibraryPanel: React.FC = () => {
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-red-500/10 cursor-pointer transition-colors text-xs font-semibold text-red-600 dark:text-red-400 group w-full text-left"
                         >
                           <Trash2 size={14} className="text-red-600 dark:text-red-400 shrink-0" />
-                          <span>Delete folder</span>
+                          <span>{l10n('Delete folder')}</span>
                         </button>
                       </div>
                     )}
@@ -2372,11 +2387,12 @@ export const MusicLibraryPanel: React.FC = () => {
                   /* Empty State */
                   <div className="h-full min-h-[300px] flex flex-col items-center justify-center text-center px-6 py-12">
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                      This folder is empty
+                      {l10n('This folder is empty')}
                     </h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xs leading-relaxed mb-6">
-                      Start adding playlists by creating a new one or moving existing playlists from
-                      the playlist menu
+                      {l10n(
+                        'Start adding playlists by creating a new one or moving existing playlists from the playlist menu',
+                      )}
                     </p>
                     {playlistsOn && (
                       <button
@@ -2401,7 +2417,7 @@ export const MusicLibraryPanel: React.FC = () => {
                         className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 font-bold text-xs shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Plus size={15} />
-                        <span>Create playlist</span>
+                        <span>{l10n('Create playlist')}</span>
                       </button>
                     )}
                   </div>
@@ -2459,7 +2475,7 @@ export const MusicLibraryPanel: React.FC = () => {
                               {pl.isDeleted && (
                                 <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex items-center justify-center">
                                   <span className="text-[9px] font-black uppercase tracking-wider text-red-400 bg-red-950/80 px-1 py-0.5 rounded border border-red-500/40">
-                                    Del
+                                    {l10n('Del')}
                                   </span>
                                 </div>
                               )}
@@ -2479,10 +2495,12 @@ export const MusicLibraryPanel: React.FC = () => {
                               <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5 flex items-center gap-1.5">
                                 {pl.isDeleted ? (
                                   <span className="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
-                                    Deleted
+                                    {l10n('Deleted')}
                                   </span>
                                 ) : (
-                                  <span>Playlist • {formatTracksDeclension(pl.tracks.length)}</span>
+                                  <span>
+                                    {l10n('Playlist •')} {formatTracksDeclension(pl.tracks.length)}
+                                  </span>
                                 )}
                               </p>
                             </div>
@@ -2561,7 +2579,7 @@ export const MusicLibraryPanel: React.FC = () => {
                 size={16}
                 className="text-gray-400 group-hover:text-purple-400 shrink-0 transition-colors"
               />
-              <span>Create a playlist</span>
+              <span>{l10n('Create a playlist')}</span>
             </button>
 
             <button
@@ -2576,7 +2594,7 @@ export const MusicLibraryPanel: React.FC = () => {
                 size={16}
                 className="text-gray-400 group-hover:text-purple-400 shrink-0 transition-colors"
               />
-              <span>Create folder</span>
+              <span>{l10n('Create folder')}</span>
             </button>
           </div>,
           document.body,
@@ -2608,7 +2626,7 @@ export const MusicLibraryPanel: React.FC = () => {
                     size={15}
                     className="text-gray-400 group-hover:text-purple-400 shrink-0 transition-colors"
                   />
-                  <span>Unpin playlist</span>
+                  <span>{l10n('Unpin playlist')}</span>
                 </>
               ) : (
                 <>
@@ -2616,7 +2634,7 @@ export const MusicLibraryPanel: React.FC = () => {
                     size={15}
                     className="text-gray-400 group-hover:text-purple-400 shrink-0 transition-colors rotate-45"
                   />
-                  <span>Pin playlist</span>
+                  <span>{l10n('Pin playlist')}</span>
                 </>
               )}
             </button>
@@ -2678,7 +2696,7 @@ export const MusicLibraryPanel: React.FC = () => {
                     size={15}
                     className="text-gray-400 group-hover:text-purple-400 shrink-0 transition-colors"
                   />
-                  <span>Rename</span>
+                  <span>{l10n('Rename')}</span>
                 </button>
 
                 <button
@@ -2691,7 +2709,7 @@ export const MusicLibraryPanel: React.FC = () => {
                   className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-red-500/10 cursor-pointer transition-colors text-xs font-semibold text-red-400 group w-full text-left"
                 >
                   <Trash2 size={15} className="text-red-400 shrink-0 transition-colors" />
-                  <span>Delete folder</span>
+                  <span>{l10n('Delete folder')}</span>
                 </button>
               </>
             )}

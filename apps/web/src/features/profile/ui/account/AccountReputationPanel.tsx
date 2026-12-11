@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SlideOverPanel from '@/shared/ui/SlideOverPanel';
 import Avatar from '@/shared/ui/Avatar';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
+import { l10n } from '@/shared/lib/i18n';
 
 export type ReputationTier =
   | 'good' // 0: Good
@@ -56,7 +57,11 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
   const expiredViolations = violations.filter((v) => v.isExpired);
 
   return (
-    <SlideOverPanel title="Account / Account Reputation" onClose={onClose} isClosing={isClosing}>
+    <SlideOverPanel
+      title={l10n('Account / Account Reputation')}
+      onClose={onClose}
+      isClosing={isClosing}
+    >
       <div className="flex flex-col gap-5 p-2 sm:p-4 text-gray-950 dark:text-white animate-fadeIn max-w-2xl mx-auto">
         {/* 1. Header Profile & Reputation Status Card */}
         <div className="flex items-start gap-4 p-4 sm:p-5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/8 dark:border-white/[0.06]">
@@ -76,7 +81,7 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
 
           <div className="flex flex-col gap-1 min-w-0 flex-1">
             <h3 className="text-base sm:text-lg font-bold text-gray-950 dark:text-white leading-snug">
-              Your account status is{' '}
+              {l10n('Your account status is')}{' '}
               <span
                 style={{ color: currentStageConfig.color }}
                 className="font-bold drop-shadow-xs"
@@ -96,47 +101,47 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
             <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mt-0.5">
               {tier === 'good' ? (
                 <>
-                  Thank you for following our{' '}
+                  {l10n('Thank you for following our')}{' '}
                   <a
                     href="/terms"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-500 dark:text-[#00a8fc] hover:underline font-semibold inline-flex items-center gap-0.5"
                   >
-                    Terms of Service
+                    {l10n('Terms of Service')}
                   </a>{' '}
-                  and{' '}
+                  {l10n('and')}{' '}
                   <a
                     href="/guidelines"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-500 dark:text-[#00a8fc] hover:underline font-semibold inline-flex items-center gap-0.5"
                   >
-                    Community Guidelines
+                    {l10n('Community Guidelines')}
                   </a>
-                  . Any policy violations will be documented here.
+                  {l10n('. Any policy violations will be documented here.')}
                 </>
               ) : (
                 <>
-                  Please follow our{' '}
+                  {l10n('Please follow our')}{' '}
                   <a
                     href="/terms"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-500 dark:text-[#00a8fc] hover:underline font-semibold"
                   >
-                    Terms of Service
+                    {l10n('Terms of Service')}
                   </a>{' '}
-                  and{' '}
+                  {l10n('and')}{' '}
                   <a
                     href="/guidelines"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-500 dark:text-[#00a8fc] hover:underline font-semibold"
                   >
-                    Community Guidelines
+                    {l10n('Community Guidelines')}
                   </a>
-                  . Repeated violations may result in further restrictions.
+                  {l10n('. Repeated violations may result in further restrictions.')}
                 </>
               )}
             </p>
@@ -224,10 +229,10 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white">
-                  Active Violations: {activeViolations.length}
+                  {l10n('Active Violations:')} {activeViolations.length}
                 </span>
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                  Affect your account standing until they expire.
+                  {l10n('Affect your account standing until they expire.')}
                 </span>
               </div>
             </div>
@@ -256,10 +261,10 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
                         <ShieldCheck size={20} />
                       </div>
                       <p className="text-xs font-bold text-gray-900 dark:text-gray-200">
-                        Your account currently has no active violations.
+                        {l10n('Your account currently has no active violations.')}
                       </p>
                       <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                        Thank you for keeping our community safe and respectful!
+                        {l10n('Thank you for keeping our community safe and respectful!')}
                       </p>
                     </div>
                   ) : (
@@ -272,10 +277,12 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
                           <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/40 border border-white/10 text-gray-400">
                             {v.timestamp}
                           </span>
-                          <span className="text-[10px] text-amber-400 font-semibold">Active</span>
+                          <span className="text-[10px] text-amber-400 font-semibold">
+                            {l10n('Active')}
+                          </span>
                         </div>
                         <p className="text-xs font-bold text-white mt-0.5">
-                          Violated rule:{' '}
+                          {l10n('Violated rule:')}{' '}
                           <span className="text-white font-extrabold">{v.ruleTitle}</span>.
                         </p>
                         {v.description && (
@@ -305,10 +312,10 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white">
-                  Expired Violations: {expiredViolations.length}
+                  {l10n('Expired Violations:')} {expiredViolations.length}
                 </span>
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                  No longer impact your account standing.
+                  {l10n('No longer impact your account standing.')}
                 </span>
               </div>
             </div>
@@ -333,7 +340,7 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
                 <div className="p-4 flex flex-col gap-3">
                   {expiredViolations.length === 0 ? (
                     <div className="py-5 px-4 text-center text-xs text-gray-500 dark:text-gray-400 italic">
-                      Your account has no expired violations.
+                      {l10n('Your account has no expired violations.')}
                     </div>
                   ) : (
                     expiredViolations.map((v) => (
@@ -343,7 +350,7 @@ export const AccountReputationPanel: React.FC<AccountReputationPanelProps> = ({
                       >
                         <span className="text-[10px] text-gray-500 font-medium">{v.timestamp}</span>
                         <p className="text-xs text-gray-700 dark:text-gray-300">
-                          {v.ruleTitle} (expired)
+                          {v.ruleTitle} {l10n('(expired)')}
                         </p>
                       </div>
                     ))

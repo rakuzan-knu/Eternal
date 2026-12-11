@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ShopBottomDecoRowProps {
   onShopAllClick: () => void;
@@ -106,7 +107,7 @@ export function ShopBottomDecoRow({ onShopAllClick }: ShopBottomDecoRowProps) {
         onClick={onShopAllClick}
         className="px-10 py-2.5 rounded-lg font-semibold text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] transition-all shadow-lg shadow-purple-500/25 text-sm mb-16 sm:mb-20 cursor-pointer"
       >
-        Shop All
+        {l10n('Shop All')}
       </button>
 
       {/*

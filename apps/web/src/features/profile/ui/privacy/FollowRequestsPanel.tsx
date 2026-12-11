@@ -4,6 +4,7 @@ import SlideOverPanel from '@/shared/ui/SlideOverPanel';
 import { useFollowRequests, useRespondToFollowRequest } from '../../model/useFollowRequests';
 
 import type { FollowRequestUser } from '../../model/privacyTypes';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FollowRequestsPanelProps {
   onClose: () => void;
@@ -21,7 +22,7 @@ export default function FollowRequestsPanel({ onClose }: FollowRequestsPanelProp
       : undefined;
 
   return (
-    <SlideOverPanel title="Follow requests" onClose={onClose}>
+    <SlideOverPanel title={l10n('Follow requests')} onClose={onClose}>
       {isLoading ? (
         <div className="flex items-center justify-center py-10 text-gray-500">
           <Loader2 size={20} className="animate-spin" />
@@ -31,7 +32,7 @@ export default function FollowRequestsPanel({ onClose }: FollowRequestsPanelProp
           <span className="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-500 mb-3">
             <UserCheck size={22} />
           </span>
-          <p className="text-sm font-medium text-gray-300">No pending requests</p>
+          <p className="text-sm font-medium text-gray-300">{l10n('No pending requests')}</p>
           <p className="mt-1 text-xs text-gray-500">
             When someone asks to follow you, they&apos;ll show up here.
           </p>
@@ -55,7 +56,7 @@ export default function FollowRequestsPanel({ onClose }: FollowRequestsPanelProp
                 <button
                   onClick={() => accept.mutate(u.id)}
                   disabled={busy}
-                  aria-label="Accept"
+                  aria-label={l10n('Accept')}
                   className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-full bg-white text-black hover:bg-white/90 transition-all active:scale-90 disabled:opacity-40"
                 >
                   {busy && accept.isPending ? (
@@ -67,7 +68,7 @@ export default function FollowRequestsPanel({ onClose }: FollowRequestsPanelProp
                 <button
                   onClick={() => reject.mutate(u.id)}
                   disabled={busy}
-                  aria-label="Reject"
+                  aria-label={l10n('Reject')}
                   className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 hover:text-white transition-all active:scale-90 disabled:opacity-40"
                 >
                   {busy && reject.isPending ? (

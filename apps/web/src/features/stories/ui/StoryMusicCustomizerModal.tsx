@@ -11,6 +11,7 @@ import {
 import { StoryMusicStickerView } from './StoryMusicStickerView';
 import type { AudioOverlay } from '../model/types';
 import type { StoryMusicTrack } from './StoryMusicSearchModal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface StoryMusicCustomizerModalProps {
   isOpen: boolean;
@@ -371,7 +372,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
           }}
           className="text-sm font-semibold text-white/90 hover:text-white transition-colors cursor-pointer py-1"
         >
-          Cancel
+          {l10n('Cancel')}
         </button>
 
         {/* Center: Mini Track Art & Color Wheel */}
@@ -396,7 +397,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
                   'conic-gradient(from 0deg, #a855f7, #6366f1, #38bdf8, #10b981, #ec4899, #c084fc, #8b5cf6, #a855f7)',
               }}
               className="w-7 h-7 rounded-full p-[2px] shadow-lg hover:scale-110 active:scale-95 transition-transform cursor-pointer border border-white/40"
-              title="Change color"
+              title={l10n('Change color')}
             >
               <div
                 style={{ backgroundColor: activeColor }}
@@ -415,7 +416,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
           }}
           className="text-sm font-bold text-white hover:text-purple-300 transition-colors cursor-pointer py-1"
         >
-          Done
+          {l10n('Done')}
         </button>
       </div>
 
@@ -447,7 +448,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
                 ? 'bg-white text-purple-600 scale-110 shadow-[0_0_18px_rgba(168,85,247,0.45)] ring-2 ring-purple-500/50'
                 : 'bg-white/10 hover:bg-white/20 text-white'
             }`}
-            title="Audio Only"
+            title={l10n('Audio Only')}
           >
             <MinusCircle size={22} className="stroke-[2.5]" />
           </button>
@@ -464,7 +465,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
                 ? 'bg-white text-purple-600 scale-110 shadow-[0_0_18px_rgba(168,85,247,0.45)] ring-2 ring-purple-500/50'
                 : 'bg-white/10 hover:bg-white/20 text-white'
             }`}
-            title="Large Cover"
+            title={l10n('Large Cover')}
           >
             <Image size={20} className="stroke-[2.3]" />
           </button>
@@ -481,7 +482,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
                 ? 'bg-white text-purple-600 scale-110 shadow-[0_0_18px_rgba(168,85,247,0.45)] ring-2 ring-purple-500/50'
                 : 'bg-white/10 hover:bg-white/20 text-white'
             }`}
-            title="Cover Card"
+            title={l10n('Cover Card')}
           >
             <CreditCard size={20} className="stroke-[2.3]" />
           </button>
@@ -498,12 +499,12 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
                 ? 'bg-white text-purple-600 scale-110 shadow-[0_0_18px_rgba(168,85,247,0.45)] ring-2 ring-purple-500/50'
                 : 'bg-white/10 hover:bg-white/20 text-white'
             }`}
-            title="Vinyl Record"
+            title={l10n('Vinyl Record')}
           >
             <Disc size={21} className="stroke-[2.3]" />
             {/* "NEW" Badge */}
             <span className="absolute -top-1.5 -right-1 px-1.5 py-0.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[8px] font-black rounded-full shadow-sm shadow-purple-500/50 tracking-tight scale-90">
-              NEW
+              {l10n('NEW')}
             </span>
           </button>
         </div>
@@ -518,7 +519,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
               setShowDurationPicker(true);
             }}
             className="w-9 h-9 rounded-full border border-purple-400/40 bg-purple-950/40 hover:bg-purple-900/60 active:scale-95 flex items-center justify-center text-xs font-black text-white transition-all cursor-pointer shrink-0 shadow-md shadow-purple-900/30"
-            title="Clip duration (sec)"
+            title={l10n('Clip duration (sec)')}
           >
             {clipDurationSeconds}
           </button>
@@ -569,7 +570,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
                     handleJumpToChorus(pt);
                   }}
                   className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-purple-400 hover:scale-150 transition-transform shadow-[0_0_10px_rgba(168,85,247,1)] border border-white/70 cursor-pointer"
-                  title="Chorus / Drop"
+                  title={l10n('Chorus / Drop')}
                 />
               ))}
             </div>
@@ -683,7 +684,7 @@ export const StoryMusicCustomizerModal: React.FC<StoryMusicCustomizerModalProps>
             className="w-full max-w-sm bg-[#18181b] border border-white/15 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col text-white animate-slideUp"
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <span className="text-sm font-bold">Choose duration</span>
+              <span className="text-sm font-bold">{l10n('Choose duration')}</span>
               <button
                 type="button"
                 onClick={(e) => {

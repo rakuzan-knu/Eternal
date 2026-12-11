@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BrandMascotAnimated3D } from '../../Brand/ui/BrandIllustrations';
 import { DropdownDeveloperMascot } from '../../Privacy/ui/PrivacyIllustrations';
+import { l10n } from '@/shared/lib/i18n';
 
 export const DownloadHeroPreview: React.FC = () => {
   return (
@@ -36,7 +37,7 @@ export const DownloadHeroPreview: React.FC = () => {
           </div>
           <span className="font-bold text-white flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            Eternal • Gametime Live
+            {l10n('Eternal • Gametime Live')}
           </span>
           <div className="flex items-center gap-3">
             <span className="text-[10px]">v2.4.0</span>
@@ -54,7 +55,7 @@ export const DownloadHeroPreview: React.FC = () => {
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-black text-sm text-white shadow-md">
                     E
                   </div>
-                  <span className="font-black text-xs text-white">Eternal Squad</span>
+                  <span className="font-black text-xs text-white">{l10n('Eternal Squad')}</span>
                 </div>
                 <Sparkles size={13} className="text-yellow-400" />
               </div>
@@ -62,23 +63,23 @@ export const DownloadHeroPreview: React.FC = () => {
               {/* Channels List */}
               <div className="flex flex-col gap-1 text-[11px] text-neutral-300 font-medium">
                 <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-400">
-                  Text Channels
+                  {l10n('Text Channels')}
                 </div>
                 <div className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] text-white flex items-center gap-2">
                   <span className="text-purple-400 font-bold">#</span>
-                  <span>announcements</span>
+                  <span>{l10n('announcements')}</span>
                 </div>
                 <div className="px-2.5 py-1.5 rounded-xl hover:bg-white/[0.03] text-neutral-300 flex items-center gap-2">
                   <span className="text-purple-400 font-bold">#</span>
-                  <span>general-chat</span>
+                  <span>{l10n('general-chat')}</span>
                 </div>
                 <div className="px-2.5 py-1.5 rounded-xl hover:bg-white/[0.03] text-neutral-300 flex items-center gap-2">
                   <span className="text-purple-400 font-bold">#</span>
-                  <span>gaming-clips</span>
+                  <span>{l10n('gaming-clips')}</span>
                 </div>
 
                 <div className="px-2.5 py-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-purple-400">
-                  Voice Lounges
+                  {l10n('Voice Lounges')}
                 </div>
                 <div className="px-2.5 py-1.5 rounded-xl bg-green-950/40 border border-green-800/40 text-green-300 flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -86,7 +87,7 @@ export const DownloadHeroPreview: React.FC = () => {
                     <span className="font-bold">Gametime & Music</span>
                   </div>
                   <span className="px-1.5 py-0.2 rounded-full bg-green-500/20 text-[9px] font-bold">
-                    LIVE
+                    {l10n('LIVE')}
                   </span>
                 </div>
               </div>
@@ -99,8 +100,8 @@ export const DownloadHeroPreview: React.FC = () => {
                   N
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-white">Nikolaj</span>
-                  <span className="text-[9px] text-green-400">Online</span>
+                  <span className="text-[11px] font-bold text-white">{l10n('Nikolaj')}</span>
+                  <span className="text-[9px] text-green-400">{l10n('Online')}</span>
                 </div>
               </div>
               <div className="flex items-center gap-1 text-neutral-400">
@@ -119,7 +120,7 @@ export const DownloadHeroPreview: React.FC = () => {
               {/* Stream Title Tag */}
               <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-2 text-xs font-bold text-white">
                 <Radio size={12} className="text-red-400 animate-pulse" />
-                <span>Cyberpunk Arena 2077</span>
+                <span>{l10n('Cyberpunk Arena 2077')}</span>
               </div>
 
               {/* Center Game Graphic Mockup */}
@@ -128,7 +129,7 @@ export const DownloadHeroPreview: React.FC = () => {
                   🎮
                 </div>
                 <span className="text-base sm:text-lg font-black text-white tracking-tight">
-                  Live Game Broadcast • 60 FPS 4K
+                  {l10n('Live Game Broadcast • 60 FPS 4K')}
                 </span>
               </div>
             </div>
@@ -140,8 +141,8 @@ export const DownloadHeroPreview: React.FC = () => {
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white">
                   N
                 </div>
-                <span className="text-[11px] font-bold text-white">Nikolaj</span>
-                <span className="text-[9px] text-green-400 font-mono">Speaking...</span>
+                <span className="text-[11px] font-bold text-white">{l10n('Nikolaj')}</span>
+                <span className="text-[9px] text-green-400 font-mono">{l10n('Speaking...')}</span>
               </div>
 
               {/* User 2 */}
@@ -149,8 +150,8 @@ export const DownloadHeroPreview: React.FC = () => {
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xs font-bold text-white">
                   M
                 </div>
-                <span className="text-[11px] font-bold text-white">Mihal</span>
-                <span className="text-[9px] text-neutral-400 font-mono">Muted</span>
+                <span className="text-[11px] font-bold text-white">{l10n('Mihal')}</span>
+                <span className="text-[9px] text-neutral-400 font-mono">{l10n('Muted')}</span>
               </div>
 
               {/* User 3 */}
@@ -158,8 +159,8 @@ export const DownloadHeroPreview: React.FC = () => {
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-xs font-bold text-white">
                   I
                 </div>
-                <span className="text-[11px] font-bold text-white">Ilya</span>
-                <span className="text-[9px] text-neutral-400 font-mono">Listening</span>
+                <span className="text-[11px] font-bold text-white">{l10n('Ilya')}</span>
+                <span className="text-[9px] text-neutral-400 font-mono">{l10n('Listening')}</span>
               </div>
 
               {/* User 4 */}
@@ -167,8 +168,8 @@ export const DownloadHeroPreview: React.FC = () => {
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-xs font-bold text-white">
                   E
                 </div>
-                <span className="text-[11px] font-bold text-white">Elena</span>
-                <span className="text-[9px] text-neutral-400 font-mono">Listening</span>
+                <span className="text-[11px] font-bold text-white">{l10n('Elena')}</span>
+                <span className="text-[9px] text-neutral-400 font-mono">{l10n('Listening')}</span>
               </div>
             </div>
 

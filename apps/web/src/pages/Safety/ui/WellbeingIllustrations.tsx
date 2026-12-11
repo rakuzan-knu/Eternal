@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * 1. 3D Glossy Metallic Shield with Embossed Monogram for Hero Banner
@@ -493,7 +494,7 @@ export const WellbeingArticleThumbnail: React.FC<{
         <div className="w-full h-full bg-gradient-to-br from-cyan-900 via-slate-900 to-slate-950 flex items-center justify-center gap-4 p-4">
           <div className="px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-            <span>Do Not Disturb</span>
+            <span>{l10n('Do Not Disturb')}</span>
           </div>
         </div>
       ) : type === 'parent-guide' ? (
@@ -617,7 +618,7 @@ export const ConnectSafelyLogo: React.FC<{ className?: string }> = ({
       </svg>
       {/* Text "ConnectSafely" */}
       <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-white font-sans mt-0.5">
-        ConnectSafely
+        {l10n('ConnectSafely')}
       </span>
     </div>
   );

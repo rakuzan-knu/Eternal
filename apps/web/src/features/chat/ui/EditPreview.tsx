@@ -7,6 +7,7 @@ import FileIconBadge from './FileIconBadge';
 import { MessageView, AttachmentView } from '../../../entities/chat/model/types';
 import { useDecryptedMessageBody } from '../model/useDecryptedMessageBody';
 import { extractFirstUrl, sanitizeMediaUrl } from '../../../shared/lib/urlUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 interface EditPreviewProps {
   message: MessageView;
@@ -137,7 +138,7 @@ export default function EditPreview({
     <div
       onClick={handleJumpToOriginal}
       className="group/edit relative w-full flex items-center justify-between gap-2.5 px-3.5 pt-2 pb-1.5 select-none cursor-pointer bg-transparent transition-colors duration-200"
-      title="Jump to message"
+      title={l10n('Jump to message')}
     >
       <div
         key={message.id}
@@ -164,7 +165,7 @@ export default function EditPreview({
           >
             <MediaImage
               src={displayThumbnail}
-              alt="Edit attachment preview"
+              alt={l10n('Edit attachment preview')}
               className={`w-full h-full ${isSticker ? 'object-contain' : 'object-cover'}`}
               onError={(e) => {
                 (e.currentTarget as HTMLElement).style.display = 'none';
@@ -188,7 +189,7 @@ export default function EditPreview({
         {/* Text Details (Editing + Message Snippet) */}
         <div className="min-w-0 flex-1 flex flex-col justify-center leading-tight">
           <p className="text-[13px] font-semibold truncate tracking-tight text-purple-400">
-            Editing
+            {l10n('Editing')}
           </p>
           <p className="text-[12.5px] text-gray-700 dark:text-white/75 truncate mt-0.5 whitespace-nowrap font-normal">
             {getPreviewText()}
@@ -204,7 +205,7 @@ export default function EditPreview({
           onCancel();
         }}
         className="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-95 transition-all cursor-pointer text-purple-400 hover:text-purple-300"
-        title="Cancel edit (Esc)"
+        title={l10n('Cancel edit (Esc)')}
       >
         <X size={17} strokeWidth={2.4} />
       </button>

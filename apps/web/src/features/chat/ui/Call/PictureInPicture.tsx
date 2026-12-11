@@ -27,6 +27,7 @@ import {
   triggerCallPiPTransition,
 } from '../../lib/webrtc/callPiPTransition';
 import { usePiPStackOffset } from '@/shared/lib/pipStackCoordinator';
+import { l10n } from '@/shared/lib/i18n';
 
 function formatDuration(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds || 0));
@@ -385,7 +386,7 @@ export function PictureInPicture() {
       <div
         ref={cardRef}
         role="region"
-        aria-label="Picture in Picture Voice Call"
+        aria-label={l10n('Picture in Picture Voice Call')}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onPointerDown={handlePointerDown}
@@ -469,8 +470,8 @@ export function PictureInPicture() {
           <button
             type="button"
             onClick={handleExpand}
-            title="Expand call (double-click)"
-            aria-label="Expand call"
+            title={l10n('Expand call (double-click)')}
+            aria-label={l10n('Expand call')}
             className={`w-7 h-7 rounded-full flex items-center justify-center border transition-transform hover:scale-105 active:scale-95 cursor-pointer ${maximizeBtnStyle}`}
           >
             <Maximize2 size={13} />
@@ -552,8 +553,8 @@ export function PictureInPicture() {
             <button
               type="button"
               onClick={endCall}
-              title="End call"
-              aria-label="End call"
+              title={l10n('End call')}
+              aria-label={l10n('End call')}
               className={`w-7 h-7 flex items-center justify-center rounded-full transition-all cursor-pointer ${endCallBtnStyle}`}
             >
               <PhoneOff size={13} />

@@ -13,6 +13,7 @@ import {
 import type { ShopItemCategory, ShopItemColor, ShopItemTheme } from '../data/allShopItems';
 import Tooltip from '@/shared/ui/Tooltip';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export type BrowseFilterCategory = ShopItemCategory;
 
@@ -98,7 +99,7 @@ export function ShopBrowseFilterSidebar({
 
   return (
     <aside
-      aria-label="Catalog filters"
+      aria-label={l10n('Catalog filters')}
       className="w-64 shrink-0 sticky top-4 self-start max-h-[calc(100vh-6.5rem)] overflow-y-auto custom-scrollbar overscroll-contain rounded-2xl glass-card border border-black/10 dark:border-white/10 p-4 sm:p-5 pb-6 select-none transition-all duration-200 shadow-xl backdrop-blur-2xl text-gray-900 dark:text-white"
     >
       {/* 1. Show only checkboxes */}
@@ -109,7 +110,7 @@ export function ShopBrowseFilterSidebar({
             (isLight ? 'text-zinc-600' : 'text-white/60')
           }
         >
-          Show only
+          {l10n('Show only')}
         </h3>
         <div className="space-y-2">
           {CATEGORY_OPTIONS.map((opt) => {
@@ -161,7 +162,7 @@ export function ShopBrowseFilterSidebar({
               (isLight ? 'text-zinc-600' : 'text-white/60')
             }
           >
-            Color
+            {l10n('Color')}
           </h3>
           {filters.color && (
             <button
@@ -169,7 +170,7 @@ export function ShopBrowseFilterSidebar({
               onClick={() => onChange({ ...filters, color: null })}
               className="text-[11px] text-[#8b5cf6] hover:underline cursor-pointer font-medium"
             >
-              Reset
+              {l10n('Reset')}
             </button>
           )}
         </div>
@@ -222,7 +223,7 @@ export function ShopBrowseFilterSidebar({
               (isLight ? 'text-zinc-600' : 'text-white/60')
             }
           >
-            Themes
+            {l10n('Themes')}
           </h3>
           {filters.theme && (
             <button
@@ -230,7 +231,7 @@ export function ShopBrowseFilterSidebar({
               onClick={() => onChange({ ...filters, theme: null })}
               className="text-[11px] text-[#8b5cf6] hover:underline cursor-pointer font-medium"
             >
-              Reset
+              {l10n('Reset')}
             </button>
           )}
         </div>
@@ -277,7 +278,7 @@ export function ShopBrowseFilterSidebar({
           }
         >
           <RotateCcw size={13} />
-          <span>Clear all filters</span>
+          <span>{l10n('Clear all filters')}</span>
         </button>
       </div>
     </aside>

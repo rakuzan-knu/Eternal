@@ -60,6 +60,7 @@ import {
   DISCORD_TEXT_COLORS,
 } from '@/features/chat/model/chatTheme';
 import { loadThemeFont, preloadTextTabFonts } from '@/features/chat/lib/fontLoader';
+import { l10n } from '@/shared/lib/i18n';
 
 const DISCORD_CUSTOMIZE_STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=DynaPuff:wght@700;800&family=Cinzel:wght@700;800&family=Orbitron:wght@700;900&family=Caveat:wght@700&family=Press+Start+2P&display=swap');
@@ -1490,7 +1491,7 @@ export const DiscordHsvColorPicker: React.FC<DiscordHsvColorPickerProps> = ({
       <div className="flex items-center justify-between pb-1 border-b border-white/10 text-xs font-bold text-gray-300">
         <span className="flex items-center gap-1.5 text-purple-300">
           <Pipette size={13} />
-          Custom Color
+          {l10n('Custom Color')}
         </span>
         <div className="flex items-center gap-2">
           <div
@@ -1503,7 +1504,7 @@ export const DiscordHsvColorPicker: React.FC<DiscordHsvColorPickerProps> = ({
               type="button"
               onClick={onClose}
               className="text-gray-400 hover:text-white p-0.5 rounded transition cursor-pointer"
-              title="Close color picker"
+              title={l10n('Close color picker')}
             >
               <X size={14} />
             </button>
@@ -1613,7 +1614,7 @@ export const DiscordHsvColorPicker: React.FC<DiscordHsvColorPickerProps> = ({
           type="button"
           onClick={handleEyedropper}
           className="text-gray-400 hover:text-white transition cursor-pointer p-0.5 shrink-0"
-          title="Eyedropper (pick color from screen)"
+          title={l10n('Eyedropper (pick color from screen)')}
         >
           <Pipette size={16} />
         </button>
@@ -2469,7 +2470,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
           {/* Top Bar: Just text "Customize" and ">>" */}
           <div className="flex items-center justify-between pb-1">
             <h3 className="text-xl font-bold text-gray-950 dark:text-white tracking-wide select-none">
-              Customize
+              {l10n('Customize')}
             </h3>
             <button
               type="button"
@@ -2487,7 +2488,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
           {/* 1. Nameplate */}
           <div className="flex flex-col gap-2">
             <h4 className="text-sm font-bold text-gray-800 dark:text-gray-200 tracking-wide select-none">
-              Nameplate
+              {l10n('Nameplate')}
             </h4>
 
             {currentEquippedNameplate ? (
@@ -2515,7 +2516,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     <span className="font-bold text-sm tracking-wide truncate text-white">
                       {currentEquippedNameplate.name}
                     </span>
-                    <span className="text-xs text-emerald-400 font-medium">Equipped</span>
+                    <span className="text-xs text-emerald-400 font-medium">{l10n('Equipped')}</span>
                   </div>
                 </div>
 
@@ -2540,7 +2541,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     }
                   }}
                   className="w-8 h-8 rounded-xl bg-black/40 hover:bg-black/70 text-gray-300 hover:text-red-400 flex items-center justify-center transition active:scale-95 shrink-0 relative z-10 cursor-pointer shadow-xs"
-                  title="Remove Nameplate"
+                  title={l10n('Remove Nameplate')}
                 >
                   <Trash2 size={15} />
                 </button>
@@ -2561,11 +2562,11 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     <EternalLogoIcon size={18} className="opacity-60" />
                   </div>
                   <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">
-                    None equipped
+                    {l10n('None equipped')}
                   </span>
                 </div>
                 <span className="text-xs text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-300 font-semibold flex items-center gap-1">
-                  <Plus size={14} /> Add
+                  <Plus size={14} /> {l10n('Add')}
                 </span>
               </div>
             )}
@@ -2602,7 +2603,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                       {currentEquippedDecoration.name}
                     </span>
                     <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                      Equipped
+                      {l10n('Equipped')}
                     </span>
                   </div>
                 </div>
@@ -2628,7 +2629,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     }
                   }}
                   className="w-8 h-8 rounded-xl bg-black/5 dark:bg-black/40 hover:bg-red-500/10 dark:hover:bg-black/70 text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 flex items-center justify-center transition active:scale-95 shrink-0 cursor-pointer shadow-xs"
-                  title="Remove Decoration"
+                  title={l10n('Remove Decoration')}
                 >
                   <Trash2 size={15} />
                 </button>
@@ -2650,9 +2651,9 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-semibold text-gray-800 dark:text-gray-300">
-                      Avatar Decoration
+                      {l10n('Avatar Decoration')}
                     </span>
-                    <span className="text-xs text-gray-500">None equipped</span>
+                    <span className="text-xs text-gray-500">{l10n('None equipped')}</span>
                   </div>
                 </div>
 
@@ -2680,7 +2681,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     setActivePickerModal('effect');
                   }}
                   className="h-[148px] rounded-2xl bg-white/70 dark:bg-[#1e1f22] border border-black/10 dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-all cursor-pointer flex flex-col items-center justify-center p-2 relative overflow-hidden group shadow-md"
-                  title="Profile Effect"
+                  title={l10n('Profile Effect')}
                 >
                   <div className="relative w-[82px] h-[114px] rounded-xl overflow-hidden bg-[#111214] flex items-center justify-center">
                     <MiniProfileSilhouette />
@@ -2711,7 +2712,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                         }
                       }}
                       className="text-gray-400 hover:text-red-400 transition cursor-pointer p-0.5"
-                      title="Remove Effect"
+                      title={l10n('Remove Effect')}
                     >
                       <Trash2 size={12} />
                     </button>
@@ -2726,7 +2727,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     setActivePickerModal('effect');
                   }}
                   className="h-[148px] rounded-2xl bg-black/[0.02] dark:bg-[#1e1f22] border-2 border-dashed border-black/15 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30 transition-all cursor-pointer flex flex-col items-center justify-center p-2 relative group shadow-sm"
-                  title="Add Profile Effect"
+                  title={l10n('Add Profile Effect')}
                 >
                   <div className="w-[82px] h-[114px] rounded-xl border border-dashed border-black/20 dark:border-gray-600/70 group-hover:border-gray-400 group-hover:scale-105 transition-all flex flex-col items-center justify-center relative bg-black/5 dark:bg-[#111214]/60 gap-2">
                     <EternalLogoIcon size={26} className="opacity-50" />
@@ -2735,7 +2736,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     </div>
                   </div>
                   <span className="text-[11px] text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200 mt-1 font-semibold">
-                    Add Effect
+                    {l10n('Add Effect')}
                   </span>
                 </div>
               )}
@@ -2750,7 +2751,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     setActivePickerModal('frame');
                   }}
                   className="h-[148px] rounded-2xl bg-white/70 dark:bg-[#1e1f22] border border-black/10 dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-all cursor-pointer flex flex-col items-center justify-center p-2 relative overflow-hidden group shadow-md"
-                  title="Profile Frame"
+                  title={l10n('Profile Frame')}
                 >
                   <div className="relative w-[82px] h-[114px] rounded-xl overflow-hidden bg-[#111214] flex items-center justify-center">
                     <ProfileFrame frame={currentEquippedFrame} compact priority />
@@ -2781,7 +2782,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                         }
                       }}
                       className="text-gray-400 hover:text-red-400 transition cursor-pointer p-0.5"
-                      title="Remove Frame"
+                      title={l10n('Remove Frame')}
                     >
                       <Trash2 size={12} />
                     </button>
@@ -2796,7 +2797,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     setActivePickerModal('frame');
                   }}
                   className="h-[148px] rounded-2xl bg-black/[0.02] dark:bg-[#1e1f22] border-2 border-dashed border-black/15 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30 transition-all cursor-pointer flex flex-col items-center justify-center p-2 relative group shadow-sm"
-                  title="Add Profile Frame"
+                  title={l10n('Add Profile Frame')}
                 >
                   <div className="w-[82px] h-[114px] rounded-xl border border-dashed border-black/20 dark:border-gray-600/70 group-hover:border-gray-400 group-hover:scale-105 transition-all flex flex-col items-center justify-center relative bg-black/5 dark:bg-[#111214]/60 gap-2">
                     <EternalLogoIcon size={26} className="opacity-50" />
@@ -2805,7 +2806,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     </div>
                   </div>
                   <span className="text-[11px] text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200 mt-1 font-semibold">
-                    Add Frame
+                    {l10n('Add Frame')}
                   </span>
                 </div>
               )}
@@ -2815,7 +2816,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
           {/* 4. Display Name Style (Regular font by default, stylized if selected) */}
           <div className="flex flex-col gap-2">
             <h4 className="text-sm font-bold text-gray-800 dark:text-gray-200 tracking-wide select-none">
-              Display Name Style
+              {l10n('Display Name Style')}
             </h4>
 
             {nameStyle ? (
@@ -2823,7 +2824,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               <div
                 onClick={() => setActivePickerModal('nameStyle')}
                 className="w-full h-[62px] rounded-2xl bg-white/70 dark:bg-[#1e1f22] border border-black/10 dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-all cursor-pointer flex items-center justify-between px-4 relative group shadow-md active:scale-[0.99]"
-                title="Customize Display Name Style"
+                title={l10n('Customize Display Name Style')}
               >
                 <div className="truncate flex-1 pr-2">
                   {renderStyledName(displayName, nameStyle, {
@@ -2857,7 +2858,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     }
                   }}
                   className="w-8 h-8 rounded-xl bg-black/5 dark:bg-black/40 hover:bg-black/10 dark:hover:bg-black/70 text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 flex items-center justify-center transition active:scale-95 shrink-0"
-                  title="Reset to Normal Name"
+                  title={l10n('Reset to Normal Name')}
                 >
                   <Trash2 size={15} />
                 </button>
@@ -2867,13 +2868,13 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               <div
                 onClick={() => setActivePickerModal('nameStyle')}
                 className="w-full h-[62px] rounded-2xl bg-black/[0.02] dark:bg-[#1e1f22] border border-black/10 dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-all cursor-pointer flex items-center justify-between px-4 relative group shadow-md active:scale-[0.99]"
-                title="Customize Display Name Style"
+                title={l10n('Customize Display Name Style')}
               >
                 <span className="select-none text-base font-bold text-gray-900 dark:text-white tracking-wide truncate">
                   {displayName}
                 </span>
                 <span className="text-xs text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-300 font-semibold flex items-center gap-1">
-                  <Plus size={14} /> Customize
+                  <Plus size={14} /> {l10n('Customize')}
                 </span>
               </div>
             )}
@@ -2883,16 +2884,16 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
           <div className="flex flex-col gap-2 relative" ref={themeBlockRef}>
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-bold text-gray-800 dark:text-gray-200 tracking-wide select-none">
-                Profile Theme
+                {l10n('Profile Theme')}
               </h4>
               <button
                 type="button"
                 onClick={handleResetTheme}
                 className="text-xs text-gray-400 hover:text-white flex items-center gap-1 cursor-pointer transition-colors px-2 py-0.5 rounded-md hover:bg-white/5"
-                title="Reset to default theme"
+                title={l10n('Reset to default theme')}
               >
                 <RotateCcw size={12} />
-                <span>Reset</span>
+                <span>{l10n('Reset')}</span>
               </button>
             </div>
 
@@ -2911,7 +2912,9 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                 backgroundRepeat: 'no-repeat',
                 backgroundSize: '100% 100.5%',
               }}
-              title="Click the upper section to change top color, lower section for bottom color"
+              title={l10n(
+                'Click the upper section to change top color, lower section for bottom color',
+              )}
             >
               {/* Top Color Button: Centered in the top 50% */}
               <button
@@ -2927,7 +2930,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     : 'border-white shadow-md'
                 }`}
                 style={{ backgroundColor: themePrimary }}
-                title="Primary Color (Top 50%)"
+                title={l10n('Primary Color (Top 50%)')}
               />
 
               {/* Bottom Color Button: Centered in the bottom 50% */}
@@ -2944,7 +2947,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     : 'border-white/90 shadow-md'
                 }`}
                 style={{ backgroundColor: themeAccent }}
-                title="Accent Color (Bottom 50%)"
+                title={l10n('Accent Color (Bottom 50%)')}
               />
             </div>
 
@@ -2990,7 +2993,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               className="w-full sm:w-[268px] max-w-[268px] flex flex-col gap-2 shrink-0 self-start sticky top-0 min-w-0"
             >
               <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest select-none">
-                Preview
+                {l10n('Preview')}
               </span>
 
               {/* Profile Card Mockup */}
@@ -3110,7 +3113,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     {/* BIO Section: with normal character limit */}
                     <div>
                       <span className="text-[11px] font-bold text-gray-300 uppercase tracking-wider block mb-1">
-                        BIO
+                        {l10n('BIO')}
                       </span>
                       <p className="text-xs text-gray-200 leading-relaxed break-words whitespace-pre-wrap line-clamp-3 overflow-hidden">
                         {bioText || 'No bio yet.'}
@@ -3149,7 +3152,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                 <h3 className="text-lg font-bold text-gray-950 dark:text-white tracking-wide">
-                  Change Avatar Decoration
+                  {l10n('Change Avatar Decoration')}
                 </h3>
                 <button
                   type="button"
@@ -3170,7 +3173,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   {/* Section: Your Decorations */}
                   <div>
                     <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2.5">
-                      Your Decorations
+                      {l10n('Your Decorations')}
                     </h4>
 
                     <div className="grid grid-cols-3 gap-2.5">
@@ -3191,7 +3194,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                       >
                         <Ban size={22} className="text-gray-600 dark:text-gray-400" />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300">
-                          None
+                          {l10n('None')}
                         </span>
                       </button>
 
@@ -3206,7 +3209,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                           className="text-gray-600 dark:text-gray-300 group-hover:text-indigo-500 transition-colors"
                         />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-white">
-                          Shop
+                          {l10n('Shop')}
                         </span>
                       </button>
 
@@ -3345,7 +3348,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   }}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.08] transition cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
@@ -3402,7 +3405,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                 <h3 className="text-lg font-bold text-gray-950 dark:text-white tracking-wide">
-                  Change Nameplate
+                  {l10n('Change Nameplate')}
                 </h3>
                 <button
                   type="button"
@@ -3423,7 +3426,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   {/* Section: Your Nameplates */}
                   <div>
                     <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2.5">
-                      Your Nameplates
+                      {l10n('Your Nameplates')}
                     </h4>
 
                     {/* Top Row: None & Shop */}
@@ -3445,7 +3448,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                       >
                         <Ban size={22} className="text-gray-600 dark:text-gray-400" />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300">
-                          None
+                          {l10n('None')}
                         </span>
                       </button>
 
@@ -3460,7 +3463,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                           className="text-gray-600 dark:text-gray-300 group-hover:text-indigo-500 transition-colors"
                         />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-white">
-                          Shop
+                          {l10n('Shop')}
                         </span>
                       </button>
                     </div>
@@ -3468,7 +3471,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     {/* Owned Nameplates (Wide rounded banner cards) */}
                     {ownedNameplateItems.length === 0 ? (
                       <div className="text-center py-3 text-xs text-gray-500 dark:text-gray-400">
-                        No nameplates in collection
+                        {l10n('No nameplates in collection')}
                       </div>
                     ) : (
                       <div className="flex flex-col gap-2.5">
@@ -3638,7 +3641,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   }}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.08] transition cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 {(() => {
                   const isOwned =
@@ -3699,7 +3702,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                 <h3 className="text-lg font-bold text-gray-950 dark:text-white tracking-wide">
-                  Change Profile Effect
+                  {l10n('Change Profile Effect')}
                 </h3>
                 <button
                   type="button"
@@ -3720,7 +3723,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   {/* Section: Your Effects */}
                   <div>
                     <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2.5">
-                      Your Effects
+                      {l10n('Your Effects')}
                     </h4>
 
                     <div className="grid grid-cols-3 gap-2.5">
@@ -3743,7 +3746,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                       >
                         <Ban size={22} className="text-gray-600 dark:text-gray-400" />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300">
-                          None
+                          {l10n('None')}
                         </span>
                       </button>
 
@@ -3758,7 +3761,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                           className="text-gray-600 dark:text-gray-300 group-hover:text-indigo-500 transition-colors"
                         />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-white">
-                          Shop
+                          {l10n('Shop')}
                         </span>
                       </button>
 
@@ -3941,7 +3944,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   }}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.08] transition cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
@@ -3994,7 +3997,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                 <h3 className="text-lg font-bold text-gray-950 dark:text-white tracking-wide">
-                  Change Profile Frame
+                  {l10n('Change Profile Frame')}
                 </h3>
                 <button
                   type="button"
@@ -4015,7 +4018,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   {/* Section: Your Frames */}
                   <div>
                     <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2.5">
-                      Your Frames
+                      {l10n('Your Frames')}
                     </h4>
 
                     <div className="grid grid-cols-3 gap-2.5">
@@ -4036,7 +4039,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                       >
                         <Ban size={22} className="text-gray-600 dark:text-gray-400" />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300">
-                          None
+                          {l10n('None')}
                         </span>
                       </button>
 
@@ -4051,7 +4054,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                           className="text-gray-600 dark:text-gray-300 group-hover:text-indigo-500 transition-colors"
                         />
                         <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-white">
-                          Shop
+                          {l10n('Shop')}
                         </span>
                       </button>
 
@@ -4245,7 +4248,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   }}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.08] transition cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
@@ -4297,7 +4300,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                 <h3 className="text-lg font-bold text-gray-950 dark:text-white tracking-wide">
-                  Change Display Name Style
+                  {l10n('Change Display Name Style')}
                 </h3>
                 <button
                   type="button"
@@ -4317,7 +4320,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     <div className="flex items-center justify-between mb-2.5">
                       <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <Type size={14} className="text-indigo-400" />
-                        Choose Font
+                        {l10n('Choose Font')}
                       </h4>
                       <span className="text-[11px] font-semibold text-purple-400 dark:text-purple-300 max-w-[170px] truncate select-none">
                         {hoveredFontTooltip
@@ -4388,7 +4391,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   <div className="pt-2 border-t border-black/10 dark:border-white/10">
                     <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5 select-none">
                       <Sparkles size={14} className="text-amber-400" />
-                      Choose Effect
+                      {l10n('Choose Effect')}
                     </h4>
 
                     {/* Effects Grid*/}
@@ -4426,7 +4429,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                             )}
                             {eff.id === 'highlight' ? (
                               <span className="text-xs font-black select-none text-white drop-shadow-[0_2px_0_#10b981]">
-                                Pop
+                                {l10n('Pop')}
                               </span>
                             ) : eff.id === 'gummy' ? (
                               <span className="text-xs font-black select-none tracking-wider">
@@ -4448,7 +4451,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                                   color: 'transparent',
                                 }}
                               >
-                                Prism
+                                {l10n('Prism')}
                               </span>
                             ) : eff.id === 'gradient' ? (
                               <span
@@ -4462,7 +4465,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                                   color: 'transparent',
                                 }}
                               >
-                                Gradient
+                                {l10n('Gradient')}
                               </span>
                             ) : eff.id === 'neon' ? (
                               <span
@@ -4473,7 +4476,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                                   filter: 'drop-shadow(0 0 1px #c084fc)',
                                 }}
                               >
-                                Neon
+                                {l10n('Neon')}
                               </span>
                             ) : eff.id === 'cartoon' ? (
                               <span
@@ -4491,11 +4494,11 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                                     'drop-shadow(1px 1px 0 #000000) drop-shadow(-1px -1px 0 #000000)',
                                 }}
                               >
-                                Toon
+                                {l10n('Toon')}
                               </span>
                             ) : (
                               <span className="text-xs font-bold select-none text-gray-900 dark:text-gray-100">
-                                Solid
+                                {l10n('Solid')}
                               </span>
                             )}
                           </button>
@@ -4508,7 +4511,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   <div className="pt-2 border-t border-black/10 dark:border-white/10 relative">
                     <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5 select-none">
                       <Palette size={14} className="text-rose-400" />
-                      Choose Color
+                      {l10n('Choose Color')}
                     </h4>
 
                     {/* A. PRISM COLOR PICKER*/}
@@ -4635,7 +4638,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                                 ? 'bg-purple-600 border-white ring-2 ring-purple-400 text-white shadow-md'
                                 : 'bg-black/5 dark:bg-[#181922] hover:bg-black/10 dark:hover:bg-[#20222e] border-black/10 dark:border-white/10 text-gray-400 hover:text-white'
                             }`}
-                            title="Custom color"
+                            title={l10n('Custom color')}
                           >
                             <Pencil size={14} />
                           </button>
@@ -4717,10 +4720,10 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                                 ? 'bg-purple-600 border-white ring-2 ring-purple-400 text-white shadow-md'
                                 : 'bg-black/5 dark:bg-[#181922] hover:bg-black/10 dark:hover:bg-[#20222e] border-black/10 dark:border-white/10 text-gray-400 hover:text-white'
                             }`}
-                            title="Custom gradient color"
+                            title={l10n('Custom gradient color')}
                           >
                             <Pencil size={12} />
-                            <span>Custom</span>
+                            <span>{l10n('Custom')}</span>
                           </button>
                         </div>
                       </div>
@@ -4738,7 +4741,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                               ? 'bg-purple-600 border-white ring-2 ring-white/50 text-white'
                               : 'bg-black/5 dark:bg-[#181922] hover:bg-black/10 dark:hover:bg-[#20222e] border-black/10 dark:border-white/10 text-gray-400 hover:text-white'
                           }`}
-                          title="Custom color"
+                          title={l10n('Custom color')}
                         >
                           <Pencil size={14} />
                         </button>
@@ -4788,7 +4791,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                               ? 'bg-purple-600 border-white ring-2 ring-white/50 text-white'
                               : 'bg-black/5 dark:bg-[#181922] hover:bg-black/10 dark:hover:bg-[#20222e] border-black/10 dark:border-white/10 text-gray-400 hover:text-white'
                           }`}
-                          title="Custom color"
+                          title={l10n('Custom color')}
                         >
                           <Pencil size={14} />
                         </button>
@@ -4837,7 +4840,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                               ? 'bg-purple-600 border-white ring-2 ring-white/50 text-white'
                               : 'bg-black/5 dark:bg-[#181922] hover:bg-black/10 dark:hover:bg-[#20222e] border-black/10 dark:border-white/10 text-gray-400 hover:text-white'
                           }`}
-                          title="Custom color"
+                          title={l10n('Custom color')}
                         >
                           <Pencil size={14} />
                         </button>
@@ -4889,7 +4892,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                               ? 'bg-purple-600 border-white ring-2 ring-white/50 text-white'
                               : 'bg-black/5 dark:bg-[#181922] hover:bg-black/10 dark:hover:bg-[#20222e] border-black/10 dark:border-white/10 text-gray-400 hover:text-white'
                           }`}
-                          title="Custom color"
+                          title={l10n('Custom color')}
                         >
                           <Pencil size={14} />
                         </button>
@@ -5060,7 +5063,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                               draftPreviewMode === 'dark' ? 'text-gray-400' : 'text-gray-500'
                             }`}
                           >
-                            8:20 PM
+                            {l10n('8:20 PM')}
                           </span>
                         </div>
                         <p
@@ -5068,7 +5071,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                             draftPreviewMode === 'dark' ? 'text-gray-200' : 'text-gray-900'
                           }`}
                         >
-                          does anyone read this?
+                          {l10n('does anyone read this?')}
                         </p>
                       </div>
                     </div>
@@ -5112,10 +5115,11 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                         draftPreviewMode === 'dark' ? 'text-gray-400' : 'text-gray-600'
                       }`}
                     >
-                      Note: Display name colors and effects will not appear in voice chats. Styles
-                      may also look different across light/dark mode.{' '}
+                      {l10n(
+                        'Note: Display name colors and effects will not appear in voice chats. Styles may also look different across light/dark mode.',
+                      )}{' '}
                       <span className="text-sky-500 hover:underline cursor-pointer">
-                        Learn more
+                        {l10n('Learn more')}
                       </span>
                     </p>
 
@@ -5151,7 +5155,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                   className="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/[0.08] hover:bg-black/10 dark:hover:bg-white/[0.15] text-gray-800 dark:text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer active:scale-95 shadow-xs"
                 >
                   <Dices size={16} className="text-purple-400" />
-                  <span>Surprise Me</span>
+                  <span>{l10n('Surprise Me')}</span>
                 </button>
 
                 {/* Cancel & Apply Buttons */}
@@ -5161,7 +5165,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     onClick={() => setActivePickerModal(null)}
                     className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.08] transition cursor-pointer"
                   >
-                    Cancel
+                    {l10n('Cancel')}
                   </button>
                   <button
                     type="button"
@@ -5169,7 +5173,7 @@ export const ProfileCustomizeSettingsSection: React.FC = () => {
                     style={{ backgroundColor: accentColor }}
                     className="px-6 py-2 rounded-xl text-sm font-bold text-white transition cursor-pointer shadow-md active:scale-95 hover:opacity-90"
                   >
-                    Apply
+                    {l10n('Apply')}
                   </button>
                 </div>
               </div>

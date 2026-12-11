@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageSquare, Home, Bell, Check, Sparkles } from 'lucide-react';
 import { useThemeStore, SOLID_THEME_COLORS, GRADIENT_PRESETS } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export function ThemeLivePreviewCard() {
   const themeMode = useThemeStore((s) => s.themeMode);
@@ -31,7 +32,7 @@ export function ThemeLivePreviewCard() {
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-gray-800 dark:text-gray-300 uppercase tracking-wider">
-          Theme Preview
+          {l10n('Theme Preview')}
         </span>
       </div>
 
@@ -57,7 +58,7 @@ export function ThemeLivePreviewCard() {
             ) : (
               <img
                 src={wallpaper.url}
-                alt="Wallpaper Preview"
+                alt={l10n('Wallpaper Preview')}
                 className="w-full h-full object-cover"
                 style={{
                   filter: wallpaper.blur ? `blur(${wallpaper.blur}px)` : undefined,
@@ -114,11 +115,11 @@ export function ThemeLivePreviewCard() {
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <div className="flex items-center gap-2">
                 <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500" />
-                <span className="text-xs font-semibold text-white">#general-chat</span>
+                <span className="text-xs font-semibold text-white">{l10n('#general-chat')}</span>
               </div>
               <div className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] text-emerald-400 font-medium">Online</span>
+                <span className="text-[10px] text-emerald-400 font-medium">{l10n('Online')}</span>
               </div>
             </div>
 
@@ -127,7 +128,7 @@ export function ThemeLivePreviewCard() {
               <div className="flex items-start gap-2">
                 <div className="w-5 h-5 rounded-full bg-white/20 shrink-0" />
                 <div className="bg-white/10 rounded-xl px-2.5 py-1 text-[11px] text-gray-200">
-                  Hey! How do you like the new interface theme?
+                  {l10n('Hey! How do you like the new interface theme?')}
                 </div>
               </div>
 
@@ -139,14 +140,14 @@ export function ThemeLivePreviewCard() {
                     color: textOnAccent,
                   }}
                 >
-                  Looks amazing! 🔥
+                  {l10n('Looks amazing! 🔥')}
                 </div>
               </div>
             </div>
 
             {/* Mini Input Box */}
             <div className="h-6 rounded-lg bg-white/[0.06] border border-white/10 px-2 flex items-center text-[10px] text-gray-400">
-              Send a message...
+              {l10n('Send a message...')}
             </div>
           </div>
         </div>

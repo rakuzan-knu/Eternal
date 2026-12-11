@@ -18,6 +18,7 @@ import {
   getActivityMusicCover,
   formatActivityText,
 } from '../../../shared/ui/activityIcons';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChatThreadHeaderProps {
   readOnly?: boolean;
@@ -124,8 +125,8 @@ export default function ChatThreadHeader({
           <button
             type="button"
             onClick={onBack}
-            aria-label="Back to community channels"
-            title="Back to channels"
+            aria-label={l10n('Back to community channels')}
+            title={l10n('Back to channels')}
             className="flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-300 cursor-pointer hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[var(--app-accent-color)]"
           >
             <ArrowLeft size={19} />
@@ -160,11 +161,11 @@ export default function ChatThreadHeader({
             />
           </div>
           {isOtherTyping ? (
-            <p className="text-[12px] truncate text-blue-400">Typing…</p>
+            <p className="text-[12px] truncate text-blue-400">{l10n('Typing…')}</p>
           ) : isGroup ? (
             <p className="text-[12px] truncate text-gray-400" title={communityName}>
               {communityName ? `${communityName} · ` : ''}
-              {memberCount} members
+              {memberCount} {l10n('members')}
             </p>
           ) : isOtherListening ? (
             <div
@@ -179,7 +180,7 @@ export default function ChatThreadHeader({
                 {getActivityMusicCover(otherActivity, 14)}
               </span>
               <span className="truncate max-w-[280px] sm:max-w-[420px]">
-                Listening to{' '}
+                {l10n('Listening to')}{' '}
                 <span
                   onClick={(e) => handleTrackClick(e, otherActivity)}
                   className="text-white font-semibold hover:underline cursor-pointer"
@@ -205,7 +206,7 @@ export default function ChatThreadHeader({
                 {getActivityGameIcon(otherActivity, 14)}
               </span>
               <span className="truncate max-w-[280px] sm:max-w-[420px]">
-                Playing{' '}
+                {l10n('Playing')}{' '}
                 <span
                   onClick={(e) => handleGameClick(e, otherActivity)}
                   className="text-white font-semibold hover:underline cursor-pointer"
@@ -235,7 +236,7 @@ export default function ChatThreadHeader({
             disabled={readOnly && !isVoiceMeshActive}
             onClick={onStartVoiceMesh}
             title={isVoiceMeshActive ? 'Voice Channel Active' : 'Join Voice Channel'}
-            aria-label="Join Voice Channel"
+            aria-label={l10n('Join Voice Channel')}
             className={`w-9 h-9 max-md:w-[44px] max-md:h-[44px] flex items-center justify-center rounded-full transition-colors cursor-pointer ${
               isVoiceMeshActive
                 ? 'bg-emerald-500/20 text-emerald-400'
@@ -255,8 +256,8 @@ export default function ChatThreadHeader({
           onMouseEnter={prewarmer.onMouseEnter}
           onMouseLeave={prewarmer.onMouseLeave}
           onTouchStart={prewarmer.onTouchStart}
-          title="Audio call"
-          aria-label="Start audio call"
+          title={l10n('Audio call')}
+          aria-label={l10n('Start audio call')}
           className="w-9 h-9 max-md:w-[44px] max-md:h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
         >
           <Phone size={19} />
@@ -271,8 +272,8 @@ export default function ChatThreadHeader({
           onMouseEnter={prewarmer.onMouseEnter}
           onMouseLeave={prewarmer.onMouseLeave}
           onTouchStart={prewarmer.onTouchStart}
-          title="Video call"
-          aria-label="Start video call"
+          title={l10n('Video call')}
+          aria-label={l10n('Start video call')}
           className="w-9 h-9 max-md:w-[44px] max-md:h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
         >
           <Video size={19} />
@@ -281,8 +282,8 @@ export default function ChatThreadHeader({
         {onToggleSearch && (
           <button
             onClick={onToggleSearch}
-            title="Search messages (Ctrl+F)"
-            aria-label="Search messages"
+            title={l10n('Search messages (Ctrl+F)')}
+            aria-label={l10n('Search messages')}
             className={`w-9 h-9 max-md:w-[44px] max-md:h-[44px] flex items-center justify-center rounded-full transition-colors cursor-pointer ${
               isSearchOpen
                 ? 'bg-white/10 text-white'
@@ -295,7 +296,7 @@ export default function ChatThreadHeader({
 
         <button
           onClick={onToggleDetails}
-          title="Conversation info"
+          title={l10n('Conversation info')}
           className={`w-9 h-9 max-md:w-[44px] max-md:h-[44px] flex items-center justify-center rounded-full transition-colors ${
             isDetailsOpen
               ? 'bg-white/10 text-white'

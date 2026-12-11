@@ -4,6 +4,7 @@ import { YoutubeIcon } from './EmbedIcons';
 import type { LinkEmbedData } from '../../model/types';
 import { useActiveMediaPlaybackStore } from '@/shared/model/useActiveMediaPlaybackStore';
 import { sanitizeExternalUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface YouTubeEmbedCardProps {
   data: LinkEmbedData;
@@ -121,7 +122,7 @@ export const YouTubeEmbedCard: React.FC<YouTubeEmbedCardProps> = ({ data, classN
               rel="noopener noreferrer"
               onClick={handleExternalClick}
               className="pointer-events-auto p-1 rounded-lg bg-black/50 hover:bg-black/80 text-white/80 hover:text-white backdrop-blur-md transition-all shrink-0 border border-white/10"
-              title="Open on YouTube"
+              title={l10n('Open on YouTube')}
             >
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
@@ -141,7 +142,7 @@ export const YouTubeEmbedCard: React.FC<YouTubeEmbedCardProps> = ({ data, classN
             <div className="flex items-center gap-1 shrink-0 ml-2">
               {startSeconds && startSeconds > 0 && (
                 <span className="px-1.5 py-0.5 rounded bg-purple-900/80 backdrop-blur-md border border-purple-500/30 text-[10px] font-mono text-purple-200 font-bold">
-                  Start {Math.floor(startSeconds / 60)}:
+                  {l10n('Start')} {Math.floor(startSeconds / 60)}:
                   {(startSeconds % 60).toString().padStart(2, '0')}
                 </span>
               )}

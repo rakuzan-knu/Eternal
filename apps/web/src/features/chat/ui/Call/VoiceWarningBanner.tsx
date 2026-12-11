@@ -5,6 +5,7 @@ import { useVoiceVideoSettingsStore } from '../../model/useVoiceVideoSettingsSto
 import { useThemeStore } from '@/shared/model/useThemeStore';
 import { useLiquidGlassTheme } from '@/shared/lib/useLiquidGlassTheme';
 import { useCall } from '../../model/CallContext';
+import { l10n } from '@/shared/lib/i18n';
 
 export function VoiceWarningBanner() {
   const { callStatus, isMuted, localStream } = useCallStore();
@@ -233,7 +234,7 @@ export function VoiceWarningBanner() {
           className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] font-bold shadow-md hover:brightness-110 active:scale-95 transition-all shrink-0 flex items-center gap-1 cursor-pointer"
         >
           <Mic size={11} />
-          <span>Unmute</span>
+          <span>{l10n('Unmute')}</span>
         </button>
       )}
 
@@ -252,7 +253,7 @@ export function VoiceWarningBanner() {
       <button
         type="button"
         onClick={handleDismiss}
-        aria-label="Dismiss warning"
+        aria-label={l10n('Dismiss warning')}
         className="p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
       >
         <X size={13} />

@@ -14,6 +14,7 @@ import {
   Plus,
 } from 'lucide-react';
 import type { WatchTogetherVideoItem } from '../../api/watchTogetherApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface WatchTogetherRailProps {
   id: string;
@@ -183,13 +184,13 @@ export const WatchTogetherRail: React.FC<WatchTogetherRailProps> = ({
                   className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold transition-all shadow-[0_0_10px_rgba(168,85,247,0.25)] active:scale-95"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  Play
+                  {l10n('Play')}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onAddToQueue(video)}
-                  title="Add to room queue"
+                  title={l10n('Add to room queue')}
                   className="p-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors border border-white/5 active:scale-95"
                 >
                   <Plus className="w-4 h-4" />

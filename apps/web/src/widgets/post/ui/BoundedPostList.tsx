@@ -3,6 +3,7 @@ import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import type { PostType } from '@/entities/post/model/types';
 import type { PostFeedWindow } from '@/entities/post/model/postFeedWindow';
 import { PostCard } from './PostCard';
+import { l10n } from '@/shared/lib/i18n';
 
 interface WindowQuery {
   data?: { pages: unknown[] };
@@ -193,7 +194,7 @@ export function BoundedPostList({ posts, query, queryKey, includePost, initialSc
             ) : (
               <div
                 role="status"
-                aria-label="Loading posts"
+                aria-label={l10n('Loading posts')}
                 className="rounded-3xl bg-white/[0.02] skeleton-shimmer"
                 style={{ height: item.size - 16 }}
               />

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { SuggestedUsersCarousel } from './SuggestedUsersCarousel';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AllCaughtUpBannerProps {
   showCarousel?: boolean;
@@ -25,17 +26,17 @@ export function AllCaughtUpBanner({ showCarousel = true }: AllCaughtUpBannerProp
 
         {/* Text Details */}
         <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white tracking-tight">
-          You're all caught up
+          {l10n("You're all caught up")}
         </h3>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1 max-w-sm">
-          You've seen all new posts from the past 3 days.
+          {l10n("You've seen all new posts from the past 3 days.")}
         </p>
       </div>
 
       {/* Suggested Users Carousel underneath the milestone */}
       {showCarousel && hasSuggestions && (
         <SuggestedUsersCarousel
-          title="Suggested for you"
+          title={l10n('Suggested for you')}
           limit={8}
           onEmpty={() => setHasSuggestions(false)}
         />

@@ -9,6 +9,7 @@ import { communitiesApi, communityKeys, useCommunityAction } from '@/features/co
 import Modal from '@/shared/ui/Modal';
 import { communityButton } from './communityStyles';
 import { CommunityChannelMemberPicker } from './CommunityChannelMemberPicker';
+import { l10n } from '@/shared/lib/i18n';
 
 export function CommunityChannelAccessDialog({
   channel,
@@ -41,24 +42,24 @@ export function CommunityChannelAccessDialog({
       {() => (
         <div className="community-layout-dialog">
           <h2 id={title} className="text-xl font-bold">
-            Channel access
+            {l10n('Channel access')}
           </h2>
           {access.isError ? (
             <div role="alert">
-              Channel access could not be loaded. You may no longer have permission.
+              {l10n('Channel access could not be loaded. You may no longer have permission.')}
               <button
                 type="button"
                 className={communityButton}
                 onClick={() => void access.refetch()}
               >
-                Try again
+                {l10n('Try again')}
               </button>
             </div>
           ) : (
-            <p role="status">Loading channel access…</p>
+            <p role="status">{l10n('Loading channel access…')}</p>
           )}
           <button type="button" className={communityButton} onClick={onClose}>
-            Close
+            {l10n('Close')}
           </button>
         </div>
       )}
@@ -117,11 +118,12 @@ function AccessEditor({
       {() => (
         <div className="community-layout-dialog">
           <h2 id={title} className="text-xl font-bold">
-            Access to #{channel.name}
+            {l10n('Access to #')}
+            {channel.name}
           </h2>
           {discard ? (
             <>
-              <p>Discard unsaved access changes?</p>
+              <p>{l10n('Discard unsaved access changes?')}</p>
               <div className="flex justify-end gap-3">
                 <button
                   autoFocus
@@ -129,10 +131,10 @@ function AccessEditor({
                   className={communityButton}
                   onClick={() => setDiscard(false)}
                 >
-                  Keep editing
+                  {l10n('Keep editing')}
                 </button>
                 <button type="button" className={communityButton} onClick={onClose}>
-                  Discard changes
+                  {l10n('Discard changes')}
                 </button>
               </div>
             </>
@@ -158,7 +160,7 @@ function AccessEditor({
                   className={communityButton}
                   onClick={() => setConfirm(false)}
                 >
-                  Back to editing
+                  {l10n('Back to editing')}
                 </button>
                 <button
                   type="button"
@@ -180,7 +182,7 @@ function AccessEditor({
                   onChange={(event) => setPrivate(event.target.checked)}
                   className="size-4 accent-purple-600"
                 />
-                Private channel
+                {l10n('Private channel')}
               </label>
               <p className="text-sm">
                 {isPrivate
@@ -196,7 +198,7 @@ function AccessEditor({
               )}
               <div className="flex justify-end gap-3">
                 <button type="button" className={communityButton} onClick={close}>
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
@@ -204,7 +206,7 @@ function AccessEditor({
                   disabled={!dirty || conflict}
                   onClick={() => setConfirm(true)}
                 >
-                  Review access changes
+                  {l10n('Review access changes')}
                 </button>
               </div>
             </>

@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { Mail, Bell, ShieldAlert, KeyRound, Check } from 'lucide-react';
 import { useThemeStore } from '@/shared/model/useThemeStore';
 import { useFamilySettingsStore } from '../../model/useFamilySettingsStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FamilySettingsTabProps {
   accentColor?: string;
@@ -42,10 +43,12 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-gray-950 dark:text-white">
-            Family Center Settings
+            {l10n('Family Center Settings')}
           </h3>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-            Manage notifications, activity digests, and security preferences for all family members.
+            {l10n(
+              'Manage notifications, activity digests, and security preferences for all family members.',
+            )}
           </p>
         </div>
       </div>
@@ -71,10 +74,10 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             </div>
             <div>
               <div className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white">
-                Weekly Email Digest
+                {l10n('Weekly Email Digest')}
               </div>
               <div className="text-[11px] text-gray-500 dark:text-gray-400">
-                Email delivery is not available.
+                {l10n('Email delivery is not available.')}
               </div>
             </div>
           </div>
@@ -83,7 +86,7 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             type="button"
             disabled
             role="switch"
-            aria-label="Weekly email digest"
+            aria-label={l10n('Weekly email digest')}
             aria-checked={weeklyDigest}
             style={{
               backgroundColor: weeklyDigest ? accentColor || '#5865F2' : undefined,
@@ -108,10 +111,10 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             </div>
             <div>
               <div className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white">
-                New Friend Alerts
+                {l10n('New Friend Alerts')}
               </div>
               <div className="text-[11px] text-gray-500 dark:text-gray-400">
-                Automatic friend alerts are not available.
+                {l10n('Automatic friend alerts are not available.')}
               </div>
             </div>
           </div>
@@ -120,7 +123,7 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             type="button"
             disabled
             role="switch"
-            aria-label="New friend alerts"
+            aria-label={l10n('New friend alerts')}
             aria-checked={newFriendAlerts}
             style={{
               backgroundColor: newFriendAlerts ? accentColor || '#5865F2' : undefined,
@@ -148,8 +151,9 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
                 Report & Safety Alerts
               </div>
               <div className="text-[11px] text-gray-500 dark:text-gray-400">
-                Get notified if your teen submits a report to moderators or encounters safety
-                incidents.
+                {l10n(
+                  'Get notified if your teen submits a report to moderators or encounters safety incidents.',
+                )}
               </div>
             </div>
           </div>
@@ -158,7 +162,7 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             type="button"
             disabled
             role="switch"
-            aria-label="Report alerts"
+            aria-label={l10n('Report alerts')}
             aria-checked={reportAlerts}
             style={{
               backgroundColor: reportAlerts ? accentColor || '#5865F2' : undefined,
@@ -183,10 +187,12 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             </div>
             <div>
               <div className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white">
-                Connection Request Alerts
+                {l10n('Connection Request Alerts')}
               </div>
               <div className="text-[11px] text-gray-500 dark:text-gray-400">
-                Receive alerts and push notifications when a teen requests to link accounts.
+                {l10n(
+                  'Receive alerts and push notifications when a teen requests to link accounts.',
+                )}
               </div>
             </div>
           </div>
@@ -195,7 +201,7 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
             type="button"
             disabled
             role="switch"
-            aria-label="Link request alerts"
+            aria-label={l10n('Link request alerts')}
             aria-checked={notifyLinkRequests}
             style={{
               backgroundColor: notifyLinkRequests ? accentColor || '#5865F2' : undefined,
@@ -221,10 +227,10 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
               </div>
               <div>
                 <div className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white">
-                  Parental PIN Code
+                  {l10n('Parental PIN Code')}
                 </div>
                 <div className="text-[11px] text-gray-500 dark:text-gray-400">
-                  PIN protection is not available; account authorization still applies.
+                  {l10n('PIN protection is not available; account authorization still applies.')}
                 </div>
               </div>
             </div>
@@ -233,7 +239,7 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
               type="button"
               disabled
               role="switch"
-              aria-label="Parental PIN"
+              aria-label={l10n('Parental PIN')}
               aria-checked={pinEnabled}
               style={{
                 backgroundColor: pinEnabled ? accentColor || '#5865F2' : undefined,
@@ -255,12 +261,14 @@ export const FamilySettingsTab: React.FC<FamilySettingsTabProps> = ({ accentColo
               <input
                 type="password"
                 maxLength={4}
-                placeholder="PIN"
+                placeholder={l10n('PIN')}
                 value={pinCode || ''}
 
                 className="w-24 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl px-3 py-1.5 text-center font-mono tracking-widest text-sm text-gray-950 dark:text-white focus:outline-none focus:border-indigo-500"
               />
-              <span className="text-[11px] text-gray-500 dark:text-gray-400">Enter 4 digits</span>
+              <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                {l10n('Enter 4 digits')}
+              </span>
             </div>
           )}
         </div>

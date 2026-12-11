@@ -5,6 +5,7 @@ import { getFolderUnreadCount } from '../lib/chatFolderUtils';
 import { ChatFolder } from '../model/useChatFoldersStore';
 import ChatFolderIcon from './ChatFolderIcon';
 import CreateFolderButton from './CreateFolderButton';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChatFolderRailProps {
   folders: ChatFolder[];
@@ -242,7 +243,7 @@ export default function ChatFolderRail({
         ref={railRef}
         onWheel={handleWheel}
         role="group"
-        aria-label="Chat folders"
+        aria-label={l10n('Chat folders')}
         className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-2 scroll-smooth motion-reduce:scroll-auto"
       >
         {folders.map((folder) => {
@@ -341,7 +342,7 @@ export default function ChatFolderRail({
       {isOverflowing && (
         <button
           type="button"
-          aria-label="Show more chat folders"
+          aria-label={l10n('Show more chat folders')}
           aria-controls={railId}
           onClick={() => {
             const rail = railRef.current;

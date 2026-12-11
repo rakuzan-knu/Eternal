@@ -3,6 +3,7 @@ import { Lock, Globe } from 'lucide-react';
 import Modal from '@/shared/ui/Modal';
 import Toggle from '@/shared/ui/Toggle';
 import { usePrivacy, useUpdatePrivacy } from '../../model/usePrivacy';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function PrivateAccountToggle() {
   const { data: privacy } = usePrivacy();
@@ -31,13 +32,14 @@ export default function PrivateAccountToggle() {
           {isPrivate ? <Lock size={18} /> : <Globe size={18} />}
         </span>
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm font-semibold text-white">Private account</h3>
+          <h3 className="text-sm font-semibold text-white">{l10n('Private account')}</h3>
           <p className="mt-1 text-xs text-gray-400 leading-relaxed">
-            When your account is private, only followers you approve can see your profile and
-            activity. New followers must send a request.
+            {l10n(
+              'When your account is private, only followers you approve can see your profile and activity. New followers must send a request.',
+            )}
           </p>
         </div>
-        <Toggle checked={isPrivate} onChange={handleToggle} aria-label="Private account" />
+        <Toggle checked={isPrivate} onChange={handleToggle} aria-label={l10n('Private account')} />
       </div>
 
       {confirmOpen && (
@@ -48,11 +50,12 @@ export default function PrivateAccountToggle() {
                 <Lock size={26} className="text-gray-950 dark:text-white" />
               </div>
               <h2 className="text-lg font-bold text-gray-950 dark:text-white">
-                Make account private?
+                {l10n('Make account private?')}
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
-                People will have to send a follow request that you approve. Your current followers
-                stay. Non-followers will only see your name and photo.
+                {l10n(
+                  'People will have to send a follow request that you approve. Your current followers stay. Non-followers will only see your name and photo.',
+                )}
               </p>
               <div className="flex gap-3 mt-6">
                 <button
@@ -60,7 +63,7 @@ export default function PrivateAccountToggle() {
                   onClick={requestClose}
                   className="flex-1 h-11 rounded-full text-sm font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-gray-950 dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer"
                 >
-                  Cancel
+                  {l10n('Cancel')}
                 </button>
                 <button
                   type="button"
@@ -70,7 +73,7 @@ export default function PrivateAccountToggle() {
                   }}
                   className="flex-1 h-11 rounded-full text-sm font-semibold bg-gray-950 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-white/90 transition cursor-pointer shadow-md"
                 >
-                  Make private
+                  {l10n('Make private')}
                 </button>
               </div>
             </div>

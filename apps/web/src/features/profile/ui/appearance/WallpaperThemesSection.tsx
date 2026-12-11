@@ -20,6 +20,7 @@ import { idbSet, idbDelete } from '@/shared/lib/indexedDbStorage';
 import { playToggleSound, playPresetSelectSound } from '@/shared/lib/themeSoundFx';
 import { detectMediaLuminance } from '@/shared/lib/themeContrastEngine';
 import { triggerCircularRippleTransition } from '@/features/chat/lib/themeRippleTransition';
+import { l10n } from '@/shared/lib/i18n';
 
 const IDB_WALLPAPER_KEY = 'app_custom_wallpaper_blob';
 
@@ -134,7 +135,7 @@ export function WallpaperThemesSection() {
             Background Wallpapers & Animated GIF / Video
           </h4>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            Set a custom image, animated WebP/GIF, or looped video background
+            {l10n('Set a custom image, animated WebP/GIF, or looped video background')}
           </p>
         </div>
 
@@ -147,12 +148,12 @@ export function WallpaperThemesSection() {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-bold transition-all duration-200 cursor-pointer shadow-md hover:scale-[1.02] active:scale-95"
               >
                 <Check size={14} strokeWidth={2.5} />
-                <span>Use this wallpaper</span>
+                <span>{l10n('Use this wallpaper')}</span>
               </button>
             ) : (
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-500 dark:text-cyan-400 text-xs font-semibold">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                <span>Active wallpaper</span>
+                <span>{l10n('Active wallpaper')}</span>
               </div>
             )}
             <button
@@ -161,7 +162,7 @@ export function WallpaperThemesSection() {
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 dark:text-red-400 text-xs font-medium border border-red-500/20 transition-colors cursor-pointer"
             >
               <Trash2 size={13} />
-              <span>Remove wallpaper</span>
+              <span>{l10n('Remove wallpaper')}</span>
             </button>
           </div>
         )}
@@ -191,7 +192,7 @@ export function WallpaperThemesSection() {
               {isUploading ? 'Uploading media...' : 'Click to select a background file'}
             </span>
             <span className="text-[11px] text-gray-500 mt-0.5">
-              Supports PNG, JPG, WebP, animated GIF, and MP4 video
+              {l10n('Supports PNG, JPG, WebP, animated GIF, and MP4 video')}
             </span>
           </div>
         </button>
@@ -234,7 +235,7 @@ export function WallpaperThemesSection() {
               {!isWallpaperActive && (
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center text-cyan-300 text-[11px] font-bold transition-opacity backdrop-blur-[1px] gap-1 z-20">
                   <Check size={14} strokeWidth={2.5} />
-                  <span>Activate</span>
+                  <span>{l10n('Activate')}</span>
                 </div>
               )}
             </div>
@@ -247,7 +248,7 @@ export function WallpaperThemesSection() {
                 </span>
                 {isWallpaperActive && (
                   <span className="text-[10px] font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-500/15 px-1.5 py-0.5 rounded">
-                    Active
+                    {l10n('Active')}
                   </span>
                 )}
               </div>
@@ -261,7 +262,7 @@ export function WallpaperThemesSection() {
                 onClick={() => fileInputRef.current?.click()}
                 className="text-[11px] text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-medium text-left mt-0.5 cursor-pointer hover:underline"
               >
-                Replace file...
+                {l10n('Replace file...')}
               </button>
             </div>
           </div>
@@ -272,7 +273,7 @@ export function WallpaperThemesSection() {
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-gray-700 dark:text-gray-300 font-medium">
-                  Background Dimming
+                  {l10n('Background Dimming')}
                 </span>
                 <span className="text-cyan-600 dark:text-cyan-400 font-mono font-semibold">
                   {Math.round(wallpaper.dimming * 100)}%
@@ -288,7 +289,7 @@ export function WallpaperThemesSection() {
                 className="w-full h-1.5 bg-gray-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-cyan-500 dark:accent-cyan-400"
               />
               <span className="text-[10px] text-gray-500">
-                Ensures sharp text contrast and interface readability
+                {l10n('Ensures sharp text contrast and interface readability')}
               </span>
             </div>
 
@@ -302,7 +303,7 @@ export function WallpaperThemesSection() {
                       : 'text-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  Background Blur
+                  {l10n('Background Blur')}
                 </span>
                 <span
                   className={`font-mono font-semibold ${
@@ -336,7 +337,7 @@ export function WallpaperThemesSection() {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-gray-700 dark:text-gray-300 font-medium flex items-center gap-1.5">
                   <Sliders size={13} className="text-cyan-500 dark:text-cyan-400" />
-                  Base Panel Tone at 0% Glass Opacity
+                  {l10n('Base Panel Tone at 0% Glass Opacity')}
                 </span>
                 <span className="text-[11px] text-cyan-600 dark:text-cyan-400/90 font-mono font-semibold">
                   {wallpaper.themeMode === 'light' ? 'Light (#f8fafc)' : 'Dark (#121216)'}
@@ -361,7 +362,7 @@ export function WallpaperThemesSection() {
                       wallpaper.themeMode !== 'light' ? 'text-cyan-500 dark:text-cyan-400' : ''
                     }
                   />
-                  <span>Dark (Black)</span>
+                  <span>{l10n('Dark (Black)')}</span>
                 </button>
 
                 <button
@@ -382,11 +383,13 @@ export function WallpaperThemesSection() {
                       wallpaper.themeMode === 'light' ? 'text-amber-500 dark:text-amber-400' : ''
                     }
                   />
-                  <span>Light (White)</span>
+                  <span>{l10n('Light (White)')}</span>
                 </button>
               </div>
               <span className="text-[10px] text-gray-500">
-                Automatically detected from media luminance. Used when glass opacity is set to 0%.
+                {l10n(
+                  'Automatically detected from media luminance. Used when glass opacity is set to 0%.',
+                )}
               </span>
             </div>
           </div>

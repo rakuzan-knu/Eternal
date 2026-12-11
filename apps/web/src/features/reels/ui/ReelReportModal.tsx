@@ -1,6 +1,7 @@
 import { Check, Flag, Loader2, X } from 'lucide-react';
 import React, { useState } from 'react';
 import { useReportReel } from '../api/reelsApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReelReportModalProps {
   reelId: string;
@@ -67,12 +68,12 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
               <Flag className="w-4 h-4" />
             </div>
             <h3 className="text-gray-900 dark:text-white font-bold text-base sm:text-lg">
-              Report Video
+              {l10n('Report Video')}
             </h3>
           </div>
           <button
             onClick={onClose}
-            aria-label="Close report"
+            aria-label={l10n('Close report')}
             className="p-1.5 rounded-full text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -84,9 +85,11 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
             <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 flex items-center justify-center">
               <Check className="w-8 h-8 stroke-[2.5]" />
             </div>
-            <h4 className="text-lg font-bold text-gray-900 dark:text-white">Report Submitted</h4>
+            <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+              {l10n('Report Submitted')}
+            </h4>
             <p className="text-xs text-gray-600 dark:text-zinc-400 max-w-xs leading-relaxed">
-              Your report has been sent to our moderation team for review.
+              {l10n('Your report has been sent to our moderation team for review.')}
             </p>
           </div>
         ) : (
@@ -97,7 +100,7 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
             className="space-y-4"
           >
             <p className="text-xs text-gray-600 dark:text-zinc-400">
-              Select a reason why this video should not be shown:
+              {l10n('Select a reason why this video should not be shown:')}
             </p>
 
             <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
@@ -128,14 +131,14 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
                 htmlFor="reel-report-details"
                 className="block text-xs font-medium text-gray-600 dark:text-zinc-400 mb-1.5"
               >
-                Additional comments (optional):
+                {l10n('Additional comments (optional):')}
               </label>
               <textarea
                 id="reel-report-details"
                 aria-describedby={reportMutation.isError ? 'reel-report-error' : undefined}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="Describe details of the violation..."
+                placeholder={l10n('Describe details of the violation...')}
                 rows={2}
                 className="w-full bg-black/5 dark:bg-zinc-900 border border-black/10 dark:border-white/10 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-none focus:border-red-500 transition-colors resize-none"
               />
@@ -147,7 +150,9 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
                 role="alert"
                 className="text-sm text-red-700 dark:text-red-300"
               >
-                Your report was not sent. Your details are preserved; try submitting again.
+                {l10n(
+                  'Your report was not sent. Your details are preserved; try submitting again.',
+                )}
               </p>
             )}
             <div className="flex justify-end gap-2.5 pt-2">
@@ -156,7 +161,7 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
                 onClick={onClose}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="submit"
@@ -166,7 +171,7 @@ export const ReelReportModal: React.FC<ReelReportModalProps> = ({
                 {reportMutation.isPending ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Submitting...
+                    {l10n('Submitting...')}
                   </>
                 ) : (
                   'Submit Report'

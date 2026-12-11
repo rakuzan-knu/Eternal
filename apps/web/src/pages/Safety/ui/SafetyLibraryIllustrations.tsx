@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const LibraryHeroScrollIllustration: React.FC<{ className?: string }> = ({
   className = 'w-44 h-44 sm:w-56 sm:h-56 lg:w-64 lg:h-64',
@@ -13,7 +14,7 @@ export const LibraryHeroScrollIllustration: React.FC<{ className?: string }> = (
       <div className="relative w-full h-full flex items-center justify-center transform -rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/scroll-3d.png"
-          alt="3D Safety Library Scroll"
+          alt={l10n('3D Safety Library Scroll')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(99,102,241,0.35)] pointer-events-none select-none"
           loading="eager"
         />
@@ -35,7 +36,7 @@ export const LibraryHeroShieldIllustration: React.FC<{ className?: string }> = (
       <div className="relative w-full h-full flex items-center justify-center transform rotate-12 hover:rotate-0 transition-transform duration-700">
         <img
           src="/images/safety/shield-3d.png"
-          alt="3D Safety Shield"
+          alt={l10n('3D Safety Shield')}
           className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] drop-shadow-[0_0_30px_rgba(236,72,153,0.35)] pointer-events-none select-none"
           loading="eager"
         />

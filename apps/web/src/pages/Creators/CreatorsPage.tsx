@@ -15,6 +15,7 @@ import {
   CreatorCardThumbnail,
 } from './ui/CreatorsIllustrations';
 import { Sparkles, ArrowRight, Clock, X, CheckCircle2, ChevronRight } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const CreatorsPage: React.FC = () => {
   const { currentLanguage } = useLanguageStore();
@@ -141,7 +142,7 @@ export const CreatorsPage: React.FC = () => {
                         {guide.readTime}
                       </span>
                       <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        <span>Read Masterclass</span>
+                        <span>{l10n('Read Masterclass')}</span>
                         <ArrowRight className="w-4 h-4" />
                       </span>
                     </div>
@@ -287,7 +288,7 @@ export const CreatorsPage: React.FC = () => {
                         {article.readTime}
                       </span>
                       <span className="text-purple-400 group-hover:text-purple-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        <span>Read</span>
+                        <span>{l10n('Read')}</span>
                         <ChevronRight className="w-4 h-4" />
                       </span>
                     </div>

@@ -6,6 +6,7 @@ import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { SpotifyBrandIcon, SoundCloudBrandIcon } from '@/shared/ui/BrandIcons';
 import { getSafeSpotifyTrackUrl, unescapeHtml, isSoundCloudUrl } from '@/shared/lib/spotifyUrl';
 import { useThemeStore, isCurrentThemeLight } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 const DEFAULT_ARTWORK_FALLBACK =
   'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80';
@@ -192,7 +193,7 @@ export const SpotifyLyricsModal: React.FC = () => {
                       target="_blank"
                       rel="noreferrer"
                       className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-gray-500 hover:text-[#FF5500] dark:text-gray-400 transition-colors shrink-0"
-                      title="Open in SoundCloud"
+                      title={l10n('Open in SoundCloud')}
                     >
                       <SoundCloudBrandIcon size={16} />
                     </a>
@@ -202,7 +203,7 @@ export const SpotifyLyricsModal: React.FC = () => {
                       target="_blank"
                       rel="noreferrer"
                       className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-gray-500 hover:text-[#1DB954] dark:text-gray-400 transition-colors shrink-0"
-                      title="Open in Spotify"
+                      title={l10n('Open in Spotify')}
                     >
                       <SpotifyBrandIcon size={14} />
                     </a>
@@ -210,11 +211,11 @@ export const SpotifyLyricsModal: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
                   {isSoundCloud ? (
-                    <span className="text-[#FF5500] shrink-0" title="SoundCloud">
+                    <span className="text-[#FF5500] shrink-0" title={l10n('SoundCloud')}>
                       <SoundCloudBrandIcon size={12} />
                     </span>
                   ) : (
-                    <span className="text-[#1DB954] shrink-0" title="Spotify">
+                    <span className="text-[#1DB954] shrink-0" title={l10n('Spotify')}>
                       <SpotifyBrandIcon size={11} />
                     </span>
                   )}
@@ -234,13 +235,13 @@ export const SpotifyLyricsModal: React.FC = () => {
                 }`}
               >
                 <Mic2 className="w-3.5 h-3.5 animate-pulse" />
-                <span>Karaoke</span>
+                <span>{l10n('Karaoke')}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setLyricsOpen(false)}
                 className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer text-gray-700 hover:text-black bg-black/5 hover:bg-black/10 border border-black/10 dark:text-gray-300 dark:hover:text-white dark:bg-white/5 dark:hover:bg-white/15 dark:border-white/10"
-                title="Close (Esc)"
+                title={l10n('Close (Esc)')}
               >
                 <X className="w-4 h-4 shrink-0" />
               </button>
@@ -259,7 +260,7 @@ export const SpotifyLyricsModal: React.FC = () => {
                     isSoundCloud ? 'border-[#FF5500]' : 'border-[#1DB954]'
                   }`}
                 />
-                <span className="text-xs">Loading synchronized lyrics...</span>
+                <span className="text-xs">{l10n('Loading synchronized lyrics...')}</span>
               </div>
             ) : lyrics.length === 0 ? (
               <div
@@ -279,14 +280,16 @@ export const SpotifyLyricsModal: React.FC = () => {
                 <p
                   className={`text-base font-semibold ${isLight ? 'text-gray-950' : 'text-white'}`}
                 >
-                  Lyrics are not available yet
+                  {l10n('Lyrics are not available yet')}
                 </p>
                 <p
                   className={`text-xs max-w-xs text-center ${
                     isLight ? 'text-gray-600' : 'text-gray-400'
                   }`}
                 >
-                  No synchronized lyrics available for this track, or it is an instrumental piece
+                  {l10n(
+                    'No synchronized lyrics available for this track, or it is an instrumental piece',
+                  )}
                 </p>
               </div>
             ) : (
@@ -363,7 +366,7 @@ export const SpotifyLyricsModal: React.FC = () => {
                 type="button"
                 onClick={prevTrack}
                 className="text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white transition-colors cursor-pointer"
-                title="Previous track"
+                title={l10n('Previous track')}
               >
                 <SkipBack className="w-5 h-5 fill-current" />
               </button>
@@ -385,7 +388,7 @@ export const SpotifyLyricsModal: React.FC = () => {
                 type="button"
                 onClick={nextTrack}
                 className="text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white transition-colors cursor-pointer"
-                title="Next track"
+                title={l10n('Next track')}
               >
                 <SkipForward className="w-5 h-5 fill-current" />
               </button>

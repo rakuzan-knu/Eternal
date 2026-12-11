@@ -9,6 +9,7 @@ import { UserSearchResult } from '../api/userSearchApi';
 import { chatApi } from '../api/chatApi';
 import { CONVERSATIONS_KEY } from '@/shared/api/queryKeys';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
+import { l10n } from '@/shared/lib/i18n';
 
 interface NewGroupModalProps {
   onClose: () => void;
@@ -72,7 +73,7 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
           <div className="flex items-center justify-between px-5 pt-5 pb-4 flex-shrink-0">
             <div>
               <h2 id={titleId} className="text-lg font-bold text-white">
-                New group chat
+                {l10n('New group chat')}
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">
                 {selected.length > 0
@@ -82,7 +83,7 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
             </div>
             <button
               type="button"
-              aria-label="Close new group chat"
+              aria-label={l10n('Close new group chat')}
               onClick={close}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
             >
@@ -123,17 +124,17 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
               <input
                 ref={searchRef}
                 autoFocus
-                aria-label="Search by username"
+                aria-label={l10n('Search by username')}
                 value={query}
                 maxLength={32}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by username"
+                placeholder={l10n('Search by username')}
                 className="w-full h-10 pl-10 pr-12 rounded-full bg-white/5 border border-white/5 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/20 transition-colors"
               />
               {query && (
                 <button
                   type="button"
-                  aria-label="Clear people search"
+                  aria-label={l10n('Clear people search')}
                   onClick={() => {
                     setQuery('');
                     searchRef.current?.focus();
@@ -149,23 +150,25 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
           <div className="flex-1 overflow-y-auto custom-scrollbar px-2 pb-2">
             {!query.trim() && (
               <p className="text-center text-sm text-gray-500 mt-8 px-6">
-                Search for people to add to the group
+                {l10n('Search for people to add to the group')}
               </p>
             )}
             {isError && (
               <div role="alert" className="text-center text-sm text-red-400 mt-8 px-6">
-                People could not be loaded.{' '}
+                {l10n('People could not be loaded.')}{' '}
                 <button
                   type="button"
                   className="underline cursor-pointer"
                   onClick={() => void retry()}
                 >
-                  Try again
+                  {l10n('Try again')}
                 </button>
               </div>
             )}
             {query.trim() && !isSearching && !isError && filteredResults.length === 0 && (
-              <p className="text-center text-sm text-gray-500 mt-8 px-6">No users found</p>
+              <p className="text-center text-sm text-gray-500 mt-8 px-6">
+                {l10n('No users found')}
+              </p>
             )}
 
             {filteredResults.map((user: UserSearchResult) => {
@@ -209,7 +212,7 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
           <div className="px-5 py-4 border-t border-white/10 flex-shrink-0">
             {createGroup.isError && (
               <p role="alert" className="mb-3 text-sm text-red-400">
-                Group could not be created. Your selection is saved. Try again.
+                {l10n('Group could not be created. Your selection is saved. Try again.')}
               </p>
             )}
             <button

@@ -24,6 +24,7 @@ import {
   getTimePhaseAndOffset,
   RELATIONSHIP_CONFIG,
 } from '@/entities/showcase/lib/personalInfoUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export const RELATIONSHIP_LABELS = RELATIONSHIP_CONFIG;
 
@@ -166,7 +167,9 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: accent, boxShadow: `0 0 8px ${accent}` }}
           />
-          <h4 className="text-xs font-bold text-gray-200 tracking-wide">Personal information</h4>
+          <h4 className="text-xs font-bold text-gray-200 tracking-wide">
+            {l10n('Personal information')}
+          </h4>
         </div>
 
         {isOwner && (
@@ -174,8 +177,8 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
             type="button"
             onClick={onEditClick}
             className="opacity-70 group-hover:opacity-100 p-1.5 rounded-xl hover:bg-white/[0.08] text-gray-400 hover:text-white transition-all cursor-pointer"
-            title="Edit Personal Information"
-            aria-label="Edit Personal Information"
+            title={l10n('Edit Personal Information')}
+            aria-label={l10n('Edit Personal Information')}
           >
             <Pencil size={13} />
           </button>
@@ -197,7 +200,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
                 </span>
                 {pInfo?.partner && (
                   <span className="text-gray-400 font-normal">
-                    with{' '}
+                    {l10n('with')}{' '}
                     {pInfo.partnerUserId ? (
                       <MiniProfileHoverCard username={pInfo.partner.replace(/^@/, '')}>
                         <Link
@@ -230,7 +233,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <MapPin size={13} />
             </div>
             <div className="text-xs text-gray-300 leading-snug min-w-0 flex-1 flex items-center gap-1 overflow-hidden">
-              <span className="text-gray-400 shrink-0">Lives in </span>
+              <span className="text-gray-400 shrink-0">{l10n('Lives in')} </span>
               <MarqueeText
                 text={pInfo?.livesIn || ''}
                 containerClassName="min-w-0 flex-1"
@@ -247,7 +250,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <Home size={13} />
             </div>
             <div className="text-xs text-gray-300 leading-snug min-w-0 flex-1 flex items-center gap-1 overflow-hidden">
-              <span className="text-gray-400 shrink-0">Originally from </span>
+              <span className="text-gray-400 shrink-0">{l10n('Originally from')} </span>
               <MarqueeText
                 text={pInfo?.hometown || ''}
                 containerClassName="min-w-0 flex-1"
@@ -264,7 +267,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <Briefcase size={13} />
             </div>
             <div className="text-xs text-gray-300 leading-snug min-w-0 flex-1 truncate flex items-center gap-1.5">
-              <span className="text-gray-400">Works at </span>
+              <span className="text-gray-400">{l10n('Works at')} </span>
               <Link
                 to={`/search?q=${encodeURIComponent(pInfo?.workplace || '')}`}
                 className="font-semibold text-white hover:text-blue-300 hover:underline transition-colors"
@@ -275,7 +278,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               {pInfo?.workplaceRole && (
                 <span className="text-gray-400">
                   {' '}
-                  as <span className="text-gray-200">{pInfo.workplaceRole}</span>
+                  {l10n('as')} <span className="text-gray-200">{pInfo.workplaceRole}</span>
                 </span>
               )}
               {pInfo?.workplaceStatus && (
@@ -294,7 +297,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <GraduationCap size={13} />
             </div>
             <div className="text-xs text-gray-300 leading-snug min-w-0 flex-1 truncate flex items-center gap-1.5">
-              <span className="text-gray-400">Studied at </span>
+              <span className="text-gray-400">{l10n('Studied at')} </span>
               <Link
                 to={`/search?q=${encodeURIComponent(pInfo?.education || '')}`}
                 className="font-semibold text-white hover:text-indigo-300 hover:underline transition-colors"
@@ -339,7 +342,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <div className="w-7 h-7 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0 text-teal-400">
                 <Users size={13} />
               </div>
-              <span className="text-xs text-gray-400 font-medium">Family</span>
+              <span className="text-xs text-gray-400 font-medium">{l10n('Family')}</span>
             </div>
 
             {/* List of family members */}
@@ -401,7 +404,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
                           )}
                           {member.isConfirmed === false && (
                             <span className="text-[9px] px-1 py-0.2 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium">
-                              Pending
+                              {l10n('Pending')}
                             </span>
                           )}
                         </div>
@@ -442,7 +445,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <Languages size={13} />
             </div>
             <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
-              <span className="text-xs text-gray-400">Speaks:</span>
+              <span className="text-xs text-gray-400">{l10n('Speaks:')}</span>
               {Array.isArray(pInfo?.languages) ? (
                 pInfo.languages.map((lang) => (
                   <span
@@ -467,7 +470,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
               <Sparkles size={13} />
             </div>
             <div className="text-xs text-gray-300 leading-snug min-w-0 flex-1 flex items-center gap-1 overflow-hidden">
-              <span className="text-gray-400 shrink-0">Zodiac: </span>
+              <span className="text-gray-400 shrink-0">{l10n('Zodiac:')} </span>
               <MarqueeText
                 text={showcase.zodiacSign || ''}
                 containerClassName="min-w-0 flex-1"
@@ -485,7 +488,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
             </div>
             <div className="text-xs text-gray-300 leading-snug min-w-0 flex-1 flex items-center justify-between gap-2 overflow-hidden">
               <div className="flex items-center gap-1.5 min-w-0 shrink-0">
-                <span className="text-gray-400 shrink-0">Local time:</span>
+                <span className="text-gray-400 shrink-0">{l10n('Local time:')}</span>
                 <span className="font-mono font-semibold text-emerald-400 tracking-tight shrink-0">
                   {liveTimeOnly || liveClock || 'Loading local time...'}
                 </span>
@@ -514,7 +517,7 @@ export const PersonalMetaWidget: React.FC<PersonalMetaWidgetProps> = ({
             size={12}
             className="text-indigo-400 group-hover/zero:scale-110 transition-transform"
           />
-          <span>Your personal information is hidden or empty. Customize showcase</span>
+          <span>{l10n('Your personal information is hidden or empty. Customize showcase')}</span>
         </button>
       )}
     </div>

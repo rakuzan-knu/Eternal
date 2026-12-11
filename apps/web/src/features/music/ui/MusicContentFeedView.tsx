@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Info, X } from 'lucide-react';
 import { useSpotifyDockOffset } from '@/shared/model/useSpotifyDockOffset';
+import { l10n } from '@/shared/lib/i18n';
 
 export const MusicContentFeedView: React.FC = () => {
   const navigate = useNavigate();
@@ -40,29 +41,31 @@ export const MusicContentFeedView: React.FC = () => {
                 <Info size={18} className="text-white" />
               </div>
               <p className="text-xs md:text-sm font-medium text-white/95 leading-snug">
-                Looking for the latest releases from creators you follow? Explore the feeds on{' '}
+                {l10n(
+                  'Looking for the latest releases from creators you follow? Explore the feeds on',
+                )}{' '}
                 <button
                   type="button"
                   onClick={() => navigate('/music')}
                   className="font-bold underline hover:text-purple-200 transition-colors"
                 >
-                  Music
+                  {l10n('Music')}
                 </button>{' '}
-                or{' '}
+                {l10n('or')}{' '}
                 <button
                   type="button"
                   onClick={() => navigate('/music')}
                   className="font-bold underline hover:text-purple-200 transition-colors"
                 >
-                  Podcasts
+                  {l10n('Podcasts')}
                 </button>{' '}
-                on{' '}
+                {l10n('on')}{' '}
                 <button
                   type="button"
                   onClick={() => navigate('/music')}
                   className="font-bold underline hover:text-purple-200 transition-colors"
                 >
-                  Home Page
+                  {l10n('Home Page')}
                 </button>
               </p>
             </div>
@@ -70,7 +73,7 @@ export const MusicContentFeedView: React.FC = () => {
             <button
               type="button"
               onClick={handleDismissBanner}
-              aria-label="Close notice"
+              aria-label={l10n('Close notice')}
               className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors shrink-0"
             >
               <X size={18} />
@@ -80,9 +83,11 @@ export const MusicContentFeedView: React.FC = () => {
 
         {/* Page Header */}
         <div className="pt-2">
-          <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight">What's New</h1>
+          <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight">
+            {l10n("What's New")}
+          </h1>
           <p className="text-xs md:text-sm text-gray-400 mt-1">
-            New podcasts, shows, and latest releases from artists you follow.
+            {l10n('New podcasts, shows, and latest releases from artists you follow.')}
           </p>
         </div>
 
@@ -97,7 +102,7 @@ export const MusicContentFeedView: React.FC = () => {
                 : 'bg-white/10 text-white hover:bg-white/15'
             }`}
           >
-            Music
+            {l10n('Music')}
           </button>
           <button
             type="button"
@@ -115,11 +120,12 @@ export const MusicContentFeedView: React.FC = () => {
         {/* Clean Background-Integrated Empty State*/}
         <div className="py-20 flex flex-col items-center justify-center text-center px-4">
           <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mb-2.5">
-            No updates right now
+            {l10n('No updates right now')}
           </h2>
           <p className="text-xs md:text-sm text-gray-400 max-w-lg leading-relaxed">
-            Updates will appear here. Follow your favorite artists and podcasts to see their new
-            releases.
+            {l10n(
+              'Updates will appear here. Follow your favorite artists and podcasts to see their new releases.',
+            )}
           </p>
         </div>
       </div>

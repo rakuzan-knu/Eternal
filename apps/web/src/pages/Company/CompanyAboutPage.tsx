@@ -31,6 +31,7 @@ import {
   Wifi,
   Signal,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const CompanyAboutPage: React.FC = () => {
   const navigate = useNavigate();
@@ -68,7 +69,7 @@ export const CompanyAboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-white font-sans antialiased selection:bg-purple-600 selection:text-white flex flex-col justify-between overflow-x-hidden">
       <SEOHead
-        title="About Eternal • Our Mission, Journey & Vision"
+        title={l10n('About Eternal • Our Mission, Journey & Vision')}
         description={t.subtitle}
         canonical="/about"
         structuredData={{
@@ -148,7 +149,9 @@ export const CompanyAboutPage: React.FC = () => {
 
                     <div className="flex flex-col min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-sm text-white truncate">Nikolaj Agh</span>
+                        <span className="font-bold text-sm text-white truncate">
+                          {l10n('Nikolaj Agh')}
+                        </span>
                         <VerifiedCheckmark isVerified={true} size="xs" />
                       </div>
 
@@ -156,7 +159,7 @@ export const CompanyAboutPage: React.FC = () => {
                       <div className="mt-0.5">
                         <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full bg-white/[0.06] border border-white/[0.08] text-[10px] text-gray-300 font-medium">
                           <AtSign size={10} className="text-gray-400" />
-                          <span>nikolaj</span>
+                          <span>{l10n('nikolaj')}</span>
                         </span>
                       </div>
                     </div>
@@ -171,17 +174,21 @@ export const CompanyAboutPage: React.FC = () => {
                   <div className="grid grid-cols-3 gap-1.5 bg-white/[0.04] backdrop-blur-md rounded-2xl border border-white/[0.08] p-2 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                     <div className="flex flex-col items-center">
                       <span className="font-extrabold text-xs text-white tracking-tight">12</span>
-                      <span className="text-[10px] text-gray-400 font-medium">posts</span>
+                      <span className="text-[10px] text-gray-400 font-medium">{l10n('posts')}</span>
                     </div>
                     <div className="flex flex-col items-center border-x border-white/[0.06]">
                       <span className="font-extrabold text-xs text-white tracking-tight">
                         14.2K
                       </span>
-                      <span className="text-[10px] text-gray-400 font-medium">followers</span>
+                      <span className="text-[10px] text-gray-400 font-medium">
+                        {l10n('followers')}
+                      </span>
                     </div>
                     <div className="flex flex-col items-center">
                       <span className="font-extrabold text-xs text-white tracking-tight">284</span>
-                      <span className="text-[10px] text-gray-400 font-medium">following</span>
+                      <span className="text-[10px] text-gray-400 font-medium">
+                        {l10n('following')}
+                      </span>
                     </div>
                   </div>
 
@@ -192,14 +199,14 @@ export const CompanyAboutPage: React.FC = () => {
                       <div className="absolute top-1 right-1 bg-black/60 backdrop-blur-sm rounded-sm p-0.5 text-white">
                         <Play size={8} className="fill-white" />
                       </div>
-                      <span className="text-[9px] text-purple-200 font-bold">Reel</span>
+                      <span className="text-[9px] text-purple-200 font-bold">{l10n('Reel')}</span>
                     </div>
 
                     {/* Post 2: Text preview */}
                     <div className="aspect-square rounded-lg bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-1.5 flex flex-col justify-between text-left">
                       <FileText size={10} className="text-purple-400 opacity-80" />
                       <p className="text-[8px] text-gray-300 line-clamp-2 leading-tight font-medium">
-                        Big update coming! 🚀
+                        {l10n('Big update coming! 🚀')}
                       </p>
                     </div>
 
@@ -218,13 +225,13 @@ export const CompanyAboutPage: React.FC = () => {
                       className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-[11px] shadow-md shadow-blue-500/20"
                     >
                       <Send size={11} className="fill-white" />
-                      <span>Message</span>
+                      <span>{l10n('Message')}</span>
                     </button>
                     <button
                       type="button"
                       className="flex items-center justify-center py-1.5 px-2 rounded-xl font-semibold text-[11px] bg-white/[0.08] text-white border border-white/[0.1]"
                     >
-                      Following
+                      {l10n('Following')}
                     </button>
                   </div>
                 </div>
@@ -261,7 +268,7 @@ export const CompanyAboutPage: React.FC = () => {
                     {/* Pinned Post Indicator */}
                     <div className="flex items-center gap-1.5 text-[11px] text-purple-400 font-semibold mb-0.5">
                       <Pin size={11} className="text-purple-400 fill-purple-400/20" />
-                      <span>Pinned post</span>
+                      <span>{l10n('Pinned post')}</span>
                     </div>
 
                     {/* Post Author Header */}
@@ -279,7 +286,9 @@ export const CompanyAboutPage: React.FC = () => {
                             </span>
                             <VerifiedCheckmark isVerified={true} size="xs" />
                           </div>
-                          <span className="text-[10px] text-gray-400">@mihalagh • 2h</span>
+                          <span className="text-[10px] text-gray-400">
+                            {l10n('@mihalagh • 2h')}
+                          </span>
                         </div>
                       </div>
 
@@ -287,7 +296,7 @@ export const CompanyAboutPage: React.FC = () => {
                         type="button"
                         className="px-2.5 py-1 rounded-full bg-white text-black font-bold text-[11px] hover:bg-neutral-200 transition-colors shadow-sm"
                       >
-                        Follow
+                        {l10n('Follow')}
                       </button>
                     </div>
 
@@ -360,9 +369,11 @@ export const CompanyAboutPage: React.FC = () => {
 
                       <div className="flex flex-col min-w-0">
                         <span className="font-bold text-xs text-white truncate">
-                          Eternal friends
+                          {l10n('Eternal friends')}
                         </span>
-                        <span className="text-[10px] text-purple-300">3 members active</span>
+                        <span className="text-[10px] text-purple-300">
+                          {l10n('3 members active')}
+                        </span>
                       </div>
                     </div>
 
@@ -371,14 +382,14 @@ export const CompanyAboutPage: React.FC = () => {
                       <button
                         type="button"
                         className="w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-white transition-colors"
-                        title="Voice Call"
+                        title={l10n('Voice Call')}
                       >
                         <Phone size={12} className="text-purple-300" />
                       </button>
                       <button
                         type="button"
                         className="w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-white transition-colors"
-                        title="Video Call"
+                        title={l10n('Video Call')}
                       >
                         <Video size={12} className="text-purple-300" />
                       </button>
@@ -394,7 +405,9 @@ export const CompanyAboutPage: React.FC = () => {
                       </div>
                       <div className="p-2.5 rounded-2xl rounded-tl-sm bg-purple-950/60 border border-purple-800/30 text-[11px] text-neutral-200">
                         <div className="flex items-center justify-between gap-2 mb-0.5">
-                          <span className="font-bold text-purple-300 text-[10px]">Ilya P.</span>
+                          <span className="font-bold text-purple-300 text-[10px]">
+                            {l10n('Ilya P.')}
+                          </span>
                           <span className="text-[9px] text-gray-500">14:22</span>
                         </div>
                         {t.previewChatMsg1}
@@ -405,7 +418,9 @@ export const CompanyAboutPage: React.FC = () => {
                     <div className="flex gap-2 items-start justify-end">
                       <div className="p-2.5 rounded-2xl rounded-tr-sm bg-gradient-to-r from-purple-700 to-indigo-700 text-white text-[11px] flex flex-col gap-1.5 shadow-md max-w-[220px]">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-pink-200 text-[10px]">Nikolaj</span>
+                          <span className="font-bold text-pink-200 text-[10px]">
+                            {l10n('Nikolaj')}
+                          </span>
                           <span className="text-[9px] text-purple-200 opacity-75">14:24</span>
                         </div>
 

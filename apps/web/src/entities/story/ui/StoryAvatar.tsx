@@ -5,6 +5,7 @@ import { useStoryViewerStore } from '../model/useStoryViewerStore';
 import { QueryClientContext } from '@tanstack/react-query';
 import { STORIES_FEED_KEY } from '@/shared/api/queryKeys';
 import type { UserStoriesGroup } from '../model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface StoryAvatarProps {
   src?: string | null | undefined;
@@ -188,7 +189,7 @@ export default function StoryAvatar({
       {showBadge && resolvedData.resolvedHasCloseFriends && (
         <div
           className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 text-[#09090b] rounded-full border-2 border-[#09090b] flex items-center justify-center text-[10px] font-black shadow-sm"
-          title="Close Friends Story"
+          title={l10n('Close Friends Story')}
         >
           ★
         </div>

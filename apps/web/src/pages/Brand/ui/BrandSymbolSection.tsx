@@ -2,6 +2,7 @@ import React from 'react';
 import { Download } from 'lucide-react';
 import { LOGO_SVGS } from '@social-network/shared-content';
 import { downloadSvgFile } from '../lib/downloadSvgFile';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BrandSymbolSection: React.FC<{
   heading: string;
@@ -37,7 +38,7 @@ export const BrandSymbolSection: React.FC<{
               type="button"
               onClick={() => downloadSvgFile(LOGO_SVGS.symbolNoBgWhite, 'eternal-symbol-white.svg')}
               className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-1.5 cursor-pointer text-xs font-bold"
-              title="Download White Symbol E SVG"
+              title={l10n('Download White Symbol E SVG')}
             >
               <Download size={14} />
               <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -54,7 +55,7 @@ export const BrandSymbolSection: React.FC<{
               type="button"
               onClick={() => downloadSvgFile(LOGO_SVGS.symbolNoBgBlack, 'eternal-symbol-black.svg')}
               className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-black/10 hover:bg-black/20 text-black backdrop-blur-md border border-black/20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-1.5 cursor-pointer text-xs font-bold"
-              title="Download Black Symbol E SVG"
+              title={l10n('Download Black Symbol E SVG')}
             >
               <Download size={14} />
               <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -73,7 +74,7 @@ export const BrandSymbolSection: React.FC<{
                 downloadSvgFile(LOGO_SVGS.symbolNoBgPurple, 'eternal-symbol-purple.svg')
               }
               className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-white backdrop-blur-md border border-purple-400/30 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-1.5 cursor-pointer text-xs font-bold"
-              title="Download Purple Symbol E SVG"
+              title={l10n('Download Purple Symbol E SVG')}
             >
               <Download size={14} />
               <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -101,7 +102,7 @@ export const BrandSymbolSection: React.FC<{
                 downloadSvgFile(LOGO_SVGS.iconRoundedDark, 'eternal-app-icon-dark.svg')
               }
               className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-1.5 cursor-pointer text-xs font-bold"
-              title="Download Dark App Icon SVG"
+              title={l10n('Download Dark App Icon SVG')}
             >
               <Download size={14} />
               <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -120,7 +121,7 @@ export const BrandSymbolSection: React.FC<{
                 downloadSvgFile(LOGO_SVGS.iconRoundedWhite, 'eternal-app-icon-white.svg')
               }
               className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-black/10 hover:bg-black/20 text-black backdrop-blur-md border border-black/20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-1.5 cursor-pointer text-xs font-bold"
-              title="Download White App Icon SVG"
+              title={l10n('Download White App Icon SVG')}
             >
               <Download size={14} />
               <span className="hidden sm:inline">{downloadSvgText}</span>
@@ -139,7 +140,7 @@ export const BrandSymbolSection: React.FC<{
                 downloadSvgFile(LOGO_SVGS.iconRoundedPurple, 'eternal-app-icon-signature.svg')
               }
               className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-white backdrop-blur-md border border-purple-400/30 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 shadow-lg flex items-center gap-1.5 cursor-pointer text-xs font-bold"
-              title="Download Signature App Icon SVG"
+              title={l10n('Download Signature App Icon SVG')}
             >
               <Download size={14} />
               <span className="hidden sm:inline">{downloadSvgText}</span>

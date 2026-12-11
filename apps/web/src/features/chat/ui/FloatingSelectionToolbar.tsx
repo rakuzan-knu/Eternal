@@ -12,6 +12,7 @@ import {
   Check,
   X,
 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export type SelectionFormatType =
   'bold' | 'italic' | 'underline' | 'strike' | 'spoiler' | 'quote' | 'code' | 'link';
@@ -80,7 +81,7 @@ export default function FloatingSelectionToolbar({
           <button
             type="submit"
             className="w-6 h-6 rounded-full bg-purple-600 hover:bg-purple-500 flex items-center justify-center text-white transition-colors cursor-pointer"
-            title="Apply link"
+            title={l10n('Apply link')}
           >
             <Check size={12} className="stroke-[2.5]" />
           </button>
@@ -88,7 +89,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => setIsLinkInputOpen(false)}
             className="w-6 h-6 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors cursor-pointer"
-            title="Cancel"
+            title={l10n('Cancel')}
           >
             <X size={12} />
           </button>
@@ -100,7 +101,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('bold')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer active:scale-95"
-            title="Bold (**text**)"
+            title={l10n('Bold (**text**)')}
           >
             <Bold size={13} className="stroke-[2.5]" />
           </button>
@@ -110,7 +111,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('italic')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer active:scale-95"
-            title="Italic (*text*)"
+            title={l10n('Italic (*text*)')}
           >
             <Italic size={13} />
           </button>
@@ -120,7 +121,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('underline')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer active:scale-95"
-            title="Underline (__text__)"
+            title={l10n('Underline (__text__)')}
           >
             <Underline size={13} />
           </button>
@@ -130,7 +131,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('strike')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer active:scale-95"
-            title="Strikethrough (~~text~~)"
+            title={l10n('Strikethrough (~~text~~)')}
           >
             <Strikethrough size={13} />
           </button>
@@ -140,7 +141,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('spoiler')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-300 transition-colors cursor-pointer active:scale-95"
-            title="Spoiler (||secret||)"
+            title={l10n('Spoiler (||secret||)')}
           >
             <EyeOff size={13} />
           </button>
@@ -150,7 +151,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('quote')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer active:scale-95"
-            title="Quote (> text)"
+            title={l10n('Quote (> text)')}
           >
             <Quote size={13} />
           </button>
@@ -160,7 +161,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => onFormat('code')}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-300 transition-colors cursor-pointer active:scale-95 font-mono text-[11px]"
-            title="Inline code (`code`)"
+            title={l10n('Inline code (`code`)')}
           >
             <Code size={13} />
           </button>
@@ -170,7 +171,7 @@ export default function FloatingSelectionToolbar({
             type="button"
             onClick={() => setIsLinkInputOpen(true)}
             className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer active:scale-95"
-            title="Insert Link"
+            title={l10n('Insert Link')}
           >
             <LinkIcon size={13} />
           </button>

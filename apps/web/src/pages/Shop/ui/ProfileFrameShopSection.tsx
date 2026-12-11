@@ -6,6 +6,7 @@ import type { ProfileFrameDto } from '@social-network/shared-contracts';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useProfileFrames } from '../model/useProfileFrames';
 import { ProfileFramePreview } from './ProfileFramePreview';
+import { l10n } from '@/shared/lib/i18n';
 
 const focus =
   'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--app-accent-color)]';
@@ -41,16 +42,18 @@ export function ProfileFrameShopSection() {
     <>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Profile Frames</h1>
-          <p className="mt-2 text-sm opacity-70">Decorative frames around your profile card.</p>
-          <p className="mt-2 text-sm opacity-60">$1.99 per item · Sales closed for now</p>
+          <h1 className="text-3xl font-bold tracking-tight">{l10n('Profile Frames')}</h1>
+          <p className="mt-2 text-sm opacity-70">
+            {l10n('Decorative frames around your profile card.')}
+          </p>
+          <p className="mt-2 text-sm opacity-60">{l10n('$1.99 per item · Sales closed for now')}</p>
         </div>
         <label className="flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2">
           <Search size={17} aria-hidden="true" />
           <input
             ref={input}
-            aria-label="Search profile frames"
-            placeholder="Find frame"
+            aria-label={l10n('Search profile frames')}
+            placeholder={l10n('Find frame')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="bg-transparent outline-none w-40 text-sm"
@@ -58,7 +61,7 @@ export function ProfileFrameShopSection() {
           {search && (
             <button
               type="button"
-              aria-label="Clear frame search"
+              aria-label={l10n('Clear frame search')}
               className={focus + ' rounded p-1 hover:bg-white/10'}
               onClick={() => {
                 setSearch('');
@@ -70,25 +73,25 @@ export function ProfileFrameShopSection() {
           )}
         </label>
       </div>
-      {catalog.isPending && <p role="status">Loading frames…</p>}
+      {catalog.isPending && <p role="status">{l10n('Loading frames…')}</p>}
       {catalog.isError && (
         <div role="alert">
-          <p>Failed to load frames.</p>
+          <p>{l10n('Failed to load frames.')}</p>
           <button className={focus + ' mt-3 underline'} onClick={() => void catalog.refetch()}>
-            Retry
+            {l10n('Retry')}
           </button>
         </div>
       )}
       {inventory.isError && (
         <div role="alert" className="mb-4 text-sm">
-          <p>Failed to verify your collection.</p>
+          <p>{l10n('Failed to verify your collection.')}</p>
           <button className={focus + ' underline'} onClick={() => void inventory.refetch()}>
-            Retry loading collection
+            {l10n('Retry loading collection')}
           </button>
         </div>
       )}
       {!catalog.isPending && !catalog.isError && !items.length && (
-        <p role="status">No frames found.</p>
+        <p role="status">{l10n('No frames found.')}</p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
         {items.map((item) => (
@@ -117,9 +120,9 @@ export function ProfileFrameShopSection() {
             <div className="flex items-center justify-between gap-2 mt-5">
               <h2 className="font-bold text-lg">{item.name}</h2>
               {inventory.data?.activeProfileFrameId === item.id ? (
-                <Check size={18} aria-label="Equipped" />
+                <Check size={18} aria-label={l10n('Equipped')} />
               ) : owns(item.id) ? (
-                <span className="text-xs opacity-60">Owned</span>
+                <span className="text-xs opacity-60">{l10n('Owned')}</span>
               ) : null}
             </div>
             <p className="font-semibold mt-5">{price(item.priceCents)}</p>
@@ -207,7 +210,7 @@ function ProfileFrameDialog({
           </button>
           <div className="min-h-6 mt-3 text-sm">
             {error ? (
-              <p role="alert">Failed to save. Please try again.</p>
+              <p role="alert">{l10n('Failed to save. Please try again.')}</p>
             ) : saved ? (
               <p role="status">{active ? 'Frame equipped.' : 'Frame unequipped.'}</p>
             ) : null}

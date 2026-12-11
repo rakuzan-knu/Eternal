@@ -2,6 +2,7 @@ import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import type { PrivacyDimension, Visibility } from '../../model/privacyTypes';
 import GenericPreview from './GenericPreview';
 import ProfileFieldPreview from './ProfileFieldPreview';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PreviewCardProps {
   dimension: PrivacyDimension;
@@ -18,7 +19,7 @@ export default function PreviewCard({ dimension, value }: PreviewCardProps) {
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-2xl shadow-2xl overflow-hidden">
       <div className="px-4 pt-3 pb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 border-b border-white/5">
-        Preview
+        {l10n('Preview')}
       </div>
       <div key={`${dimension}:${value}`} className="p-5 animate-fadeIn">
         {isProfileField ? (

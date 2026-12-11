@@ -11,6 +11,7 @@ import { chatApi } from '@/features/chat/api/chatApi';
 import { useChatDraftsStore } from '@/features/chat/model/useChatDraftsStore';
 import { useMediaDetailModalStore } from '@/entities/showcase/model/useMediaDetailModalStore';
 import { sanitizeImageUrl, sanitizeExternalUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MediaShowcaseWidgetProps {
   showcase: ProfileShowcaseDto;
@@ -152,7 +153,7 @@ const SpecularPosterSlot: React.FC<SpecularPosterSlotProps> = ({ item, isOwner, 
                     type="button"
                     onClick={(e) => handleQuickInvite(e, tag)}
                     className="px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[8px] font-bold ring-1 ring-emerald-400/30 hover:bg-emerald-500/40 cursor-pointer"
-                    title="Invite to play 🎮"
+                    title={l10n('Invite to play 🎮')}
                   >
                     {tag}
                   </button>
@@ -178,7 +179,7 @@ const SpecularPosterSlot: React.FC<SpecularPosterSlotProps> = ({ item, isOwner, 
             onClick={(e) => e.stopPropagation()}
             className="mt-1 text-[9px] text-blue-400 hover:underline flex items-center gap-0.5 pointer-events-auto"
           >
-            <span>Details</span>
+            <span>{l10n('Details')}</span>
             <ExternalLink size={8} />
           </a>
         )}
@@ -259,7 +260,7 @@ export const MediaShowcaseWidget: React.FC<MediaShowcaseWidgetProps> = ({
             }`}
           >
             <Gamepad2 size={13} />
-            <span>Games</span>
+            <span>{l10n('Games')}</span>
           </button>
 
           <button
@@ -272,7 +273,7 @@ export const MediaShowcaseWidget: React.FC<MediaShowcaseWidgetProps> = ({
             }`}
           >
             <Tv size={13} />
-            <span>Anime</span>
+            <span>{l10n('Anime')}</span>
           </button>
 
           <button
@@ -285,7 +286,7 @@ export const MediaShowcaseWidget: React.FC<MediaShowcaseWidgetProps> = ({
             }`}
           >
             <Film size={13} />
-            <span>Cinema</span>
+            <span>{l10n('Cinema')}</span>
           </button>
         </div>
 
@@ -294,7 +295,7 @@ export const MediaShowcaseWidget: React.FC<MediaShowcaseWidgetProps> = ({
             type="button"
             onClick={() => onEditClick?.(getActiveMediaType())}
             className="opacity-0 group-hover:opacity-100 p-1.5 rounded-xl bg-white/6 hover:bg-white/12 text-gray-400 hover:text-white transition-all cursor-pointer"
-            title="Edit Top 5 Showcase"
+            title={l10n('Edit Top 5 Showcase')}
           >
             <Pencil size={13} />
           </button>
@@ -304,7 +305,7 @@ export const MediaShowcaseWidget: React.FC<MediaShowcaseWidgetProps> = ({
       {/* Top 5 Posters Horizontal Reorderable Grid */}
       {currentItems.length === 0 && !isOwner ? (
         <div className="py-6 flex flex-col items-center justify-center text-center text-gray-500 text-xs">
-          No {activeTab.toLowerCase()} in showcase
+          {l10n('No')} {activeTab.toLowerCase()} {l10n('in showcase')}
         </div>
       ) : isOwner ? (
         <Reorder.Group
@@ -341,7 +342,9 @@ export const MediaShowcaseWidget: React.FC<MediaShowcaseWidgetProps> = ({
                 title={`Add ${activeTab.toLowerCase()} title`}
               >
                 <Plus size={16} className="transition-transform group-hover/add:scale-110" />
-                <span className="text-[9px] font-bold">Slot {slotNumber}</span>
+                <span className="text-[9px] font-bold">
+                  {l10n('Slot')} {slotNumber}
+                </span>
               </button>
             );
           })}

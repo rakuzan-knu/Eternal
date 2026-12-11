@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Volume2, Sliders, RotateCcw, X } from 'lucide-react';
 import { useSpeakerMixer } from '../../lib/webrtc/perSpeakerMixer';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SpeakerMixerPopoverProps {
   userId: string;
@@ -71,7 +72,7 @@ export function SpeakerMixerPopover({
           <button
             type="button"
             onClick={reset}
-            title="Reset DSP settings"
+            title={l10n('Reset DSP settings')}
             className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition"
           >
             <RotateCcw size={13} />
@@ -79,7 +80,7 @@ export function SpeakerMixerPopover({
           <button
             type="button"
             onClick={onClose}
-            title="Close"
+            title={l10n('Close')}
             className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition"
           >
             <X size={13} />
@@ -92,7 +93,7 @@ export function SpeakerMixerPopover({
         <div className="flex items-center justify-between text-zinc-300 font-medium mb-1.5">
           <span className="flex items-center gap-1.5">
             <Volume2 size={13} className="text-emerald-400" />
-            Volume
+            {l10n('Volume')}
           </span>
           <span
             className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
@@ -123,7 +124,7 @@ export function SpeakerMixerPopover({
       {/* Stereo Panning (L / C / R) */}
       <div className="mt-3">
         <div className="flex items-center justify-between text-zinc-300 font-medium mb-1.5">
-          <span>Stereo Panning</span>
+          <span>{l10n('Stereo Panning')}</span>
           <span className="font-mono text-[11px] font-bold text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded border border-cyan-800/50">
             {panDisplay}
           </span>
@@ -138,9 +139,9 @@ export function SpeakerMixerPopover({
           className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
         />
         <div className="flex justify-between text-[9px] text-zinc-500 mt-0.5">
-          <span>Left</span>
-          <span>Center</span>
-          <span>Right</span>
+          <span>{l10n('Left')}</span>
+          <span>{l10n('Center')}</span>
+          <span>{l10n('Right')}</span>
         </div>
       </div>
     </div>

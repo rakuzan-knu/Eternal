@@ -38,6 +38,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import StyledDisplayName from '@/shared/ui/StyledDisplayName';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PostCardProps {
   post: PostType;
@@ -239,7 +240,7 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
             size={13}
             className="text-purple-400 fill-purple-400/20 drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]"
           />
-          <span>Pinned post</span>
+          <span>{l10n('Pinned post')}</span>
         </div>
       )}
 
@@ -297,15 +298,15 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
                     className="text-gray-400 hover:text-gray-200 cursor-help relative group/edited"
                     title={`Edited on ${new Date(post.editedAt).toLocaleString(locale)}`}
                   >
-                    <span>(edited)</span>
+                    <span>{l10n('(edited)')}</span>
                     <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/edited:flex px-2.5 py-1 text-[11px] font-medium text-white bg-[#1c1c20]/95 backdrop-blur-md border border-white/10 rounded-lg shadow-xl whitespace-nowrap z-30">
-                      Edited on{' '}
+                      {l10n('Edited on')}{' '}
                       {new Date(post.editedAt).toLocaleDateString(locale, {
                         month: 'short',
                         day: 'numeric',
                         year: 'numeric',
                       })}{' '}
-                      at{' '}
+                      {l10n('at')}{' '}
                       {new Date(post.editedAt).toLocaleTimeString(locale, {
                         hour: '2-digit',
                         minute: '2-digit',
@@ -423,7 +424,7 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
                   onClick={() => setShowVoters(true)}
                   className="text-xs text-gray-500 hover:text-gray-300 self-start cursor-pointer"
                 >
-                  Who voted
+                  {l10n('Who voted')}
                 </button>
               )}
               {showVoters && (
@@ -465,8 +466,8 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
               {commentsOn && (
                 <button
                   type="button"
-                  aria-label="View comments"
-                  title="View comments"
+                  aria-label={l10n('View comments')}
+                  title={l10n('View comments')}
                   onClick={() =>
                     openCommentModal(
                       isCommentsDisabled ? { ...post, isCommentsDisabled: true } : post,
@@ -509,7 +510,7 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
               <button
                 type="button"
                 onClick={() => openShareModal(post)}
-                title="Share post"
+                title={l10n('Share post')}
                 className="min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors group"
               >
                 <Share
@@ -552,7 +553,7 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
                       e.stopPropagation();
                       setIsPopoverOpen((v) => !v);
                     }}
-                    title="Save to collection"
+                    title={l10n('Save to collection')}
                     className="min-h-8 min-w-8 flex items-center justify-center p-0.5 text-gray-400 hover:text-white transition-colors cursor-pointer"
                   >
                     <ChevronDown size={12} />

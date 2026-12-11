@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Music, Volume2, Check } from 'lucide-react';
 import Modal from '../../../shared/ui/Modal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ToneOption {
   id: string;
@@ -95,7 +96,7 @@ export default function SelectToneModal({ conversationId, onClose }: SelectToneM
               <span className="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
                 <Music size={16} />
               </span>
-              <h2 className="text-base font-bold text-white">Select chat tone</h2>
+              <h2 className="text-base font-bold text-white">{l10n('Select chat tone')}</h2>
             </div>
             <button
               onClick={onClose}
@@ -134,7 +135,7 @@ export default function SelectToneModal({ conversationId, onClose }: SelectToneM
                         playToneSound(tone.frequencies);
                       }}
                       className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/20 transition-colors"
-                      title="Play preview"
+                      title={l10n('Play preview')}
                     >
                       <Volume2 size={14} />
                     </button>
@@ -162,14 +163,14 @@ export default function SelectToneModal({ conversationId, onClose }: SelectToneM
               onClick={onClose}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/10 transition-colors"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="button"
               onClick={handleSave}
               className="px-5 py-2 rounded-full text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-white transition-colors"
             >
-              Save
+              {l10n('Save')}
             </button>
           </div>
         </div>

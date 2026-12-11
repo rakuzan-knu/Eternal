@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mic, MicOff, Headphones, PhoneOff, Radio, Users } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface DiscordVoiceChannelBarProps {
   roomName: string;
@@ -45,7 +46,9 @@ export function DiscordVoiceChannelBar({
 
         <div className="flex flex-col min-w-0 leading-tight">
           <div className="flex items-center gap-1.5 truncate">
-            <span className="font-semibold text-emerald-400 tracking-wide">Voice Connected</span>
+            <span className="font-semibold text-emerald-400 tracking-wide">
+              {l10n('Voice Connected')}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-gray-400 truncate">
             <span className="truncate max-w-36 text-gray-300 font-medium">{roomName}</span>
@@ -53,7 +56,9 @@ export function DiscordVoiceChannelBar({
               <Users size={11} />
               <span>{peerCount + 1}</span>
             </span>
-            <span className="text-[10px] text-emerald-500/80 font-mono">~15ms latency</span>
+            <span className="text-[10px] text-emerald-500/80 font-mono">
+              {l10n('~15ms latency')}
+            </span>
           </div>
         </div>
       </div>
@@ -92,7 +97,7 @@ export function DiscordVoiceChannelBar({
         <button
           type="button"
           onClick={onDisconnect}
-          title="Disconnect from Voice Room"
+          title={l10n('Disconnect from Voice Room')}
           className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-600/80 text-white hover:bg-red-500 transition-colors shadow-sm ml-1 cursor-pointer"
         >
           <PhoneOff size={14} />

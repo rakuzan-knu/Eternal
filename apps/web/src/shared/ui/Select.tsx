@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 import { useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface SelectOption {
   value: string;
@@ -209,7 +210,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
           >
             {normalizedOptions.length === 0 ? (
               <div className="px-3 py-2 text-xs text-gray-500 dark:text-gray-400 text-center">
-                No options available
+                {l10n('No options available')}
               </div>
             ) : (
               normalizedOptions.map((opt, index) => {

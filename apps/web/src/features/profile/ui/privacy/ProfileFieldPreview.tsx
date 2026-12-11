@@ -2,6 +2,7 @@ import { Lock, EyeOff } from 'lucide-react';
 import Avatar from '@/shared/ui/Avatar';
 import type { PrivacyDimension, Visibility } from '../../model/privacyTypes';
 import { strangerLabel } from './strangerLabel';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ProfileFieldPreviewProps {
   dimension: PrivacyDimension;
@@ -28,7 +29,9 @@ export default function ProfileFieldPreview({
 
   return (
     <div>
-      <p className="text-sm font-medium text-white mb-3">How {who} see it</p>
+      <p className="text-sm font-medium text-white mb-3">
+        {l10n('How')} {who} {l10n('see it')}
+      </p>
       <div className="rounded-2xl border border-white/10 bg-black/30 overflow-hidden">
         {dimension === 'BANNER' && (
           <div className="h-20 w-full bg-[#111]">
@@ -57,7 +60,9 @@ export default function ProfileFieldPreview({
             </p>
             {dimension === 'BIO' ? (
               hidden ? (
-                <p className="text-xs text-gray-500 italic mt-0.5">Hidden profile description</p>
+                <p className="text-xs text-gray-500 italic mt-0.5">
+                  {l10n('Hidden profile description')}
+                </p>
               ) : (
                 <p className="text-xs text-gray-400 mt-0.5 truncate">
                   {currentUser?.bio || 'No profile description available.'}

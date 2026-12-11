@@ -16,6 +16,7 @@ import type { SpotifyTrack } from '@/shared/model/useSpotifyPlayerStore';
 import { SoundCloudBrandIcon, SpotifyBrandIcon } from '@/shared/ui/BrandIcons';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import { isSoundCloudUrl } from '@/shared/lib/urlSecurity';
+import { l10n } from '@/shared/lib/i18n';
 
 interface TrackDetailsModalProps {
   isOpen: boolean;
@@ -117,7 +118,9 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
               <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
                 <Music size={16} />
               </div>
-              <h3 className="text-base font-bold text-white tracking-tight">Track Info</h3>
+              <h3 className="text-base font-bold text-white tracking-tight">
+                {l10n('Track Info')}
+              </h3>
             </div>
 
             <button
@@ -148,7 +151,9 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
               <h4 className="text-sm font-bold text-white truncate">{track.title}</h4>
               <p className="text-xs text-gray-400 truncate mt-0.5">{track.artist}</p>
               {track.album && (
-                <p className="text-[11px] text-gray-500 truncate mt-0.5">Album: {track.album}</p>
+                <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                  {l10n('Album:')} {track.album}
+                </p>
               )}
             </div>
           </div>
@@ -158,7 +163,7 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
             <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <UserCheck size={14} className="text-purple-400" />
-                Artist
+                {l10n('Artist')}
               </span>
               <span className="font-semibold text-white truncate max-w-[200px] text-right">
                 {track.artist}
@@ -168,7 +173,7 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
             <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <Disc3 size={14} className="text-purple-400" />
-                Album / Release
+                {l10n('Album / Release')}
               </span>
               <span className="font-semibold text-white truncate max-w-[200px] text-right">
                 {track.album || track.title}
@@ -178,7 +183,7 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
             <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <Clock size={14} className="text-purple-400" />
-                Duration
+                {l10n('Duration')}
               </span>
               <span className="font-mono text-white">{formatDuration(track.durationMs)}</span>
             </div>
@@ -187,7 +192,7 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
               <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
                 <span className="text-gray-400 flex items-center gap-2">
                   <Calendar size={14} className="text-purple-400" />
-                  Release Date
+                  {l10n('Release Date')}
                 </span>
                 <span className="font-medium text-white">{track.releaseDate}</span>
               </div>
@@ -195,17 +200,17 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
 
             {/* Source */}
             <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.03] border border-white/5">
-              <span className="text-gray-400">Catalog Source</span>
+              <span className="text-gray-400">{l10n('Catalog Source')}</span>
               <div className="flex items-center gap-2">
                 {isSoundCloud ? (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
                     <SoundCloudBrandIcon size={14} />
-                    SoundCloud
+                    {l10n('SoundCloud')}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#1DB954]/15 text-[#1DB954] border border-[#1DB954]/30">
                     <SpotifyBrandIcon size={14} />
-                    Spotify
+                    {l10n('Spotify')}
                   </span>
                 )}
 
@@ -214,7 +219,7 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
-                  title="Open original track page"
+                  title={l10n('Open original track page')}
                 >
                   <ExternalLink size={14} />
                 </a>
@@ -231,27 +236,31 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
                 className="w-full py-2.5 px-4 rounded-xl border border-white/10 hover:border-red-500/40 bg-white/[0.02] hover:bg-red-500/10 text-gray-300 hover:text-red-400 transition-all duration-200 text-xs font-semibold flex items-center justify-center gap-2"
               >
                 <AlertTriangle size={14} />
-                Report an issue
+                {l10n('Report an issue')}
               </button>
             ) : reportSubmitted ? (
               <div className="flex items-center justify-center gap-2 py-3 text-emerald-400 text-xs font-semibold animate-fadeIn">
                 <CheckCircle2 size={16} />
-                Report submitted successfully
+                {l10n('Report submitted successfully')}
               </div>
             ) : (
               <div className="space-y-2.5 animate-fadeIn">
-                <p className="text-xs font-semibold text-gray-300">Reason for report:</p>
+                <p className="text-xs font-semibold text-gray-300">{l10n('Reason for report:')}</p>
                 <select
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
                   className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
                 >
                   <option value="Audio unavailable or corrupted">
-                    Audio unavailable or corrupted
+                    {l10n('Audio unavailable or corrupted')}
                   </option>
-                  <option value="Incorrect title or artist">Incorrect title or artist</option>
-                  <option value="Incorrect cover or release">Incorrect cover or release</option>
-                  <option value="Copyright infringement">Copyright infringement</option>
+                  <option value="Incorrect title or artist">
+                    {l10n('Incorrect title or artist')}
+                  </option>
+                  <option value="Incorrect cover or release">
+                    {l10n('Incorrect cover or release')}
+                  </option>
+                  <option value="Copyright infringement">{l10n('Copyright infringement')}</option>
                 </select>
 
                 <div className="flex items-center gap-2 pt-1">
@@ -260,14 +269,14 @@ export const TrackDetailsModal: React.FC<TrackDetailsModalProps> = ({ isOpen, on
                     onClick={() => setIsReporting(false)}
                     className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-gray-400 transition-colors"
                   >
-                    Cancel
+                    {l10n('Cancel')}
                   </button>
                   <button
                     type="button"
                     onClick={handleSendReport}
                     className="flex-1 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-xs font-bold text-white shadow-lg transition-all"
                   >
-                    Submit
+                    {l10n('Submit')}
                   </button>
                 </div>
               </div>

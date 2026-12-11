@@ -21,6 +21,7 @@ import {
   sanitizePlatformUrl,
 } from '@/shared/lib/spotifyUrl';
 import { ShowcaseIntegrationCard } from './ShowcaseIntegrationCard';
+import { l10n } from '@/shared/lib/i18n';
 
 interface LivePresenceWidgetProps {
   showcase: ProfileShowcaseDto;
@@ -163,21 +164,21 @@ const SpotifyPlayerCard: React.FC<{
           {isPlatformTrack ? (
             <div
               className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#121316] border-2 border-[#18181b] flex items-center justify-center shadow-md text-purple-400"
-              title="Platform Music"
+              title={l10n('Platform Music')}
             >
               <Radio size={10} />
             </div>
           ) : isSoundCloud ? (
             <div
               className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#121316] border-2 border-[#18181b] flex items-center justify-center shadow-md text-[#FF5500]"
-              title="SoundCloud"
+              title={l10n('SoundCloud')}
             >
               <SoundCloudBrandIcon size={11} />
             </div>
           ) : (
             <div
               className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#121316] border-2 border-[#18181b] flex items-center justify-center shadow-md"
-              title="Spotify"
+              title={l10n('Spotify')}
             >
               <SpotifyBrandIcon size={11} />
             </div>
@@ -252,7 +253,9 @@ const SpotifyPlayerCard: React.FC<{
           {activity.isPaused ? (
             <div className="flex items-center gap-1.5 mt-1 text-amber-400">
               <Pause size={12} className="text-amber-400 fill-amber-400/40 shrink-0" />
-              <span className="text-[11px] font-bold font-mono tracking-wide">Paused</span>
+              <span className="text-[11px] font-bold font-mono tracking-wide">
+                {l10n('Paused')}
+              </span>
               {elapsedTimer && (
                 <span className="text-[10px] text-gray-400 font-mono">• {elapsedTimer}</span>
               )}
@@ -285,7 +288,10 @@ const SpotifyPlayerCard: React.FC<{
 
         {/* Equalizer Bars: animated when playing, resting when paused */}
         {activity.isPaused ? (
-          <div className="flex items-end gap-1 h-5 shrink-0 px-1 py-0.5 opacity-60" title="Paused">
+          <div
+            className="flex items-end gap-1 h-5 shrink-0 px-1 py-0.5 opacity-60"
+            title={l10n('Paused')}
+          >
             <span className="w-1 bg-amber-400/70 rounded-full h-2" />
             <span className="w-1 bg-amber-400/70 rounded-full h-3.5" />
             <span className="w-1 bg-amber-400/70 rounded-full h-2.5" />
@@ -355,10 +361,10 @@ const SpotifyPlayerCard: React.FC<{
             type="button"
             onClick={handleListenTogether}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-[11px] font-bold transition-all border border-purple-500/35 cursor-pointer shadow-xs active:scale-95"
-            title="Listen together with user"
+            title={l10n('Listen together with user')}
           >
             <Radio size={12} className="animate-pulse text-purple-400" />
-            <span>Listen Together</span>
+            <span>{l10n('Listen Together')}</span>
           </button>
         ) : isSoundCloud ? (
           <a
@@ -371,7 +377,7 @@ const SpotifyPlayerCard: React.FC<{
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FF5500]/15 hover:bg-[#FF5500]/25 text-[#FF5500] text-[11px] font-bold transition-all border border-[#FF5500]/30"
           >
             <SoundCloudBrandIcon size={12} />
-            <span>SoundCloud</span>
+            <span>{l10n('SoundCloud')}</span>
             <ExternalLink size={10} />
           </a>
         ) : (
@@ -387,7 +393,7 @@ const SpotifyPlayerCard: React.FC<{
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 text-[#1DB954] text-[11px] font-bold transition-all border border-[#1DB954]/30"
           >
             <SpotifyBrandIcon size={12} />
-            <span>Open in Spotify</span>
+            <span>{l10n('Open in Spotify')}</span>
             <ExternalLink size={10} />
           </a>
         )}
@@ -397,7 +403,7 @@ const SpotifyPlayerCard: React.FC<{
           type="button"
           onClick={handleShareToChat}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-[11px] font-semibold transition-all cursor-pointer border border-white/6"
-          title="Copy track link"
+          title={l10n('Copy track link')}
         >
           <Send
             size={11}
@@ -576,7 +582,7 @@ export const LivePresenceWidget: React.FC<LivePresenceWidgetProps> = ({
             type="button"
             onClick={onEditClick}
             className="opacity-0 group-hover:opacity-100 p-1.5 rounded-xl bg-white/6 hover:bg-white/12 text-gray-400 hover:text-white transition-all cursor-pointer"
-            title="Edit Activity"
+            title={l10n('Edit Activity')}
           >
             <Pencil size={13} />
           </button>
@@ -613,7 +619,7 @@ export const LivePresenceWidget: React.FC<LivePresenceWidgetProps> = ({
 
                 <div
                   className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#9146FF] border-2 border-[#121316] flex items-center justify-center shadow-md text-white"
-                  title="Twitch"
+                  title={l10n('Twitch')}
                 >
                   <TwitchBrandIcon size={11} className="text-white fill-white" />
                 </div>
@@ -637,10 +643,10 @@ export const LivePresenceWidget: React.FC<LivePresenceWidgetProps> = ({
                 <div className="flex items-center gap-2 mt-1">
                   <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-red-600/30 text-red-300 border border-red-500/40 text-[10px] font-bold tracking-wider uppercase animate-pulse">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />
-                    LIVE
+                    {l10n('LIVE')}
                   </span>
                   <span className="text-xs font-semibold text-gray-300">
-                    {twitchActivity.viewersCount.toLocaleString()} viewers
+                    {twitchActivity.viewersCount.toLocaleString()} {l10n('viewers')}
                   </span>
                 </div>
               </div>
@@ -679,7 +685,7 @@ export const LivePresenceWidget: React.FC<LivePresenceWidgetProps> = ({
                 {steamActivity.isSteam && (
                   <div
                     className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#1e1f22] border-2 border-[#121316] flex items-center justify-center shadow-md"
-                    title="Steam"
+                    title={l10n('Steam')}
                   >
                     <SteamBrandIcon size={11} className="text-white" />
                   </div>
@@ -734,7 +740,7 @@ export const LivePresenceWidget: React.FC<LivePresenceWidgetProps> = ({
           className="py-2.5 border border-dashed border-white/10 rounded-2xl text-xs text-gray-400 hover:text-white hover:border-white/20 transition-all flex items-center justify-center gap-1.5 bg-white/1"
         >
           <Headphones size={13} />
-          <span>Broadcast live Spotify or gaming activity</span>
+          <span>{l10n('Broadcast live Spotify or gaming activity')}</span>
         </button>
       ) : null}
 
@@ -742,7 +748,7 @@ export const LivePresenceWidget: React.FC<LivePresenceWidgetProps> = ({
       {hasConnectedAccounts && (
         <div className="flex flex-col gap-3 pt-2 border-t border-white/5">
           <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            Connected Platform Highlights
+            {l10n('Connected Platform Highlights')}
           </span>
           <div className="flex flex-col gap-2.5">
             {visibleAccounts.map(([platformKey, accountData]) => {

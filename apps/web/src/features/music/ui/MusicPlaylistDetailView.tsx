@@ -44,6 +44,7 @@ import {
 } from '../model/types';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useThemeStore, isCurrentThemeLight } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface MusicPlaylistDetailViewProps {
   playlistId: string;
@@ -503,7 +504,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
     return (
       <div className="p-24 flex flex-col items-center justify-center text-purple-400 gap-3">
         <Loader2 size={36} className="animate-spin" />
-        <p className="text-sm font-medium text-gray-300">Loading playlist...</p>
+        <p className="text-sm font-medium text-gray-300">{l10n('Loading playlist...')}</p>
       </div>
     );
   }
@@ -512,8 +513,8 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
     return (
       <div className="p-12 text-center text-gray-500">
         <Music size={40} className="mx-auto mb-3 opacity-40 text-purple-400" />
-        <p className="text-base font-bold text-white">Playlist not found</p>
-        <p className="text-xs text-gray-500 mt-1">It may have been deleted or moved</p>
+        <p className="text-base font-bold text-white">{l10n('Playlist not found')}</p>
+        <p className="text-xs text-gray-500 mt-1">{l10n('It may have been deleted or moved')}</p>
       </div>
     );
   }
@@ -525,17 +526,18 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
         <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-purple-400 mb-4 shadow-xl">
           <Lock size={30} />
         </div>
-        <h2 className="text-xl font-bold text-white mb-2">This is a private playlist</h2>
+        <h2 className="text-xl font-bold text-white mb-2">{l10n('This is a private playlist')}</h2>
         <p className="text-sm text-gray-400 leading-relaxed mb-6">
-          The creator has restricted access to this playlist. Only the author and invited
-          collaborators can view its tracks.
+          {l10n(
+            'The creator has restricted access to this playlist. Only the author and invited collaborators can view its tracks.',
+          )}
         </p>
         <button
           type="button"
           onClick={() => navigate('/music')}
           className="px-6 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow-lg shadow-purple-600/30 cursor-pointer"
         >
-          Return to Music Hub
+          {l10n('Return to Music Hub')}
         </button>
       </div>
     );
@@ -674,10 +676,10 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
               type="button"
               onClick={() => setIsEditDetailsModalOpen(true)}
               className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-2 text-white transition-opacity cursor-pointer z-10"
-              title="Choose photo and edit details"
+              title={l10n('Choose photo and edit details')}
             >
               <Edit3 size={28} />
-              <span className="text-xs font-semibold">Choose photo</span>
+              <span className="text-xs font-semibold">{l10n('Choose photo')}</span>
             </button>
           )}
         </div>
@@ -686,14 +688,16 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
         <div className="flex-1 min-w-0 z-10">
           <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest">
             {isLikedSongs ? (
-              <span className="text-purple-600 dark:text-purple-300">Collection</span>
+              <span className="text-purple-600 dark:text-purple-300">{l10n('Collection')}</span>
             ) : playlist.isPrivate ? (
               <span className="inline-flex items-center gap-1.5 text-purple-700 dark:text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-full">
                 <Lock size={11} className="text-purple-600 dark:text-purple-400" />
-                <span>Private playlist</span>
+                <span>{l10n('Private playlist')}</span>
               </span>
             ) : (
-              <span className="text-purple-600 dark:text-purple-300/80">Public playlist</span>
+              <span className="text-purple-600 dark:text-purple-300/80">
+                {l10n('Public playlist')}
+              </span>
             )}
           </div>
 
@@ -788,11 +792,11 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                   )}
 
                   {isSelfCreatedPlaylist && (
-                    <Tooltip label="Invite collaborators" position="top">
+                    <Tooltip label={l10n('Invite collaborators')} position="top">
                       <button
                         type="button"
                         onClick={() => setIsCollaboratorsModalOpen(true)}
-                        aria-label="Invite collaborators"
+                        aria-label={l10n('Invite collaborators')}
                         className="w-6 h-6 rounded-full border border-white/30 hover:border-white text-gray-300 hover:text-white flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
                       >
                         <Plus size={13} strokeWidth={2.5} />
@@ -825,11 +829,11 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
             />
             <div>
               <p className="text-sm font-bold text-white">
-                {pendingInvite.inviterDisplayName || pendingInvite.inviterUsername} invited you to
-                collaborate on this playlist
+                {pendingInvite.inviterDisplayName || pendingInvite.inviterUsername}{' '}
+                {l10n('invited you to collaborate on this playlist')}
               </p>
               <p className="text-xs text-gray-400">
-                You will be able to add and remove tracks and manage the playlist
+                {l10n('You will be able to add and remove tracks and manage the playlist')}
               </p>
             </div>
           </div>
@@ -848,14 +852,14 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
               }}
               className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-lg shadow-purple-600/30 active:scale-95 cursor-pointer"
             >
-              Accept
+              {l10n('Accept')}
             </button>
             <button
               type="button"
               onClick={() => respondToPlaylistInvite(pendingInvite.id, false)}
               className="px-4 py-2 rounded-full bg-black/5 hover:bg-black/10 text-gray-700 dark:bg-white/10 dark:hover:bg-white/15 dark:text-gray-300 text-xs font-semibold transition-all active:scale-95 cursor-pointer"
             >
-              Decline
+              {l10n('Decline')}
             </button>
           </div>
         </div>
@@ -876,7 +880,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
               className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
             >
               <Plus size={15} strokeWidth={3} />
-              <span>Find tracks</span>
+              <span>{l10n('Find tracks')}</span>
             </button>
 
             {canEdit && (
@@ -886,16 +890,16 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                 className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/5 hover:bg-black/10 text-gray-900 border border-black/10 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white dark:border-white/15 text-xs font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <Edit3 size={15} />
-                <span>Edit details</span>
+                <span>{l10n('Edit details')}</span>
               </button>
             )}
 
             {isSelfCreatedPlaylist && (
-              <Tooltip label="Invite collaborators" position="top">
+              <Tooltip label={l10n('Invite collaborators')} position="top">
                 <button
                   type="button"
                   onClick={() => setIsCollaboratorsModalOpen(true)}
-                  aria-label="Invite collaborators"
+                  aria-label={l10n('Invite collaborators')}
                   className="p-2.5 rounded-full text-gray-600 hover:text-gray-950 hover:bg-black/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <UserPlus size={20} />
@@ -939,7 +943,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                 type="button"
                 onClick={handleTogglePlaylistPlayback}
                 disabled={rawTracks.length === 0}
-                aria-label="Play playlist"
+                aria-label={l10n('Play playlist')}
                 className="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#7C3AED] hover:from-[#9333EA] hover:to-[#6D28D9] text-white shadow-xl shadow-purple-600/35 flex items-center justify-center transition-all hover:scale-105 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed border border-purple-400/20 cursor-pointer"
               >
                 {isThisPlaylistPlaying ? (
@@ -952,7 +956,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
 
             {/* 2. Mini Preview Card: "View tracks in this playlist" */}
             {rawTracks.length > 0 && (
-              <Tooltip label="View tracks in this playlist" position="top">
+              <Tooltip label={l10n('View tracks in this playlist')} position="top">
                 <button
                   type="button"
                   onClick={() => {
@@ -1077,11 +1081,11 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
 
             {/* 5. Collaborators button */}
             {isSelfCreatedPlaylist && (
-              <Tooltip label="Invite collaborators" position="top">
+              <Tooltip label={l10n('Invite collaborators')} position="top">
                 <button
                   type="button"
                   onClick={() => setIsCollaboratorsModalOpen(true)}
-                  aria-label="Invite collaborators"
+                  aria-label={l10n('Invite collaborators')}
                   className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <UserPlus size={20} />
@@ -1139,7 +1143,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search in playlist..."
+                      placeholder={l10n('Search in playlist...')}
                       autoFocus
                       className="bg-transparent border-none outline-none text-xs text-gray-900 dark:text-white placeholder:text-gray-500 w-full min-w-0"
                     />
@@ -1161,10 +1165,10 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.15 }}
                   >
-                    <Tooltip label="Search in this playlist" position="top">
+                    <Tooltip label={l10n('Search in this playlist')} position="top">
                       <button
                         type="button"
-                        aria-label="Search in this playlist"
+                        aria-label={l10n('Search in this playlist')}
                         onClick={() => setIsSearchOpen(true)}
                         className="p-2 text-gray-500 hover:text-gray-900 hover:bg-black/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5 rounded-full transition-colors cursor-pointer"
                       >
@@ -1181,8 +1185,8 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
               <button
                 ref={sortViewButtonRef}
                 type="button"
-                aria-label="Sort and view"
-                title="Sort and view options"
+                aria-label={l10n('Sort and view')}
+                title={l10n('Sort and view options')}
                 onClick={() => {
                   if (isSortViewMenuOpen) {
                     setIsSortViewMenuOpen(false);
@@ -1235,10 +1239,10 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white tracking-tight">
-                Let's find some songs for your playlist
+                {l10n("Let's find some songs for your playlist")}
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Search for your favorite tracks or add recommended songs with one click
+                {l10n('Search for your favorite tracks or add recommended songs with one click')}
               </p>
             </div>
 
@@ -1252,7 +1256,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                 type="text"
                 value={emptyStateSearch}
                 onChange={(e) => setEmptyStateSearch(e.target.value)}
-                placeholder="Search for songs or artists"
+                placeholder={l10n('Search for songs or artists')}
                 className="w-full bg-black/5 dark:bg-[#1e1e24] border border-black/10 dark:border-white/10 rounded-full pl-10 pr-10 py-2.5 text-xs text-gray-900 dark:text-white placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 shadow-inner"
               />
               {isSearchingEmptyState ? (
@@ -1337,12 +1341,12 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                       {isAdded ? (
                         <>
                           <Check size={14} className="text-purple-600 dark:text-purple-400" />
-                          <span>Added</span>
+                          <span>{l10n('Added')}</span>
                         </>
                       ) : (
                         <>
                           <Plus size={14} />
-                          <span>Add</span>
+                          <span>{l10n('Add')}</span>
                         </>
                       )}
                     </button>
@@ -1374,7 +1378,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                 <th
                   onClick={() => setSortKey('default')}
                   className="py-2.5 px-3 text-center cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-                  title="Reset sort"
+                  title={l10n('Reset sort')}
                 >
                   #
                 </th>
@@ -1385,7 +1389,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                   className="py-2.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span>Title</span>
+                    <span>{l10n('Title')}</span>
                     {sortKey === 'title' && (
                       <span className="text-purple-600 dark:text-purple-400">
                         {sortDirection === 'asc' ? (
@@ -1405,7 +1409,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                     className="py-2.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
                   >
                     <div className="flex items-center gap-1.5">
-                      <span>Artist</span>
+                      <span>{l10n('Artist')}</span>
                       {sortKey === 'artist' && (
                         <span className="text-purple-600 dark:text-purple-400">
                           {sortDirection === 'asc' ? (
@@ -1425,7 +1429,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                   className="py-2.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span>Album</span>
+                    <span>{l10n('Album')}</span>
                     {sortKey === 'album' && (
                       <span className="text-purple-600 dark:text-purple-400">
                         {sortDirection === 'asc' ? (
@@ -1444,7 +1448,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                   className="py-2.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span>Date added</span>
+                    <span>{l10n('Date added')}</span>
                     {sortKey === 'dateAdded' && (
                       <span className="text-purple-600 dark:text-purple-400">
                         {sortDirection === 'asc' ? (
@@ -1677,7 +1681,7 @@ export const MusicPlaylistDetailView: React.FC<MusicPlaylistDetailViewProps> = (
                             type="button"
                             data-menu-trigger="true"
                             onClick={(e) => handleTrackThreeDots(e, track)}
-                            title="More options"
+                            title={l10n('More options')}
                             className="p-1 rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                           >
                             <MoreHorizontal size={15} />

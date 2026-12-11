@@ -18,6 +18,7 @@ import type { ConversationView } from '@/entities/chat/model/types';
 import { queryKeys } from '@/shared/api/queryKeys';
 import { getCachedConversations } from '../../model/chatCacheSync';
 import { TelegramEmojiRow } from './TelegramAppleEmoji';
+import { l10n } from '@/shared/lib/i18n';
 
 interface CallHeaderProps {
   onTogglePopout: () => void;
@@ -139,8 +140,8 @@ export function CallHeader({
                     setShowE2EEModal(true);
                     onConfirmSasMatch?.();
                   }}
-                  title="End-to-end encryption (E2EE) code — click to verify"
-                  aria-label="Compare end-to-end encryption emojis"
+                  title={l10n('End-to-end encryption (E2EE) code — click to verify')}
+                  aria-label={l10n('Compare end-to-end encryption emojis')}
                   className="group flex items-center px-1.5 sm:px-2 py-0.5 rounded-full border border-transparent hover:border-zinc-500/40 hover:bg-white/10 dark:hover:bg-white/5 active:scale-95 transition-all duration-200 cursor-pointer shrink-0"
                 >
                   <TelegramEmojiRow
@@ -157,7 +158,7 @@ export function CallHeader({
               {isNoiseSuppressionEnabled && (
                 <span className="hidden xs:flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-cyan-300 bg-cyan-950/50 px-2 py-0.5 rounded-full border border-cyan-500/30 shadow-[0_0_8px_rgba(6,182,212,0.2)]">
                   <Sparkles size={11} className="text-cyan-400" />
-                  <span>RNNoise</span>
+                  <span>{l10n('RNNoise')}</span>
                 </span>
               )}
             </div>
@@ -173,8 +174,8 @@ export function CallHeader({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             onClick={toggleStatsHUD}
-            title="WebRTC Live Stream Stats HUD (Ctrl+Shift+D)"
-            aria-label="WebRTC Live Stream Stats HUD"
+            title={l10n('WebRTC Live Stream Stats HUD (Ctrl+Shift+D)')}
+            aria-label={l10n('WebRTC Live Stream Stats HUD')}
             className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full transition-all backdrop-blur-md border cursor-pointer ${
               isStatsHUDOpen
                 ? 'bg-cyan-600 text-white border-cyan-400 shadow-lg shadow-cyan-500/30'
@@ -186,8 +187,8 @@ export function CallHeader({
           <button
             type="button"
             onClick={onOpenSettings}
-            title="Call & Audio Settings"
-            aria-label="Call & Audio Settings"
+            title={l10n('Call & Audio Settings')}
+            aria-label={l10n('Call & Audio Settings')}
             className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-gray-300 hover:text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer"
           >
             <Settings size={16} className="sm:w-4.5 sm:h-4.5" />
@@ -218,8 +219,8 @@ export function CallHeader({
           <button
             type="button"
             onClick={onTogglePiP}
-            title="Minimize call (In-app PiP)"
-            aria-label="Minimize call (In-app PiP)"
+            title={l10n('Minimize call (In-app PiP)')}
+            aria-label={l10n('Minimize call (In-app PiP)')}
             className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-gray-300 hover:text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer"
           >
             <Minimize2 size={16} className="sm:w-4.5 sm:h-4.5" />
@@ -232,7 +233,7 @@ export function CallHeader({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="End-to-End Encryption Verification"
+          aria-label={l10n('End-to-End Encryption Verification')}
           onClick={() => setShowE2EEModal(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xl animate-fadeIn select-none"
         >
@@ -264,7 +265,7 @@ export function CallHeader({
               <button
                 type="button"
                 onClick={() => setShowE2EEModal(false)}
-                aria-label="Close"
+                aria-label={l10n('Close')}
                 className="w-8 h-8 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
               >
                 <X size={18} />
@@ -293,8 +294,9 @@ export function CallHeader({
 
             {/* Clean minimalist text */}
             <p className="text-xs text-zinc-400 text-center leading-relaxed max-w-xs mx-auto">
-              If these 4 emojis and code match for both you and your peer, this call is 100%
-              protected with end-to-end encryption.
+              {l10n(
+                'If these 4 emojis and code match for both you and your peer, this call is 100% protected with end-to-end encryption.',
+              )}
             </p>
           </div>
         </div>

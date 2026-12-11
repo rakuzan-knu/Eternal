@@ -23,6 +23,7 @@ import {
 import { AttachmentView, MessageView } from '../../../entities/chat/model/types';
 import { formatFullMessageDate } from '../lib/groupMessagesByDate';
 import MessageReactionDock from './MessageReactionDock';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface MessageContextMenuProps {
   readOnly?: boolean;
@@ -350,7 +351,7 @@ export default function MessageContextMenu({
         {/* Main Context Menu Card */}
         <div
           role="menu"
-          aria-label="Message actions"
+          aria-label={l10n('Message actions')}
           onKeyDown={(event) => {
             if (event.key === 'Tab') {
               requestClose();
@@ -413,7 +414,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <Reply size={16} className={iconClass} />
-              <span>Reply</span>
+              <span>{l10n('Reply')}</span>
             </button>
           )}
 
@@ -430,7 +431,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <Pencil size={16} className={iconClass} />
-              <span>Edit</span>
+              <span>{l10n('Edit')}</span>
             </button>
           )}
 
@@ -447,7 +448,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <Copy size={16} className={iconClass} />
-              <span>Copy Media</span>
+              <span>{l10n('Copy Media')}</span>
             </button>
           )}
 
@@ -464,7 +465,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <Download size={16} className={iconClass} />
-              <span>Download</span>
+              <span>{l10n('Download')}</span>
             </button>
           )}
 
@@ -481,7 +482,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <Copy size={16} className={iconClass} />
-              <span>Copy</span>
+              <span>{l10n('Copy')}</span>
             </button>
           )}
 
@@ -498,7 +499,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <Languages size={16} className={iconClass} />
-              <span>Translate</span>
+              <span>{l10n('Translate')}</span>
             </button>
           )}
 
@@ -517,12 +518,12 @@ export default function MessageContextMenu({
             {message.isPinned ? (
               <>
                 <PinOff size={16} className={iconClass} />
-                <span>Unpin</span>
+                <span>{l10n('Unpin')}</span>
               </>
             ) : (
               <>
                 <Pin size={16} className={iconClass} />
-                <span>Pin</span>
+                <span>{l10n('Pin')}</span>
               </>
             )}
           </button>
@@ -539,7 +540,7 @@ export default function MessageContextMenu({
             className={itemButtonClass}
           >
             <Forward size={16} className={iconClass} />
-            <span>Forward</span>
+            <span>{l10n('Forward')}</span>
           </button>
 
           {/* Action: Select */}
@@ -555,7 +556,7 @@ export default function MessageContextMenu({
               className={itemButtonClass}
             >
               <CheckSquare size={16} className={iconClass} />
-              <span>Select</span>
+              <span>{l10n('Select')}</span>
             </button>
           )}
 
@@ -574,7 +575,7 @@ export default function MessageContextMenu({
               size={16}
               className="w-4 h-4 text-rose-400 group-hover:text-rose-300 shrink-0"
             />
-            <span>Delete</span>
+            <span>{l10n('Delete')}</span>
           </button>
 
           {/* Action: Report (only for messages from others) */}
@@ -593,7 +594,7 @@ export default function MessageContextMenu({
                 size={16}
                 className="w-4 h-4 text-rose-400 group-hover:text-rose-300 shrink-0"
               />
-              <span>Report</span>
+              <span>{l10n('Report')}</span>
             </button>
           )}
         </div>

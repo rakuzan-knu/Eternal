@@ -16,6 +16,7 @@ import {
   type DetectedCodeSnippet,
   getTextareaSelectionCoordinates,
 } from '@/shared/lib/editor';
+import { l10n } from '@/shared/lib/i18n';
 
 interface EditPostModalProps {
   post: PostType;
@@ -315,10 +316,12 @@ export function EditPostModal({
             }}
             className="text-sm font-medium text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white transition-colors cursor-pointer"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
           <div className="flex items-center gap-3">
-            <h3 className="text-base font-bold text-gray-900 dark:text-white">Edit information</h3>
+            <h3 className="text-base font-bold text-gray-900 dark:text-white">
+              {l10n('Edit information')}
+            </h3>
             <div className="flex items-center gap-0.5 bg-black/5 dark:bg-white/5 p-0.5 rounded-lg border border-black/10 dark:border-white/10">
               <button
                 type="button"
@@ -330,7 +333,7 @@ export function EditPostModal({
                 }`}
               >
                 <Edit3 size={11} />
-                <span>Write</span>
+                <span>{l10n('Write')}</span>
               </button>
               <button
                 type="button"
@@ -342,7 +345,7 @@ export function EditPostModal({
                 }`}
               >
                 <Eye size={11} />
-                <span>Preview</span>
+                <span>{l10n('Preview')}</span>
               </button>
             </div>
           </div>
@@ -410,7 +413,7 @@ export function EditPostModal({
                   onSelect={updateSelectionToolbar}
                   onKeyUp={updateSelectionToolbar}
                   onMouseUp={updateSelectionToolbar}
-                  placeholder="Write a caption... (Markdown, LaTeX & Code supported)"
+                  placeholder={l10n('Write a caption... (Markdown, LaTeX & Code supported)')}
                   maxLength={MAX_CHARS}
                   rows={6}
                   className="w-full flex-1 bg-transparent text-gray-900 dark:text-gray-100 placeholder-gray-500 text-sm focus:outline-none resize-none leading-relaxed"
@@ -421,7 +424,7 @@ export function EditPostModal({
                   {content.trim() ? (
                     <MarkdownContent content={content} />
                   ) : (
-                    <p className="text-gray-500 italic text-sm">Nothing to preview.</p>
+                    <p className="text-gray-500 italic text-sm">{l10n('Nothing to preview.')}</p>
                   )}
                 </div>
               )}

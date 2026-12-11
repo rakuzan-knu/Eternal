@@ -14,6 +14,7 @@ import {
   sanitizeExternalUrl,
   sanitizePlatformUrl,
 } from '@/shared/lib/spotifyUrl';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ProfileAnthemCardProps {
   anthem?: ProfileAnthemDto | null | undefined;
@@ -45,10 +46,10 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
           </div>
           <div className="flex flex-col">
             <span className="text-xs font-bold text-gray-300 group-hover:text-white">
-              Pin Profile Anthem
+              {l10n('Pin Profile Anthem')}
             </span>
             <span className="text-[10px] text-gray-500">
-              Add your favorite song to the top of your showcase
+              {l10n('Add your favorite song to the top of your showcase')}
             </span>
           </div>
         </div>
@@ -56,7 +57,7 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
           type="button"
           className="px-2.5 py-1 rounded-xl bg-white/6 hover:bg-white/12 text-[11px] font-semibold text-indigo-300"
         >
-          Add
+          {l10n('Add')}
         </button>
       </div>
     );
@@ -240,7 +241,7 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
             <div
               className="flex items-end gap-0.5 h-4 w-4 justify-center mr-0.5"
               aria-hidden="true"
-              title="Playing in Liquid Dock"
+              title={l10n('Playing in Liquid Dock')}
             >
               <span
                 className={`w-0.5 rounded-full h-full animate-equalizerBar ${
@@ -274,10 +275,10 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
               type="button"
               onClick={handleListenTogether}
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-[10px] font-bold border border-purple-500/35 transition-all cursor-pointer shadow-xs active:scale-95"
-              title="Listen together with user"
+              title={l10n('Listen together with user')}
             >
               <Radio size={12} className="animate-pulse" />
-              <span>Listen Together</span>
+              <span>{l10n('Listen Together')}</span>
             </button>
           ) : isSoundCloud ? (
             <a
@@ -285,10 +286,10 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FF5500]/15 hover:bg-[#FF5500]/25 text-[#FF5500] text-[10px] font-bold border border-[#FF5500]/30 transition-all cursor-pointer shadow-xs"
-              title="Listen on SoundCloud"
+              title={l10n('Listen on SoundCloud')}
             >
               <SoundCloudBrandIcon size={12} />
-              <span>Listen on SoundCloud</span>
+              <span>{l10n('Listen on SoundCloud')}</span>
               <ExternalLink size={10} />
             </a>
           ) : (
@@ -297,10 +298,10 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 text-[#1DB954] text-[10px] font-bold border border-[#1DB954]/30 transition-all cursor-pointer shadow-xs"
-              title="Listen on Spotify"
+              title={l10n('Listen on Spotify')}
             >
               <SpotifyBrandIcon size={11} />
-              <span>Listen on Spotify</span>
+              <span>{l10n('Listen on Spotify')}</span>
               <ExternalLink size={10} />
             </a>
           )}
@@ -310,7 +311,7 @@ export const ProfileAnthemCard: React.FC<ProfileAnthemCardProps> = ({
               type="button"
               onClick={onEditClick}
               className="p-1.5 rounded-lg bg-white/4 hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
-              title="Change Profile Anthem"
+              title={l10n('Change Profile Anthem')}
             >
               <Edit3 size={12} />
             </button>

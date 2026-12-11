@@ -1,5 +1,6 @@
 import React from 'react';
 import { NotificationPosition, useNotificationSettingsStore } from '@/entities/notification';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ScreenLocationMonitorProps {
   hoveredCorner: NotificationPosition | null;
@@ -39,7 +40,7 @@ export default function ScreenLocationMonitor({
       {/* Location on the screen */}
       <div>
         <h3 className="px-1 mb-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Location on the screen
+          {l10n('Location on the screen')}
         </h3>
 
         <div className="relative flex flex-col items-center justify-center p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-[#0d1117]/80 backdrop-blur-md">
@@ -96,7 +97,7 @@ export default function ScreenLocationMonitor({
       {/* Notifications Count */}
       <div>
         <h3 className="px-1 mb-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Notifications count
+          {l10n('Notifications count')}
         </h3>
 
         <div className="flex flex-col gap-2">

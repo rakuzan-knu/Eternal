@@ -16,6 +16,7 @@ import { BrandClearspaceSection } from './ui/BrandClearspaceSection';
 import { BrandColorsSection } from './ui/BrandColorsSection';
 import { BrandLegalSection } from './ui/BrandLegalSection';
 import { BrandNeedMoreSection } from './ui/BrandNeedMoreSection';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BrandingPage: React.FC = () => {
   const { currentLanguage } = useLanguageStore();
@@ -43,7 +44,7 @@ export const BrandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-white font-sans antialiased selection:bg-purple-600 selection:text-white flex flex-col justify-between overflow-x-hidden">
       <SEOHead
-        title="Brand Assets & Media Kit • Eternal Logos & Guidelines"
+        title={l10n('Brand Assets & Media Kit • Eternal Logos & Guidelines')}
         description={t.heroSubtitle}
         canonical="/brand"
         structuredData={{

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { ColorSwatch } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BrandColorsSection: React.FC<{
   heading: string;
@@ -67,7 +68,7 @@ export const BrandColorsSection: React.FC<{
                       ? 'bg-green-500 text-white'
                       : 'bg-black/30 group-hover:bg-black/50 text-white'
                   }`}
-                  title="Click to copy HEX"
+                  title={l10n('Click to copy HEX')}
                 >
                   {isCopied ? <Check size={14} /> : <Copy size={14} />}
                 </div>

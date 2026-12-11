@@ -8,6 +8,7 @@ import {
   isPinnedMatch,
 } from '../lib/e2ee/identityKeys';
 import { SAS_EMOJI_TABLE } from '../lib/e2ee/frameCrypto';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SecretChatVerificationModalProps {
   isOpen: boolean;
@@ -134,8 +135,12 @@ export function SecretChatVerificationModal({
               {isVerified ? <ShieldCheck size={22} /> : <Shield size={22} />}
             </div>
             <div>
-              <h2 className="text-base font-bold tracking-tight">End-to-End Encryption</h2>
-              <p className="text-xs text-gray-400">Telegram / Signal Secret Chat Verification</p>
+              <h2 className="text-base font-bold tracking-tight">
+                {l10n('End-to-End Encryption')}
+              </h2>
+              <p className="text-xs text-gray-400">
+                {l10n('Telegram / Signal Secret Chat Verification')}
+              </p>
             </div>
           </div>
           <button
@@ -149,18 +154,19 @@ export function SecretChatVerificationModal({
 
         {/* Verification explanation */}
         <p className="text-xs text-gray-300 leading-relaxed">
-          Messages and calls with{' '}
-          <span className="font-semibold text-white">{peerDisplayName}</span> are secured with{' '}
-          <span className="text-emerald-400 font-medium">AES-GCM-256</span> and{' '}
-          <span className="text-emerald-400 font-medium">ECDH P-256</span>. Zero unencrypted data or
-          private keys ever leave your device.
+          {l10n('Messages and calls with')}{' '}
+          <span className="font-semibold text-white">{peerDisplayName}</span>{' '}
+          {l10n('are secured with')}{' '}
+          <span className="text-emerald-400 font-medium">{l10n('AES-GCM-256')}</span> {l10n('and')}{' '}
+          <span className="text-emerald-400 font-medium">{l10n('ECDH P-256')}</span>
+          {l10n('. Zero unencrypted data or private keys ever leave your device.')}
         </p>
 
         {/* SAS Emoji Comparison Card */}
         {sasEmojis && (
           <div className="p-4 rounded-2xl bg-black/40 border border-white/5 flex flex-col items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-              Visual Safety SAS Emojis
+              {l10n('Visual Safety SAS Emojis')}
             </span>
             <div className="flex items-center gap-4 text-3xl py-1 select-none">
               {sasEmojis.map((emoji, idx) => (
@@ -173,7 +179,8 @@ export function SecretChatVerificationModal({
               ))}
             </div>
             <span className="text-[11px] text-gray-500 text-center">
-              Compare these 4 emojis with {peerDisplayName} in person or via voice call.
+              {l10n('Compare these 4 emojis with')} {peerDisplayName}{' '}
+              {l10n('in person or via voice call.')}
             </span>
           </div>
         )}
@@ -182,7 +189,7 @@ export function SecretChatVerificationModal({
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-              Identity Key Fingerprint
+              {l10n('Identity Key Fingerprint')}
             </span>
             {formattedPeerFp && (
               <button
@@ -198,12 +205,14 @@ export function SecretChatVerificationModal({
 
           <div className="p-3 rounded-xl bg-black/50 border border-white/5 font-mono text-[11px] text-gray-300 break-all leading-relaxed select-all">
             {loading ? (
-              <span className="text-gray-500">Computing cryptographic fingerprint...</span>
+              <span className="text-gray-500">
+                {l10n('Computing cryptographic fingerprint...')}
+              </span>
             ) : formattedPeerFp ? (
               formattedPeerFp
             ) : (
               <span className="text-amber-400/80">
-                Contact has not published a public key yet (ephemeral fallback active).
+                {l10n('Contact has not published a public key yet (ephemeral fallback active).')}
               </span>
             )}
           </div>
@@ -215,12 +224,16 @@ export function SecretChatVerificationModal({
             {isVerified ? (
               <>
                 <CheckCircle2 size={16} className="text-emerald-400" />
-                <span className="text-xs font-semibold text-emerald-400">Verified Identity</span>
+                <span className="text-xs font-semibold text-emerald-400">
+                  {l10n('Verified Identity')}
+                </span>
               </>
             ) : (
               <>
                 <Lock size={15} className="text-amber-400" />
-                <span className="text-xs font-medium text-amber-400/90">Unverified Contact</span>
+                <span className="text-xs font-medium text-amber-400/90">
+                  {l10n('Unverified Contact')}
+                </span>
               </>
             )}
           </div>
@@ -231,7 +244,7 @@ export function SecretChatVerificationModal({
               onClick={handleVerify}
               className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg shadow-emerald-900/30 transition-all active:scale-95 cursor-pointer"
             >
-              Mark as Verified
+              {l10n('Mark as Verified')}
             </button>
           )}
         </div>

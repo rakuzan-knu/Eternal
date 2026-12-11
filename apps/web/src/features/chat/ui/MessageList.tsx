@@ -19,6 +19,7 @@ import {
   getChatScrollPosition,
   saveChatScrollPosition,
 } from '../model/chatScrollPositions';
+import { l10n } from '@/shared/lib/i18n';
 
 export type ClusterPosition = 'single' | 'first' | 'middle' | 'last';
 
@@ -699,7 +700,7 @@ export default function MessageList({
         {handle && <p className="text-xs text-gray-400 font-medium mt-0.5">{handle}</p>}
 
         <p className="text-xs text-gray-400 mt-2 max-w-xs leading-relaxed">
-          No messages here yet. Send a greeting to start the conversation!
+          {l10n('No messages here yet. Send a greeting to start the conversation!')}
         </p>
       </div>
     );
@@ -711,7 +712,7 @@ export default function MessageList({
         ref={scrollerElementRef}
         data-testid="message-scroll"
         role="region"
-        aria-label="Message history"
+        aria-label={l10n('Message history')}
         tabIndex={0}
         onScroll={checkScrollPosition}
         onWheelCapture={(event) => {
@@ -788,7 +789,7 @@ export default function MessageList({
                     className={`px-3.5 py-1 rounded-full bg-[#161722]/95 border border-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.06)] text-[11px] font-medium text-gray-300 pointer-events-auto select-none transition-all duration-300 cursor-pointer hover:bg-[#252530] hover:border-purple-400/50 hover:text-purple-300 hover:shadow-[0_0_15px_rgba(168,85,247,0.35)] active:scale-95 group ${
                       isHighlighted ? 'animate-dateJumpPulse ring-2 ring-purple-500/80' : ''
                     }`}
-                    title="Click to open calendar date picker"
+                    title={l10n('Click to open calendar date picker')}
                   >
                     <span>{row.label}</span>
                   </button>

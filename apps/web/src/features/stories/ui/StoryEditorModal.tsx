@@ -66,6 +66,7 @@ import {
   type StoryFontId,
   type StoryAnimationId,
 } from '../lib/storyCanvasUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export function StoryEditorModal() {
   const { data: currentUser } = useCurrentUser();
@@ -838,7 +839,7 @@ export function StoryEditorModal() {
             role="status"
             className="absolute top-2 z-50 px-4 py-2 rounded-2xl bg-black/80 text-white text-xs"
           >
-            Checking media...
+            {l10n('Checking media...')}
           </div>
         )}
 
@@ -862,7 +863,7 @@ export function StoryEditorModal() {
               disabled={preparingPublish || createStoryMutation.isPending}
               onClick={closeEditor}
               className="w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95"
-              title="Close"
+              title={l10n('Close')}
             >
               <X size={20} />
             </button>
@@ -881,7 +882,7 @@ export function StoryEditorModal() {
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none"
                   >
-                    Text
+                    {l10n('Text')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -889,7 +890,7 @@ export function StoryEditorModal() {
                 type="button"
                 onClick={() => handleOpenTextEditor()}
                 className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 text-base font-extrabold shrink-0"
-                title="Add text"
+                title={l10n('Add text')}
               >
                 <Type size={19} />
               </button>
@@ -906,7 +907,7 @@ export function StoryEditorModal() {
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none"
                   >
-                    Stickers
+                    {l10n('Stickers')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -918,7 +919,7 @@ export function StoryEditorModal() {
                     ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]'
                     : 'bg-black/45 hover:bg-black/65 text-white'
                 }`}
-                title="Choose emoji"
+                title={l10n('Choose emoji')}
               >
                 <Smile size={19} />
               </button>
@@ -935,7 +936,7 @@ export function StoryEditorModal() {
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none"
                   >
-                    Music
+                    {l10n('Music')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -943,7 +944,7 @@ export function StoryEditorModal() {
                 type="button"
                 onClick={() => setIsMusicModalOpen(true)}
                 className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 shrink-0"
-                title="Add music"
+                title={l10n('Add music')}
               >
                 <Music size={19} />
               </button>
@@ -960,7 +961,7 @@ export function StoryEditorModal() {
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none"
                   >
-                    Filters
+                    {l10n('Filters')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -972,7 +973,7 @@ export function StoryEditorModal() {
                     ? 'bg-gradient-to-tr from-purple-500 to-pink-500 text-white shadow-[0_0_15px_rgba(236,72,153,0.5)]'
                     : 'bg-black/45 hover:bg-black/65 text-white'
                 }`}
-                title="Effects and filters"
+                title={l10n('Effects and filters')}
               >
                 <Sparkles size={19} />
               </button>
@@ -989,7 +990,7 @@ export function StoryEditorModal() {
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none"
                   >
-                    Media
+                    {l10n('Media')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -997,7 +998,7 @@ export function StoryEditorModal() {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 shrink-0"
-                title="Choose photo or video"
+                title={l10n('Choose photo or video')}
               >
                 <ImageIcon size={19} />
               </button>
@@ -1046,13 +1047,13 @@ export function StoryEditorModal() {
                     className="flex items-center justify-end gap-2 w-full"
                   >
                     <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none">
-                      Mention
+                      {l10n('Mention')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveTool('mention')}
                       className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 shrink-0"
-                      title="Mention"
+                      title={l10n('Mention')}
                     >
                       <AtSign size={19} />
                     </button>
@@ -1077,13 +1078,13 @@ export function StoryEditorModal() {
                     className="flex items-center justify-end gap-2 w-full"
                   >
                     <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none">
-                      Drawing
+                      {l10n('Drawing')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setIsDrawingMode(true)}
                       className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 shrink-0"
-                      title="Drawing"
+                      title={l10n('Drawing')}
                     >
                       <Pencil size={19} />
                     </button>
@@ -1108,13 +1109,13 @@ export function StoryEditorModal() {
                     className="flex items-center justify-end gap-2 w-full"
                   >
                     <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none">
-                      Poll
+                      {l10n('Poll')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveTool('poll')}
                       className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 shrink-0"
-                      title="Poll"
+                      title={l10n('Poll')}
                     >
                       <BarChart2 size={19} />
                     </button>
@@ -1139,13 +1140,13 @@ export function StoryEditorModal() {
                     className="flex items-center justify-end gap-2 w-full"
                   >
                     <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none">
-                      Background
+                      {l10n('Background')}
                     </span>
                     <button
                       type="button"
                       onClick={handleCycleGradient}
                       className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-xl border border-white/15 transition-all cursor-pointer shadow-lg active:scale-95 shrink-0"
-                      title="Change gradient"
+                      title={l10n('Change gradient')}
                     >
                       <Palette size={18} />
                     </button>
@@ -1165,7 +1166,7 @@ export function StoryEditorModal() {
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/20 text-white text-[11px] font-bold shadow-xl whitespace-nowrap select-none pointer-events-none"
                   >
-                    Collapse
+                    {l10n('Collapse')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -1218,7 +1219,9 @@ export function StoryEditorModal() {
           {/* Audio Balance Control (when Video + Music Overlay present) */}
           {mediaType === 'VIDEO' && overlays.some((o) => o.type === 'audio') && (
             <div className="absolute top-4 left-16 z-40 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 text-white text-[11px] shadow-2xl pointer-events-auto">
-              <span className="text-gray-300">Video {videoVolume}%</span>
+              <span className="text-gray-300">
+                {l10n('Video')} {videoVolume}%
+              </span>
               <input
                 type="range"
                 min="0"
@@ -1232,7 +1235,9 @@ export function StoryEditorModal() {
                 }}
                 className="w-12 h-1 accent-purple-400 cursor-pointer"
               />
-              <span className="text-purple-300 ml-1">Music {musicVolume}%</span>
+              <span className="text-purple-300 ml-1">
+                {l10n('Music')} {musicVolume}%
+              </span>
               <input
                 type="range"
                 min="0"
@@ -1256,7 +1261,9 @@ export function StoryEditorModal() {
               <div className="text-xl font-bold text-white tracking-widest font-mono">
                 00:{recordingSeconds < 10 ? `0${recordingSeconds}` : recordingSeconds}
               </div>
-              <p className="text-xs text-gray-300">Speak now... Voice recording in progress</p>
+              <p className="text-xs text-gray-300">
+                {l10n('Speak now... Voice recording in progress')}
+              </p>
             </div>
           )}
 
@@ -1309,7 +1316,7 @@ export function StoryEditorModal() {
                     >
                       <img
                         src={overlay.url}
-                        alt="Story Media"
+                        alt={l10n('Story Media')}
                         className="max-w-[320px] max-h-[380px] object-cover pointer-events-none rounded-2xl select-none"
                       />
                     </div>
@@ -1431,7 +1438,7 @@ export function StoryEditorModal() {
                           handleRotateNudge(overlay.id, -15);
                         }}
                         className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/25 active:scale-90 text-white flex items-center justify-center transition-all cursor-pointer"
-                        title="Rotate -15°"
+                        title={l10n('Rotate -15°')}
                       >
                         <RotateCcw size={13} />
                       </button>
@@ -1445,7 +1452,7 @@ export function StoryEditorModal() {
                           handleRotateNudge(overlay.id, 15);
                         }}
                         className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/25 active:scale-90 text-white flex items-center justify-center transition-all cursor-pointer"
-                        title="Rotate +15°"
+                        title={l10n('Rotate +15°')}
                       >
                         <RotateCw size={13} />
                       </button>
@@ -1460,7 +1467,7 @@ export function StoryEditorModal() {
                           setSelectedOverlayId(null);
                         }}
                         className="w-7 h-7 rounded-full bg-red-600/80 hover:bg-red-600 active:scale-90 text-white flex items-center justify-center transition-all cursor-pointer"
-                        title="Delete"
+                        title={l10n('Delete')}
                       >
                         <Trash2 size={13} />
                       </button>
@@ -1477,7 +1484,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'w')}
                         className="absolute -left-3 top-3 bottom-3 w-5 flex items-center justify-center cursor-ew-resize group/hw z-40 select-none touch-none"
-                        title="Stretch/compress horizontally"
+                        title={l10n('Stretch/compress horizontally')}
                       >
                         <div className="w-1.5 h-6 rounded-full bg-white/90 group-hover/hw:bg-cyan-400 group-hover/hw:scale-125 transition-all shadow-md" />
                       </div>
@@ -1486,7 +1493,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'e')}
                         className="absolute -right-3 top-3 bottom-3 w-5 flex items-center justify-center cursor-ew-resize group/he z-40 select-none touch-none"
-                        title="Stretch/compress horizontally"
+                        title={l10n('Stretch/compress horizontally')}
                       >
                         <div className="w-1.5 h-6 rounded-full bg-white/90 group-hover/he:bg-cyan-400 group-hover/he:scale-125 transition-all shadow-md" />
                       </div>
@@ -1495,7 +1502,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'n')}
                         className="absolute -top-3 left-3 right-3 h-5 flex items-center justify-center cursor-ns-resize group/vn z-40 select-none touch-none"
-                        title="Stretch/compress vertically"
+                        title={l10n('Stretch/compress vertically')}
                       >
                         <div className="h-1.5 w-6 rounded-full bg-white/90 group-hover/vn:bg-cyan-400 group-hover/vn:scale-125 transition-all shadow-md" />
                       </div>
@@ -1504,7 +1511,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 's')}
                         className="absolute -bottom-3 left-3 right-3 h-5 flex items-center justify-center cursor-ns-resize group/vs z-40 select-none touch-none"
-                        title="Stretch/compress vertically"
+                        title={l10n('Stretch/compress vertically')}
                       >
                         <div className="h-1.5 w-6 rounded-full bg-white/90 group-hover/vs:bg-cyan-400 group-hover/vs:scale-125 transition-all shadow-md" />
                       </div>
@@ -1513,7 +1520,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'nw')}
                         className="absolute -top-3 -left-3 w-5 h-5 flex items-center justify-center cursor-nwse-resize group/cnw z-40 select-none touch-none"
-                        title="Resize"
+                        title={l10n('Resize')}
                       >
                         <div className="w-3.5 h-3.5 rounded-full bg-white border-2 border-cyan-400 shadow-md group-hover/cnw:scale-125 transition-transform" />
                       </div>
@@ -1522,7 +1529,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'ne')}
                         className="absolute -top-3 -right-3 w-5 h-5 flex items-center justify-center cursor-nesw-resize group/cne z-40 select-none touch-none"
-                        title="Resize"
+                        title={l10n('Resize')}
                       >
                         <div className="w-3.5 h-3.5 rounded-full bg-white border-2 border-cyan-400 shadow-md group-hover/cne:scale-125 transition-transform" />
                       </div>
@@ -1531,7 +1538,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'sw')}
                         className="absolute -bottom-3 -left-3 w-5 h-5 flex items-center justify-center cursor-nesw-resize group/csw z-40 select-none touch-none"
-                        title="Resize"
+                        title={l10n('Resize')}
                       >
                         <div className="w-3.5 h-3.5 rounded-full bg-white border-2 border-cyan-400 shadow-md group-hover/csw:scale-125 transition-transform" />
                       </div>
@@ -1540,7 +1547,7 @@ export function StoryEditorModal() {
                       <div
                         onPointerDown={(e) => handleResizePointerDown(e, overlay.id, 'se')}
                         className="absolute -bottom-3 -right-3 w-5 h-5 flex items-center justify-center cursor-nwse-resize group/cse z-40 select-none touch-none"
-                        title="Resize"
+                        title={l10n('Resize')}
                       >
                         <div className="w-3.5 h-3.5 rounded-full bg-white border-2 border-cyan-400 shadow-md group-hover/cse:scale-125 transition-transform" />
                       </div>
@@ -1570,7 +1577,7 @@ export function StoryEditorModal() {
             <div className="absolute inset-0 z-40 bg-black/75 backdrop-blur-2xl flex flex-col justify-end p-4 animate-fadeIn">
               <div className="w-full bg-[#181822]/95 border border-white/15 rounded-3xl p-4 shadow-2xl flex flex-col gap-3">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-sm font-bold text-white">Add to story</span>
+                  <span className="text-sm font-bold text-white">{l10n('Add to story')}</span>
                   <button
                     type="button"
                     onClick={() => setShowStickerSheet(false)}
@@ -1587,7 +1594,7 @@ export function StoryEditorModal() {
                     className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     <ImageIcon size={18} className="text-pink-400" />
-                    <span>Photo Sticker</span>
+                    <span>{l10n('Photo Sticker')}</span>
                   </button>
 
                   <button
@@ -1599,7 +1606,7 @@ export function StoryEditorModal() {
                     className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     <HelpCircle size={18} className="text-purple-400" />
-                    <span>Poll</span>
+                    <span>{l10n('Poll')}</span>
                   </button>
 
                   <button
@@ -1611,7 +1618,7 @@ export function StoryEditorModal() {
                     className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     <LinkIcon size={18} className="text-cyan-400" />
-                    <span>Link</span>
+                    <span>{l10n('Link')}</span>
                   </button>
 
                   <button
@@ -1623,7 +1630,7 @@ export function StoryEditorModal() {
                     className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     <AtSign size={18} className="text-amber-400" />
-                    <span>Mention</span>
+                    <span>{l10n('Mention')}</span>
                   </button>
                 </div>
               </div>
@@ -1641,7 +1648,7 @@ export function StoryEditorModal() {
                   type="button"
                   onClick={() => setActiveTool('none')}
                   className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg"
-                  title="Cancel"
+                  title={l10n('Cancel')}
                 >
                   <X size={18} />
                 </button>
@@ -1652,7 +1659,7 @@ export function StoryEditorModal() {
                   onClick={handleSaveText}
                   className="px-5 py-2 rounded-full bg-white text-black font-extrabold text-xs shadow-[0_4px_20px_rgba(255,255,255,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 >
-                  Done
+                  {l10n('Done')}
                 </button>
               </div>
 
@@ -1668,7 +1675,7 @@ export function StoryEditorModal() {
                     value={fontSizeCqw}
                     onChange={(e) => setFontSizeCqw(parseFloat(e.target.value))}
                     className="w-36 h-1 accent-white bg-white/25 rounded-full -rotate-90 cursor-pointer origin-center"
-                    title="Text size"
+                    title={l10n('Text size')}
                   />
                 </div>
 
@@ -1676,7 +1683,7 @@ export function StoryEditorModal() {
                 <textarea
                   value={textInput}
                   onChange={(e) => setTextInput(e.target.value)}
-                  placeholder="Type text..."
+                  placeholder={l10n('Type text...')}
                   autoFocus
                   rows={3}
                   style={{
@@ -1773,7 +1780,7 @@ export function StoryEditorModal() {
                               : 'bg-white/10 text-white/70'
                           }`}
                         >
-                          Text Color
+                          {l10n('Text Color')}
                         </button>
                         <button
                           type="button"
@@ -1784,7 +1791,7 @@ export function StoryEditorModal() {
                               : 'bg-white/10 text-white/70'
                           }`}
                         >
-                          Background Color
+                          {l10n('Background Color')}
                         </button>
                       </div>
                     )}
@@ -1827,9 +1834,9 @@ export function StoryEditorModal() {
                         ? 'bg-white text-black shadow-md'
                         : 'text-white/70 hover:text-white'
                     }`}
-                    title="Fonts"
+                    title={l10n('Fonts')}
                   >
-                    <span className="text-sm font-extrabold">Aa</span>
+                    <span className="text-sm font-extrabold">{l10n('Aa')}</span>
                   </button>
 
                   {/* 2. Color Tab */}
@@ -1839,7 +1846,7 @@ export function StoryEditorModal() {
                     className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                       activeTextTab === 'color' ? 'bg-white/20 scale-105' : 'hover:scale-105'
                     }`}
-                    title="Color"
+                    title={l10n('Color')}
                   >
                     <div
                       className="w-5 h-5 rounded-full border border-white shadow-sm"
@@ -1857,7 +1864,7 @@ export function StoryEditorModal() {
                     className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                       isItalic ? 'bg-white text-black shadow-md' : 'text-white/70 hover:text-white'
                     }`}
-                    title="Italic text"
+                    title={l10n('Italic text')}
                   >
                     <span className="text-xs font-black italic tracking-tighter">//A</span>
                   </button>
@@ -1873,7 +1880,7 @@ export function StoryEditorModal() {
                         ? 'bg-white text-black shadow-md'
                         : 'text-white/70 hover:text-white'
                     }`}
-                    title="Animations"
+                    title={l10n('Animations')}
                   >
                     <div className="flex items-center gap-0.5">
                       <span className="text-xs font-black">A</span>
@@ -1893,7 +1900,7 @@ export function StoryEditorModal() {
                       setTextAlign(next);
                     }}
                     className="w-9 h-9 rounded-full flex items-center justify-center text-white/70 hover:text-white transition-all cursor-pointer"
-                    title="Alignment"
+                    title={l10n('Alignment')}
                   >
                     {textAlign === 'left' ? (
                       <AlignLeft size={17} />
@@ -1919,7 +1926,7 @@ export function StoryEditorModal() {
                       setBgStyle(nextStyle);
                     }}
                     className="w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer"
-                    title="Background style"
+                    title={l10n('Background style')}
                   >
                     <div
                       className={`w-5 h-5 rounded flex items-center justify-center text-[11px] font-black border transition-all ${
@@ -1941,13 +1948,13 @@ export function StoryEditorModal() {
             <div className="absolute inset-0 z-50 bg-black/85 backdrop-blur-xl flex flex-col justify-center items-center p-4 animate-fadeIn">
               <div className="w-full max-w-[290px] bg-[#16161f] border border-white/15 rounded-3xl p-4 shadow-2xl flex flex-col gap-3">
                 <span className="text-xs font-bold text-purple-400 uppercase tracking-wider text-center">
-                  New Poll
+                  {l10n('New Poll')}
                 </span>
                 <input
                   type="text"
                   value={pollQuestion}
                   onChange={(e) => setPollQuestion(e.target.value)}
-                  placeholder="Ask a question..."
+                  placeholder={l10n('Ask a question...')}
                   autoFocus
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500 font-semibold text-center"
                 />
@@ -1975,14 +1982,14 @@ export function StoryEditorModal() {
                     onClick={() => setActiveTool('none')}
                     className="flex-1 py-2 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-semibold cursor-pointer"
                   >
-                    Cancel
+                    {l10n('Cancel')}
                   </button>
                   <button
                     type="button"
                     onClick={handleAddPoll}
                     className="flex-1 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold shadow-lg cursor-pointer"
                   >
-                    Add
+                    {l10n('Add')}
                   </button>
                 </div>
               </div>
@@ -1994,13 +2001,13 @@ export function StoryEditorModal() {
             <div className="absolute inset-0 z-50 bg-black/85 backdrop-blur-xl flex flex-col justify-center items-center p-4 animate-fadeIn">
               <div className="w-full max-w-[290px] bg-[#16161f] border border-white/15 rounded-3xl p-4 shadow-2xl flex flex-col gap-3">
                 <span className="text-xs font-bold text-pink-400 uppercase tracking-wider text-center">
-                  Link Sticker
+                  {l10n('Link Sticker')}
                 </span>
                 <input
                   type="text"
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
-                  placeholder="URL (https://...)"
+                  placeholder={l10n('URL (https://...)')}
                   autoFocus
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-500"
                 />
@@ -2008,7 +2015,7 @@ export function StoryEditorModal() {
                   type="text"
                   value={linkTitle}
                   onChange={(e) => setLinkTitle(e.target.value)}
-                  placeholder="Sticker text (e.g. SHOP NOW 🔥)"
+                  placeholder={l10n('Sticker text (e.g. SHOP NOW 🔥)')}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
                 />
                 <div className="flex items-center gap-2 mt-2">
@@ -2017,14 +2024,14 @@ export function StoryEditorModal() {
                     onClick={() => setActiveTool('none')}
                     className="flex-1 py-2 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-semibold cursor-pointer"
                   >
-                    Cancel
+                    {l10n('Cancel')}
                   </button>
                   <button
                     type="button"
                     onClick={handleAddLink}
                     className="flex-1 py-2 rounded-xl bg-pink-600 text-white text-xs font-bold shadow-lg cursor-pointer"
                   >
-                    Attach
+                    {l10n('Attach')}
                   </button>
                 </div>
               </div>
@@ -2036,7 +2043,7 @@ export function StoryEditorModal() {
             <div className="absolute inset-0 z-50 bg-black/85 backdrop-blur-xl flex flex-col justify-center items-center p-4 animate-fadeIn">
               <div className="w-full max-w-[290px] bg-[#16161f] border border-white/15 rounded-3xl p-4 shadow-2xl flex flex-col gap-3">
                 <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider text-center">
-                  Mention
+                  {l10n('Mention')}
                 </span>
                 <input
                   type="text"
@@ -2052,14 +2059,14 @@ export function StoryEditorModal() {
                     onClick={() => setActiveTool('none')}
                     className="flex-1 py-2 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-semibold cursor-pointer"
                   >
-                    Cancel
+                    {l10n('Cancel')}
                   </button>
                   <button
                     type="button"
                     onClick={handleAddMention}
                     className="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-lg cursor-pointer"
                   >
-                    Mention
+                    {l10n('Mention')}
                   </button>
                 </div>
               </div>
@@ -2073,7 +2080,9 @@ export function StoryEditorModal() {
             >
               <div className="relative shadow-2xl rounded-3xl overflow-hidden border border-white/20 bg-[#161622]/95 backdrop-blur-2xl p-1">
                 <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
-                  <span className="text-xs font-bold text-white">Choose emoji sticker</span>
+                  <span className="text-xs font-bold text-white">
+                    {l10n('Choose emoji sticker')}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setIsEmojiPickerOpen(false)}
@@ -2185,7 +2194,7 @@ export function StoryEditorModal() {
                 type="text"
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
-                placeholder="Add a caption..."
+                placeholder={l10n('Add a caption...')}
                 className="w-full py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white placeholder-white/50 text-xs font-medium focus:outline-none focus:border-white/30 backdrop-blur-xl transition-all shadow-lg"
               />
             </div>
@@ -2204,7 +2213,7 @@ export function StoryEditorModal() {
                 ) : (
                   <Avatar src={currentUser?.avatar} size="xs" />
                 )}
-                <span className="truncate">Your story</span>
+                <span className="truncate">{l10n('Your story')}</span>
               </button>
 
               {/* 2. Close friends button */}
@@ -2217,7 +2226,7 @@ export function StoryEditorModal() {
                 <div className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-black font-black text-[10px] shadow-sm">
                   ★
                 </div>
-                <span className="truncate">Close Friends</span>
+                <span className="truncate">{l10n('Close Friends')}</span>
               </button>
 
               {/* 3. Circular Forward Arrow Button (Signature Purple) */}
@@ -2226,7 +2235,7 @@ export function StoryEditorModal() {
                 disabled={preparingPublish || createStoryMutation.isPending || isCheckingMedia}
                 onClick={() => handlePublish()}
                 className="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-[0_0_22px_rgba(168,85,247,0.6)] cursor-pointer disabled:opacity-50 shrink-0"
-                title="Share"
+                title={l10n('Share')}
               >
                 <ArrowRight size={20} className="stroke-[2.5]" />
               </button>

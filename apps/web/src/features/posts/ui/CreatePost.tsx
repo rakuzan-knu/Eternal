@@ -25,6 +25,7 @@ import {
   type DetectedCodeSnippet,
   getTextareaSelectionCoordinates,
 } from '@/shared/lib/editor';
+import { l10n } from '@/shared/lib/i18n';
 
 const MAX_MEDIA = 5;
 
@@ -485,7 +486,7 @@ export default function CreatePost({
             }`}
           >
             <Edit3 size={12} />
-            <span>Write</span>
+            <span>{l10n('Write')}</span>
           </button>
           <button
             type="button"
@@ -497,7 +498,7 @@ export default function CreatePost({
             }`}
           >
             <Eye size={12} />
-            <span>Preview</span>
+            <span>{l10n('Preview')}</span>
           </button>
         </div>
 
@@ -532,7 +533,7 @@ export default function CreatePost({
                 onSelect={updateSelectionToolbar}
                 onKeyUp={handleCursorMove}
                 onClick={handleCursorMove}
-                placeholder="What's new?"
+                placeholder={l10n("What's new?")}
                 disabled={isBusy}
                 className="w-full bg-transparent resize-none text-gray-950 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-400 focus:outline-none text-[15px] min-h-[65px] pt-2 disabled:opacity-60 leading-relaxed"
               />
@@ -548,7 +549,7 @@ export default function CreatePost({
                 <MarkdownContent content={text} />
               ) : (
                 <p className="text-gray-500 italic text-sm">
-                  Nothing to preview yet. Start typing markdown...
+                  {l10n('Nothing to preview yet. Start typing markdown...')}
                 </p>
               )}
             </div>
@@ -571,7 +572,7 @@ export default function CreatePost({
                       type="button"
                       onClick={() => removeMedia(idx)}
                       className="absolute top-2 right-2 bg-black/70 hover:bg-black/90 p-1 rounded-full text-white transition-all cursor-pointer"
-                      aria-label="Remove media"
+                      aria-label={l10n('Remove media')}
                     >
                       <X size={14} />
                     </button>

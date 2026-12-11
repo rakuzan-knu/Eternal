@@ -1,6 +1,7 @@
 import React from 'react';
 import { Code, FileText, X, Sparkles } from 'lucide-react';
 import { DetectedCodeSnippet } from '../lib/smartCodeDetection';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SmartCodePasteBannerProps {
   snippet: DetectedCodeSnippet;
@@ -27,13 +28,13 @@ export default function SmartCodePasteBanner({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 font-semibold text-white truncate">
             <Sparkles size={12} className="text-amber-400 flex-shrink-0" />
-            <span>Code snippet detected</span>
+            <span>{l10n('Code snippet detected')}</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-purple-500/30 text-purple-200 border border-purple-400/30">
               {langLabel}
             </span>
           </div>
           <p className="text-[11px] text-gray-400 truncate mt-0.5">
-            {snippet.lineCount} lines • Format with syntax highlighting or attach as file
+            {snippet.lineCount} {l10n('lines • Format with syntax highlighting or attach as file')}
           </p>
         </div>
       </div>
@@ -47,7 +48,7 @@ export default function SmartCodePasteBanner({
           title={`Wrap in \`\`\`${snippet.language}`}
         >
           <Code size={12} />
-          <span>Format</span>
+          <span>{l10n('Format')}</span>
         </button>
 
         <button
@@ -57,14 +58,14 @@ export default function SmartCodePasteBanner({
           title={`Convert to snippet.${snippet.extension} file`}
         >
           <FileText size={12} />
-          <span>As file</span>
+          <span>{l10n('As file')}</span>
         </button>
 
         <button
           type="button"
           onClick={onDismiss}
           className="w-7 h-7 flex items-center justify-center rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          title="Dismiss"
+          title={l10n('Dismiss')}
         >
           <X size={14} />
         </button>

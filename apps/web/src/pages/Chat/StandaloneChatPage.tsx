@@ -52,6 +52,7 @@ import { initCrossTabSync } from '@/shared/lib/broadcastSync';
 import { useChatDraftsStore } from '@/features/chat/model/useChatDraftsStore';
 import { SEOHead } from '@/shared/seo';
 import { useSpotifyDockOffset } from '@/shared/model/useSpotifyDockOffset';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function StandaloneChatPage() {
   const { dockOffset } = useSpotifyDockOffset();
@@ -296,15 +297,15 @@ export default function StandaloneChatPage() {
     return (
       <div className="fixed inset-0 bg-[#0c1017] flex flex-col items-center justify-center text-gray-400 p-6 text-center">
         <MessageSquare size={48} className="text-gray-600 mb-3" />
-        <h2 className="text-lg font-bold text-white mb-1">Chat Not Found</h2>
+        <h2 className="text-lg font-bold text-white mb-1">{l10n('Chat Not Found')}</h2>
         <p className="text-sm text-gray-500 mb-4">
-          The requested conversation could not be loaded.
+          {l10n('The requested conversation could not be loaded.')}
         </p>
         <button
           onClick={handleClose}
           className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition"
         >
-          Close Window
+          {l10n('Close Window')}
         </button>
       </div>
     );
@@ -318,7 +319,7 @@ export default function StandaloneChatPage() {
     >
       <SEOHead
         title={`${display.title || 'Chat'} • Messages`}
-        description="Direct and group messaging on Eternal."
+        description={l10n('Direct and group messaging on Eternal.')}
         noindex={true}
       />
       {/* PC Style Liquid Glass Titlebar / Header */}
@@ -376,21 +377,21 @@ export default function StandaloneChatPage() {
             type="button"
             onClick={() => setRightPanel((p) => (p === 'search' ? null : 'search'))}
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
-            title="Search"
+            title={l10n('Search')}
           >
             <Search size={16} />
           </button>
           <button
             type="button"
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
-            title="Audio call"
+            title={l10n('Audio call')}
           >
             <Phone size={16} />
           </button>
           <button
             type="button"
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
-            title="Video call"
+            title={l10n('Video call')}
           >
             <Video size={16} />
           </button>
@@ -402,7 +403,7 @@ export default function StandaloneChatPage() {
                 ? 'bg-white/15 text-white'
                 : 'text-gray-400 hover:bg-white/10 hover:text-white'
             }`}
-            title="Conversation details"
+            title={l10n('Conversation details')}
           >
             <MoreVertical size={16} />
           </button>
@@ -413,7 +414,7 @@ export default function StandaloneChatPage() {
             type="button"
             onClick={() => {}}
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
-            title="Minimize"
+            title={l10n('Minimize')}
           >
             <Minus size={15} />
           </button>
@@ -429,7 +430,7 @@ export default function StandaloneChatPage() {
             type="button"
             onClick={handleClose}
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-red-500/20 hover:text-red-400 transition-colors"
-            title="Close"
+            title={l10n('Close')}
           >
             <X size={16} />
           </button>
@@ -449,7 +450,7 @@ export default function StandaloneChatPage() {
                 <div className="w-0.5 h-6 bg-sky-400 rounded-full shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="font-semibold text-sky-400 flex items-center gap-1 leading-none">
-                    <Pin size={11} /> Pinned message
+                    <Pin size={11} /> {l10n('Pinned message')}
                   </span>
                   <p className="text-gray-300 text-[12px] truncate mt-0.5 group-hover:text-white">
                     {pinnedMessage.body || 'Attachment'}
@@ -460,7 +461,7 @@ export default function StandaloneChatPage() {
                 type="button"
                 onClick={() => actions.unpinMessage(pinnedMessage.id).catch(() => {})}
                 className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 rounded-full transition-colors ml-2"
-                title="Unpin message"
+                title={l10n('Unpin message')}
               >
                 <PinOff size={13} />
               </button>
@@ -532,7 +533,7 @@ export default function StandaloneChatPage() {
                 <Pencil size={16} className="text-purple-400 shrink-0" />
                 <div className="w-[3px] h-7 rounded-full shrink-0 bg-purple-500" />
                 <div className="min-w-0">
-                  <span className="text-purple-400 font-semibold block">Editing</span>
+                  <span className="text-purple-400 font-semibold block">{l10n('Editing')}</span>
                   <p className="text-gray-300 truncate">
                     {extractPlainPreview(editingMessage.body || '')}
                   </p>
@@ -542,7 +543,7 @@ export default function StandaloneChatPage() {
                 type="button"
                 onClick={handleCancelEdit}
                 className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white rounded-full cursor-pointer"
-                title="Cancel (Esc)"
+                title={l10n('Cancel (Esc)')}
               >
                 <X size={14} />
               </button>
@@ -554,7 +555,8 @@ export default function StandaloneChatPage() {
             <div className="flex items-center justify-between px-4 py-2 bg-[#161a26]/95 border-t border-white/10 text-xs shrink-0">
               <div className="min-w-0">
                 <span className="text-sky-400 font-semibold">
-                  Replying to {replyingTo.sender.displayName || replyingTo.sender.username}
+                  {l10n('Replying to')}{' '}
+                  {replyingTo.sender.displayName || replyingTo.sender.username}
                 </span>
                 <p className="text-gray-400 truncate">{replyingPreview || 'Attachment'}</p>
               </div>
@@ -581,7 +583,7 @@ export default function StandaloneChatPage() {
             <button
               type="button"
               className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-white/10 hover:text-white transition-colors shrink-0"
-              title="Attach file"
+              title={l10n('Attach file')}
             >
               <Paperclip size={18} />
             </button>
@@ -600,7 +602,7 @@ export default function StandaloneChatPage() {
             <button
               type="button"
               className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-white/10 hover:text-white transition-colors shrink-0"
-              title="Emoji"
+              title={l10n('Emoji')}
             >
               <Smile size={19} />
             </button>
@@ -610,7 +612,7 @@ export default function StandaloneChatPage() {
                 type="button"
                 onClick={handleSaveEdit}
                 className="w-9 h-9 flex items-center justify-center rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition-colors shrink-0 cursor-pointer shadow-[0_0_12px_rgba(168,85,247,0.5)]"
-                title="Save changes (Enter)"
+                title={l10n('Save changes (Enter)')}
               >
                 <Check size={18} strokeWidth={2.8} />
               </button>
@@ -619,7 +621,7 @@ export default function StandaloneChatPage() {
                 type="button"
                 onClick={handleSend}
                 className="w-9 h-9 flex items-center justify-center rounded-xl bg-sky-500 text-white hover:bg-sky-400 transition-colors shrink-0 cursor-pointer"
-                title="Send message"
+                title={l10n('Send message')}
               >
                 <Send size={16} />
               </button>
@@ -627,7 +629,7 @@ export default function StandaloneChatPage() {
               <button
                 type="button"
                 className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-white/10 hover:text-white transition-colors shrink-0"
-                title="Record voice message"
+                title={l10n('Record voice message')}
               >
                 <Mic size={19} />
               </button>
@@ -637,7 +639,7 @@ export default function StandaloneChatPage() {
 
         {/* Smooth Animated Right Drawer Container */}
         <aside
-          aria-label="Chat side panel"
+          aria-label={l10n('Chat side panel')}
           className={`h-full flex-shrink-0 overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             rightPanel && !isPanelClosing ? 'w-[340px]' : 'w-0'
           }`}

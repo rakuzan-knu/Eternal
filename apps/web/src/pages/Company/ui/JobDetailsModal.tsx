@@ -2,6 +2,7 @@ import React, { useId, useState } from 'react';
 import { X, MapPin, Sparkles, Send, Users, Shield, Code, Palette } from 'lucide-react';
 import { JobOpening, CareersTranslations } from '@social-network/shared-content';
 import Modal from '@/shared/ui/Modal';
+import { l10n } from '@/shared/lib/i18n';
 
 interface JobDetailsModalProps {
   job: JobOpening | null;
@@ -142,7 +143,8 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({ job, onClose, 
                 href="mailto:eternalnet.support@proton.me"
                 className="text-sm text-purple-300 underline underline-offset-4"
               >
-                {t.generalContactLabel}: eternalnet.support@proton.me
+                {t.generalContactLabel}
+                {l10n(': eternalnet.support@proton.me')}
               </a>
             </section>
             <form
@@ -166,7 +168,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({ job, onClose, 
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Nikolaj / Ilya / Elena"
+                      placeholder={l10n('Nikolaj / Ilya / Elena')}
                       className="w-full px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-white text-xs placeholder:text-neutral-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
                   </div>
@@ -184,7 +186,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({ job, onClose, 
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="@telegram or you@email.com"
+                      placeholder={l10n('@telegram or you@email.com')}
                       className="w-full px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-white text-xs placeholder:text-neutral-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
                   </div>
@@ -202,7 +204,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({ job, onClose, 
                     type="text"
                     value={formData.portfolio}
                     onChange={(e) => setFormData({ ...formData, portfolio: e.target.value })}
-                    placeholder="https://github.com/... or Behance / Figma"
+                    placeholder={l10n('https://github.com/... or Behance / Figma')}
                     className="w-full px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-white text-xs placeholder:text-neutral-500 focus:outline-none focus:border-purple-500 transition-colors"
                   />
                 </div>
@@ -219,7 +221,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({ job, onClose, 
                     rows={3}
                     value={formData.about}
                     onChange={(e) => setFormData({ ...formData, about: e.target.value })}
-                    placeholder="Tell us a little bit about your interest in Eternal..."
+                    placeholder={l10n('Tell us a little bit about your interest in Eternal...')}
                     className="w-full px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-white text-xs placeholder:text-neutral-500 focus:outline-none focus:border-purple-500 transition-colors resize-none"
                   />
                 </div>

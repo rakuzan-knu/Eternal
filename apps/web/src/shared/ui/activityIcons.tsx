@@ -9,6 +9,7 @@ import {
   SoundCloudBrandIcon,
   DiscordGamepadIcon,
 } from './BrandIcons';
+import { l10n } from '@/shared/lib/i18n';
 
 export function isMusicActivity(activity: any): boolean {
   if (!activity) return false;
@@ -65,7 +66,7 @@ export function getActivityGameIcon(activity: any, size = 14): React.ReactNode {
     return (
       <img
         src="/icons/brands/lol.png"
-        alt="LoL"
+        alt={l10n('LoL')}
         className="object-contain shrink-0"
         style={{ width: size, height: size }}
       />
@@ -94,7 +95,7 @@ export function getActivityMusicCover(activity: any, size = 14): React.ReactNode
     return (
       <img
         src={cover}
-        alt="Cover"
+        alt={l10n('Cover')}
         className="rounded-xs object-cover shrink-0 shadow-xs"
         style={{ width: size, height: size }}
       />

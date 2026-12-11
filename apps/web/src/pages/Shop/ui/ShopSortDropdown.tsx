@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export type ShopSortOption = 'popular' | 'newest' | 'price-asc' | 'price-desc';
 
@@ -40,7 +41,7 @@ export function ShopSortDropdown({ value, onChange }: ShopSortDropdownProps) {
           'text-xs font-semibold select-none ' + (isLight ? 'text-zinc-600' : 'text-white/60')
         }
       >
-        Sort by
+        {l10n('Sort by')}
       </span>
       <button
         type="button"

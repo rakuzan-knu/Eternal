@@ -3,6 +3,7 @@ import { Sparkles, HeartHandshake } from 'lucide-react';
 import type { ProfileShowcaseDto } from '@backend/common/contracts';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useShowcase } from '@/entities/showcase/model/useShowcase';
+import { l10n } from '@/shared/lib/i18n';
 
 interface TasteMatchBannerProps {
   targetShowcase: ProfileShowcaseDto;
@@ -55,7 +56,7 @@ export const TasteMatchBanner: React.FC<TasteMatchBannerProps> = ({ targetShowca
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-extrabold text-transparent bg-clip-text bg-linear-to-r from-indigo-200 via-purple-200 to-pink-200 tracking-wide">
-            ✨ You have {count} common {wordEnding}:
+            {l10n('✨ You have')} {count} {l10n('common')} {wordEnding}:
           </span>
         </div>
       </div>

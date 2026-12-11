@@ -7,6 +7,7 @@ import { Users, Link2 } from 'lucide-react';
 import { SEOHead } from '@/shared/seo';
 import { useAuthStore } from '@/shared/model/useAuthStore';
 import { communitiesApi, useCommunityAction } from '@/features/communities';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function CommunityInvitePage() {
   const { token = '' } = useParams();
@@ -40,41 +41,41 @@ export default function CommunityInvitePage() {
   return (
     <main className="min-h-[75dvh] flex items-center justify-center px-4 py-10">
       <SEOHead
-        title="Community invitation • Eternal"
-        description="Accept an invitation to an Eternal community."
+        title={l10n('Community invitation • Eternal')}
+        description={l10n('Accept an invitation to an Eternal community.')}
         noindex
       />
       <div className="w-full max-w-lg rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-9 text-gray-900 dark:text-white text-center space-y-5">
         <Link to="/communities" className="text-sm text-purple-500 font-semibold">
-          Eternal Communities
+          {l10n('Eternal Communities')}
         </Link>
         <div className="mx-auto size-20 rounded-3xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
           <Users size={34} />
         </div>
         {preview.isPending ? (
-          <p role="status">Checking invitation…</p>
+          <p role="status">{l10n('Checking invitation…')}</p>
         ) : preview.isError ? (
           <div role="alert" className="space-y-4">
-            <h1 className="text-2xl font-bold">This invitation is unavailable</h1>
+            <h1 className="text-2xl font-bold">{l10n('This invitation is unavailable')}</h1>
             <p className="text-sm text-gray-500">
               {axios.isAxiosError(preview.error) && preview.error.response?.status === 404
                 ? 'It may have expired, reached its join limit or been revoked. Ask an admin for a new link.'
                 : 'The invitation could not be checked. Check your connection and try again.'}
             </p>
             <button className={button} onClick={() => void preview.refetch()}>
-              Try again
+              {l10n('Try again')}
             </button>
           </div>
         ) : (
           <>
-            <p className="text-sm text-gray-500">You have been invited to</p>
+            <p className="text-sm text-gray-500">{l10n('You have been invited to')}</p>
             <h1 className="text-2xl font-bold break-words">{preview.data.community.name}</h1>
             <p className="text-sm text-gray-500 whitespace-pre-wrap break-words">
               {preview.data.community.description}
             </p>
             <p className="text-sm text-gray-500">
-              {preview.data.community.memberCount.toLocaleString()} members · Access to every
-              community channel
+              {preview.data.community.memberCount.toLocaleString()}{' '}
+              {l10n('members · Access to every community channel')}
             </p>
             {authenticated ? (
               <button
@@ -93,17 +94,18 @@ export default function CommunityInvitePage() {
               </button>
             ) : (
               <Link className={button} to="/login" state={{ from: `/invite/${token}` }}>
-                Sign in to accept
+                {l10n('Sign in to accept')}
               </Link>
             )}
             {join.isError && (
               <p role="alert" className="text-sm text-red-500">
-                You could not join. The invitation may no longer be valid, or your account may not
-                have access. Try again or ask an admin.
+                {l10n(
+                  'You could not join. The invitation may no longer be valid, or your account may not have access. Try again or ask an admin.',
+                )}
               </p>
             )}
             <p className="text-xs text-gray-500">
-              Your profile will be visible to other members after you join.
+              {l10n('Your profile will be visible to other members after you join.')}
             </p>
           </>
         )}

@@ -20,6 +20,7 @@ import { chatApi } from '@/entities/chat';
 import { globalSpeakerMixerManager, useSpeakerMixer } from '../../lib/webrtc/perSpeakerMixer';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import { triggerCallPiPTransition, getPiPLastCenter } from '../../lib/webrtc/callPiPTransition';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ParticipantContextMenuProps {
   user: UserSnapshot;
@@ -97,7 +98,7 @@ function DiscordVolumeSlider({
   return (
     <div className="flex flex-col gap-1.5 px-2.5 py-1.5 select-none">
       <div className="flex items-center justify-between text-[12px] text-zinc-300 font-semibold tracking-wide">
-        <span>User Volume</span>
+        <span>{l10n('User Volume')}</span>
         <span className="text-[11px] font-mono text-zinc-400">{Math.round(percent)}%</span>
       </div>
       <div className="relative flex items-center h-5">
@@ -422,7 +423,7 @@ export function ParticipantContextMenu({
             className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full"
           >
             <User size={16} className="text-zinc-400 group-hover:text-white shrink-0" />
-            <span className="font-medium">Profile</span>
+            <span className="font-medium">{l10n('Profile')}</span>
           </button>
 
           <div className="h-px bg-zinc-800/80 my-1 mx-1.5" />
@@ -435,7 +436,7 @@ export function ParticipantContextMenu({
             onClick={toggleMute}
             className="flex items-center justify-between px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full"
           >
-            <span className="font-medium">Mute</span>
+            <span className="font-medium">{l10n('Mute')}</span>
             <DiscordCheckbox checked={isSelfMuted} />
           </button>
 
@@ -447,7 +448,7 @@ export function ParticipantContextMenu({
             onClick={toggleDeafen}
             className="flex items-center justify-between px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full"
           >
-            <span className="font-medium">Deafen</span>
+            <span className="font-medium">{l10n('Deafen')}</span>
             <DiscordCheckbox checked={isSelfDeafened} />
           </button>
 
@@ -459,7 +460,7 @@ export function ParticipantContextMenu({
             className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full"
           >
             <Eye size={16} className="text-zinc-400 group-hover:text-white shrink-0" />
-            <span className="font-medium">Camera Preview</span>
+            <span className="font-medium">{l10n('Camera Preview')}</span>
           </button>
 
           {/* 1.5 Voice and Video Settings */}
@@ -483,7 +484,7 @@ export function ParticipantContextMenu({
             onClick={handleOtherUserProfile}
             className="px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full font-medium"
           >
-            Profile
+            {l10n('Profile')}
           </button>
 
           {/* 2.2 Message */}
@@ -494,7 +495,7 @@ export function ParticipantContextMenu({
             disabled={isStartingChat}
             className="px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full font-medium disabled:opacity-50"
           >
-            Send Message
+            {l10n('Send Message')}
           </button>
 
           {/* 2.3 Start a Call */}
@@ -505,7 +506,7 @@ export function ParticipantContextMenu({
             disabled={isStartingCall}
             className="px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full font-medium disabled:opacity-50 flex items-center justify-between"
           >
-            <span>Start Call</span>
+            <span>{l10n('Start Call')}</span>
             {isStartingCall && <Loader2 size={13} className="animate-spin text-zinc-400" />}
           </button>
 
@@ -530,7 +531,7 @@ export function ParticipantContextMenu({
                 : 'text-zinc-300 hover:bg-[#7059f6] hover:text-white cursor-pointer'
             }`}
           >
-            <span className="font-medium">Mute</span>
+            <span className="font-medium">{l10n('Mute')}</span>
             <DiscordCheckbox
               checked={isBlocked || Boolean(speakerProfile.muted)}
               disabled={isBlocked}
@@ -545,7 +546,7 @@ export function ParticipantContextMenu({
             onClick={handleToggleSoundboardMute}
             className="flex items-center justify-between px-2.5 py-1.5 rounded-[4px] text-zinc-300 hover:bg-[#7059f6] hover:text-white transition-colors cursor-pointer group text-left w-full"
           >
-            <span className="font-medium">Mute Soundboard</span>
+            <span className="font-medium">{l10n('Mute Soundboard')}</span>
             <DiscordCheckbox checked={Boolean(speakerProfile.soundboardMuted)} />
           </button>
 

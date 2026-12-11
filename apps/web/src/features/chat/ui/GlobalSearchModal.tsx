@@ -41,6 +41,7 @@ import { isSoundCloudUrl } from '@/shared/lib/urlSecurity';
 import { isMusicActivity, isGamingActivity } from '@/shared/ui/activityIcons';
 import { DiscordGamepadIcon, SpotifyBrandIcon, SoundCloudBrandIcon } from '@/shared/ui/BrandIcons';
 import { integrationsApi } from '@/shared/api/integrationsApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
@@ -905,7 +906,7 @@ export default function GlobalSearchModal({
         >
           <Sparkles size={20} className="text-white/80 mb-1 drop-shadow-md" />
           <span className="text-[11px] font-semibold text-white drop-shadow-sm tracking-wide">
-            Story
+            {l10n('Story')}
           </span>
         </div>
       );
@@ -974,14 +975,14 @@ export default function GlobalSearchModal({
                   requestClose();
                 }
               }}
-              placeholder="Search messages, photos, music, files, and people..."
+              placeholder={l10n('Search messages, photos, music, files, and people...')}
               className="flex-1 bg-transparent text-white placeholder:text-gray-500 text-base focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                aria-label="Clear search"
+                aria-label={l10n('Clear search')}
                 className="p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X size={16} />
@@ -992,11 +993,11 @@ export default function GlobalSearchModal({
             <button
               type="button"
               onClick={requestClose}
-              title="Close (Esc)"
-              aria-label="Close search"
+              title={l10n('Close (Esc)')}
+              aria-label={l10n('Close search')}
               className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 hover:border-white/20 rounded-lg transition-all cursor-pointer select-none shadow-xs group"
             >
-              <span className="tracking-wide">ESC</span>
+              <span className="tracking-wide">{l10n('ESC')}</span>
               <X size={12} className="text-gray-400 group-hover:text-white transition-colors" />
             </button>
           </div>
@@ -1034,7 +1035,7 @@ export default function GlobalSearchModal({
             {isSearching && (
               <div className="flex items-center justify-center py-16 text-gray-500">
                 <div className="h-6 w-6 rounded-full border-2 border-primary-500 border-t-transparent animate-spin mr-2" />
-                <span className="text-sm">Searching...</span>
+                <span className="text-sm">{l10n('Searching...')}</span>
               </div>
             )}
 
@@ -1047,13 +1048,15 @@ export default function GlobalSearchModal({
                     <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
                       <span className="flex items-center gap-1.5 text-gray-300">
                         <MessageSquare size={13} className="text-sky-400" />
-                        Recent Chats
+                        {l10n('Recent Chats')}
                       </span>
-                      <span className="text-[10px] text-gray-500 font-normal">Last active</span>
+                      <span className="text-[10px] text-gray-500 font-normal">
+                        {l10n('Last active')}
+                      </span>
                     </div>
 
                     {recentChats.length === 0 ? (
-                      <p className="text-xs text-gray-500 px-1">No chats yet</p>
+                      <p className="text-xs text-gray-500 px-1">{l10n('No chats yet')}</p>
                     ) : (
                       <div className="space-y-1.5">
                         {recentChats.map((conv) => {
@@ -1125,7 +1128,7 @@ export default function GlobalSearchModal({
                                   {display.isGroup ? (
                                     <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-gray-400 shrink-0">
                                       <Users size={10} />
-                                      <span>Group</span>
+                                      <span>{l10n('Group')}</span>
                                     </span>
                                   ) : isListening ? (
                                     <span
@@ -1192,9 +1195,11 @@ export default function GlobalSearchModal({
                     <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
                       <span className="flex items-center gap-1.5 text-gray-300">
                         <ImageIcon size={13} className="text-purple-400" />
-                        Recent Chat Media
+                        {l10n('Recent Chat Media')}
                       </span>
-                      <span className="text-[10px] text-gray-500 font-normal">Last received</span>
+                      <span className="text-[10px] text-gray-500 font-normal">
+                        {l10n('Last received')}
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
@@ -1230,7 +1235,7 @@ export default function GlobalSearchModal({
                               </p>
                               {img.senderName && (
                                 <p className="text-[10px] text-gray-300 truncate">
-                                  from {img.senderName}
+                                  {l10n('from')} {img.senderName}
                                 </p>
                               )}
                             </div>
@@ -1247,9 +1252,11 @@ export default function GlobalSearchModal({
                     <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
                       <span className="flex items-center gap-1.5 text-gray-300">
                         <Music size={13} className="text-purple-400" />
-                        Recently Played
+                        {l10n('Recently Played')}
                       </span>
-                      <span className="text-[10px] text-gray-500 font-normal">Music Hub</span>
+                      <span className="text-[10px] text-gray-500 font-normal">
+                        {l10n('Music Hub')}
+                      </span>
                     </div>
 
                     <div className="space-y-1.5">
@@ -1328,12 +1335,12 @@ export default function GlobalSearchModal({
                                   {isSoundCloud ? (
                                     <span className="inline-flex items-center gap-1 text-[#FF5500] text-[10px] font-semibold shrink-0">
                                       <SoundCloudBrandIcon size={10} />
-                                      <span>SoundCloud</span>
+                                      <span>{l10n('SoundCloud')}</span>
                                     </span>
                                   ) : (
                                     <span className="inline-flex items-center gap-1 text-[#1DB954] text-[10px] font-semibold shrink-0">
                                       <SpotifyBrandIcon size={10} />
-                                      <span>Spotify</span>
+                                      <span>{l10n('Spotify')}</span>
                                     </span>
                                   )}
                                 </p>
@@ -1359,7 +1366,7 @@ export default function GlobalSearchModal({
               (tab === 'all' || tab === 'messages') &&
               Boolean(conversations?.length) && (
                 <section className="space-y-2">
-                  <p className="text-xs font-semibold text-gray-400">Chats</p>
+                  <p className="text-xs font-semibold text-gray-400">{l10n('Chats')}</p>
                   {(conversations ?? []).map((conv) => {
                     const display = getConversationDisplay(conv, currentUserId);
                     return (
@@ -1388,9 +1395,12 @@ export default function GlobalSearchModal({
             {!isSearching && query && totalResults === 0 && (
               <div className="text-center py-16 text-gray-500 space-y-2">
                 <Search size={36} className="mx-auto opacity-40" />
-                <p className="text-sm font-medium">No results found for "{query}"</p>
+                <p className="text-sm font-medium">
+                  {l10n('No results found for "')}
+                  {query}"
+                </p>
                 <p className="text-xs text-gray-600">
-                  Try searching for messages, users, photos, or music tracks
+                  {l10n('Try searching for messages, users, photos, or music tracks')}
                 </p>
               </div>
             )}
@@ -1448,7 +1458,7 @@ export default function GlobalSearchModal({
                                 </p>
                                 {isKnown && (
                                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/25 text-[10px] text-sky-400 font-medium shrink-0">
-                                    In your chats
+                                    {l10n('In your chats')}
                                   </span>
                                 )}
                               </div>
@@ -1456,7 +1466,7 @@ export default function GlobalSearchModal({
                             </div>
                             <button
                               type="button"
-                              title="Chat"
+                              title={l10n('Chat')}
                               className="flex h-7 w-7 items-center justify-center rounded-full bg-white/5 text-gray-400 group-hover:text-white group-hover:bg-primary-500 transition-colors"
                             >
                               <ChevronRight size={14} />
@@ -1472,7 +1482,8 @@ export default function GlobalSearchModal({
                 {(tab === 'all' || tab === 'messages') && (results?.messages.length ?? 0) > 0 && (
                   <div className="space-y-2">
                     <h3 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
-                      Messages ({results!.messages.length})
+                      {l10n('Messages (')}
+                      {results!.messages.length})
                     </h3>
                     <div className="space-y-1.5">
                       {results!.messages.map((msg) => {
@@ -1529,7 +1540,8 @@ export default function GlobalSearchModal({
                 {(tab === 'all' || tab === 'media') && (results?.media.length ?? 0) > 0 && (
                   <div className="space-y-2">
                     <h3 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
-                      Media ({results!.media.length})
+                      {l10n('Media (')}
+                      {results!.media.length})
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {results!.media.map((item) => {
@@ -1574,7 +1586,8 @@ export default function GlobalSearchModal({
                     <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
                       <span className="flex items-center gap-1.5 text-gray-300">
                         <Music size={13} className="text-purple-400" />
-                        Tracks ({musicResults.tracks.length})
+                        {l10n('Tracks (')}
+                        {musicResults.tracks.length})
                       </span>
                       {tab === 'all' && (
                         <button
@@ -1582,7 +1595,7 @@ export default function GlobalSearchModal({
                           onClick={() => setTab('music')}
                           className="text-[10px] text-purple-400 hover:text-purple-300 font-medium transition-colors cursor-pointer"
                         >
-                          View all tracks →
+                          {l10n('View all tracks →')}
                         </button>
                       )}
                     </div>
@@ -1663,12 +1676,12 @@ export default function GlobalSearchModal({
                                   {isSoundCloud ? (
                                     <span className="inline-flex items-center gap-1 text-[#FF5500] text-[10px] font-semibold shrink-0">
                                       <SoundCloudBrandIcon size={10} />
-                                      <span>SoundCloud</span>
+                                      <span>{l10n('SoundCloud')}</span>
                                     </span>
                                   ) : (
                                     <span className="inline-flex items-center gap-1 text-[#1DB954] text-[10px] font-semibold shrink-0">
                                       <SpotifyBrandIcon size={10} />
-                                      <span>Spotify</span>
+                                      <span>{l10n('Spotify')}</span>
                                     </span>
                                   )}
                                 </p>
@@ -1692,9 +1705,12 @@ export default function GlobalSearchModal({
                     <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
                       <span className="flex items-center gap-1.5 text-gray-300">
                         <ListMusic size={13} className="text-purple-400" />
-                        Playlists ({musicResults.playlists.length})
+                        {l10n('Playlists (')}
+                        {musicResults.playlists.length})
                       </span>
-                      <span className="text-[10px] text-gray-500 font-normal">Music Hub</span>
+                      <span className="text-[10px] text-gray-500 font-normal">
+                        {l10n('Music Hub')}
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1756,19 +1772,21 @@ export default function GlobalSearchModal({
                                 {pl.trackCount !== undefined && pl.trackCount > 0 && (
                                   <>
                                     <span className="opacity-40 shrink-0">•</span>
-                                    <span className="shrink-0">{pl.trackCount} tracks</span>
+                                    <span className="shrink-0">
+                                      {pl.trackCount} {l10n('tracks')}
+                                    </span>
                                   </>
                                 )}
                                 <span className="opacity-40 shrink-0">•</span>
                                 {isSoundCloud ? (
                                   <span className="inline-flex items-center gap-1 text-[#FF5500] text-[10px] font-semibold shrink-0">
                                     <SoundCloudBrandIcon size={10} />
-                                    <span>SoundCloud</span>
+                                    <span>{l10n('SoundCloud')}</span>
                                   </span>
                                 ) : (
                                   <span className="inline-flex items-center gap-1 text-[#1DB954] text-[10px] font-semibold shrink-0">
                                     <SpotifyBrandIcon size={10} />
-                                    <span>Spotify</span>
+                                    <span>{l10n('Spotify')}</span>
                                   </span>
                                 )}
                               </div>

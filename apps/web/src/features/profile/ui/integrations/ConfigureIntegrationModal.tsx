@@ -40,6 +40,7 @@ import { isSpotifyUrl, sanitizeImageUrl } from '@/shared/lib/urlSecurity';
 import type { PlatformConfig } from './platforms';
 import { isDesktop } from '@/shared/lib/platform';
 import { connectDesktopYouTube } from '@/shared/lib/desktopYouTubeOAuth';
+import { l10n } from '@/shared/lib/i18n';
 
 export type { PlatformConfig };
 
@@ -739,7 +740,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
             </div>
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-1.5">
-                {platform.name} Integration
+                {platform.name} {l10n('Integration')}
               </h3>
               <p className="text-xs text-gray-400">{platform.description}</p>
             </div>
@@ -768,11 +769,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
 
                   <div className="flex flex-col gap-1.5 max-w-sm">
                     <h4 className="text-sm font-bold text-white">
-                      Verify Roblox Account Ownership
+                      {l10n('Verify Roblox Account Ownership')}
                     </h4>
                     <p className="text-xs text-gray-400 leading-relaxed">
-                      To prevent impersonation, ownership is securely verified via a one-time
-                      verification code placed in your Roblox profile bio.
+                      {l10n(
+                        'To prevent impersonation, ownership is securely verified via a one-time verification code placed in your Roblox profile bio.',
+                      )}
                     </p>
                   </div>
 
@@ -793,7 +795,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') handleRobloxFindAccount();
                       }}
-                      placeholder="Enter your Roblox Username"
+                      placeholder={l10n('Enter your Roblox Username')}
                       className="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none focus:border-[#5865F2] transition-colors"
                     />
                     <button
@@ -805,11 +807,11 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                       {isRobloxGenerating ? (
                         <>
                           <Loader2 size={15} className="animate-spin" />
-                          <span>Searching Roblox Account...</span>
+                          <span>{l10n('Searching Roblox Account...')}</span>
                         </>
                       ) : (
                         <>
-                          <span>Proceed to Verification</span>
+                          <span>{l10n('Proceed to Verification')}</span>
                           <Check size={14} />
                         </>
                       )}
@@ -835,7 +837,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         </span>
                       </div>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30 shrink-0">
-                        Verification Required
+                        {l10n('Verification Required')}
                       </span>
                     </div>
                   )}
@@ -849,7 +851,8 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   {/* Verification Instructions & Code */}
                   <div className="flex flex-col gap-2 w-full text-left">
                     <span className="text-xs text-gray-300 font-medium leading-relaxed">
-                      Add this one-time code to the <b>About</b> section of your Roblox profile:
+                      {l10n('Add this one-time code to the')} <b>{l10n('About')}</b>{' '}
+                      {l10n('section of your Roblox profile:')}
                     </span>
 
                     <div className="flex items-center gap-2 p-2.5 rounded-xl bg-black/40 border border-white/10">
@@ -876,7 +879,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                       rel="noopener noreferrer"
                       className="text-[11px] text-[#5865F2] hover:underline flex items-center gap-1 self-start"
                     >
-                      <span>Open Roblox Account Settings</span>
+                      <span>{l10n('Open Roblox Account Settings')}</span>
                       <ExternalLink size={10} />
                     </a>
                   </div>
@@ -892,12 +895,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                       {isRobloxVerifying ? (
                         <>
                           <Loader2 size={15} className="animate-spin" />
-                          <span>Checking Profile Bio on Roblox...</span>
+                          <span>{l10n('Checking Profile Bio on Roblox...')}</span>
                         </>
                       ) : (
                         <>
                           <ShieldCheck size={15} />
-                          <span>Verify Ownership</span>
+                          <span>{l10n('Verify Ownership')}</span>
                         </>
                       )}
                     </button>
@@ -911,13 +914,14 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                       disabled={isRobloxVerifying}
                       className="w-full py-1.5 text-[11px] text-gray-400 hover:text-white transition-colors cursor-pointer text-center"
                     >
-                      Use a different Roblox account
+                      {l10n('Use a different Roblox account')}
                     </button>
                   </div>
 
                   <p className="text-[10px] text-gray-500 leading-relaxed text-center pt-2 border-t border-white/[0.06] w-full">
-                    Roblox is a registered trademark of Roblox Corporation. This integration uses
-                    Roblox Open Cloud and is not affiliated with or endorsed by Roblox Corporation.
+                    {l10n(
+                      'Roblox is a registered trademark of Roblox Corporation. This integration uses Roblox Open Cloud and is not affiliated with or endorsed by Roblox Corporation.',
+                    )}
                   </p>
                 </div>
               )
@@ -930,11 +934,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
 
                 <div className="flex flex-col gap-1.5 max-w-sm">
                   <h4 className="text-sm font-bold text-white">
-                    Authenticate with {platform.name}
+                    {l10n('Authenticate with')} {platform.name}
                   </h4>
                   <p className="text-xs text-gray-400 leading-relaxed">
-                    Connect and securely verify your account directly through{' '}
-                    {platform.authProviderName}. We only request read-only statistics and ranks.
+                    {l10n('Connect and securely verify your account directly through')}{' '}
+                    {platform.authProviderName}
+                    {l10n('. We only request read-only statistics and ranks.')}
                   </p>
                 </div>
 
@@ -947,11 +952,15 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   {isAuthenticating ? (
                     <>
                       <Loader2 size={15} className="animate-spin" />
-                      <span>Connecting to {platform.name}...</span>
+                      <span>
+                        {l10n('Connecting to')} {platform.name}...
+                      </span>
                     </>
                   ) : (
                     <>
-                      <span>Sign in through {platform.name}</span>
+                      <span>
+                        {l10n('Sign in through')} {platform.name}
+                      </span>
                       <ExternalLink size={13} />
                     </>
                   )}
@@ -966,93 +975,94 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                 <div className="text-[10px] text-gray-400/80 leading-relaxed border-t border-white/[0.06] pt-3 mt-1 w-full text-left flex flex-col gap-1.5">
                   {platform.id === 'youtube' && (
                     <p>
-                      By connecting your YouTube account, you agree to be bound by the{' '}
+                      {l10n('By connecting your YouTube account, you agree to be bound by the')}{' '}
                       <a
                         href="https://www.youtube.com/t/terms"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-blue-400 hover:underline inline-flex items-center gap-0.5"
                       >
-                        YouTube Terms of Service
+                        {l10n('YouTube Terms of Service')}
                       </a>{' '}
-                      and acknowledge the{' '}
+                      {l10n('and acknowledge the')}{' '}
                       <a
                         href="https://policies.google.com/privacy"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-blue-400 hover:underline inline-flex items-center gap-0.5"
                       >
-                        Google Privacy Policy
+                        {l10n('Google Privacy Policy')}
                       </a>
-                      . You may revoke access at any time via{' '}
+                      {l10n('. You may revoke access at any time via')}{' '}
                       <a
                         href="https://security.google.com/settings/security/permissions"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-blue-400 hover:underline inline-flex items-center gap-0.5"
                       >
-                        Google Security Settings
+                        {l10n('Google Security Settings')}
                       </a>
                       .
                     </p>
                   )}
                   {platform.id === 'spotify' && (
                     <p>
-                      Uses the Spotify Web API. All artist, album, and playback metadata is provided
-                      courtesy of Spotify AB and its licensors. You can manage or revoke access at
-                      any time in your{' '}
+                      {l10n(
+                        'Uses the Spotify Web API. All artist, album, and playback metadata is provided courtesy of Spotify AB and its licensors. You can manage or revoke access at any time in your',
+                      )}{' '}
                       <a
                         href="https://www.spotify.com/account/apps/"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-emerald-400 hover:underline inline-flex items-center gap-0.5"
                       >
-                        Spotify Account Apps
+                        {l10n('Spotify Account Apps')}
                       </a>
                       .
                     </p>
                   )}
                   {platform.id === 'twitch' && (
                     <p>
-                      Uses Twitch Developer Services subject to the{' '}
+                      {l10n('Uses Twitch Developer Services subject to the')}{' '}
                       <a
                         href="https://www.twitch.tv/p/legal/terms-of-service/"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-purple-400 hover:underline inline-flex items-center gap-0.5"
                       >
-                        Twitch Terms of Service
+                        {l10n('Twitch Terms of Service')}
                       </a>
-                      . You can manage or disconnect this app at any time via{' '}
+                      {l10n('. You can manage or disconnect this app at any time via')}{' '}
                       <a
                         href="https://www.twitch.tv/settings/connections"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-purple-400 hover:underline inline-flex items-center gap-0.5"
                       >
-                        Twitch Connections
+                        {l10n('Twitch Connections')}
                       </a>
                       .
                     </p>
                   )}
                   {platform.id === 'steam' && (
                     <p>
-                      Powered by Steam. Valve, the Valve logo, Steam, and the Steam logo are
-                      trademarks and/or registered trademarks of Valve Corporation in the U.S.
-                      and/or other countries. Not affiliated with Valve Corporation.
+                      {l10n(
+                        'Powered by Steam. Valve, the Valve logo, Steam, and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries. Not affiliated with Valve Corporation.',
+                      )}
                     </p>
                   )}
                   {platform.id === 'github' && (
                     <p>
-                      Uses GitHub REST API. GitHub and the Octocat logo are trademarks of GitHub,
-                      Inc. Not affiliated with GitHub, Inc. You can revoke access at any time in{' '}
+                      {l10n(
+                        'Uses GitHub REST API. GitHub and the Octocat logo are trademarks of GitHub, Inc. Not affiliated with GitHub, Inc. You can revoke access at any time in',
+                      )}{' '}
                       <a
                         href="https://github.com/settings/applications"
                         target="_blank"
                         rel="noreferrer noopener"
                         className="text-gray-300 hover:underline inline-flex items-center gap-0.5"
                       >
-                        GitHub Authorized OAuth Apps
+                        {l10n('GitHub Authorized OAuth Apps')}
                       </a>
                       .
                     </p>
@@ -1081,11 +1091,11 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         activeData.riotId ||
                         activeData.steamId}
                       <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30 flex items-center gap-1 shrink-0">
-                        <ShieldCheck size={10} /> Verified
+                        <ShieldCheck size={10} /> {l10n('Verified')}
                       </span>
                     </span>
                     <span className="text-[10px] text-gray-400">
-                      Linked via {platform.authProviderName}
+                      {l10n('Linked via')} {platform.authProviderName}
                     </span>
                   </div>
                 </div>
@@ -1105,10 +1115,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        Display on profile
+                        {l10n('Display on profile')}
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Show your Steam account and game statistics in your profile showcase widget.
+                        {l10n(
+                          'Show your Steam account and game statistics in your profile showcase widget.',
+                        )}
                       </span>
                     </div>
                     <DiscordSwitch
@@ -1133,7 +1145,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                           {isCustomizingStats ? 'Done editing' : 'Edit stats'}
                         </button>
                         <span className="text-[10px] text-gray-400">
-                          {featuredGames.length} selected
+                          {featuredGames.length} {l10n('selected')}
                         </span>
                       </div>
                     </div>
@@ -1153,7 +1165,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             <Dota2BrandIcon size={32} />
                             <div className="flex flex-col min-w-0">
                               <span className="text-xs font-bold text-white leading-tight">
-                                Dota 2
+                                {l10n('Dota 2')}
                               </span>
                               <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                                 <DotaRankMedal
@@ -1166,12 +1178,13 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                 </span>
                                 {activeData.dota2?.winRate && (
                                   <span className="text-[10px] text-emerald-400 font-semibold">
-                                    • {activeData.dota2.winRate}% WR
+                                    • {activeData.dota2.winRate}
+                                    {l10n('% WR')}
                                   </span>
                                 )}
                                 {activeData.dota2?.hours && activeData.dota2.hours > 0 ? (
                                   <span className="text-[10px] text-gray-400">
-                                    • {activeData.dota2.hours.toLocaleString()} hrs
+                                    • {activeData.dota2.hours.toLocaleString()} {l10n('hrs')}
                                   </span>
                                 ) : null}
                               </div>
@@ -1190,7 +1203,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             className="pt-2 border-t border-white/[0.08] flex items-center gap-3 flex-wrap"
                           >
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] text-gray-400">Hours:</span>
+                              <span className="text-[10px] text-gray-400">{l10n('Hours:')}</span>
                               <input
                                 type="number"
                                 value={activeData.dota2?.hours ?? ''}
@@ -1205,7 +1218,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                               />
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] text-gray-400">Winrate:</span>
+                              <span className="text-[10px] text-gray-400">{l10n('Winrate:')}</span>
                               <input
                                 type="number"
                                 step="0.01"
@@ -1239,7 +1252,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             <CS2BrandIcon size={32} />
                             <div className="flex flex-col min-w-0">
                               <span className="text-xs font-bold text-white leading-tight">
-                                Counter-Strike 2
+                                {l10n('Counter-Strike 2')}
                               </span>
                               <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                                 {activeData.cs2?.premierRating ? (
@@ -1251,12 +1264,13 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                 )}
                                 {activeData.cs2?.winRate && (
                                   <span className="text-[10px] text-emerald-400 font-semibold">
-                                    • {activeData.cs2.winRate}% WR
+                                    • {activeData.cs2.winRate}
+                                    {l10n('% WR')}
                                   </span>
                                 )}
                                 {activeData.cs2?.hours && activeData.cs2.hours > 0 ? (
                                   <span className="text-[10px] text-gray-400">
-                                    • {activeData.cs2.hours.toLocaleString()} hrs
+                                    • {activeData.cs2.hours.toLocaleString()} {l10n('hrs')}
                                   </span>
                                 ) : null}
                               </div>
@@ -1275,7 +1289,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             className="pt-2 border-t border-white/[0.08] flex items-center gap-3 flex-wrap"
                           >
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] text-gray-400">Hours:</span>
+                              <span className="text-[10px] text-gray-400">{l10n('Hours:')}</span>
                               <input
                                 type="number"
                                 value={activeData.cs2?.hours ?? ''}
@@ -1290,7 +1304,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                               />
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] text-gray-400">Winrate:</span>
+                              <span className="text-[10px] text-gray-400">{l10n('Winrate:')}</span>
                               <input
                                 type="number"
                                 step="0.01"
@@ -1317,7 +1331,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                         <Eye size={12} className="text-[#5865F2]" />
-                        Profile Showcase Preview
+                        {l10n('Profile Showcase Preview')}
                       </span>
                       <span className="text-[10px] text-gray-400">
                         {!displayOnProfile
@@ -1332,11 +1346,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                       <div className="py-4 px-3 rounded-xl bg-white/[0.02] border border-dashed border-white/10 text-center flex flex-col items-center justify-center gap-1">
                         <EyeOff size={18} className="text-gray-500" />
                         <span className="text-xs font-semibold text-gray-400">
-                          Hidden from Profile Showcase
+                          {l10n('Hidden from Profile Showcase')}
                         </span>
                         <span className="text-[10px] text-gray-400 max-w-xs leading-relaxed">
-                          This Steam account will stay connected to your profile, but will not be
-                          visible in your showcase widget.
+                          {l10n(
+                            'This Steam account will stay connected to your profile, but will not be visible in your showcase widget.',
+                          )}
                         </span>
                       </div>
                     ) : (
@@ -1347,10 +1362,10 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             <SteamLevelBadge level={activeData.level ?? 0} size="sm" />
                             <div className="flex flex-col">
                               <span className="text-xs font-bold text-white leading-tight">
-                                Steam Profile
+                                {l10n('Steam Profile')}
                               </span>
                               <span className="text-[10px] text-gray-400">
-                                {(activeData.gamesCount ?? 0).toLocaleString()} Games
+                                {(activeData.gamesCount ?? 0).toLocaleString()} {l10n('Games')}
                               </span>
                             </div>
                           </div>
@@ -1374,7 +1389,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                     <Dota2BrandIcon size={30} />
                                     <div className="flex flex-col">
                                       <span className="text-xs font-bold text-white leading-tight">
-                                        Dota 2
+                                        {l10n('Dota 2')}
                                       </span>
                                       <div className="flex items-center gap-1.5 mt-0.5">
                                         <DotaRankMedal
@@ -1391,12 +1406,13 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                   <div className="text-right">
                                     {activeData.dota2?.winRate && (
                                       <span className="text-[10px] font-bold text-emerald-400">
-                                        {activeData.dota2.winRate}% WR
+                                        {activeData.dota2.winRate}
+                                        {l10n('% WR')}
                                       </span>
                                     )}
                                     {activeData.dota2?.hours && activeData.dota2.hours > 0 ? (
                                       <div className="text-[9px] text-gray-400">
-                                        {activeData.dota2.hours.toLocaleString()} hrs
+                                        {activeData.dota2.hours.toLocaleString()} {l10n('hrs')}
                                       </div>
                                     ) : null}
                                   </div>
@@ -1414,7 +1430,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                     <CS2BrandIcon size={30} />
                                     <div className="flex flex-col">
                                       <span className="text-xs font-bold text-white leading-tight">
-                                        Counter-Strike 2
+                                        {l10n('Counter-Strike 2')}
                                       </span>
                                       {activeData.cs2?.premierRating ? (
                                         <div className="mt-0.5">
@@ -1422,7 +1438,8 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                         </div>
                                       ) : activeData.cs2?.hours && activeData.cs2.hours > 0 ? (
                                         <span className="text-[10px] text-gray-400 font-medium">
-                                          {activeData.cs2.hours.toLocaleString()} hrs played
+                                          {activeData.cs2.hours.toLocaleString()}{' '}
+                                          {l10n('hrs played')}
                                         </span>
                                       ) : null}
                                     </div>
@@ -1430,7 +1447,8 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                   <div className="text-right">
                                     {activeData.cs2?.winRate ? (
                                       <span className="text-[10px] font-bold text-emerald-400">
-                                        {activeData.cs2.winRate}% WR
+                                        {activeData.cs2.winRate}
+                                        {l10n('% WR')}
                                       </span>
                                     ) : (
                                       <span className="text-[10px] px-1.5 py-0.2 rounded bg-white/5 text-gray-400 font-semibold">
@@ -1461,10 +1479,10 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        Display on profile
+                        {l10n('Display on profile')}
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Show this connected account on your profile showcase.
+                        {l10n('Show this connected account on your profile showcase.')}
                       </span>
                     </div>
                     <DiscordSwitch
@@ -1477,7 +1495,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   {displayOnProfile && (
                     <div className="flex flex-col gap-3 pt-1">
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-1">
-                        Profile Card Details
+                        {l10n('Profile Card Details')}
                       </span>
 
                       {/* Feature Pinned Repository Section */}
@@ -1488,10 +1506,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         >
                           <div className="flex flex-col">
                             <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                              Feature Pinned Repository
+                              {l10n('Feature Pinned Repository')}
                             </span>
                             <span className="text-[11px] text-gray-400 mt-0.5">
-                              Highlight a selected open-source project on your profile card.
+                              {l10n(
+                                'Highlight a selected open-source project on your profile card.',
+                              )}
                             </span>
                           </div>
                           <DiscordSwitch
@@ -1503,14 +1523,16 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         {showPinnedRepo && activeData.repos && activeData.repos.length > 0 && (
                           <div className="flex flex-col gap-2 pt-2 border-t border-white/[0.06]">
                             <label className="text-[11px] font-semibold text-gray-300">
-                              Choose Repository to Feature:
+                              {l10n('Choose Repository to Feature:')}
                             </label>
                             <select
                               value={pinnedRepo}
                               onChange={(e) => setPinnedRepo(e.target.value)}
                               className="w-full bg-[#141417] border border-white/[0.12] rounded-xl px-3 py-2 text-xs text-white outline-none cursor-pointer focus:border-[#5865F2] transition-colors"
                             >
-                              <option value="none">-- Do not feature any repository --</option>
+                              <option value="none">
+                                {l10n('-- Do not feature any repository --')}
+                              </option>
                               {activeData.repos.map((repo: any) => (
                                 <option key={repo.name} value={repo.name}>
                                   {repo.name} ({repo.stars || 0}★ • {repo.language || 'Code'})
@@ -1572,9 +1594,11 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         >
                           <div className="flex flex-col">
                             <span className="text-xs font-medium text-gray-200">
-                              Show Profile Bio
+                              {l10n('Show Profile Bio')}
                             </span>
-                            <span className="text-[10px] text-gray-400">Display summary text</span>
+                            <span className="text-[10px] text-gray-400">
+                              {l10n('Display summary text')}
+                            </span>
                           </div>
                           <DiscordSwitch checked={showBio} onChange={(val) => setShowBio(val)} />
                         </div>
@@ -1586,9 +1610,11 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         >
                           <div className="flex flex-col">
                             <span className="text-xs font-medium text-gray-200">
-                              Show Repositories
+                              {l10n('Show Repositories')}
                             </span>
-                            <span className="text-[10px] text-gray-400">Public repo count</span>
+                            <span className="text-[10px] text-gray-400">
+                              {l10n('Public repo count')}
+                            </span>
                           </div>
                           <DiscordSwitch
                             checked={showReposCount}
@@ -1603,9 +1629,11 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         >
                           <div className="flex flex-col">
                             <span className="text-xs font-medium text-gray-200">
-                              Show Stars Count
+                              {l10n('Show Stars Count')}
                             </span>
-                            <span className="text-[10px] text-gray-400">Total earned stars</span>
+                            <span className="text-[10px] text-gray-400">
+                              {l10n('Total earned stars')}
+                            </span>
                           </div>
                           <DiscordSwitch
                             checked={showStarsCount}
@@ -1620,10 +1648,10 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         >
                           <div className="flex flex-col">
                             <span className="text-xs font-medium text-gray-200">
-                              Show Followers
+                              {l10n('Show Followers')}
                             </span>
                             <span className="text-[10px] text-gray-400">
-                              Community follower count
+                              {l10n('Community follower count')}
                             </span>
                           </div>
                           <DiscordSwitch
@@ -1640,7 +1668,9 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
               {/* RIOT GAMES CONFIG */}
               {platform.id === 'riot' && (
                 <div className="flex flex-col gap-2">
-                  <label className="text-xs font-bold text-gray-300">Featured Riot Game:</label>
+                  <label className="text-xs font-bold text-gray-300">
+                    {l10n('Featured Riot Game:')}
+                  </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -1651,7 +1681,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                           : 'bg-white/[0.03] text-gray-400 hover:text-white border border-white/[0.06]'
                       }`}
                     >
-                      <span>League of Legends</span>
+                      <span>{l10n('League of Legends')}</span>
                     </button>
                     <button
                       type="button"
@@ -1662,7 +1692,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                           : 'bg-white/[0.03] text-gray-400 hover:text-white border border-white/[0.06]'
                       }`}
                     >
-                      <span>Valorant</span>
+                      <span>{l10n('Valorant')}</span>
                     </button>
                   </div>
                 </div>
@@ -1678,11 +1708,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        Display on profile
+                        {l10n('Display on profile')}
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Show your Spotify profile card and favorite music in your profile showcase
-                        widget.
+                        {l10n(
+                          'Show your Spotify profile card and favorite music in your profile showcase widget.',
+                        )}
                       </span>
                     </div>
                     <DiscordSwitch
@@ -1729,14 +1760,14 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                           <div className="flex flex-col gap-2">
                             <div className="flex items-center justify-between px-1">
                               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                                Display Mode
+                                {l10n('Display Mode')}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => loadSpotifyLibrary()}
                                 disabled={isLoadingSpotifyLibrary}
                                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#1DB954]/10 hover:bg-[#1DB954]/20 text-[#1DB954] text-xs font-semibold border border-[#1DB954]/30 transition-all cursor-pointer disabled:opacity-50"
-                                title="Sync your authentic library from Spotify Web API"
+                                title={l10n('Sync your authentic library from Spotify Web API')}
                               >
                                 <RefreshCw
                                   size={12}
@@ -1759,7 +1790,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                 }`}
                               >
                                 <Music size={13} />
-                                <span>Favorite Tracks</span>
+                                <span>{l10n('Favorite Tracks')}</span>
                                 <span className="text-[10px] px-1.5 py-0.2 bg-black/40 rounded-full font-mono font-normal">
                                   {allLikedSongs.length}
                                 </span>
@@ -1775,7 +1806,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                 }`}
                               >
                                 <Layers size={13} />
-                                <span>Playlists</span>
+                                <span>{l10n('Playlists')}</span>
                                 <span className="text-[10px] px-1.5 py-0.2 bg-black/40 rounded-full font-mono font-normal">
                                   {allPlaylists.length}
                                 </span>
@@ -1791,7 +1822,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                 }`}
                               >
                                 <Radio size={13} />
-                                <span>Overview Only</span>
+                                <span>{l10n('Overview Only')}</span>
                               </button>
                             </div>
                           </div>
@@ -1836,7 +1867,8 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
 
                               <div className="flex items-center justify-between px-1">
                                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                                  Choose up to 3 Favorite Tracks ({selectedSpotifyTracks.length}/3)
+                                  {l10n('Choose up to 3 Favorite Tracks (')}
+                                  {selectedSpotifyTracks.length}/3)
                                 </span>
                                 {selectedSpotifyTracks.length > 0 && (
                                   <button
@@ -1844,7 +1876,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                     onClick={() => setSelectedSpotifyTracks([])}
                                     className="text-[10px] text-gray-400 hover:text-white cursor-pointer"
                                   >
-                                    Clear all
+                                    {l10n('Clear all')}
                                   </button>
                                 )}
                               </div>
@@ -2016,7 +2048,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                   {spotifyCatalogResults.length > 0 && (
                                     <div className="flex flex-col gap-1.5 pt-2 border-t border-white/[0.08]">
                                       <span className="text-[10px] font-bold text-[#1DB954] uppercase tracking-wider px-1">
-                                        Spotify Catalog Search
+                                        {l10n('Spotify Catalog Search')}
                                       </span>
                                       {spotifyCatalogResults.map((track: any) => {
                                         const isSelected = selectedSpotifyTracks.includes(track.id);
@@ -2151,7 +2183,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
 
                               <div className="flex items-center justify-between px-1">
                                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                                  Choose up to 3 Featured Playlists (
+                                  {l10n('Choose up to 3 Featured Playlists (')}
                                   {selectedSpotifyPlaylists.length}/3)
                                 </span>
                                 {selectedSpotifyPlaylists.length > 0 && (
@@ -2160,7 +2192,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                     onClick={() => setSelectedSpotifyPlaylists([])}
                                     className="text-[10px] text-gray-400 hover:text-white cursor-pointer"
                                   >
-                                    Clear all
+                                    {l10n('Clear all')}
                                   </button>
                                 )}
                               </div>
@@ -2220,8 +2252,9 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                       : 'No playlists found in your Spotify account'}
                                   </span>
                                   <span className="text-[11px] text-gray-500">
-                                    Create or follow playlists in your Spotify app, then click "Sync
-                                    Spotify" above
+                                    {l10n(
+                                      'Create or follow playlists in your Spotify app, then click "Sync Spotify" above',
+                                    )}
                                   </span>
                                 </div>
                               ) : (
@@ -2271,7 +2304,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                               {pl.name}
                                             </span>
                                             <span className="text-[10px] text-gray-400">
-                                              {pl.tracksCount || 0} tracks
+                                              {pl.tracksCount || 0} {l10n('tracks')}
                                             </span>
                                           </div>
                                         </div>
@@ -2300,7 +2333,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             <div className="flex items-center justify-between">
                               <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                                 <Eye size={12} className="text-[#1DB954]" />
-                                Spotify Card Preview
+                                {l10n('Spotify Card Preview')}
                               </span>
                               <span className="text-[10px] text-gray-400">
                                 {spotifyDisplayMode === 'tracks'
@@ -2341,10 +2374,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        Display on profile
+                        {l10n('Display on profile')}
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Show your Twitch channel and broadcast stats on your profile showcase.
+                        {l10n(
+                          'Show your Twitch channel and broadcast stats on your profile showcase.',
+                        )}
                       </span>
                     </div>
                     <DiscordSwitch
@@ -2356,7 +2391,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   {displayOnProfile && (
                     <div className="flex flex-col gap-3 pt-1">
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-1">
-                        Twitch Showcase Options
+                        {l10n('Twitch Showcase Options')}
                       </span>
 
                       {/* Toggle: Announce Live Stream */}
@@ -2367,11 +2402,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             <Radio size={13} className="text-[#9146FF]" />
-                            Announce Live Stream
+                            {l10n('Announce Live Stream')}
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Highlight your stream with live viewer count, title, and game category
-                            when you go live.
+                            {l10n(
+                              'Highlight your stream with live viewer count, title, and game category when you go live.',
+                            )}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2388,10 +2424,10 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             <Users size={13} className="text-[#9146FF]" />
-                            Show Followers Count
+                            {l10n('Show Followers Count')}
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display total community followers on your Twitch card.
+                            {l10n('Display total community followers on your Twitch card.')}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2405,7 +2441,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                             <Eye size={12} className="text-[#9146FF]" />
-                            Twitch Card Preview
+                            {l10n('Twitch Card Preview')}
                           </span>
                           <span className="text-[10px] text-gray-400">
                             {activeData?.isLive ? 'Currently Live' : 'Offline'}
@@ -2438,10 +2474,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        Display on profile
+                        {l10n('Display on profile')}
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Show your YouTube channel, subscribers, and videos on your profile showcase.
+                        {l10n(
+                          'Show your YouTube channel, subscribers, and videos on your profile showcase.',
+                        )}
                       </span>
                     </div>
                     <DiscordSwitch
@@ -2453,7 +2491,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   {displayOnProfile && (
                     <div className="flex flex-col gap-3 pt-1">
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-1">
-                        YouTube Showcase Options
+                        {l10n('YouTube Showcase Options')}
                       </span>
 
                       {/* Toggle: Show Subscribers Count */}
@@ -2464,10 +2502,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             <Users size={13} className="text-[#FF0000]" />
-                            Show Subscribers Count
+                            {l10n('Show Subscribers Count')}
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display authentic public subscriber count on your profile card.
+                            {l10n(
+                              'Display authentic public subscriber count on your profile card.',
+                            )}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2484,10 +2524,10 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             <Eye size={13} className="text-[#FF0000]" />
-                            Show Total Channel Views
+                            {l10n('Show Total Channel Views')}
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display aggregate views across all public video uploads.
+                            {l10n('Display aggregate views across all public video uploads.')}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2504,11 +2544,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             <Play size={13} className="text-[#FF0000]" />
-                            Feature Recent Video Uploads
+                            {l10n('Feature Recent Video Uploads')}
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display 3 interactive video thumbnails with durations and click-to-watch
-                            links.
+                            {l10n(
+                              'Display 3 interactive video thumbnails with durations and click-to-watch links.',
+                            )}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2522,7 +2563,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                             <Eye size={12} className="text-[#FF0000]" />
-                            YouTube Card Preview
+                            {l10n('YouTube Card Preview')}
                           </span>
                         </div>
 
@@ -2553,10 +2594,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        Display on profile
+                        {l10n('Display on profile')}
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Show your Roblox avatar, collectibles, and stats on your profile showcase.
+                        {l10n(
+                          'Show your Roblox avatar, collectibles, and stats on your profile showcase.',
+                        )}
                       </span>
                     </div>
                     <DiscordSwitch
@@ -2568,7 +2611,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                   {displayOnProfile && (
                     <div className="flex flex-col gap-3 pt-1">
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-1">
-                        Roblox Showcase Options
+                        {l10n('Roblox Showcase Options')}
                       </span>
 
                       {/* Toggle: Show 3D Avatar Render */}
@@ -2579,10 +2622,10 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             <Gamepad2 size={13} className="text-white" />
-                            Show 3D Avatar Render
+                            {l10n('Show 3D Avatar Render')}
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display your full Roblox avatar pose and outfit render.
+                            {l10n('Display your full Roblox avatar pose and outfit render.')}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2602,7 +2645,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             Show Friends & Followers Count
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display your social network metrics on Roblox.
+                            {l10n('Display your social network metrics on Roblox.')}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2622,7 +2665,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             Show Collectibles & Favorite Games
                           </span>
                           <span className="text-[11px] text-gray-400 mt-0.5">
-                            Display top inventory items and favorite experiences.
+                            {l10n('Display top inventory items and favorite experiences.')}
                           </span>
                         </div>
                         <DiscordSwitch
@@ -2639,10 +2682,12 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                             <div className="flex flex-col">
                               <span className="text-xs font-bold text-white flex items-center gap-1.5">
                                 <Trophy size={13} className="text-amber-400" />
-                                Showcase Content Selection
+                                {l10n('Showcase Content Selection')}
                               </span>
                               <span className="text-[11px] text-gray-400 mt-0.5">
-                                Choose whether to display your top collectibles or favorite places.
+                                {l10n(
+                                  'Choose whether to display your top collectibles or favorite places.',
+                                )}
                               </span>
                             </div>
                             <div className="grid grid-cols-2 gap-2 bg-black/40 p-1 rounded-xl border border-white/[0.06]">
@@ -2656,7 +2701,8 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                                 }`}
                               >
-                                Collectibles ({activeData.items.length})
+                                {l10n('Collectibles (')}
+                                {activeData.items.length})
                               </button>
                               <button
                                 type="button"
@@ -2667,7 +2713,8 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                                 }`}
                               >
-                                Favorite Places ({activeData.places.length})
+                                {l10n('Favorite Places (')}
+                                {activeData.places.length})
                               </button>
                             </div>
                           </div>
@@ -2678,7 +2725,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                             <Eye size={12} className="text-white" />
-                            Roblox Card Preview
+                            {l10n('Roblox Card Preview')}
                           </span>
                         </div>
 
@@ -2712,7 +2759,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
               className="text-red-400 hover:text-red-300 text-xs font-semibold hover:underline transition cursor-pointer flex items-center gap-1.5"
             >
               <Unlink size={13} />
-              <span>Disconnect Account</span>
+              <span>{l10n('Disconnect Account')}</span>
             </button>
 
             <div className="flex items-center gap-2.5">
@@ -2721,7 +2768,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                 onClick={onClose}
                 className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-gray-300 hover:text-white transition cursor-pointer"
               >
-                Cancel
+                {l10n('Cancel')}
               </button>
               <button
                 type="button"
@@ -2730,7 +2777,7 @@ export const ConfigureIntegrationModal: React.FC<ConfigureIntegrationModalProps>
                 className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5865F2] hover:bg-[#4752C4] text-white transition-all shadow-[0_4px_16px_rgba(88,101,242,0.35)] flex items-center gap-1.5 cursor-pointer disabled:opacity-50 hover:scale-102 active:scale-98"
               >
                 {isSaving ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
-                <span>Save Changes</span>
+                <span>{l10n('Save Changes')}</span>
               </button>
             </div>
           </div>

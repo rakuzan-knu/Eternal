@@ -12,6 +12,7 @@ import { BlockCandidate } from '../model/chatUiTypes';
 import type { UserSearchResult } from '../api/userSearchApi';
 
 import { UserSnapshot } from '../../../entities/chat/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 interface BlockUserModalProps {
   onClose: () => void;
@@ -84,7 +85,7 @@ export default function BlockUserModal({ onClose }: BlockUserModalProps) {
         return (
           <div className="bg-[#1c1c20] border border-white/10 rounded-3xl shadow-2xl flex flex-col max-h-[75vh]">
             <div className="flex items-center justify-between px-5 pt-5 pb-4 flex-shrink-0">
-              <h2 className="text-lg font-bold text-white">Block someone</h2>
+              <h2 className="text-lg font-bold text-white">{l10n('Block someone')}</h2>
               <button
                 onClick={close}
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
@@ -103,7 +104,7 @@ export default function BlockUserModal({ onClose }: BlockUserModalProps) {
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by username"
+                  placeholder={l10n('Search by username')}
                   className="w-full h-10 pl-10 pr-4 rounded-full bg-white/5 border border-white/5 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/20 transition-colors"
                 />
               </div>
@@ -170,7 +171,7 @@ export default function BlockUserModal({ onClose }: BlockUserModalProps) {
                     ) : (
                       <Ban size={13} />
                     )}
-                    Block
+                    {l10n('Block')}
                   </button>
                 </div>
               ))}

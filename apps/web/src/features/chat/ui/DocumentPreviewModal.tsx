@@ -33,6 +33,7 @@ import {
   ParsedPdfDoc,
 } from '../lib/documentParsers';
 import { formatFileSize } from '@/shared/lib/attachmentLimits';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface DocumentPreviewModalProps {
   fileOrUrl: File | { url: string; fileName: string; mimeType?: string; size?: number };
@@ -218,8 +219,8 @@ function DocumentPreviewContent({
             type="button"
             onClick={onClose}
             className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-gray-300 hover:text-white transition-all active:scale-95 cursor-pointer shrink-0"
-            title="Close (Esc)"
-            aria-label="Close document preview"
+            title={l10n('Close (Esc)')}
+            aria-label={l10n('Close document preview')}
           >
             <X size={20} />
           </button>
@@ -247,7 +248,7 @@ function DocumentPreviewContent({
               type="button"
               onClick={handleCopyText}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-white/10 text-gray-300 hover:text-white text-xs font-medium transition-all active:scale-95 cursor-pointer"
-              title="Copy text"
+              title={l10n('Copy text')}
             >
               {isCopied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
               <span className="hidden sm:inline">{isCopied ? 'Copied' : 'Copy'}</span>
@@ -258,8 +259,8 @@ function DocumentPreviewContent({
             type="button"
             onClick={handlePrint}
             className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-gray-300 hover:text-white transition-all active:scale-95 cursor-pointer"
-            title="Print document"
-            aria-label="Print document"
+            title={l10n('Print document')}
+            aria-label={l10n('Print document')}
           >
             <Printer size={19} />
           </button>
@@ -268,8 +269,8 @@ function DocumentPreviewContent({
             type="button"
             onClick={() => handleDownload()}
             className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-gray-300 hover:text-white transition-all active:scale-95 cursor-pointer"
-            title="Download file"
-            aria-label="Download file"
+            title={l10n('Download file')}
+            aria-label={l10n('Download file')}
           >
             <Download size={19} />
           </button>
@@ -298,15 +299,21 @@ function DocumentPreviewContent({
                 />
               </svg>
             </div>
-            <p className="text-sm font-medium text-gray-300">Loading and verifying document...</p>
-            <p className="text-xs text-gray-500">Secure parsing directly in your browser</p>
+            <p className="text-sm font-medium text-gray-300">
+              {l10n('Loading and verifying document...')}
+            </p>
+            <p className="text-xs text-gray-500">
+              {l10n('Secure parsing directly in your browser')}
+            </p>
           </div>
         )}
 
         {error && !isLoading && (
           <div className="flex flex-col items-center justify-center h-full max-w-md p-6 text-center my-auto bg-white/5 border border-white/10 rounded-2xl">
             <AlertCircle size={44} className="text-rose-400 mb-3" />
-            <h3 className="text-base font-semibold text-white mb-1">Cannot Preview Document</h3>
+            <h3 className="text-base font-semibold text-white mb-1">
+              {l10n('Cannot Preview Document')}
+            </h3>
             <p className="text-xs text-gray-300 mb-5 leading-relaxed">{error}</p>
             <button
               type="button"
@@ -314,7 +321,10 @@ function DocumentPreviewContent({
               className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg transition-all active:scale-95 cursor-pointer"
             >
               <Download size={15} />
-              <span>Download file ({fileName})</span>
+              <span>
+                {l10n('Download file (')}
+                {fileName})
+              </span>
             </button>
           </div>
         )}
@@ -393,8 +403,10 @@ function DocumentPreviewContent({
             {docData.type === 'text' && (
               <div className="w-full max-w-4xl bg-[#1e1e2e] text-[#cdd6f4] rounded-2xl shadow-2xl border border-white/10 overflow-hidden my-2 select-text font-mono text-xs sm:text-sm">
                 <div className="px-4 py-2 bg-black/40 border-b border-white/10 flex items-center justify-between text-xs text-gray-400">
-                  <span>{docData.lines.length} lines</span>
-                  <span>UTF-8</span>
+                  <span>
+                    {docData.lines.length} {l10n('lines')}
+                  </span>
+                  <span>{l10n('UTF-8')}</span>
                 </div>
                 <div className="p-4 sm:p-6 overflow-x-auto max-h-[74vh] custom-scrollbar flex gap-4 leading-relaxed">
                   <div className="text-gray-500 select-none text-right font-mono pr-3 border-r border-white/10 shrink-0">
@@ -430,8 +442,8 @@ function DocumentPreviewContent({
               disabled={currentPage <= 1}
               onClick={handlePrevPage}
               className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-white/15 text-gray-200 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer active:scale-95"
-              title="Previous page"
-              aria-label="Previous page"
+              title={l10n('Previous page')}
+              aria-label={l10n('Previous page')}
             >
               <ChevronLeft size={15} />
             </button>
@@ -450,8 +462,8 @@ function DocumentPreviewContent({
                   if (e.key === 'Enter') handlePageInputCommit();
                 }}
                 className="w-9 sm:w-11 text-center py-0.5 rounded-md bg-white/10 text-white font-semibold outline-none focus:ring-1 focus:ring-purple-400 text-xs sm:text-sm"
-                aria-label="Current page"
-                title="Enter page number"
+                aria-label={l10n('Current page')}
+                title={l10n('Enter page number')}
               />
               <span className="text-gray-400 font-normal">/</span>
               <span className="px-1.5 py-0.5 rounded-md text-white font-semibold">
@@ -464,8 +476,8 @@ function DocumentPreviewContent({
               disabled={currentPage >= totalPages}
               onClick={handleNextPage}
               className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-white/15 text-gray-200 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer active:scale-95"
-              title="Next page"
-              aria-label="Next page"
+              title={l10n('Next page')}
+              aria-label={l10n('Next page')}
             >
               <ChevronRight size={15} />
             </button>
@@ -477,8 +489,8 @@ function DocumentPreviewContent({
               type="button"
               onClick={handleZoomOut}
               className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/15 text-gray-200 hover:text-white transition-colors cursor-pointer active:scale-95"
-              title="Zoom out (−)"
-              aria-label="Zoom out"
+              title={l10n('Zoom out (−)')}
+              aria-label={l10n('Zoom out')}
             >
               <ZoomOut size={16} />
             </button>
@@ -487,8 +499,8 @@ function DocumentPreviewContent({
               type="button"
               onClick={handleZoomReset}
               className="px-2 py-0.5 rounded-full hover:bg-white/15 text-gray-200 hover:text-white text-xs font-medium transition-colors cursor-pointer"
-              title="Reset zoom (100%)"
-              aria-label="Reset zoom"
+              title={l10n('Reset zoom (100%)')}
+              aria-label={l10n('Reset zoom')}
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -497,8 +509,8 @@ function DocumentPreviewContent({
               type="button"
               onClick={handleZoomIn}
               className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/15 text-gray-200 hover:text-white transition-colors cursor-pointer active:scale-95"
-              title="Zoom in (+)"
-              aria-label="Zoom in"
+              title={l10n('Zoom in (+)')}
+              aria-label={l10n('Zoom in')}
             >
               <ZoomIn size={16} />
             </button>

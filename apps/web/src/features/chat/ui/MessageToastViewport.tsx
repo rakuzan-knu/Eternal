@@ -10,6 +10,7 @@ import { ConversationView } from '../../../entities/chat/model/types';
 import { chatApi } from '../api/chatApi';
 
 import { useNotificationSettingsStore } from '@/entities/notification';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function MessageToastViewport() {
   const navigate = useNavigate();
@@ -60,7 +61,7 @@ export default function MessageToastViewport() {
           onClick={dismissAll}
           className="pointer-events-auto h-9 px-4 rounded-2xl border border-black/10 dark:border-white/[0.15] glass-modal text-xs font-semibold text-gray-800 dark:text-white/90 shadow-[0_10px_25px_rgba(0,0,0,0.15),inset_0_1px_1px_rgba(255,255,255,0.2)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl transition-all duration-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white hover:border-black/20 dark:hover:border-white/20 active:scale-95 mx-auto"
         >
-          Dismiss all
+          {l10n('Dismiss all')}
         </button>
       )}
 
@@ -109,17 +110,17 @@ export default function MessageToastViewport() {
 
           {toast.linkUrl && (
             <span className="flex-shrink-0 text-[11px] font-semibold text-purple-600 dark:text-purple-400 group-hover:underline pr-4">
-              View
+              {l10n('View')}
             </span>
           )}
 
           <div className="absolute right-3.5 top-3 flex items-center gap-1.5">
             <span className="text-[10px] font-medium text-gray-400 dark:text-white/40 select-none">
-              now
+              {l10n('now')}
             </span>
             <button
               type="button"
-              aria-label="Close notification"
+              aria-label={l10n('Close notification')}
               onClick={(e) => {
                 e.stopPropagation();
                 removeToast(toast.id);

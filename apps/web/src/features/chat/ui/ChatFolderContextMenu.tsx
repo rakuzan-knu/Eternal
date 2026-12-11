@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckCheck, Pencil, Trash2 } from 'lucide-react';
 import { ChatFolder } from '../model/useChatFoldersStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChatFolderContextMenuProps {
   folder: ChatFolder;
@@ -43,14 +44,14 @@ export default function ChatFolderContextMenu({
       style={{ left: x, top: y }}
     >
       <button className={itemClass} onClick={onEdit}>
-        <Pencil size={17} /> Edit folder
+        <Pencil size={17} /> {l10n('Edit folder')}
       </button>
       <button className={itemClass} onClick={onMarkRead}>
-        <CheckCheck size={17} /> Mark all as read
+        <CheckCheck size={17} /> {l10n('Mark all as read')}
       </button>
       {!folder.isSystem && (
         <button className={`${itemClass} text-red-400 hover:bg-red-500/10`} onClick={onDelete}>
-          <Trash2 size={17} /> Delete
+          <Trash2 size={17} /> {l10n('Delete')}
         </button>
       )}
     </div>,

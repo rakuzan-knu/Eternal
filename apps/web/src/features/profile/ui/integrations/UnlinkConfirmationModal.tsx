@@ -1,5 +1,6 @@
 import React from 'react';
 import { Unlink } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface UnlinkConfirmationModalProps {
   isOpen: boolean;
@@ -30,11 +31,15 @@ export const UnlinkConfirmationModal: React.FC<UnlinkConfirmationModalProps> = (
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-base font-bold text-white">Disconnect {platformName}?</h3>
+          <h3 className="text-base font-bold text-white">
+            {l10n('Disconnect')} {platformName}?
+          </h3>
           <p className="text-xs text-gray-400 leading-relaxed">
-            Are you sure you want to disconnect your{' '}
-            <span className="text-white font-semibold">{platformName}</span> account? Your showcase
-            widgets and live stats for this platform will no longer appear on your profile.
+            {l10n('Are you sure you want to disconnect your')}{' '}
+            <span className="text-white font-semibold">{platformName}</span>{' '}
+            {l10n(
+              'account? Your showcase widgets and live stats for this platform will no longer appear on your profile.',
+            )}
           </p>
         </div>
 
@@ -44,14 +49,14 @@ export const UnlinkConfirmationModal: React.FC<UnlinkConfirmationModalProps> = (
             onClick={onCancel}
             className="flex-1 py-2.5 rounded-xl bg-white/6 hover:bg-white/12 text-gray-300 hover:text-white font-semibold text-xs transition-all cursor-pointer"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
           <button
             type="button"
             onClick={onConfirm}
             className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 transition-all cursor-pointer active:scale-95"
           >
-            Unlink
+            {l10n('Unlink')}
           </button>
         </div>
       </div>

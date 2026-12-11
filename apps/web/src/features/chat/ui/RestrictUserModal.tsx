@@ -3,6 +3,7 @@ import { X, ShieldAlert } from 'lucide-react';
 import Modal from '../../../shared/ui/Modal';
 import { useMessageToastStore } from '@/shared/model/useMessageToastStore';
 import { chatApi } from '../api/chatApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface RestrictUserModalProps {
   userId: string;
@@ -39,7 +40,9 @@ export default function RestrictUserModal({ userId, onClose }: RestrictUserModal
               <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
                 <ShieldAlert size={16} />
               </div>
-              <h3 className="text-base font-bold text-white tracking-tight">Restrict Account</h3>
+              <h3 className="text-base font-bold text-white tracking-tight">
+                {l10n('Restrict Account')}
+              </h3>
             </div>
             <button
               type="button"
@@ -51,8 +54,9 @@ export default function RestrictUserModal({ userId, onClose }: RestrictUserModal
           </div>
 
           <p className="text-xs text-gray-300 mb-4 leading-relaxed">
-            Restricting limits unwanted interactions without them knowing. Their chats will be moved
-            to restricted accounts and will not notify you.
+            {l10n(
+              'Restricting limits unwanted interactions without them knowing. Their chats will be moved to restricted accounts and will not notify you.',
+            )}
           </p>
 
           <div className="flex items-center justify-end gap-2.5">
@@ -61,14 +65,14 @@ export default function RestrictUserModal({ userId, onClose }: RestrictUserModal
               onClick={close}
               className="px-4 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white transition-colors"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="button"
               onClick={handleRestrict}
               className="px-5 py-2 rounded-full text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-black shadow-lg shadow-amber-500/20 transition-all active:scale-95"
             >
-              Restrict
+              {l10n('Restrict')}
             </button>
           </div>
         </div>

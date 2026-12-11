@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Modal from '../../../shared/ui/Modal';
 import Avatar from '../../../shared/ui/Avatar';
 import GroupAvatarCollage from '../../../shared/ui/GroupAvatarCollage';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DeleteChatModalProps {
   conversationName: string;
@@ -47,18 +48,18 @@ export default function DeleteChatModal({
                 <Avatar size="sm" src={avatarUrl} decoration={decoration} userId={userId} />
               )}
             </div>
-            <h3 className="text-base font-bold text-white">Delete chat</h3>
+            <h3 className="text-base font-bold text-white">{l10n('Delete chat')}</h3>
           </div>
 
           <p className="text-[14.5px] font-medium text-gray-100 leading-snug mb-2">
             {isGroup ? (
               <>
-                Are you sure you want to delete{' '}
+                {l10n('Are you sure you want to delete')}{' '}
                 <span className="font-semibold text-white">{conversationName}</span>?
               </>
             ) : (
               <>
-                Are you sure you want to delete all message history with{' '}
+                {l10n('Are you sure you want to delete all message history with')}{' '}
                 <span className="font-semibold text-white">{conversationName}</span>?
               </>
             )}
@@ -79,7 +80,7 @@ export default function DeleteChatModal({
                 className="w-4 h-4 rounded border-gray-600 bg-white/5 text-sky-500 focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer accent-sky-500"
               />
               <span className="text-[13.5px] text-gray-300 group-hover:text-white transition-colors">
-                Also delete for {targetName}
+                {l10n('Also delete for')} {targetName}
               </span>
             </label>
           )}
@@ -91,7 +92,7 @@ export default function DeleteChatModal({
               disabled={isLoading}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-sky-400 hover:bg-sky-400/10 transition-colors"
             >
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               type="button"

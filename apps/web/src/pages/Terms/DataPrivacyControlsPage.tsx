@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useLanguageStore } from '../../shared/lib/language/languageStore';
 import { DATA_PRIVACY_CONTROLS_DATA } from '@social-network/shared-content';
+import { l10n } from '@/shared/lib/i18n';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   Sliders: <Sliders className="w-4 h-4" />,
@@ -147,7 +148,7 @@ export const DataPrivacyControlsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07050f] text-white flex flex-col font-sans selection:bg-purple-500 selection:text-white relative">
       <SEOHead
-        title="Data Privacy Controls • Manage Your Data on Eternal"
+        title={l10n('Data Privacy Controls • Manage Your Data on Eternal')}
         description={data.hero.description}
         canonical="/terms/data-privacy-controls"
         structuredData={{
@@ -358,7 +359,7 @@ export const DataPrivacyControlsPage: React.FC = () => {
                   type="button"
                   onClick={handlePrint}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white transition-colors"
-                  title="Print this document"
+                  title={l10n('Print this document')}
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>{tToc.print}</span>
@@ -391,7 +392,7 @@ export const DataPrivacyControlsPage: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-purple-400 uppercase tracking-widest block">
-                      Section {section.number}
+                      {l10n('Section')} {section.number}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
                       {section.title}

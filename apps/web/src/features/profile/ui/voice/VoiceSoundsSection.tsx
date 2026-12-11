@@ -8,6 +8,7 @@ import {
 } from '@/features/chat/lib/soundEffectsEngine';
 import { useSoundSettingsStore } from '@/features/chat/model/useSoundSettingsStore';
 import { useThemeStore } from '@/shared/model/useThemeStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface VoiceSoundsSectionProps {
   onNavigateToNotifications?: () => void;
@@ -91,7 +92,7 @@ export const VoiceSoundsSection: React.FC<VoiceSoundsSectionProps> = ({
       className="flex flex-col gap-4 pt-6 border-t border-black/10 dark:border-white/[0.06]"
     >
       <div>
-        <h3 className="text-xl font-bold text-gray-950 dark:text-white">Sounds</h3>
+        <h3 className="text-xl font-bold text-gray-950 dark:text-white">{l10n('Sounds')}</h3>
       </div>
 
       {/* Top 4 sounds (always visible) */}
@@ -112,7 +113,7 @@ export const VoiceSoundsSection: React.FC<VoiceSoundsSectionProps> = ({
             </span>
             {!isSoundListExpanded && (
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate leading-relaxed">
-                Camera On, Camera Off, Voice Disconnected and other sound settings.
+                {l10n('Camera On, Camera Off, Voice Disconnected and other sound settings.')}
               </p>
             )}
           </div>
@@ -136,7 +137,7 @@ export const VoiceSoundsSection: React.FC<VoiceSoundsSectionProps> = ({
       {/* Related Settings */}
       <div className="pt-3 flex flex-col gap-3">
         <h4 className="text-xs uppercase font-bold tracking-wide text-gray-500 dark:text-gray-400">
-          Related Settings
+          {l10n('Related Settings')}
         </h4>
 
         <div
@@ -159,10 +160,10 @@ export const VoiceSoundsSection: React.FC<VoiceSoundsSectionProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-semibold text-gray-950 dark:text-white">
-                Notifications
+                {l10n('Notifications')}
               </span>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                Enable or disable sounds for new messages and incoming calls.
+                {l10n('Enable or disable sounds for new messages and incoming calls.')}
               </p>
             </div>
           </div>

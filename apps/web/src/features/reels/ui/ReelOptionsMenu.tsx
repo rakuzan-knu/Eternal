@@ -12,6 +12,7 @@ import {
   Check,
 } from 'lucide-react';
 import { SUBTITLE_LANGUAGES, type SubtitleLanguage } from '../lib/reelSubtitles';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface ReelOptionsMenuProps {
   playbackRate: number;
@@ -96,7 +97,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
           updateOpenState(!isOpen);
         }}
         className="p-2 rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/70 hover:scale-105 active:scale-95 transition-all shadow-lg pointer-events-auto cursor-pointer"
-        aria-label="More options"
+        aria-label={l10n('More options')}
       >
         <MoreVertical className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
       </button>
@@ -118,7 +119,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
               >
                 <div className="flex items-center gap-2.5">
                   <Gauge className="w-4 h-4 text-purple-500 dark:text-purple-400" />
-                  <span>Playback Speed</span>
+                  <span>{l10n('Playback Speed')}</span>
                 </div>
                 <div className="flex items-center gap-1 text-gray-400 dark:text-zinc-400">
                   <span className="text-[11px] font-mono">
@@ -136,7 +137,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
               >
                 <div className="flex items-center gap-2.5">
                   <Sliders className="w-4 h-4 text-blue-500 dark:text-blue-400" />
-                  <span>Quality</span>
+                  <span>{l10n('Quality')}</span>
                 </div>
                 <div className="flex items-center gap-1 text-gray-400 dark:text-zinc-400">
                   <span className="text-[11px]">{quality}</span>
@@ -155,10 +156,10 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
               >
                 <div className="flex items-center gap-2.5">
                   <PictureInPicture2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
-                  <span>Floating Player</span>
+                  <span>{l10n('Floating Player')}</span>
                 </div>
                 <span className="text-[10px] text-gray-400 dark:text-zinc-500 uppercase font-bold">
-                  PiP
+                  {l10n('PiP')}
                 </span>
               </button>
 
@@ -170,7 +171,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
               >
                 <div className="flex items-center gap-2.5">
                   <Subtitles className="w-4 h-4 text-pink-500 dark:text-pink-400" />
-                  <span>Subtitles</span>
+                  <span>{l10n('Subtitles')}</span>
                 </div>
                 <div className="flex items-center gap-1 text-gray-400 dark:text-zinc-400">
                   <span className="text-[11px]">
@@ -193,7 +194,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-amber-600 dark:text-amber-300 hover:bg-amber-500/10 transition-colors cursor-pointer"
               >
                 <EyeOff className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-                <span>Not Interested</span>
+                <span>{l10n('Not Interested')}</span>
               </button>
 
               {/* 4.8 Report */}
@@ -206,7 +207,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
               >
                 <Flag className="w-4 h-4 text-red-600 dark:text-red-400" />
-                <span>Report</span>
+                <span>{l10n('Report')}</span>
               </button>
 
               {renderExtraItems?.((icon, label, onClick, variant = 'default') => (
@@ -242,7 +243,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="text-xs font-bold text-gray-900 dark:text-white">
-                  Playback Speed
+                  {l10n('Playback Speed')}
                 </span>
               </div>
               <div className="space-y-0.5">
@@ -282,7 +283,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="text-xs font-bold text-gray-900 dark:text-white">
-                  Video Quality
+                  {l10n('Video Quality')}
                 </span>
               </div>
               <div className="space-y-0.5">
@@ -322,7 +323,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="text-xs font-bold text-gray-900 dark:text-white">
-                  Subtitle Language
+                  {l10n('Subtitle Language')}
                 </span>
               </div>
               <div className="space-y-0.5 max-h-56 overflow-y-auto">

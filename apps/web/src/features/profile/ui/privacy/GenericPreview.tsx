@@ -1,6 +1,7 @@
 import { Clock, Forward, Phone, Mic, MessageSquare, Cake, Users, Lock } from 'lucide-react';
 import type { PrivacyDimension, Visibility } from '../../model/privacyTypes';
 import { strangerLabel } from './strangerLabel';
+import { l10n } from '@/shared/lib/i18n';
 
 const ICONS: Partial<Record<PrivacyDimension, React.ElementType>> = {
   LAST_SEEN: Clock,
@@ -33,7 +34,7 @@ export default function GenericPreview({ dimension, value, hidden }: GenericPrev
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-white">
-          How {value === 'CONTACTS' ? 'subscribers' : 'others'} see it
+          {l10n('How')} {value === 'CONTACTS' ? 'subscribers' : 'others'} {l10n('see it')}
         </p>
         <p className="mt-1 text-xs text-gray-400 leading-relaxed">
           {strangerLabel(dimension, value)}

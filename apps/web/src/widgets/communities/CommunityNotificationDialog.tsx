@@ -11,6 +11,7 @@ import Modal from '@/shared/ui/Modal';
 import { Select } from '@/shared/ui/Select';
 import { useLocale } from '@/shared/lib/language/locale';
 import { communityButton } from './communityStyles';
+import { l10n } from '@/shared/lib/i18n';
 
 const modes = [
   { value: 'ALL', label: 'All messages' },
@@ -76,11 +77,11 @@ export function CommunityNotificationDialog({
       {() => (
         <div className="community-layout-dialog">
           <h2 id={title} className="text-xl font-bold">
-            Notification settings
+            {l10n('Notification settings')}
           </h2>
           {discard && (
             <>
-              <p>Discard your unsaved notification changes?</p>
+              <p>{l10n('Discard your unsaved notification changes?')}</p>
               <div className="flex justify-end gap-3">
                 <button
                   autoFocus
@@ -88,7 +89,7 @@ export function CommunityNotificationDialog({
                   className={communityButton}
                   onClick={() => setDiscard(false)}
                 >
-                  Keep editing
+                  {l10n('Keep editing')}
                 </button>
                 <button
                   type="button"
@@ -102,14 +103,14 @@ export function CommunityNotificationDialog({
                     }
                   }}
                 >
-                  Discard changes
+                  {l10n('Discard changes')}
                 </button>
               </div>
             </>
           )}
           <div hidden={discard}>
             <Select
-              aria-label="Notification settings for"
+              aria-label={l10n('Notification settings for')}
               value={scope}
               disabled={pending}
               options={[
@@ -124,26 +125,28 @@ export function CommunityNotificationDialog({
               }}
             />
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              These preferences apply to your account. Message history and unread counts stay
-              available.
+              {l10n(
+                'These preferences apply to your account. Message history and unread counts stay available.',
+              )}
             </p>
             {preferences.isPending ? (
-              <p role="status">Loading notification settings…</p>
+              <p role="status">{l10n('Loading notification settings…')}</p>
             ) : preferences.isError ? (
               <div role="alert">
                 <p>
-                  Could not load notification settings. Check your connection and access, then try
-                  again.
+                  {l10n(
+                    'Could not load notification settings. Check your connection and access, then try again.',
+                  )}
                 </p>
                 <button
                   type="button"
                   className={communityButton}
                   onClick={() => void preferences.refetch()}
                 >
-                  Try again
+                  {l10n('Try again')}
                 </button>
                 <button type="button" className={communityButton} onClick={close}>
-                  Close
+                  {l10n('Close')}
                 </button>
               </div>
             ) : (
@@ -220,7 +223,7 @@ function NotificationForm({
       }}
     >
       <Select
-        aria-label="Message alerts"
+        aria-label={l10n('Message alerts')}
         value={mode}
         onChange={setMode}
         disabled={mutation.isPending}
@@ -228,12 +231,13 @@ function NotificationForm({
       />
       {channelId ? (
         <p className="text-sm">
-          Use server default follows your server preference. A server mute or an existing chat mute
-          also silences this channel.
+          {l10n(
+            'Use server default follows your server preference. A server mute or an existing chat mute also silences this channel.',
+          )}
         </p>
       ) : (
         <Select
-          aria-label="Mute server"
+          aria-label={l10n('Mute server')}
           value={mute}
           onChange={setMute}
           disabled={mutation.isPending}
@@ -249,17 +253,20 @@ function NotificationForm({
       )}
       {serverMuteActive && data.notificationMutedUntil && (
         <p role="status">
-          Server muted until {new Date(data.notificationMutedUntil).toLocaleString(locale)}.
+          {l10n('Server muted until')}{' '}
+          {new Date(data.notificationMutedUntil).toLocaleString(locale)}.
         </p>
       )}
       <p className="text-sm text-gray-600 dark:text-gray-400">
-        Personal mentions use @username. Global notification, sound and Do Not Disturb settings
-        still apply. Calls keep their existing mute controls.
+        {l10n(
+          'Personal mentions use @username. Global notification, sound and Do Not Disturb settings still apply. Calls keep their existing mute controls.',
+        )}
       </p>
       {mutation.isError && (
         <p role="alert">
-          Could not save notification settings. Your changes are kept; check your connection and
-          access, then try again.
+          {l10n(
+            'Could not save notification settings. Your changes are kept; check your connection and access, then try again.',
+          )}
         </p>
       )}
       <div className="flex justify-end gap-3">
@@ -269,7 +276,7 @@ function NotificationForm({
           disabled={mutation.isPending}
           onClick={onClose}
         >
-          Cancel
+          {l10n('Cancel')}
         </button>
         <button
           type="submit"

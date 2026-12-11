@@ -3,6 +3,7 @@ import { Search, ChevronDown, Heart, X, Store } from 'lucide-react';
 import Tooltip from '@/shared/ui/Tooltip';
 import { isCurrentThemeLight, useThemeStore } from '@/shared/model/useThemeStore';
 import { useWishlistStore } from '../model/useWishlistStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export type ShopCategoryTab =
   | 'featured'
@@ -89,7 +90,7 @@ export function ShopNavbar({
       <div className="flex items-center gap-2 sm:gap-6">
         <div
           className={'flex items-center ' + (isLight ? 'text-zinc-900' : 'text-white/90')}
-          title="Shop"
+          title={l10n('Shop')}
         >
           <Store size={22} className="shrink-0" aria-hidden="true" />
         </div>
@@ -113,7 +114,7 @@ export function ShopNavbar({
                   : 'text-white/70 hover:text-white')
             }
           >
-            Featured
+            {l10n('Featured')}
             {currentCategory === 'featured' && (
               <span
                 className={
@@ -147,7 +148,7 @@ export function ShopNavbar({
                     : 'text-white/70 hover:text-white')
               }
             >
-              <span>Browse</span>
+              <span>{l10n('Browse')}</span>
               <ChevronDown
                 size={14}
                 className={
@@ -208,17 +209,17 @@ export function ShopNavbar({
             aria-hidden="true"
           />
           <input
-            aria-label="Search the Shop"
-            placeholder="Search the Shop"
+            aria-label={l10n('Search the Shop')}
+            placeholder={l10n('Search the Shop')}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="bg-transparent text-sm outline-none w-28 sm:w-48 lg:w-56 text-gray-900 placeholder-zinc-400 dark:text-white dark:placeholder-white/40"
           />
           {search && (
-            <Tooltip label="Clear search" position="bottom">
+            <Tooltip label={l10n('Clear search')} position="bottom">
               <button
                 type="button"
-                aria-label="Clear search"
+                aria-label={l10n('Clear search')}
                 onClick={() => onSearchChange('')}
                 className={
                   'p-0.5 cursor-pointer ' +
@@ -270,11 +271,11 @@ export function ShopNavbar({
 
         {/* Currency balance pill - Perfectly aligned with h-9 */}
         <div className="relative" ref={balanceRef}>
-          <Tooltip label="Shop Balance" position="bottom">
+          <Tooltip label={l10n('Shop Balance')} position="bottom">
             <button
               type="button"
               onClick={() => setBalanceOpen((prev) => !prev)}
-              aria-label="Shop Balance: $0.00"
+              aria-label={l10n('Shop Balance: $0.00')}
               className={
                 'h-9 box-border flex items-center gap-1.5 px-3 rounded-md border text-sm font-semibold select-none cursor-pointer transition-colors backdrop-blur-xl shadow-xs ' +
                 (isLight
@@ -307,13 +308,14 @@ export function ShopNavbar({
                 >
                   $
                 </span>
-                <span className="font-bold text-sm">Shop Balance: $0.00</span>
+                <span className="font-bold text-sm">{l10n('Shop Balance: $0.00')}</span>
               </div>
               <p
                 className={'leading-relaxed mb-4 ' + (isLight ? 'text-zinc-600' : 'text-white/60')}
               >
-                Your internal store wallet balance. Adding funds and direct purchases with dollars
-                will be available in an upcoming release.
+                {l10n(
+                  'Your internal store wallet balance. Adding funds and direct purchases with dollars will be available in an upcoming release.',
+                )}
               </p>
               {/* Action button in brand purple as requested */}
               <button
@@ -321,7 +323,7 @@ export function ShopNavbar({
                 onClick={() => setBalanceOpen(false)}
                 className="w-full py-2 rounded-lg font-semibold text-white bg-[#8b5cf6] hover:bg-[#7c3aed] active:scale-[0.98] transition-all shadow-md shadow-purple-500/20 text-center cursor-pointer"
               >
-                Got it
+                {l10n('Got it')}
               </button>
             </div>
           )}

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ReelProgressBarProps {
   videoRef: React.RefObject<HTMLVideoElement | null>;
@@ -53,7 +54,7 @@ export const ReelProgressBar: React.FC<ReelProgressBarProps> = React.memo(
       <div
         className="absolute bottom-0 inset-x-0 h-1 hover:h-2.5 bg-white/20 z-30 cursor-pointer group transition-all"
         onClick={handleScrubberClick}
-        aria-label="Seek video"
+        aria-label={l10n('Seek video')}
         role="progressbar"
       >
         <div

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Eye, EyeOff, ShieldCheck, Loader2 } from 'lucide-react';
 import { useArchivePasswordStore } from '../model/useArchivePasswordStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ArchivePasswordGateProps {
   onUnlock: () => void;
@@ -103,7 +104,7 @@ export default function ArchivePasswordGate({ onUnlock }: ArchivePasswordGatePro
                 setPasswordValue(e.target.value);
                 setError(null);
               }}
-              placeholder="Password"
+              placeholder={l10n('Password')}
               className="w-full h-11 pl-4 pr-11 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/25 transition-colors"
             />
             <button
@@ -124,7 +125,7 @@ export default function ArchivePasswordGate({ onUnlock }: ArchivePasswordGatePro
                 setConfirm(e.target.value);
                 setError(null);
               }}
-              placeholder="Confirm password"
+              placeholder={l10n('Confirm password')}
               className="w-full h-11 px-4 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/25 transition-colors"
             />
           )}
@@ -153,13 +154,13 @@ export default function ArchivePasswordGate({ onUnlock }: ArchivePasswordGatePro
             disabled={busy}
             className="w-full mt-3 text-xs text-gray-500 hover:text-gray-300 transition-colors disabled:opacity-40"
           >
-            Forgot password? Reset it
+            {l10n('Forgot password? Reset it')}
           </button>
         )}
 
         <p className="flex items-center justify-center gap-1.5 text-[11px] text-gray-600 mt-5">
           <ShieldCheck size={13} />
-          Stored only on this device
+          {l10n('Stored only on this device')}
         </p>
       </form>
     </div>

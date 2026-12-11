@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { getOAuthSessionState, clearOAuthSessionState } from '@/shared/lib/safeSessionStorage';
 import { getApiUrl, getValidAccessToken } from '@/shared/api/httpClient';
+import { l10n } from '@/shared/lib/i18n';
 
 export const OAuthCallbackHandler: React.FC<{ platform?: string }> = ({
   platform: propPlatform,
@@ -129,10 +130,10 @@ export const OAuthCallbackHandler: React.FC<{ platform?: string }> = ({
             </div>
             <div className="flex flex-col gap-1">
               <h3 className="text-base font-bold text-white capitalize">
-                Connecting {effectivePlatform}...
+                {l10n('Connecting')} {effectivePlatform}...
               </h3>
               <p className="text-xs text-gray-400">
-                Verifying authorization and syncing credentials.
+                {l10n('Verifying authorization and syncing credentials.')}
               </p>
             </div>
           </>
@@ -145,10 +146,10 @@ export const OAuthCallbackHandler: React.FC<{ platform?: string }> = ({
             </div>
             <div className="flex flex-col gap-1">
               <h3 className="text-base font-bold text-white capitalize">
-                {effectivePlatform} Connected!
+                {effectivePlatform} {l10n('Connected!')}
               </h3>
               <p className="text-xs text-gray-400">
-                Account successfully verified. Closing window...
+                {l10n('Account successfully verified. Closing window...')}
               </p>
             </div>
           </>
@@ -160,7 +161,7 @@ export const OAuthCallbackHandler: React.FC<{ platform?: string }> = ({
               <AlertCircle size={26} />
             </div>
             <div className="flex flex-col gap-1">
-              <h3 className="text-base font-bold text-white">Authentication Failed</h3>
+              <h3 className="text-base font-bold text-white">{l10n('Authentication Failed')}</h3>
               <p className="text-xs text-gray-400 leading-relaxed">{errorMessage}</p>
             </div>
             <button
@@ -168,7 +169,7 @@ export const OAuthCallbackHandler: React.FC<{ platform?: string }> = ({
               onClick={() => window.close()}
               className="mt-2 px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-bold text-white transition-colors cursor-pointer"
             >
-              Close Window
+              {l10n('Close Window')}
             </button>
           </>
         )}

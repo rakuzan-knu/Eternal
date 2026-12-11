@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary';
@@ -35,7 +36,7 @@ export const Button: React.FC<ButtonProps> = ({
             aria-hidden="true"
             className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin"
           />
-          <span className="sr-only">Loading</span>
+          <span className="sr-only">{l10n('Loading')}</span>
         </>
       ) : (
         children

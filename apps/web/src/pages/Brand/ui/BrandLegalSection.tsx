@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Minus } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 export const BrandLegalSection: React.FC<{
   heading: string;
@@ -109,7 +110,7 @@ export const BrandLegalSection: React.FC<{
                             >
                               {termsLinkText}
                             </Link>{' '}
-                            or{' '}
+                            {l10n('or')}{' '}
                             <Link
                               to="/guidelines"
                               className="text-purple-300 font-bold underline underline-offset-4 hover:text-white transition-colors"

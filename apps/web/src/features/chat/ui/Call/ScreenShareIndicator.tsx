@@ -1,5 +1,6 @@
 import { Monitor, X, Pencil } from 'lucide-react';
 import { useCallStore } from '../../model/callStore';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ScreenShareIndicatorProps {
   onStop: () => void;
@@ -14,12 +15,12 @@ export function ScreenShareIndicator({ onStop }: ScreenShareIndicatorProps) {
     <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/40 backdrop-blur-md shadow-xl text-blue-200 text-xs font-medium animate-fadeIn">
       <div className="flex items-center gap-2">
         <Monitor size={15} className="text-blue-400 animate-pulse" />
-        <span>You are sharing your screen</span>
+        <span>{l10n('You are sharing your screen')}</span>
       </div>
 
       <button
         onClick={() => setIsScreenAnnotationActive(!isScreenAnnotationActive)}
-        title="Live draw & laser pointer over screen"
+        title={l10n('Live draw & laser pointer over screen')}
         aria-label={
           isScreenAnnotationActive ? 'Disable live screen drawing' : 'Enable live screen drawing'
         }
@@ -36,12 +37,12 @@ export function ScreenShareIndicator({ onStop }: ScreenShareIndicatorProps) {
 
       <button
         onClick={onStop}
-        title="Stop sharing screen"
-        aria-label="Stop sharing screen"
+        title={l10n('Stop sharing screen')}
+        aria-label={l10n('Stop sharing screen')}
         className="flex items-center gap-1 bg-blue-500 hover:bg-blue-600 text-white px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer"
       >
         <X size={12} />
-        <span>Stop</span>
+        <span>{l10n('Stop')}</span>
       </button>
     </div>
   );

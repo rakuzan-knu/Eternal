@@ -18,6 +18,7 @@ import { safeJsonLd } from '@/shared/lib/safeJsonLd';
 import { ReelVideoPool } from '@/features/reels/lib/reelVideoPool';
 import { sendDirectMessage } from '@/features/chat';
 import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
+import { l10n } from '@/shared/lib/i18n';
 
 const CreateReelModal = lazy(() =>
   import('@/features/reels/ui/CreateReelModal').then((module) => ({
@@ -318,7 +319,7 @@ export const ReelsPage: React.FC = () => {
   return (
     <div className="relative w-full h-full flex justify-center bg-transparent overflow-hidden select-none">
       {/* Semantic H1 for SEO and Screen Readers (WCAG / A11Y requirement) */}
-      <h1 className="sr-only">Feed of short videos and reels</h1>
+      <h1 className="sr-only">{l10n('Feed of short videos and reels')}</h1>
 
       {/* Schema.org VideoObject JSON-LD Structured Data for Search Engine Indexing */}
       {activeReel && (
@@ -348,10 +349,10 @@ export const ReelsPage: React.FC = () => {
         <button
           onClick={() => setIsCreateModalOpen(true)}
           className="fixed top-3 right-3 sm:top-4 sm:right-4 md:top-auto md:bottom-8 md:right-8 z-40 flex items-center gap-2 p-2.5 sm:px-5 sm:py-3 rounded-full bg-linear-to-r from-pink-600 via-purple-600 to-indigo-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:opacity-90 active:scale-95 transition-all group backdrop-blur-sm cursor-pointer"
-          aria-label="Create Reel"
+          aria-label={l10n('Create Reel')}
         >
           <Plus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-300" />
-          <span className="hidden sm:inline">Create Reel</span>
+          <span className="hidden sm:inline">{l10n('Create Reel')}</span>
         </button>
       )}
 
@@ -362,7 +363,7 @@ export const ReelsPage: React.FC = () => {
           type="button"
           onClick={handleScrollUp}
           disabled={activeReelIndex === 0}
-          aria-label="Previous video"
+          aria-label={l10n('Previous video')}
           className={`w-12 h-12 rounded-full glass-modal border border-black/10 dark:border-white/15 text-gray-800 dark:text-white shadow-xl backdrop-blur-2xl flex items-center justify-center transition-all ${
             activeReelIndex === 0
               ? 'opacity-25 cursor-not-allowed'
@@ -377,7 +378,7 @@ export const ReelsPage: React.FC = () => {
           type="button"
           onClick={handleScrollDown}
           disabled={activeReelIndex >= reels.length - 1}
-          aria-label="Next video"
+          aria-label={l10n('Next video')}
           className={`w-12 h-12 rounded-full glass-modal border border-black/10 dark:border-white/15 text-gray-800 dark:text-white shadow-xl backdrop-blur-2xl flex items-center justify-center transition-all ${
             activeReelIndex >= reels.length - 1
               ? 'opacity-25 cursor-not-allowed'
@@ -392,10 +393,10 @@ export const ReelsPage: React.FC = () => {
       {isLoading ? (
         <div
           role="status"
-          aria-label="Loading reels"
+          aria-label={l10n('Loading reels')}
           className="relative h-full aspect-9/16 max-w-full overflow-hidden rounded-2xl"
         >
-          <span className="sr-only">Loading Reels Feed...</span>
+          <span className="sr-only">{l10n('Loading Reels Feed...')}</span>
           <SkeletonBone className="absolute inset-0 h-full w-full rounded-2xl" />
           <div className="absolute bottom-8 left-5 right-5 space-y-4">
             <div className="flex items-center gap-3">
@@ -408,12 +409,12 @@ export const ReelsPage: React.FC = () => {
         </div>
       ) : isError ? (
         <div className="flex flex-col items-center justify-center h-full gap-3 text-zinc-400">
-          <p className="text-base text-red-400">Could not load reels feed</p>
+          <p className="text-base text-red-400">{l10n('Could not load reels feed')}</p>
           <button
             onClick={() => window.location.reload()}
             className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-xl text-sm font-medium transition-colors cursor-pointer"
           >
-            Retry
+            {l10n('Retry')}
           </button>
         </div>
       ) : reels.length === 0 ? (
@@ -423,10 +424,12 @@ export const ReelsPage: React.FC = () => {
             <Film className="w-10 h-10 text-pink-500" />
           </div>
           <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            No Reels Yet <Sparkles className="w-5 h-5 text-amber-400" />
+            {l10n('No Reels Yet')} <Sparkles className="w-5 h-5 text-amber-400" />
           </h2>
           <p className="text-zinc-400 text-sm mt-2 leading-relaxed">
-            Be the pioneer! Create and upload the very first short vertical video for the community.
+            {l10n(
+              'Be the pioneer! Create and upload the very first short vertical video for the community.',
+            )}
           </p>
           {reelUploadEnabled && (
             <button
@@ -434,7 +437,7 @@ export const ReelsPage: React.FC = () => {
               className="mt-6 px-6 py-3 rounded-2xl bg-linear-to-r from-pink-600 to-indigo-600 text-white font-bold text-sm shadow-lg hover:from-pink-500 hover:to-indigo-500 transition-all flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              Upload First Reel
+              {l10n('Upload First Reel')}
             </button>
           )}
         </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, BarChart2 } from 'lucide-react';
 import { useVotePollMutation } from '../model/useVotePollMutation';
 import { PollData } from '@/entities/post/model/types';
+import { l10n } from '@/shared/lib/i18n';
 
 export function PollDisplay({
   postId,
@@ -30,7 +31,7 @@ export function PollDisplay({
       <div className="flex items-center justify-between text-xs text-gray-400 font-medium px-1 mb-1">
         <span className="flex items-center gap-1.5 text-gray-300 font-semibold">
           <BarChart2 size={14} className="text-purple-400" />
-          Poll
+          {l10n('Poll')}
         </span>
         <span className="text-[11px] text-gray-500">
           {poll.totalVotes} {poll.totalVotes === 1 ? 'vote' : 'votes'}

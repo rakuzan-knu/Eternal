@@ -15,6 +15,7 @@ import { SpotifyBrandIcon, SoundCloudBrandIcon } from '@/shared/ui/BrandIcons';
 import { getSafeSpotifyTrackUrl, isSoundCloudUrl } from '@/shared/lib/spotifyUrl';
 import { useMusicPanelResizer } from '../model/useMusicPanelResizer';
 import { TrackActionMenu } from './TrackActionMenu';
+import { l10n } from '@/shared/lib/i18n';
 
 export const MusicNowPlayingSidebar: React.FC = () => {
   const currentTrack = useSpotifyPlayerStore((s) => s.currentTrack);
@@ -137,12 +138,12 @@ export const MusicNowPlayingSidebar: React.FC = () => {
               ? 'opacity-0 pointer-events-none absolute inset-0'
               : 'opacity-100'
           }`}
-          title="Expand Now Playing panel"
-          aria-label="Expand Now Playing panel"
+          title={l10n('Expand Now Playing panel')}
+          aria-label={l10n('Expand Now Playing panel')}
         >
           <button
             type="button"
-            aria-label="Expand Now Playing panel"
+            aria-label={l10n('Expand Now Playing panel')}
             className="w-full h-16 flex items-center justify-center text-gray-400 group-hover:text-white transition-colors cursor-pointer"
           >
             <ChevronLeft
@@ -190,13 +191,13 @@ export const MusicNowPlayingSidebar: React.FC = () => {
                     : 'w-0 opacity-0 mr-0 -translate-x-3 pointer-events-none'
                 }`}
               >
-                <Tooltip label="Hide Now Playing panel" position="bottom">
+                <Tooltip label={l10n('Hide Now Playing panel')} position="bottom">
                   <button
                     type="button"
                     data-testid="now-playing-collapse-btn"
                     onClick={() => setNowPlayingPanelOpen(false)}
                     className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-                    aria-label="Hide Now Playing panel"
+                    aria-label={l10n('Hide Now Playing panel')}
                   >
                     <PanelRightClose size={18} />
                   </button>
@@ -204,7 +205,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
               </div>
 
               <h3 className="text-sm font-bold text-white tracking-tight truncate transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
-                Now Playing
+                {l10n('Now Playing')}
               </h3>
             </div>
 
@@ -217,7 +218,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
                     : 'w-0 opacity-0 mr-0 scale-90 pointer-events-none'
                 }`}
               >
-                <Tooltip label="More actions" position="bottom">
+                <Tooltip label={l10n('More actions')} position="bottom">
                   <button
                     ref={threeDotsButtonRef}
                     type="button"
@@ -225,7 +226,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
                     data-testid="now-playing-threedots-btn"
                     onClick={handleThreeDotsClick}
                     className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                    aria-label="More actions"
+                    aria-label={l10n('More actions')}
                   >
                     <MoreHorizontal size={18} />
                   </button>
@@ -236,8 +237,8 @@ export const MusicNowPlayingSidebar: React.FC = () => {
                 type="button"
                 onClick={() => setNowPlayingPanelOpen(false)}
                 className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
-                title="Close"
-                aria-label="Close"
+                title={l10n('Close')}
+                aria-label={l10n('Close')}
               >
                 <X size={16} />
               </button>
@@ -248,7 +249,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
           <div
             onContextMenu={(e) => handleTrackContextMenu(e, displayTrack)}
             className="relative aspect-square w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl mb-4 group bg-black/40 cursor-pointer"
-            title="Right-click for options"
+            title={l10n('Right-click for options')}
           >
             {displayTrack.albumArt ? (
               <img
@@ -276,7 +277,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
             <div
               onContextMenu={(e) => handleTrackContextMenu(e, displayTrack)}
               className="min-w-0 cursor-pointer group/title"
-              title="Right-click for options"
+              title={l10n('Right-click for options')}
             >
               <h2 className="text-base font-black text-white truncate leading-tight group-hover/title:underline">
                 {displayTrack.title}
@@ -302,38 +303,38 @@ export const MusicNowPlayingSidebar: React.FC = () => {
           {/* Track Details / Credits Card */}
           <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3 space-y-3 text-xs mb-3">
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
-              <span className="font-bold text-gray-400">Credits</span>
+              <span className="font-bold text-gray-400">{l10n('Credits')}</span>
               <a
                 href={externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white flex items-center gap-1 text-[11px] transition-colors"
               >
-                <span>Open</span>
+                <span>{l10n('Open')}</span>
                 <ExternalLink size={12} />
               </a>
             </div>
 
             <div className="space-y-1.5 text-[11px]">
               <div className="flex items-center justify-between text-gray-400">
-                <span>Source</span>
+                <span>{l10n('Source')}</span>
                 <span className="font-bold text-white flex items-center gap-1">
                   {isSoundCloud ? (
                     <>
                       <SoundCloudBrandIcon size={12} />
-                      SoundCloud
+                      {l10n('SoundCloud')}
                     </>
                   ) : (
                     <>
                       <SpotifyBrandIcon size={12} />
-                      Spotify
+                      {l10n('Spotify')}
                     </>
                   )}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-gray-400">
-                <span>Artist</span>
+                <span>{l10n('Artist')}</span>
                 <span className="text-white truncate max-w-[140px] font-medium">
                   {displayTrack.artist}
                 </span>
@@ -341,7 +342,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
 
               {displayTrack.contextName && (
                 <div className="flex items-center justify-between text-gray-400">
-                  <span>Context</span>
+                  <span>{l10n('Context')}</span>
                   <span className="text-white truncate max-w-[140px] font-medium">
                     {displayTrack.contextName}
                   </span>
@@ -353,13 +354,15 @@ export const MusicNowPlayingSidebar: React.FC = () => {
           {/* Next in Queue Card */}
           <div className="rounded-2xl bg-white/[0.04] border border-white/5 p-3.5 select-none mt-auto">
             <div className="flex items-center justify-between mb-2.5">
-              <h4 className="text-xs font-bold text-white tracking-tight">Next in Queue</h4>
+              <h4 className="text-xs font-bold text-white tracking-tight">
+                {l10n('Next in Queue')}
+              </h4>
               <button
                 type="button"
                 onClick={toggleQueue}
                 className="text-[11px] font-semibold text-gray-400 hover:text-white transition-colors cursor-pointer hover:underline"
               >
-                Open Queue
+                {l10n('Open Queue')}
               </button>
             </div>
 
@@ -393,7 +396,7 @@ export const MusicNowPlayingSidebar: React.FC = () => {
               </div>
             ) : (
               <div className="flex items-center justify-between py-1.5 text-[11px] text-gray-400">
-                <span>Playback queue is empty</span>
+                <span>{l10n('Playback queue is empty')}</span>
               </div>
             )}
           </div>

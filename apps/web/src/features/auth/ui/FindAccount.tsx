@@ -4,6 +4,7 @@ import { Button } from '../../../shared/ui/Button';
 import { FoundUserResponse } from '../model/types';
 import { useAuthMutations } from '../api/useAuth';
 import axios from 'axios';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FindAccountProps {
   onSuccess: (userData: FoundUserResponse) => void;
@@ -66,7 +67,7 @@ export const FindAccount: React.FC<FindAccountProps> = ({ onSuccess }) => {
         <input
           ref={inputRef}
           type="text"
-          aria-label="Email address or phone number"
+          aria-label={l10n('Email address or phone number')}
           autoComplete="username"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
@@ -76,7 +77,7 @@ export const FindAccount: React.FC<FindAccountProps> = ({ onSuccess }) => {
             setInputValue(e.target.value);
             if (error) setError(null);
           }}
-          placeholder="Email or number"
+          placeholder={l10n('Email or number')}
           className={`w-full px-4 py-3 bg-[#121214]/60 rounded-xl border text-sm transition-all focus:outline-none placeholder-neutral-600 ${
             error
               ? 'border-red-500/80 focus:border-red-500 shadow-[0_0_10px_rgba(239,68,68,0.15)] pr-10'
@@ -86,7 +87,7 @@ export const FindAccount: React.FC<FindAccountProps> = ({ onSuccess }) => {
         {inputValue && !isPending && (
           <button
             type="button"
-            aria-label="Clear email address or phone number"
+            aria-label={l10n('Clear email address or phone number')}
             onClick={() => {
               setInputValue('');
               setError(null);
@@ -118,7 +119,7 @@ export const FindAccount: React.FC<FindAccountProps> = ({ onSuccess }) => {
         {isPending ? (
           <>
             <Loader2 size={16} className="animate-spin" />
-            Search account...
+            {l10n('Search account...')}
           </>
         ) : (
           'Continue'

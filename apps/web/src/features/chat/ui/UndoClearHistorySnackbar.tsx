@@ -1,6 +1,7 @@
 import React from 'react';
 import { Eraser, Undo2 } from 'lucide-react';
 import { useClearHistoryUndoStore } from '../model/useClearHistoryUndoStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export function UndoClearHistorySnackbar() {
   const activeUndo = useClearHistoryUndoStore((s) => s.activeUndo);
@@ -37,7 +38,10 @@ export function UndoClearHistorySnackbar() {
         className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 active:scale-95 text-sky-300 hover:text-sky-200 font-semibold text-xs transition-all cursor-pointer border border-sky-500/30"
       >
         <Undo2 size={13} className="shrink-0" />
-        <span>Undo ({activeUndo.remainingSeconds}s)</span>
+        <span>
+          {l10n('Undo (')}
+          {activeUndo.remainingSeconds}s)
+        </span>
       </button>
     </div>
   );

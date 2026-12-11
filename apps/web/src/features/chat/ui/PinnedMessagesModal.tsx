@@ -4,6 +4,7 @@ import Avatar from '../../../shared/ui/Avatar';
 import Modal from '../../../shared/ui/Modal';
 import { MessageView } from '../../../entities/chat/model/types';
 import { formatMessageTime } from '../lib/groupMessagesByDate';
+import { l10n } from '@/shared/lib/i18n';
 
 interface PinnedMessagesModalProps {
   pinnedMessages: MessageView[];
@@ -27,7 +28,7 @@ export default function PinnedMessagesModal({
       {(close) => (
         <div className="bg-[#1c1c20] border border-white/10 rounded-3xl shadow-2xl flex flex-col max-h-[70vh]">
           <div className="flex items-center justify-between px-5 pt-5 pb-4 flex-shrink-0">
-            <h2 className="text-lg font-bold text-white">Pinned messages</h2>
+            <h2 className="text-lg font-bold text-white">{l10n('Pinned messages')}</h2>
             <button
               onClick={close}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
@@ -41,9 +42,11 @@ export default function PinnedMessagesModal({
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center mb-4 animate-popIn">
                 <Pin size={26} className="text-white" />
               </div>
-              <p className="text-base font-semibold text-white mb-1">No pinned messages</p>
+              <p className="text-base font-semibold text-white mb-1">
+                {l10n('No pinned messages')}
+              </p>
               <p className="text-sm text-gray-500">
-                Pinned messages from this chat will show up here.
+                {l10n('Pinned messages from this chat will show up here.')}
               </p>
             </div>
           ) : (
@@ -87,7 +90,7 @@ export default function PinnedMessagesModal({
                   </button>
                   <button
                     onClick={() => onUnpin(message.id)}
-                    title="Unpin"
+                    title={l10n('Unpin')}
                     className="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full text-pink-400 opacity-0 group-hover:opacity-100 hover:bg-white/10 transition-all active:scale-90"
                   >
                     <PinOff size={14} />

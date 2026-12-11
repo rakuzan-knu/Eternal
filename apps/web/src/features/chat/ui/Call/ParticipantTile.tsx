@@ -34,6 +34,7 @@ import { VideoLoader } from './VideoLoader';
 import { ParticipantContextMenu } from './ParticipantContextMenu';
 import { CameraPreviewModal } from './CallDevicePopovers';
 import { TelegramAppleEmoji } from './TelegramAppleEmoji';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ParticipantTileProps {
   user?: UserSnapshot | null;
@@ -137,7 +138,7 @@ export function ParticipantTile({
         icon: localPlayingTrack.albumArt ? (
           <img
             src={localPlayingTrack.albumArt}
-            alt="Album Art"
+            alt={l10n('Album Art')}
             className="w-3.5 h-3.5 rounded-sm object-cover shrink-0"
           />
         ) : (
@@ -547,7 +548,7 @@ export function ParticipantTile({
         {isScreenShare && hasActiveVideoTrack && (
           <div className="flex items-center gap-1.5 bg-rose-600/90 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-rose-400/40 text-[10px] font-bold text-white shadow-lg tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            <span>LIVE • 60 FPS</span>
+            <span>{l10n('LIVE • 60 FPS')}</span>
           </div>
         )}
 
@@ -567,7 +568,7 @@ export function ParticipantTile({
         {!isLocal && zkpProof && (
           <div className="flex items-center gap-1 bg-emerald-500/20 backdrop-blur-md px-2 py-0.5 rounded-full border border-emerald-400/30 text-[10px] font-semibold text-emerald-300 shadow-md">
             <ShieldCheck size={11} className="text-emerald-300" />
-            <span>ZK-Verified</span>
+            <span>{l10n('ZK-Verified')}</span>
           </div>
         )}
       </div>
@@ -690,7 +691,7 @@ export function ParticipantTile({
                 e.stopPropagation();
                 setIsMixerOpen((prev) => !prev);
               }}
-              title="Speaker Audio Mixer (Volume, Pan)"
+              title={l10n('Speaker Audio Mixer (Volume, Pan)')}
               className={`p-1.5 rounded-full backdrop-blur-md border transition-all duration-200 shrink-0 ${
                 isMixerOpen
                   ? 'opacity-100 bg-emerald-500 text-black border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.5)]'
@@ -712,7 +713,7 @@ export function ParticipantTile({
                 const rect = e.currentTarget.getBoundingClientRect();
                 setContextMenuPos({ x: rect.left, y: rect.bottom + 6 });
               }}
-              title="User options"
+              title={l10n('User options')}
               className="p-1.5 rounded-full backdrop-blur-md border transition-all duration-200 opacity-0 group-hover:opacity-100 bg-black/60 text-zinc-300 hover:text-white hover:bg-black/80 border-white/10 shrink-0"
             >
               <MoreHorizontal size={13} />

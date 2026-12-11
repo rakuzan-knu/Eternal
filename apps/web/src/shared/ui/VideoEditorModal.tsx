@@ -27,6 +27,7 @@ import { CHAT_FONTS } from '@/features/chat/model/chatTheme';
 import { preloadTextTabFonts, loadThemeFont } from '@/features/chat/lib/fontLoader';
 import { emojiToUnified, APPLE_PNG_CDN } from '@/features/chat/ui/Call/TelegramAppleEmoji';
 import { exportEditedVideo, getComputedVideoFilter } from './videoEditor/videoExporter';
+import { l10n } from '@/shared/lib/i18n';
 
 export type VideoEditorTab = 'tune' | 'crop' | 'text' | 'draw' | 'stickers';
 export type DrawToolType = 'pen' | 'arrow' | 'marker' | 'neon' | 'eraser';
@@ -1444,18 +1445,18 @@ export default function VideoEditorModal({
             type="button"
             onClick={handleRequestClose}
             className="p-2 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            title="Cancel"
+            title={l10n('Cancel')}
           >
             <X size={20} />
           </button>
 
-          <h1 className="text-base font-bold text-white tracking-wide">Edit</h1>
+          <h1 className="text-base font-bold text-white tracking-wide">{l10n('Edit')}</h1>
 
           <div className="flex items-center gap-1">
             <button
               type="button"
               className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-30 cursor-pointer"
-              title="Undo"
+              title={l10n('Undo')}
               disabled={
                 strokesRef.current.length === 0 && texts.length === 0 && stickers.length === 0
               }
@@ -1479,7 +1480,7 @@ export default function VideoEditorModal({
             <button
               type="button"
               className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-30 cursor-pointer"
-              title="Redo"
+              title={l10n('Redo')}
               disabled={redoStrokesRef.current.length === 0}
               onClick={() => {
                 if (redoStrokesRef.current.length > 0) {
@@ -1535,8 +1536,8 @@ export default function VideoEditorModal({
                     type="button"
                     onClick={togglePlay}
                     className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-xs flex items-center justify-center text-white pointer-events-auto transition-transform active:scale-95 shadow-xl border border-white/20 z-30"
-                    title="Play video"
-                    aria-label="Play video"
+                    title={l10n('Play video')}
+                    aria-label={l10n('Play video')}
                   >
                     <Play size={26} className="ml-1 fill-white" />
                   </button>
@@ -1667,7 +1668,7 @@ export default function VideoEditorModal({
                             setSelectedTextId(null);
                           }}
                           className="absolute -top-2.5 -right-2.5 w-5 h-5 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center text-[10px] shadow cursor-pointer"
-                          title="Delete text"
+                          title={l10n('Delete text')}
                         >
                           ✕
                         </button>
@@ -1725,7 +1726,7 @@ export default function VideoEditorModal({
                             setSelectedStickerId(null);
                           }}
                           className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center text-[10px] shadow cursor-pointer"
-                          title="Delete sticker"
+                          title={l10n('Delete sticker')}
                         >
                           ✕
                         </button>
@@ -1744,7 +1745,7 @@ export default function VideoEditorModal({
                   type="button"
                   onClick={() => setRotation((prev) => (prev + 90) % 360)}
                   className="p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  title="Rotate 90°"
+                  title={l10n('Rotate 90°')}
                 >
                   <RotateCw size={18} />
                 </button>
@@ -1771,7 +1772,7 @@ export default function VideoEditorModal({
                   type="button"
                   onClick={() => setIsFlipped((prev) => !prev)}
                   className="p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  title="Flip"
+                  title={l10n('Flip')}
                 >
                   <FlipHorizontal size={18} />
                 </button>
@@ -1831,7 +1832,7 @@ export default function VideoEditorModal({
                     ? 'text-[#a898f8] bg-[#8774e1]/15'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Tune"
+                title={l10n('Tune')}
               >
                 <Sliders size={20} />
                 {activeTab === 'tune' && (
@@ -1847,7 +1848,7 @@ export default function VideoEditorModal({
                     ? 'text-[#a898f8] bg-[#8774e1]/15'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Crop"
+                title={l10n('Crop')}
               >
                 <Crop size={20} />
                 {activeTab === 'crop' && (
@@ -1863,7 +1864,7 @@ export default function VideoEditorModal({
                     ? 'text-[#a898f8] bg-[#8774e1]/15'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Text"
+                title={l10n('Text')}
               >
                 <Type size={20} />
                 {activeTab === 'text' && (
@@ -1879,7 +1880,7 @@ export default function VideoEditorModal({
                     ? 'text-[#a898f8] bg-[#8774e1]/15'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Draw"
+                title={l10n('Draw')}
               >
                 <Pencil size={20} />
                 {activeTab === 'draw' && (
@@ -1895,7 +1896,7 @@ export default function VideoEditorModal({
                     ? 'text-[#a898f8] bg-[#8774e1]/15'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Stickers"
+                title={l10n('Stickers')}
               >
                 <Smile size={20} />
                 {activeTab === 'stickers' && (
@@ -1912,7 +1913,7 @@ export default function VideoEditorModal({
                   {/* Quality Preset */}
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between text-xs text-gray-300">
-                      <span className="font-semibold">Quality</span>
+                      <span className="font-semibold">{l10n('Quality')}</span>
                       <span className="text-[#a898f8] font-bold">{quality}</span>
                     </div>
                     <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
@@ -1962,7 +1963,7 @@ export default function VideoEditorModal({
               {activeTab === 'crop' && (
                 <div className="flex flex-col gap-3.5">
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    Aspect ratio
+                    {l10n('Aspect ratio')}
                   </div>
 
                   {/* Top 3 Aspect Options: Free, Original, Square */}
@@ -1991,7 +1992,7 @@ export default function VideoEditorModal({
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span>Free</span>
+                      <span>{l10n('Free')}</span>
                     </button>
 
                     {/* 2. Original */}
@@ -2024,7 +2025,7 @@ export default function VideoEditorModal({
                         <circle cx="8.5" cy="8.5" r="1.5" />
                         <path d="M21 15l-5-5L5 21" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <span>Original</span>
+                      <span>{l10n('Original')}</span>
                     </button>
 
                     {/* 3. Square */}
@@ -2055,7 +2056,7 @@ export default function VideoEditorModal({
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span>Square</span>
+                      <span>{l10n('Square')}</span>
                     </button>
                   </div>
 
@@ -2171,7 +2172,7 @@ export default function VideoEditorModal({
                   {/* Font Size Slider */}
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center justify-between text-xs text-gray-300">
-                      <span>Size</span>
+                      <span>{l10n('Size')}</span>
                       <span className="text-[#a898f8]">{fontSize}</span>
                     </div>
                     <input
@@ -2187,8 +2188,10 @@ export default function VideoEditorModal({
                   {/* Font Family Selection */}
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between text-xs font-semibold text-gray-400">
-                      <span>Font</span>
-                      <span className="text-[10px] text-gray-500">{CHAT_FONTS.length} styles</span>
+                      <span>{l10n('Font')}</span>
+                      <span className="text-[10px] text-gray-500">
+                        {CHAT_FONTS.length} {l10n('styles')}
+                      </span>
                     </div>
                     <div className="flex flex-col gap-1 max-h-52 overflow-y-auto custom-scrollbar pr-1">
                       {CHAT_FONTS.map((font) => (
@@ -2217,7 +2220,7 @@ export default function VideoEditorModal({
                   <div className="flex flex-col gap-2 pt-2 border-t border-white/10">
                     <input
                       type="text"
-                      placeholder="Type text..."
+                      placeholder={l10n('Type text...')}
                       value={newTextInput}
                       onChange={(e) => setNewTextInput(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleAddText()}
@@ -2229,7 +2232,7 @@ export default function VideoEditorModal({
                       disabled={!newTextInput.trim()}
                       className="w-full py-2 rounded-xl bg-[#8774e1] text-white text-xs font-semibold hover:bg-[#7763db] transition-colors disabled:opacity-40 cursor-pointer"
                     >
-                      Add Text
+                      {l10n('Add Text')}
                     </button>
                   </div>
                 </div>
@@ -2261,7 +2264,7 @@ export default function VideoEditorModal({
                     <button
                       type="button"
                       onClick={() => setIsColorMixerOpen((p) => !p)}
-                      title="Custom Color"
+                      title={l10n('Custom Color')}
                       className={`w-6 h-6 rounded-full shrink-0 p-0.5 transition-transform cursor-pointer ${
                         isColorMixerOpen
                           ? 'scale-125 ring-2 ring-white shadow-lg'
@@ -2335,7 +2338,7 @@ export default function VideoEditorModal({
                         <div className="w-24 flex flex-col justify-center gap-1.5 text-right font-mono">
                           <div className="flex flex-col">
                             <span className="text-[10px] text-gray-400 uppercase tracking-wider">
-                              HEX
+                              {l10n('HEX')}
                             </span>
                             <input
                               type="text"
@@ -2346,7 +2349,7 @@ export default function VideoEditorModal({
                           </div>
                           <div className="flex flex-col">
                             <span className="text-[10px] text-gray-400 uppercase tracking-wider">
-                              RGB
+                              {l10n('RGB')}
                             </span>
                             <span className="text-[11px] text-gray-200">
                               {pickR}, {pickG}, {pickB}
@@ -2360,7 +2363,7 @@ export default function VideoEditorModal({
                   {/* Brush Size Slider (Colored track with drawColor, matching Screenshot 2) */}
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between text-xs text-gray-300">
-                      <span>Size</span>
+                      <span>{l10n('Size')}</span>
                       <span className="text-gray-400 font-mono text-xs">{drawSize}</span>
                     </div>
                     <input
@@ -2383,7 +2386,7 @@ export default function VideoEditorModal({
 
                   {/* 5 Lifelike Telegram Drawing Tools (matching Screenshot 2) */}
                   <div className="flex flex-col gap-1.5 pt-1">
-                    <div className="text-xs font-semibold text-gray-400 mb-0.5">Tool</div>
+                    <div className="text-xs font-semibold text-gray-400 mb-0.5">{l10n('Tool')}</div>
 
                     {TOOL_CONFIGS.map((t) => {
                       const isSelected = drawTool === t.id;
@@ -2420,7 +2423,7 @@ export default function VideoEditorModal({
                     }}
                     className="w-full py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-medium text-red-300 hover:text-red-200 transition-colors cursor-pointer"
                   >
-                    Clear Drawing
+                    {l10n('Clear Drawing')}
                   </button>
                 </div>
               )}
@@ -2429,7 +2432,7 @@ export default function VideoEditorModal({
               {activeTab === 'stickers' && (
                 <div className="flex flex-col gap-3">
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    Click emoji to add
+                    {l10n('Click emoji to add')}
                   </div>
                   <div className="grid grid-cols-4 gap-2 max-h-80 overflow-y-auto custom-scrollbar pr-1">
                     {EMOJI_STICKERS.map((emoji) => {
@@ -2468,10 +2471,10 @@ export default function VideoEditorModal({
                       ? 'border-purple-500 bg-purple-500/20 text-purple-300'
                       : 'border-white/10 bg-white/5 text-gray-400 hover:text-white'
                   }`}
-                  title="Toggle spoiler"
+                  title={l10n('Toggle spoiler')}
                 >
                   <EyeOff size={14} />
-                  <span>Spoiler</span>
+                  <span>{l10n('Spoiler')}</span>
                 </button>
 
                 <button
@@ -2482,10 +2485,10 @@ export default function VideoEditorModal({
                       ? 'border-blue-500 bg-blue-500/20 text-blue-300'
                       : 'border-white/10 bg-white/5 text-gray-400 hover:text-white'
                   }`}
-                  title="Send as file"
+                  title={l10n('Send as file')}
                 >
                   <FileText size={14} />
-                  <span>As file</span>
+                  <span>{l10n('As file')}</span>
                 </button>
               </div>
 
@@ -2498,7 +2501,7 @@ export default function VideoEditorModal({
                   className="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Check size={16} />
-                  <span>Done</span>
+                  <span>{l10n('Done')}</span>
                 </button>
 
                 <button
@@ -2508,7 +2511,7 @@ export default function VideoEditorModal({
                   className="flex-1 py-2.5 rounded-xl bg-[#8774e1] hover:bg-[#7763db] active:scale-95 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#8774e1]/30 transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Send size={15} />
-                  <span>Send...</span>
+                  <span>{l10n('Send...')}</span>
                 </button>
 
                 {/* Floating Checkmark Icon Button in bottom right corner (Screenshot 2) */}
@@ -2516,7 +2519,7 @@ export default function VideoEditorModal({
                   type="button"
                   onClick={handleSave}
                   disabled={isExporting}
-                  title="Apply changes"
+                  title={l10n('Apply changes')}
                   className="w-10 h-10 rounded-full bg-[#8774e1] hover:bg-[#7763db] active:scale-95 text-white flex items-center justify-center shadow-lg shadow-[#8774e1]/40 shrink-0 transition-transform cursor-pointer disabled:opacity-50"
                 >
                   <Check size={20} className="stroke-[2.5]" />
@@ -2559,10 +2562,10 @@ export default function VideoEditorModal({
             aria-describedby="discard-desc"
           >
             <h2 id="discard-title" className="text-lg font-bold text-white tracking-wide">
-              Discard Changes
+              {l10n('Discard Changes')}
             </h2>
             <p id="discard-desc" className="text-sm text-gray-300 leading-relaxed">
-              Are you sure you want to discard your changes?
+              {l10n('Are you sure you want to discard your changes?')}
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
@@ -2570,7 +2573,7 @@ export default function VideoEditorModal({
                 onClick={() => setIsDiscardModalOpen(false)}
                 className="px-4 py-2 rounded-xl text-xs font-bold tracking-wider text-[#8774e1] hover:text-[#a898f8] hover:bg-[#8774e1]/10 active:scale-95 transition-all cursor-pointer"
               >
-                CANCEL
+                {l10n('CANCEL')}
               </button>
               <button
                 type="button"
@@ -2580,7 +2583,7 @@ export default function VideoEditorModal({
                 }}
                 className="px-4 py-2 rounded-xl text-xs font-bold tracking-wider text-[#8774e1] hover:text-[#a898f8] hover:bg-[#8774e1]/10 active:scale-95 transition-all cursor-pointer"
               >
-                DISCARD
+                {l10n('DISCARD')}
               </button>
             </div>
           </div>
@@ -2592,7 +2595,8 @@ export default function VideoEditorModal({
         <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-md flex flex-col items-center justify-center gap-3 animate-fadeIn">
           <CircularProgress percent={exportProgress} size={64} />
           <span className="text-sm font-semibold text-white tracking-wide">
-            Saving video ({exportProgress}%)...
+            {l10n('Saving video (')}
+            {exportProgress}%)...
           </span>
         </div>
       )}

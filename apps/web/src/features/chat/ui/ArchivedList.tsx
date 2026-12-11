@@ -6,6 +6,7 @@ import OnlineStatusIndicator from '@/shared/ui/OnlineStatusIndicator';
 import { ConversationView } from '../../../entities/chat/model/types';
 import { useArchiveConversation } from '../model/useConversationMutations';
 import { getConversationDisplay, getMessagePreview } from '../lib/getConversationDisplay';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ArchivedListProps {
   conversations: ConversationView[];
@@ -51,7 +52,7 @@ export default function ArchivedList({
         </button>
       )}
       {conversations.length === 0 && (
-        <p className="mt-8 px-4 text-center text-sm text-gray-500">No archived chats</p>
+        <p className="mt-8 px-4 text-center text-sm text-gray-500">{l10n('No archived chats')}</p>
       )}
       {conversations.map((c) => {
         const display = getConversationDisplay(c, currentUserId);
@@ -95,8 +96,8 @@ export default function ArchivedList({
                 e.stopPropagation();
                 archiveConversation.mutate({ conversationId: c.id, archived: false });
               }}
-              title="Unarchive chat"
-              aria-label="Unarchive chat"
+              title={l10n('Unarchive chat')}
+              aria-label={l10n('Unarchive chat')}
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-gray-400 opacity-80 sm:opacity-0 transition-all hover:bg-white/15 hover:text-white group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95"
             >
               <ArchiveRestore size={16} />

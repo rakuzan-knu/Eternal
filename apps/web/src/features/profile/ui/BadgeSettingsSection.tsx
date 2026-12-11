@@ -15,6 +15,7 @@ import {
   getPremiumTierByMonths,
   getContributorTierByCount,
 } from '@/entities/profile/model/badgeTiers';
+import { l10n } from '@/shared/lib/i18n';
 
 interface BadgeSettingsSectionProps {
   avatarPreview?: string | null;
@@ -162,11 +163,12 @@ export function BadgeSettingsSection({
       <div>
         <h3 className="text-xl font-bold tracking-wide flex items-center gap-2 text-gray-950 dark:text-white">
           <Award className="text-purple-600 dark:text-purple-400" size={22} />
-          Profile Badges
+          {l10n('Profile Badges')}
         </h3>
         <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
-          Select one primary badge to be displayed next to your name in posts, messages, and member
-          lists. Click evolving badges to view all 7 tier levels and progress.
+          {l10n(
+            'Select one primary badge to be displayed next to your name in posts, messages, and member lists. Click evolving badges to view all 7 tier levels and progress.',
+          )}
         </p>
       </div>
 
@@ -175,7 +177,7 @@ export function BadgeSettingsSection({
           {activeBanner ? (
             <img
               src={activeBanner}
-              alt="Banner preview"
+              alt={l10n('Banner preview')}
               className="w-full h-full object-cover"
               style={{ objectPosition: `50% ${bannerPos}%` }}
             />
@@ -184,7 +186,7 @@ export function BadgeSettingsSection({
           )}
           <div className="absolute top-3 right-3 flex items-center gap-2">
             <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-black/60 text-purple-300 border border-purple-500/30 backdrop-blur-md font-medium">
-              Live Preview
+              {l10n('Live Preview')}
             </span>
           </div>
         </div>
@@ -220,7 +222,7 @@ export function BadgeSettingsSection({
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-300">
-            Your Available Badges:
+            {l10n('Your Available Badges:')}
           </h4>
           {draftPrimaryBadge && (
             <button
@@ -229,7 +231,7 @@ export function BadgeSettingsSection({
               className="flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400 hover:text-red-500 dark:hover:text-red-300 hover:bg-red-500/10 px-3 py-1.5 rounded-xl border border-red-500/25 dark:border-red-500/20 transition-all duration-200"
             >
               <Trash2 size={13} />
-              Remove Badge
+              {l10n('Remove Badge')}
             </button>
           )}
         </div>
@@ -279,7 +281,7 @@ export function BadgeSettingsSection({
                             if (isContributor) setIsContributorModalOpen(true);
                           }}
                           className="text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-300 p-0.5 transition-colors"
-                          title="View 7 Tier Levels"
+                          title={l10n('View 7 Tier Levels')}
                         >
                           <Info size={14} />
                         </button>
@@ -306,11 +308,12 @@ export function BadgeSettingsSection({
             </div>
             <div className="flex flex-col gap-1 max-w-sm">
               <h5 className="text-base font-bold text-gray-950 dark:text-white">
-                No Badges Unlocked Yet
+                {l10n('No Badges Unlocked Yet')}
               </h5>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                You haven't earned or unlocked any profile badges yet. Badges can be unlocked by
-                subscribing to Premium, contributing code, or participating on the platform.
+                {l10n(
+                  "You haven't earned or unlocked any profile badges yet. Badges can be unlocked by subscribing to Premium, contributing code, or participating on the platform.",
+                )}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -319,14 +322,14 @@ export function BadgeSettingsSection({
                 onClick={() => setIsPremiumModalOpen(true)}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-600 dark:text-purple-300 text-xs font-semibold transition"
               >
-                <Sparkles size={14} /> Preview Premium Badges
+                <Sparkles size={14} /> {l10n('Preview Premium Badges')}
               </button>
               <button
                 type="button"
                 onClick={() => setIsContributorModalOpen(true)}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-semibold transition"
               >
-                <GitPullRequest size={14} /> Preview Contributor Badges
+                <GitPullRequest size={14} /> {l10n('Preview Contributor Badges')}
               </button>
             </div>
           </div>

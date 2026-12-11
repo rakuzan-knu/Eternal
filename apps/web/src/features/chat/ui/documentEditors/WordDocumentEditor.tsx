@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { exportDocxToFile } from '../../lib/documentExporters';
 import { DocxPageSettings } from '../../lib/documentParsers';
+import { l10n } from '@/shared/lib/i18n';
 
 interface WordDocumentEditorProps {
   initialPages: string[];
@@ -1314,7 +1315,7 @@ export default function WordDocumentEditor({
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleUndo}
               className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer active:scale-95"
-              title="Undo (Ctrl+Z)"
+              title={l10n('Undo (Ctrl+Z)')}
             >
               <Undo size={15} />
             </button>
@@ -1324,7 +1325,7 @@ export default function WordDocumentEditor({
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleRedo}
               className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer active:scale-95"
-              title="Redo (Ctrl+Y)"
+              title={l10n('Redo (Ctrl+Y)')}
             >
               <Redo size={15} />
             </button>
@@ -1337,7 +1338,7 @@ export default function WordDocumentEditor({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => setIsFontFamilyOpen((prev) => !prev)}
               className="flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-white/10 text-xs font-medium text-gray-200 transition-colors cursor-pointer"
-              title="Font"
+              title={l10n('Font')}
             >
               <span className="truncate max-w-[100px]">{selectedFontFamily}</span>
               <ChevronDown size={12} className="text-gray-400" />
@@ -1376,7 +1377,7 @@ export default function WordDocumentEditor({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => setIsFontSizeOpen((prev) => !prev)}
               className="flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-white/10 text-xs font-medium text-gray-200 transition-colors cursor-pointer"
-              title="Font size"
+              title={l10n('Font size')}
             >
               <span>{selectedFontSize.replace(' (Word)', '')}</span>
               <ChevronDown size={12} className="text-gray-400" />
@@ -1415,7 +1416,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('formatBlock', '<p>')}
             className="px-1.5 py-1 rounded-lg hover:bg-white/10 text-gray-300 font-semibold text-[11px] transition-colors cursor-pointer"
-            title="Normal text (Paragraph)"
+            title={l10n('Normal text (Paragraph)')}
           >
             P
           </button>
@@ -1424,7 +1425,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('formatBlock', '<h1>')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Heading 1 (H1)"
+            title={l10n('Heading 1 (H1)')}
           >
             <Heading1 size={16} />
           </button>
@@ -1433,7 +1434,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('formatBlock', '<h2>')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Heading 2 (H2)"
+            title={l10n('Heading 2 (H2)')}
           >
             <Heading2 size={16} />
           </button>
@@ -1442,7 +1443,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('formatBlock', '<h3>')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Heading 3 (H3)"
+            title={l10n('Heading 3 (H3)')}
           >
             <Heading3 size={16} />
           </button>
@@ -1455,7 +1456,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('bold')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Bold (Ctrl+B)"
+            title={l10n('Bold (Ctrl+B)')}
           >
             <Bold size={15} />
           </button>
@@ -1464,7 +1465,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('italic')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Italic (Ctrl+I)"
+            title={l10n('Italic (Ctrl+I)')}
           >
             <Italic size={15} />
           </button>
@@ -1473,7 +1474,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('underline')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Underline (Ctrl+U)"
+            title={l10n('Underline (Ctrl+U)')}
           >
             <Underline size={15} />
           </button>
@@ -1482,7 +1483,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('strikeThrough')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Strikethrough"
+            title={l10n('Strikethrough')}
           >
             <Strikethrough size={15} />
           </button>
@@ -1514,7 +1515,7 @@ export default function WordDocumentEditor({
                   setIsHighlightPickerOpen(false);
                 }}
                 className="p-1 hover:bg-white/15 rounded text-gray-400 hover:text-white cursor-pointer"
-                title="Text color palette"
+                title={l10n('Text color palette')}
               >
                 <ChevronDown size={11} />
               </button>
@@ -1537,7 +1538,7 @@ export default function WordDocumentEditor({
                 <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                   <span className="text-xs font-semibold text-gray-200 flex items-center gap-1.5">
                     <Palette size={13} className="text-purple-400" />
-                    <span>Text color</span>
+                    <span>{l10n('Text color')}</span>
                   </span>
                   <button
                     type="button"
@@ -1545,7 +1546,7 @@ export default function WordDocumentEditor({
                     onClick={() => applyTextColor('#1e293b')}
                     className="text-[11px] text-gray-400 hover:text-purple-300 underline cursor-pointer"
                   >
-                    Auto
+                    {l10n('Auto')}
                   </button>
                 </div>
 
@@ -1572,7 +1573,9 @@ export default function WordDocumentEditor({
 
                 {/* Custom Color Native Picker */}
                 <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-[11px] text-gray-300 font-medium">More colors...</span>
+                  <span className="text-[11px] text-gray-300 font-medium">
+                    {l10n('More colors...')}
+                  </span>
                   <label className="flex items-center gap-1.5 cursor-pointer">
                     <input
                       type="color"
@@ -1611,7 +1614,7 @@ export default function WordDocumentEditor({
                   setIsTextColorPickerOpen(false);
                 }}
                 className="p-1 hover:bg-white/15 rounded text-gray-400 hover:text-white cursor-pointer"
-                title="Highlight color palette"
+                title={l10n('Highlight color palette')}
               >
                 <ChevronDown size={11} />
               </button>
@@ -1634,7 +1637,7 @@ export default function WordDocumentEditor({
                 <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                   <span className="text-xs font-semibold text-gray-200 flex items-center gap-1.5">
                     <Highlighter size={13} className="text-yellow-400" />
-                    <span>Highlight color</span>
+                    <span>{l10n('Highlight color')}</span>
                   </span>
                   <button
                     type="button"
@@ -1642,7 +1645,7 @@ export default function WordDocumentEditor({
                     onClick={() => applyHighlightColor('transparent')}
                     className="text-[11px] text-gray-400 hover:text-rose-300 underline cursor-pointer"
                   >
-                    Reset
+                    {l10n('Reset')}
                   </button>
                 </div>
 
@@ -1673,7 +1676,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => applyAlignment('left')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Align left (Ctrl+L)"
+            title={l10n('Align left (Ctrl+L)')}
           >
             <AlignLeft size={15} />
           </button>
@@ -1682,7 +1685,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => applyAlignment('center')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Center (Ctrl+E)"
+            title={l10n('Center (Ctrl+E)')}
           >
             <AlignCenter size={15} />
           </button>
@@ -1691,7 +1694,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => applyAlignment('right')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Align right (Ctrl+R)"
+            title={l10n('Align right (Ctrl+R)')}
           >
             <AlignRight size={15} />
           </button>
@@ -1700,7 +1703,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => applyAlignment('justify')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Justify (Ctrl+J)"
+            title={l10n('Justify (Ctrl+J)')}
           >
             <AlignJustify size={15} />
           </button>
@@ -1713,7 +1716,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('insertUnorderedList')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Bullet list"
+            title={l10n('Bullet list')}
           >
             <List size={15} />
           </button>
@@ -1722,7 +1725,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('insertOrderedList')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Numbered list"
+            title={l10n('Numbered list')}
           >
             <ListOrdered size={15} />
           </button>
@@ -1731,7 +1734,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('outdent')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Decrease indent"
+            title={l10n('Decrease indent')}
           >
             <Outdent size={15} />
           </button>
@@ -1740,7 +1743,7 @@ export default function WordDocumentEditor({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => execFormat('indent')}
             className="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 transition-colors cursor-pointer"
-            title="Increase indent"
+            title={l10n('Increase indent')}
           >
             <Indent size={15} />
           </button>
@@ -1755,10 +1758,10 @@ export default function WordDocumentEditor({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => handleExport('save')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
-              title="Save document"
+              title={l10n('Save document')}
             >
               <Save size={14} />
-              <span>Save</span>
+              <span>{l10n('Save')}</span>
             </button>
           )}
 
@@ -1769,10 +1772,10 @@ export default function WordDocumentEditor({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => handleExport('send')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white text-xs font-semibold shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
-              title="Send to chat"
+              title={l10n('Send to chat')}
             >
               <Send size={13} />
-              <span>Send</span>
+              <span>{l10n('Send')}</span>
             </button>
           )}
         </div>
@@ -1827,7 +1830,7 @@ export default function WordDocumentEditor({
             {/* Top Sheet Header Indicator */}
             <div className="absolute top-3 right-5 flex items-center gap-2 text-gray-400 select-none text-[11px] font-sans z-10">
               <span>
-                Page {pIdx + 1} of {pageCount}
+                {l10n('Page')} {pIdx + 1} {l10n('of')} {pageCount}
               </span>
               {pageCount > 1 && (
                 <button
@@ -1835,7 +1838,7 @@ export default function WordDocumentEditor({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => handleDeletePage(pIdx)}
                   className="p-1 rounded hover:bg-rose-100 text-rose-500 transition-colors cursor-pointer"
-                  title="Delete this page"
+                  title={l10n('Delete this page')}
                 >
                   <Trash2 size={13} />
                 </button>

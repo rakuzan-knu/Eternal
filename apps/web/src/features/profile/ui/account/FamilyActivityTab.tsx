@@ -24,6 +24,7 @@ import {
   FamilyActivitySummary,
   FamilyActivitySummaryResponse,
 } from '../../model/familyCenterTypes';
+import { l10n } from '@/shared/lib/i18n';
 
 interface FamilyActivityTabProps {
   isTeen: boolean;
@@ -75,13 +76,14 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </h2>
 
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              We built Family Center to give you more insight into your teen's platform activity and
-              help you practice positive digital habits together.{' '}
+              {l10n(
+                "We built Family Center to give you more insight into your teen's platform activity and help you practice positive digital habits together.",
+              )}{' '}
               <Link
                 to="/safety-family-center"
                 className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline inline-flex items-center gap-0.5 ml-1"
               >
-                Learn more
+                {l10n('Learn more')}
               </Link>
             </p>
 
@@ -95,7 +97,7 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
                 }}
                 className="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2 group"
               >
-                <span>Get Started</span>
+                <span>{l10n('Get Started')}</span>
                 <ArrowRight
                   size={16}
                   className="group-hover:translate-x-1 transition-transform text-white"
@@ -114,7 +116,7 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
 
             <img
               src="/images/family-center/family_activity_hero_clean.png"
-              alt="Mascot and Mentor reading glowing book"
+              alt={l10n('Mascot and Mentor reading glowing book')}
               className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 hover:scale-105"
             />
           </div>
@@ -126,35 +128,43 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
         <div className={`p-5 rounded-2xl flex flex-col gap-3 ${cardBaseStyle}`}>
           <div className="flex items-center gap-2 text-gray-950 dark:text-white font-bold text-sm">
             <Sparkles size={16} className="text-gray-950 dark:text-white" />
-            <span>Your 7-day activity overview (what parents see)</span>
+            <span>{l10n('Your 7-day activity overview (what parents see)')}</span>
           </div>
           <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-            In accordance with platform transparency standards, you see the exact same activity data
-            your parent or guardian sees. The content of your private messages and calls remains
-            strictly confidential.
+            {l10n(
+              'In accordance with platform transparency standards, you see the exact same activity data your parent or guardian sees. The content of your private messages and calls remains strictly confidential.',
+            )}
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col">
-              <span className="text-[11px] text-gray-500 dark:text-gray-400">New friends</span>
+              <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                {l10n('New friends')}
+              </span>
               <span className="text-lg font-bold text-gray-900 dark:text-white">
                 +{summary?.newFriendsCount ?? 0}
               </span>
             </div>
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col">
-              <span className="text-[11px] text-gray-500 dark:text-gray-400">Active chats</span>
+              <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                {l10n('Active chats')}
+              </span>
               <span className="text-lg font-bold text-gray-900 dark:text-white">
                 {summary?.messagingUsersCount ?? 0}
               </span>
             </div>
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col">
-              <span className="text-[11px] text-gray-500 dark:text-gray-400">Call duration</span>
+              <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                {l10n('Call duration')}
+              </span>
               <span className="text-lg font-bold text-gray-900 dark:text-white">
-                {summary?.voiceVideoMinutes ?? 0} min
+                {summary?.voiceVideoMinutes ?? 0} {l10n('min')}
               </span>
             </div>
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col">
-              <span className="text-[11px] text-gray-500 dark:text-gray-400">Purchases</span>
+              <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                {l10n('Purchases')}
+              </span>
               <span className="text-lg font-bold text-gray-900 dark:text-white">
                 ${summary?.purchaseAmount ?? 0}
               </span>
@@ -172,11 +182,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
           </div>
           <div className="flex flex-col min-w-0">
             <h4 className="text-sm font-bold text-gray-950 dark:text-white">
-              Messages Remain Private
+              {l10n('Messages Remain Private')}
             </h4>
             <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
-              You'll know who your teen connects with without intruding on their private
-              conversations.
+              {l10n(
+                "You'll know who your teen connects with without intruding on their private conversations.",
+              )}
             </p>
           </div>
         </div>
@@ -188,10 +199,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
           </div>
           <div className="flex flex-col min-w-0">
             <h4 className="text-sm font-bold text-gray-950 dark:text-white">
-              Transparent Activity Summaries
+              {l10n('Transparent Activity Summaries')}
             </h4>
             <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
-              You and your teen see the exact same data, ensuring open and honest communication.
+              {l10n(
+                'You and your teen see the exact same data, ensuring open and honest communication.',
+              )}
             </p>
           </div>
         </div>
@@ -202,9 +215,11 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             <QrCode size={20} className="text-gray-950 dark:text-white" />
           </div>
           <div className="flex flex-col min-w-0">
-            <h4 className="text-sm font-bold text-gray-950 dark:text-white">Easy to Connect</h4>
+            <h4 className="text-sm font-bold text-gray-950 dark:text-white">
+              {l10n('Easy to Connect')}
+            </h4>
             <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
-              Connect in seconds by simply scanning the QR code shared by your teen.
+              {l10n('Connect in seconds by simply scanning the QR code shared by your teen.')}
             </p>
           </div>
         </div>
@@ -214,12 +229,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
       <div className="flex flex-col gap-3 pt-2">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-gray-950 dark:text-white">
-            What connected parents can see
+            {l10n('What connected parents can see')}
           </h3>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
-            We want you to stay informed about what your teen is doing on our platform so you can
-            support them. Both of you have access to the same information to foster healthy
-            conversations around digital safety. You will see:
+            {l10n(
+              'We want you to stay informed about what your teen is doing on our platform so you can support them. Both of you have access to the same information to foster healthy conversations around digital safety. You will see:',
+            )}
           </p>
         </div>
 
@@ -230,10 +245,13 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
               <UserPlus size={18} />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-sm font-bold text-gray-950 dark:text-white">New Friends</span>
+              <span className="text-sm font-bold text-gray-950 dark:text-white">
+                {l10n('New Friends')}
+              </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Mutual friendships formed in the past 7 days (when both users mutually follow each
-                other).
+                {l10n(
+                  'Mutual friendships formed in the past 7 days (when both users mutually follow each other).',
+                )}
               </span>
             </div>
           </div>
@@ -248,7 +266,7 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
                 Direct Messaging & Active Conversations
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Includes direct messages and group chats active over the last 7 days.
+                {l10n('Includes direct messages and group chats active over the last 7 days.')}
               </span>
             </div>
           </div>
@@ -263,7 +281,7 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
                 Voice & Video Call Time
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Total duration of calls in direct and group chats (in minutes).
+                {l10n('Total duration of calls in direct and group chats (in minutes).')}
               </span>
             </div>
           </div>
@@ -275,10 +293,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-bold text-gray-950 dark:text-white">
-                Purchase Amount
+                {l10n('Purchase Amount')}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                All purchases made by your teen in USD ($), including store items and subscriptions.
+                {l10n(
+                  'All purchases made by your teen in USD ($), including store items and subscriptions.',
+                )}
               </span>
             </div>
           </div>
@@ -290,11 +310,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-bold text-gray-950 dark:text-white">
-                Received Gifts
+                {l10n('Received Gifts')}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                All gifts received by your teen over the past week, along with sender names and
-                amounts.
+                {l10n(
+                  'All gifts received by your teen over the past week, along with sender names and amounts.',
+                )}
               </span>
             </div>
           </div>
@@ -306,11 +327,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-bold text-gray-950 dark:text-white">
-                Reports Shared by Your Teen
+                {l10n('Reports Shared by Your Teen')}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Only the number of submitted reports is shown. Report text and email alerts are not
-                provided by Family Center.
+                {l10n(
+                  'Only the number of submitted reports is shown. Report text and email alerts are not provided by Family Center.',
+                )}
               </span>
             </div>
           </div>
@@ -321,11 +343,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
       <div className="flex flex-col gap-3 pt-2">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-gray-950 dark:text-white">
-            What connected parents can manage
+            {l10n('What connected parents can manage')}
           </h3>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
-            Connected parents can configure safety controls to help teens explore the platform
-            responsibly.
+            {l10n(
+              'Connected parents can configure safety controls to help teens explore the platform responsibly.',
+            )}
           </p>
         </div>
 
@@ -337,12 +360,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-bold text-gray-950 dark:text-white">
-                Screen Time Limits
+                {l10n('Screen Time Limits')}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Set daily limits for authenticated active minutes and scheduled downtime. Reports,
-                Family Center and data-rights routes remain available; incoming notifications may
-                continue.
+                {l10n(
+                  'Set daily limits for authenticated active minutes and scheduled downtime. Reports, Family Center and data-rights routes remain available; incoming notifications may continue.',
+                )}
               </span>
             </div>
           </div>
@@ -354,11 +377,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-bold text-gray-950 dark:text-white">
-                Spending Limits
+                {l10n('Spending Limits')}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Payments and purchase approvals are unavailable. Spending controls cannot authorize
-                a transaction.
+                {l10n(
+                  'Payments and purchase approvals are unavailable. Spending controls cannot authorize a transaction.',
+                )}
               </span>
             </div>
           </div>
@@ -370,11 +394,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-sm font-bold text-gray-950 dark:text-white">
-                Teen Account Settings
+                {l10n('Teen Account Settings')}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Manage essential safety settings on your teen's account that cannot be modified
-                without parental authorization.
+                {l10n(
+                  "Manage essential safety settings on your teen's account that cannot be modified without parental authorization.",
+                )}
               </span>
             </div>
           </div>
@@ -385,7 +410,7 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
       <div className="flex flex-col gap-3 pt-2">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-gray-950 dark:text-white">
-            What connected parents cannot see
+            {l10n('What connected parents cannot see')}
           </h3>
         </div>
 
@@ -395,10 +420,12 @@ export const FamilyActivityTab: React.FC<FamilyActivityTabProps> = ({
           </div>
           <div className="flex flex-col min-w-0">
             <span className="text-sm font-bold text-red-500 dark:text-red-400">
-              What your teen writes or says
+              {l10n('What your teen writes or says')}
             </span>
             <span className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-              You cannot see the private contents of your teen's messages or listen to their calls.
+              {l10n(
+                "You cannot see the private contents of your teen's messages or listen to their calls.",
+              )}
             </span>
           </div>
         </div>

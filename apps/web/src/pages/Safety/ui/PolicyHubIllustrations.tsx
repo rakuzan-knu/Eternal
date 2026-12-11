@@ -1,4 +1,5 @@
 import React from 'react';
+import { l10n } from '@/shared/lib/i18n';
 
 /**
  * 3D Floating Ban Hammer for Policy Hub Hero
@@ -362,7 +363,7 @@ export const PolicyCardThumbnail: React.FC<{
           fontFamily="system-ui, sans-serif"
           className="uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
         >
-          SAFETY
+          {l10n('SAFETY')}
         </text>
 
         {/* Small Domain Tag */}
@@ -375,7 +376,7 @@ export const PolicyCardThumbnail: React.FC<{
           letterSpacing="0.08em"
           fontFamily="monospace"
         >
-          ETERNAL.COM
+          {l10n('ETERNAL.COM')}
         </text>
 
         {/* 3D App Icon Container / Floating Cube */}

@@ -8,6 +8,7 @@ import { FamilyMembersResponse } from '../../model/familyCenterTypes';
 import { FamilyActivityTab } from './FamilyActivityTab';
 import { MyFamilyTab } from './MyFamilyTab';
 import { FamilySettingsTab } from './FamilySettingsTab';
+import { l10n } from '@/shared/lib/i18n';
 
 export type FamilyCenterTabId = 'activity' | 'my-family' | 'settings';
 
@@ -90,14 +91,14 @@ export const FamilyCenterPanel: React.FC<FamilyCenterPanelProps> = ({
   ];
 
   return (
-    <SlideOverPanel title="Account / Family Center" onClose={onClose} isClosing={isClosing}>
+    <SlideOverPanel title={l10n('Account / Family Center')} onClose={onClose} isClosing={isClosing}>
       <div className="flex flex-col gap-5 p-2 sm:p-4 text-gray-950 dark:text-white max-w-2xl mx-auto">
         {/* User Role Badge */}
         <div className="flex items-center px-1 text-xs">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-semibold text-gray-600 dark:text-gray-300">
-              Your role:{' '}
+              {l10n('Your role:')}{' '}
               <strong className="text-gray-950 dark:text-white">
                 {isTeen ? 'Teen' : 'Parent'}
               </strong>

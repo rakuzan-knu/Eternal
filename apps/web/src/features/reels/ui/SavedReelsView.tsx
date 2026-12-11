@@ -3,6 +3,7 @@ import { Bookmark, ChevronLeft, ChevronRight, Film } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSavedReels } from '../api/reelsApi';
 import { ReelGrid } from './ReelGrid';
+import { l10n } from '@/shared/lib/i18n';
 
 export function SavedReelsView({ userId }: { userId: string }) {
   const [cursors, setCursors] = useState<(string | undefined)[]>([undefined]);
@@ -21,22 +22,22 @@ export function SavedReelsView({ userId }: { userId: string }) {
         </span>
         <div>
           <h2 id="saved-reels-heading" className="text-lg font-bold">
-            Saved reels
+            {l10n('Saved reels')}
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Your private video collection, synced to your account.
+            {l10n('Your private video collection, synced to your account.')}
           </p>
         </div>
       </div>
       {query.isPending ? (
         <p role="status" className="py-8 text-sm text-gray-500">
-          Loading saved reels…
+          {l10n('Loading saved reels…')}
         </p>
       ) : query.isError ? (
         <div role="alert" className="rounded-2xl border border-red-500/20 p-5 space-y-3">
-          <p className="text-sm">Saved reels could not be loaded. Try again.</p>
+          <p className="text-sm">{l10n('Saved reels could not be loaded. Try again.')}</p>
           <button type="button" className={buttonClass} onClick={() => void query.refetch()}>
-            Try again
+            {l10n('Try again')}
           </button>
         </div>
       ) : query.data.data.length ? (
@@ -50,24 +51,29 @@ export function SavedReelsView({ userId }: { userId: string }) {
               : 'Keep the reels you want to revisit'}
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Tap the bookmark on a reel to find it here.
+            {l10n('Tap the bookmark on a reel to find it here.')}
           </p>
           <Link to="/reels" className={buttonClass}>
-            Explore reels
+            {l10n('Explore reels')}
           </Link>
         </div>
       )}
       {(cursors.length > 1 || query.data?.meta.hasNextPage) && (
-        <nav aria-label="Saved reels pages" className="flex items-center justify-between gap-3">
+        <nav
+          aria-label={l10n('Saved reels pages')}
+          className="flex items-center justify-between gap-3"
+        >
           <button
             type="button"
             className={buttonClass}
             disabled={cursors.length === 1 || query.isFetching}
             onClick={() => setCursors((old) => old.slice(0, -1))}
           >
-            <ChevronLeft size={16} aria-hidden="true" /> Previous
+            <ChevronLeft size={16} aria-hidden="true" /> {l10n('Previous')}
           </button>
-          <span className="text-xs text-gray-500">Page {cursors.length}</span>
+          <span className="text-xs text-gray-500">
+            {l10n('Page')} {cursors.length}
+          </span>
           <button
             type="button"
             className={buttonClass}
@@ -76,7 +82,7 @@ export function SavedReelsView({ userId }: { userId: string }) {
               if (nextCursor) setCursors((old) => [...old, nextCursor]);
             }}
           >
-            Next <ChevronRight size={16} aria-hidden="true" />
+            {l10n('Next')} <ChevronRight size={16} aria-hidden="true" />
           </button>
         </nav>
       )}

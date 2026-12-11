@@ -11,6 +11,7 @@ import { ChatFolder } from '../model/useChatFoldersStore';
 import ChatFolderIcon from './ChatFolderIcon';
 import FolderRow from './FolderRow';
 import { useConversations } from '../model/useConversations';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChatFolderModalProps {
   folder?: ChatFolder | null;
@@ -130,7 +131,7 @@ export default function ChatFolderModal({
               <div className="relative flex-1">
                 <div className="flex items-center justify-between">
                   <label className="text-sm font-medium" style={{ color }}>
-                    Folder name
+                    {l10n('Folder name')}
                   </label>
                   <span className="text-[11px] text-gray-500 font-medium">
                     {Array.from(name).length}/12
@@ -162,7 +163,7 @@ export default function ChatFolderModal({
                   />
                 </div>
                 {didTrySubmit && !trimmedName && (
-                  <p className="mt-1 text-xs text-red-400">Folder name is required.</p>
+                  <p className="mt-1 text-xs text-red-400">{l10n('Folder name is required.')}</p>
                 )}
               </div>
             </div>
@@ -170,12 +171,12 @@ export default function ChatFolderModal({
             {isIconPickerOpen && (
               <div className="mx-6 mb-4 rounded-2xl border border-white/10 bg-[#151518]/90 p-4 shadow-xl backdrop-blur-2xl animate-menuIn">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-sm font-semibold text-sky-300">Choose icon</p>
+                  <p className="text-sm font-semibold text-sky-300">{l10n('Choose icon')}</p>
                   <button
                     type="button"
                     onClick={() => setIconPickerOpen(false)}
                     className="flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
-                    aria-label="Close icon picker"
+                    aria-label={l10n('Close icon picker')}
                   >
                     <X size={15} />
                   </button>
@@ -190,7 +191,7 @@ export default function ChatFolderModal({
                     }}
                     className="h-9 rounded-xl bg-white/[0.06] text-xs text-gray-400 hover:bg-white/10"
                   >
-                    None
+                    {l10n('None')}
                   </button>
                   {folderIconOptions.map((item) => (
                     <button
@@ -216,32 +217,32 @@ export default function ChatFolderModal({
 
             <FolderRow
               icon={<Plus size={17} />}
-              title="Included chats"
+              title={l10n('Included chats')}
               action={`${includeIds.length} selected`}
               onClick={() => setSelectionMode('include')}
               color={color}
             />
             <p className="bg-white/[0.035] px-6 py-3 text-sm text-gray-500">
-              Chats and chat types shown in this folder.
+              {l10n('Chats and chat types shown in this folder.')}
             </p>
 
             <FolderRow
               icon={<Minus size={17} />}
-              title="Excluded chats"
+              title={l10n('Excluded chats')}
               action={`${excludeIds.length} selected`}
               onClick={() => setSelectionMode('exclude')}
               color={color}
             />
             <p className="bg-white/[0.035] px-6 py-3 text-sm text-gray-500">
-              Chats that will not be shown in this folder.
+              {l10n('Chats that will not be shown in this folder.')}
             </p>
 
             <div className="px-6 py-4">
               <div className="mb-3 flex items-center justify-between">
                 <p className="font-semibold" style={{ color }}>
-                  Folder color
+                  {l10n('Folder color')}
                 </p>
-                <span className="text-sm text-gray-400">No label</span>
+                <span className="text-sm text-gray-400">{l10n('No label')}</span>
               </div>
               <div className="flex items-center gap-3">
                 {colors.map((item) => (
@@ -266,7 +267,9 @@ export default function ChatFolderModal({
                     <h3 className="font-bold">
                       {selectionMode === 'include' ? 'Include chats' : 'Exclude chats'}
                     </h3>
-                    <span className="text-sm text-gray-500">{selectedIds.length} selected</span>
+                    <span className="text-sm text-gray-500">
+                      {selectedIds.length} {l10n('selected')}
+                    </span>
                   </div>
                   <div className="px-5 pb-3">
                     <div className="relative">
@@ -277,7 +280,7 @@ export default function ChatFolderModal({
                       <input
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search"
+                        placeholder={l10n('Search')}
                         className="h-10 w-full rounded-full border border-white/5 bg-white/[0.06] pl-9 pr-4 text-sm outline-none transition-colors focus:border-white/15"
                       />
                     </div>
@@ -358,7 +361,7 @@ export default function ChatFolderModal({
                       className="font-semibold text-sky-300"
                       onClick={() => setSelectionMode(null)}
                     >
-                      Done
+                      {l10n('Done')}
                     </button>
                   </div>
                 </div>
@@ -368,7 +371,7 @@ export default function ChatFolderModal({
 
           <div className="flex justify-end gap-6 border-t border-white/10 bg-white/[0.025] px-6 py-4">
             <button className="font-semibold text-sky-300" onClick={close}>
-              Cancel
+              {l10n('Cancel')}
             </button>
             <button
               disabled={!trimmedName}

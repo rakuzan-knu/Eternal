@@ -5,6 +5,7 @@ import { useAuthStore } from '@/shared/model/useAuthStore';
 import { useCallStore } from '../../model/callStore';
 import { useWatchTogetherStore } from '../../model/useWatchTogetherStore';
 import { getSocket } from '@/shared/api/socket';
+import { l10n } from '@/shared/lib/i18n';
 
 interface WatchTogetherActivityBannerProps {
   conversationId?: string;
@@ -95,7 +96,9 @@ export function WatchTogetherActivityBanner({
         <div className="min-w-0">
           <p className="text-xs font-semibold text-white truncate flex items-center gap-1.5">
             <span className="text-purple-300">{activeActivity.initiatorName}</span>
-            <span className="font-normal text-neutral-300">started watching video together</span>
+            <span className="font-normal text-neutral-300">
+              {l10n('started watching video together')}
+            </span>
           </p>
           <p className="text-[11px] text-neutral-400 truncate max-w-xs sm:max-w-md">
             {activeActivity.media.title}
@@ -110,15 +113,15 @@ export function WatchTogetherActivityBanner({
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-[0_0_12px_rgba(168,85,247,0.4)] active:scale-95"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
-          <span>Join</span>
+          <span>{l10n('Join')}</span>
         </button>
 
         <button
           type="button"
           onClick={() => dismissActivity(activeActivity.conversationId)}
           className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
-          title="Close"
-          aria-label="Close notification"
+          title={l10n('Close')}
+          aria-label={l10n('Close notification')}
         >
           <X className="w-4 h-4" />
         </button>

@@ -12,6 +12,7 @@ import {
   type DetectedCodeSnippet,
   getTextareaSelectionCoordinates,
 } from '@/shared/lib/editor';
+import { l10n } from '@/shared/lib/i18n';
 
 const MAX_COMMENT_LENGTH = 1000;
 const MAX_TEXTAREA_HEIGHT = 115; // Allows ~4 to 4.5 lines of text comfortably
@@ -371,7 +372,7 @@ export function CommentComposer({
       {replyingTo && (
         <div className="flex items-center justify-between bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-500/30 rounded-xl px-3 py-1.5 mb-2.5 text-xs text-purple-900 dark:text-purple-200 animate-fadeIn">
           <div className="flex items-center gap-1.5 truncate">
-            <span className="text-gray-500 dark:text-gray-400">Replying to</span>
+            <span className="text-gray-500 dark:text-gray-400">{l10n('Replying to')}</span>
             <span className="font-semibold text-purple-700 dark:text-purple-300 truncate">
               @{replyingTo.username}
             </span>
@@ -380,7 +381,7 @@ export function CommentComposer({
             type="button"
             onClick={onCancelReply}
             className="text-purple-700 hover:text-purple-950 dark:text-purple-300 dark:hover:text-white p-0.5 rounded-lg hover:bg-purple-500/10 transition-colors cursor-pointer"
-            title="Cancel reply (Esc)"
+            title={l10n('Cancel reply (Esc)')}
           >
             <X size={14} />
           </button>
@@ -403,7 +404,7 @@ export function CommentComposer({
       {/* Inline Matte Media Preview with Delete Cross & Spinner */}
       {imagePreview && (
         <div className="relative inline-block mb-2.5 rounded-xl overflow-hidden border border-black/10 dark:border-white/[0.12] bg-black/5 dark:bg-black/60 shadow-lg">
-          <img src={imagePreview} alt="upload preview" className="w-20 h-20 object-cover" />
+          <img src={imagePreview} alt={l10n('upload preview')} className="w-20 h-20 object-cover" />
           {isUploadingImage ? (
             <div className="absolute inset-0 bg-black/70 flex items-center justify-center">
               <Loader2 size={16} className="animate-spin text-purple-400" />
@@ -417,7 +418,7 @@ export function CommentComposer({
                 if (fileInputRef.current) fileInputRef.current.value = '';
               }}
               className="absolute top-1 right-1 bg-black/80 hover:bg-red-600 text-white p-1 rounded-full transition-colors cursor-pointer"
-              title="Remove image"
+              title={l10n('Remove image')}
             >
               <X size={12} />
             </button>
@@ -474,7 +475,7 @@ export function CommentComposer({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-black/5 dark:hover:bg-white/[0.06] rounded-xl transition-colors cursor-pointer"
-                title="Attach image"
+                title={l10n('Attach image')}
               >
                 <ImageIcon size={17} />
               </button>
@@ -495,7 +496,7 @@ export function CommentComposer({
               </span>
 
               <span className="hidden sm:inline text-[10px] text-gray-500 dark:text-gray-400 select-none">
-                Shift+Enter for newline
+                {l10n('Shift+Enter for newline')}
               </span>
             </div>
           </div>
@@ -513,14 +514,14 @@ export function CommentComposer({
               ? 'bg-purple-600 hover:bg-purple-500 text-white shadow-[0_0_20px_rgba(147,51,234,0.5)] cursor-pointer active:scale-95'
               : 'bg-black/5 dark:bg-white/[0.05] text-gray-400 dark:text-gray-500 cursor-not-allowed opacity-50'
           }`}
-          title="Send comment"
+          title={l10n('Send comment')}
         >
           {isSubmitting ? (
             <Loader2 size={17} className="animate-spin text-white" />
           ) : (
             <span className="flex items-center gap-1.5 font-semibold">
               <Send size={15} />
-              <span className="hidden sm:inline">Post</span>
+              <span className="hidden sm:inline">{l10n('Post')}</span>
             </span>
           )}
         </button>

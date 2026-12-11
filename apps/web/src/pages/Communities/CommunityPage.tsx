@@ -37,6 +37,7 @@ import {
   CommunityChannelLayoutDialog,
   CommunityNotificationDialog,
 } from '@/widgets/communities';
+import { l10n } from '@/shared/lib/i18n';
 import './community-workspace.css';
 
 const CommunityConversation = lazy(() =>
@@ -115,12 +116,12 @@ export default function CommunityPage() {
         canonical={base}
         noindex={Boolean(channelId)}
       />
-      <nav className="community-server-rail" aria-label="Your servers">
+      <nav className="community-server-rail" aria-label={l10n('Your servers')}>
         <Link
           to="/communities"
           className="community-server-icon"
-          title="Discover communities"
-          aria-label="Discover communities"
+          title={l10n('Discover communities')}
+          aria-label={l10n('Discover communities')}
         >
           <Compass size={22} />
         </Link>
@@ -145,8 +146,8 @@ export default function CommunityPage() {
           <Link
             to="/communities"
             className="community-server-icon"
-            title="Open your communities"
-            aria-label="Open your communities"
+            title={l10n('Open your communities')}
+            aria-label={l10n('Open your communities')}
           >
             <Users size={20} />
           </Link>
@@ -154,15 +155,15 @@ export default function CommunityPage() {
         <Link
           to="/communities"
           className="community-server-icon community-server-add"
-          title="Create or join a community"
-          aria-label="Create or join a community"
+          title={l10n('Create or join a community')}
+          aria-label={l10n('Create or join a community')}
         >
           <Plus size={22} />
         </Link>
       </nav>
-      <aside className="community-channel-panel" aria-label="Community navigation">
+      <aside className="community-channel-panel" aria-label={l10n('Community navigation')}>
         <Link to="/communities" className="community-back">
-          <ArrowLeft size={15} /> All communities
+          <ArrowLeft size={15} /> {l10n('All communities')}
         </Link>
         <header className="community-server-heading">
           <div className="community-server-mark">
@@ -175,7 +176,7 @@ export default function CommunityPage() {
           <h1>{community.data?.name ?? 'Community'}</h1>
           {community.data && (
             <p>
-              {community.data.memberCount.toLocaleString(locale)} members ·{' '}
+              {community.data.memberCount.toLocaleString(locale)} {l10n('members ·')}{' '}
               {member ? 'Your community' : 'Join by invitation'}
             </p>
           )}
@@ -184,34 +185,34 @@ export default function CommunityPage() {
               className="community-action community-action-primary"
               onClick={() => setDialog('invite')}
             >
-              <Link2 size={16} /> Invite people
+              <Link2 size={16} /> {l10n('Invite people')}
             </button>
           )}
         </header>
-        <nav className="community-sections" aria-label="Community sections">
+        <nav className="community-sections" aria-label={l10n('Community sections')}>
           <Link to={chooseView('overview')} aria-current={view === 'overview' ? 'page' : undefined}>
-            <Home size={17} /> Overview
+            <Home size={17} /> {l10n('Overview')}
           </Link>
           {member && (
             <Link to={chooseView('members')} aria-current={view === 'members' ? 'page' : undefined}>
-              <Users size={17} /> Members{' '}
+              <Users size={17} /> {l10n('Members')}{' '}
               <span>{community.data?.memberCount.toLocaleString(locale)}</span>
             </Link>
           )}
           <Link to={chooseView('about')} aria-current={view === 'about' ? 'page' : undefined}>
-            <Info size={17} /> About community
+            <Info size={17} /> {l10n('About community')}
           </Link>
         </nav>
         {member && (
           <>
             <div className="community-channel-label">
               <h2>
-                Channels <span>{channels.data.data.length}</span>
+                {l10n('Channels')} <span>{channels.data.data.length}</span>
               </h2>
               {admin && (
                 <button
-                  aria-label="Create channel"
-                  title="Create channel"
+                  aria-label={l10n('Create channel')}
+                  title={l10n('Create channel')}
                   onClick={() => setDialog('channel')}
                 >
                   <Plus size={17} />
@@ -222,14 +223,14 @@ export default function CommunityPage() {
               <Search size={15} />
               <input
                 ref={searchRef}
-                aria-label="Filter channels"
-                placeholder="Find a channel"
+                aria-label={l10n('Filter channels')}
+                placeholder={l10n('Find a channel')}
                 value={filter}
                 onChange={(event) => setFilter(event.target.value)}
               />
               {filter && (
                 <button
-                  aria-label="Clear channel search"
+                  aria-label={l10n('Clear channel search')}
                   onClick={() => {
                     setFilter('');
                     searchRef.current?.focus();
@@ -239,7 +240,7 @@ export default function CommunityPage() {
                 </button>
               )}
             </div>
-            <nav className="community-channel-list" aria-label="Community channels">
+            <nav className="community-channel-list" aria-label={l10n('Community channels')}>
               {[{ id: '', name: 'Uncategorized' }, ...(channels.data.categories ?? [])].map(
                 (category) => {
                   const grouped = visibleChannels.filter(
@@ -259,7 +260,7 @@ export default function CommunityPage() {
                           title={channel.description || channel.name}
                         >
                           {channel.isPrivate ? (
-                            <LockKeyhole size={19} aria-label="Private channel" />
+                            <LockKeyhole size={19} aria-label={l10n('Private channel')} />
                           ) : (
                             <Hash size={19} />
                           )}
@@ -274,14 +275,14 @@ export default function CommunityPage() {
                           )}
                         </Link>
                       ))}
-                      {!grouped.length && <p>No channels in this category.</p>}
+                      {!grouped.length && <p>{l10n('No channels in this category.')}</p>}
                     </div>
                   );
                 },
               )}
               {visibleChannels.some((channel) => channel.archivedAt) && (
                 <div className="community-channel-group">
-                  <h3>Archived channels</h3>
+                  <h3>{l10n('Archived channels')}</h3>
                   {visibleChannels
                     .filter((channel) => channel.archivedAt)
                     .map((channel) => (
@@ -293,7 +294,7 @@ export default function CommunityPage() {
                         title={channel.description || channel.name}
                       >
                         {channel.isPrivate ? (
-                          <LockKeyhole size={19} aria-label="Private channel" />
+                          <LockKeyhole size={19} aria-label={l10n('Private channel')} />
                         ) : (
                           <Hash size={19} />
                         )}
@@ -306,7 +307,7 @@ export default function CommunityPage() {
                             {channel.unreadCount?.toLocaleString(locale)}
                           </span>
                         )}
-                        <span className="sr-only"> (archived)</span>
+                        <span className="sr-only"> {l10n('(archived)')}</span>
                       </Link>
                     ))}
                 </div>
@@ -320,7 +321,7 @@ export default function CommunityPage() {
         <footer className="community-channel-footer">
           {member && (
             <button className="community-action" onClick={() => setDialog('notifications')}>
-              <Bell size={17} /> Notification settings
+              <Bell size={17} /> {l10n('Notification settings')}
             </button>
           )}
           {admin && (
@@ -334,20 +335,20 @@ export default function CommunityPage() {
                   : undefined
               }
             >
-              <Settings2 size={16} /> Manage channels
+              <Settings2 size={16} /> {l10n('Manage channels')}
             </button>
           )}
           {admin && (
             <button className="community-action" onClick={() => setDialog('edit')}>
-              <Settings2 size={16} /> Edit community
+              <Settings2 size={16} /> {l10n('Edit community')}
             </button>
           )}
           <Link to="/messages" className="community-action">
-            <MessageSquare size={16} /> Direct messages <ArrowUpRight size={14} />
+            <MessageSquare size={16} /> {l10n('Direct messages')} <ArrowUpRight size={14} />
           </Link>
         </footer>
       </aside>
-      <section className="community-content" aria-label="Community workspace">
+      <section className="community-content" aria-label={l10n('Community workspace')}>
         <header
           className={`community-content-header ${selectedChannel ? 'community-context-in-thread' : ''}`}
         >
@@ -355,7 +356,7 @@ export default function CommunityPage() {
             <button
               className="community-mobile-back"
               onClick={closeConversation}
-              aria-label="Back to community channels"
+              aria-label={l10n('Back to community channels')}
             >
               <ArrowLeft size={18} />
             </button>
@@ -380,8 +381,8 @@ export default function CommunityPage() {
               <Link
                 to={chooseView('members')}
                 className="community-icon-button"
-                aria-label="Open members"
-                title="Members"
+                aria-label={l10n('Open members')}
+                title={l10n('Members')}
               >
                 <Users size={19} />
               </Link>
@@ -389,8 +390,8 @@ export default function CommunityPage() {
             <Link
               to={chooseView('about')}
               className="community-icon-button"
-              aria-label="About community"
-              title="About community"
+              aria-label={l10n('About community')}
+              title={l10n('About community')}
             >
               <Info size={19} />
             </Link>
@@ -398,35 +399,37 @@ export default function CommunityPage() {
         </header>
         {community.isPending ? (
           <div className="community-workspace-state" role="status">
-            Loading community…
+            {l10n('Loading community…')}
           </div>
         ) : community.isError ? (
           <div className="community-workspace-state" role="alert">
-            <h2>This community could not be loaded.</h2>
+            <h2>{l10n('This community could not be loaded.')}</h2>
             <button className="community-action" onClick={() => void community.refetch()}>
-              Try again
+              {l10n('Try again')}
             </button>
           </div>
         ) : !authenticated ? (
           <div className="community-workspace-state">
             <ShieldCheck size={35} />
-            <h2>An invitation opens the door.</h2>
+            <h2>{l10n('An invitation opens the door.')}</h2>
             <p>
               {community.data.description ||
                 'Get to know the people and conversations in this community.'}
             </p>
-            <p>Ask an admin for an invitation. Channels become available after you join.</p>
+            <p>
+              {l10n('Ask an admin for an invitation. Channels become available after you join.')}
+            </p>
             <Link
               className="community-action community-action-primary"
               to="/login"
               state={{ from: channelId ? channelRoute(channelId) : base }}
             >
-              Sign in to accept an invitation
+              {l10n('Sign in to accept an invitation')}
             </Link>
           </div>
         ) : channels.isPending ? (
           <div className="community-workspace-state" role="status">
-            Loading your channels…
+            {l10n('Loading your channels…')}
           </div>
         ) : channels.isError ? (
           <div className="community-workspace-state" role={denied ? undefined : 'alert'}>
@@ -439,7 +442,7 @@ export default function CommunityPage() {
             </p>
             {!denied && (
               <button className="community-action" onClick={() => void channels.refetch()}>
-                Try again
+                {l10n('Try again')}
               </button>
             )}
           </div>
@@ -448,7 +451,7 @@ export default function CommunityPage() {
             <Suspense
               fallback={
                 <div className="community-workspace-state" role="status">
-                  Opening channel…
+                  {l10n('Opening channel…')}
                 </div>
               }
             >
@@ -462,10 +465,10 @@ export default function CommunityPage() {
             </Suspense>
           ) : (
             <div className="community-workspace-state" role="alert">
-              <h2>Channel unavailable</h2>
-              <p>This channel may have been removed, or you may not have access.</p>
+              <h2>{l10n('Channel unavailable')}</h2>
+              <p>{l10n('This channel may have been removed, or you may not have access.')}</p>
               <Link to={base} className="community-action">
-                Back to channels
+                {l10n('Back to channels')}
               </Link>
             </div>
           )
@@ -479,18 +482,18 @@ export default function CommunityPage() {
               />
             ) : view === 'about' ? (
               <article className="community-about">
-                <p className="community-eyebrow">ABOUT THIS COMMUNITY</p>
+                <p className="community-eyebrow">{l10n('ABOUT THIS COMMUNITY')}</p>
                 <h2>{community.data.name}</h2>
                 <p className="community-description">
                   {community.data.description || 'A shared home for conversation and connection.'}
                 </p>
                 <dl>
                   <div>
-                    <dt>Members</dt>
+                    <dt>{l10n('Members')}</dt>
                     <dd>{community.data.memberCount.toLocaleString(locale)}</dd>
                   </div>
                   <div>
-                    <dt>Created</dt>
+                    <dt>{l10n('Created')}</dt>
                     <dd>
                       {new Date(community.data.createdAt).toLocaleDateString(locale, {
                         year: 'numeric',
@@ -500,17 +503,18 @@ export default function CommunityPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt>Your role</dt>
+                    <dt>{l10n('Your role')}</dt>
                     <dd>{channels.data.role.toLowerCase()}</dd>
                   </div>
                 </dl>
                 <div className="community-access-note">
                   <ShieldCheck size={20} />
                   <div>
-                    <h3>Membership by invitation</h3>
+                    <h3>{l10n('Membership by invitation')}</h3>
                     <p>
-                      Community profiles are public. Conversations and member details are available
-                      to members.
+                      {l10n(
+                        'Community profiles are public. Conversations and member details are available to members.',
+                      )}
                     </p>
                   </div>
                 </div>
@@ -518,12 +522,12 @@ export default function CommunityPage() {
                   <div className="community-about-actions">
                     <button className="community-action" onClick={() => setDialog('edit')}>
                       <Settings2 size={16} />
-                      Edit community
+                      {l10n('Edit community')}
                     </button>
                     {invitesOn && (
                       <button className="community-action" onClick={() => setDialog('invite')}>
                         <Link2 size={16} />
-                        Invite people
+                        {l10n('Invite people')}
                       </button>
                     )}
                   </div>
@@ -533,8 +537,10 @@ export default function CommunityPage() {
               <div className="community-overview-grid">
                 <div>
                   <section className="community-welcome">
-                    <p className="community-eyebrow">YOUR PEOPLE. YOUR SPACE.</p>
-                    <h2>Welcome to {community.data.name}</h2>
+                    <p className="community-eyebrow">{l10n('YOUR PEOPLE. YOUR SPACE.')}</p>
+                    <h2>
+                      {l10n('Welcome to')} {community.data.name}
+                    </h2>
                     <p>
                       {community.data.description ||
                         'Pick a channel, start a conversation and make yourself at home.'}
@@ -546,24 +552,24 @@ export default function CommunityPage() {
                           to={channelRoute(channels.data.data[0].id)}
                         >
                           <Hash size={17} />
-                          Open {channels.data.data[0].name}
+                          {l10n('Open')} {channels.data.data[0].name}
                         </Link>
                       )}
                       {admin && invitesOn && (
                         <button className="community-action" onClick={() => setDialog('invite')}>
                           <Link2 size={16} />
-                          Invite people
+                          {l10n('Invite people')}
                         </button>
                       )}
                     </div>
                   </section>
-                  <section aria-label="Browse channels" className="community-browse">
+                  <section aria-label={l10n('Browse channels')} className="community-browse">
                     <div className="community-section-heading">
-                      <h2>Channels</h2>
+                      <h2>{l10n('Channels')}</h2>
                       {admin && (
                         <button className="community-action" onClick={() => setDialog('channel')}>
                           <Plus size={16} />
-                          Create channel
+                          {l10n('Create channel')}
                         </button>
                       )}
                     </div>
@@ -576,7 +582,7 @@ export default function CommunityPage() {
                         >
                           <span className="community-hash">
                             {channel.isPrivate ? (
-                              <LockKeyhole size={22} aria-label="Private channel" />
+                              <LockKeyhole size={22} aria-label={l10n('Private channel')} />
                             ) : (
                               <Hash size={22} />
                             )}
@@ -590,7 +596,7 @@ export default function CommunityPage() {
                       ))
                     ) : (
                       <p className="community-empty">
-                        No channels yet.{' '}
+                        {l10n('No channels yet.')}{' '}
                         {admin
                           ? 'Create the first conversation.'
                           : 'An admin can create a channel.'}
@@ -598,18 +604,21 @@ export default function CommunityPage() {
                     )}
                   </section>
                 </div>
-                <aside className="community-people-preview" aria-label="People in this community">
+                <aside
+                  className="community-people-preview"
+                  aria-label={l10n('People in this community')}
+                >
                   <div className="community-section-heading">
-                    <h2>People</h2>
+                    <h2>{l10n('People')}</h2>
                     <span>{community.data.memberCount.toLocaleString(locale)}</span>
                   </div>
                   {preview.isPending ? (
-                    <p role="status">Loading people…</p>
+                    <p role="status">{l10n('Loading people…')}</p>
                   ) : preview.isError ? (
                     <div role="alert">
-                      <p>People could not be loaded.</p>
+                      <p>{l10n('People could not be loaded.')}</p>
                       <button className="community-action" onClick={() => void preview.refetch()}>
-                        Try again
+                        {l10n('Try again')}
                       </button>
                     </div>
                   ) : (
@@ -640,11 +649,11 @@ export default function CommunityPage() {
                     ))
                   )}
                   <Link to={chooseView('members')} className="community-action">
-                    View all members <ArrowUpRight size={15} />
+                    {l10n('View all members')} <ArrowUpRight size={15} />
                   </Link>
                   <div className="community-access-note">
                     <ShieldCheck size={18} />
-                    <p>Invite-only membership. Public community profile.</p>
+                    <p>{l10n('Invite-only membership. Public community profile.')}</p>
                   </div>
                 </aside>
               </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useDevicePasswordStore } from '../../model/useDevicePasswordStore';
+import { l10n } from '@/shared/lib/i18n';
 
 export default function DeviceLockGate({ children }: { children: React.ReactNode }) {
   const stored = useDevicePasswordStore((s) => s.stored);
@@ -45,9 +46,9 @@ export default function DeviceLockGate({ children }: { children: React.ReactNode
           <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
             <Lock size={26} className="text-white" />
           </div>
-          <h2 className="text-lg font-bold text-white">App locked</h2>
+          <h2 className="text-lg font-bold text-white">{l10n('App locked')}</h2>
           <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">
-            Enter your device passcode to continue.
+            {l10n('Enter your device passcode to continue.')}
           </p>
         </div>
 
@@ -61,7 +62,7 @@ export default function DeviceLockGate({ children }: { children: React.ReactNode
               setValue(e.target.value);
               setError(false);
             }}
-            placeholder="Passcode"
+            placeholder={l10n('Passcode')}
             className="w-full h-11 pl-4 pr-11 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/25 transition-colors"
           />
           <button
@@ -74,19 +75,21 @@ export default function DeviceLockGate({ children }: { children: React.ReactNode
           </button>
         </div>
 
-        {error && <p className="text-xs text-red-400 mt-3 text-center">Incorrect passcode.</p>}
+        {error && (
+          <p className="text-xs text-red-400 mt-3 text-center">{l10n('Incorrect passcode.')}</p>
+        )}
 
         <button
           type="submit"
           disabled={busy || value.length === 0}
           className="w-full h-11 mt-5 rounded-full text-sm font-semibold bg-white text-black hover:bg-white/90 transition-all active:scale-[0.98] disabled:opacity-40"
         >
-          Unlock
+          {l10n('Unlock')}
         </button>
 
         <p className="flex items-center justify-center gap-1.5 text-[11px] text-gray-600 mt-5">
           <ShieldCheck size={13} />
-          Stored only on this device
+          {l10n('Stored only on this device')}
         </p>
       </form>
     </div>

@@ -5,6 +5,7 @@ import {
   SOUNDBOARD_PRESETS,
   SoundEffectId,
 } from '../../lib/webrtc/soundboardEngine';
+import { l10n } from '@/shared/lib/i18n';
 
 interface SoundboardModalProps {
   isOpen: boolean;
@@ -92,13 +93,13 @@ export function SoundboardModal({
             </div>
             <div>
               <h3 className="font-bold text-base tracking-wide flex items-center gap-2">
-                Live Soundboard
+                {l10n('Live Soundboard')}
                 <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
-                  Sidechain Auto-Duck
+                  {l10n('Sidechain Auto-Duck')}
                 </span>
               </h3>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Effects broadcast in real-time to all call participants
+                {l10n('Effects broadcast in real-time to all call participants')}
               </p>
             </div>
           </div>
@@ -115,18 +116,18 @@ export function SoundboardModal({
         <div className="mt-4 flex items-center justify-between p-3 rounded-2xl bg-zinc-900/70 border border-white/5">
           <div className="flex items-center gap-2 text-xs">
             <Mic size={15} className={isDucking ? 'text-amber-400' : 'text-emerald-400'} />
-            <span className="text-zinc-300">Voice Sidechain:</span>
+            <span className="text-zinc-300">{l10n('Voice Sidechain:')}</span>
             {isDucking ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/30 animate-pulse">
-                Ducking Active (-50% Sound)
+                {l10n('Ducking Active (-50% Sound)')}
               </span>
             ) : (
               <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                Full Clarity (No Voice)
+                {l10n('Full Clarity (No Voice)')}
               </span>
             )}
           </div>
-          <span className="text-[10px] text-zinc-500">Auto-balanced</span>
+          <span className="text-[10px] text-zinc-500">{l10n('Auto-balanced')}</span>
         </div>
 
         {/* Master Soundboard Volume Slider */}
@@ -145,7 +146,7 @@ export function SoundboardModal({
           </button>
           <div className="flex-1">
             <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
-              <span>Soundboard Volume</span>
+              <span>{l10n('Soundboard Volume')}</span>
               <span className="font-mono text-zinc-300">{Math.round(volume * 100)}%</span>
             </div>
             <input

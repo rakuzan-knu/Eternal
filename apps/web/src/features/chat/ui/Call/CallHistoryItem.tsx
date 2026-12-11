@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, PhoneIncoming, PhoneMissed, PhoneOutgoing, Video } from 'lucide-react';
 import { useCall } from '../../model/CallContext';
 import type { CallLogMetadata, UserSnapshot } from '@common/contracts';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface CallHistoryMessage {
   id: string;
@@ -119,12 +120,12 @@ export function CallHistoryItem({ message, currentUserId }: CallHistoryItemProps
         {/* Call Back Action */}
         <button
           onClick={handleCallBack}
-          title="Call back"
-          aria-label="Call back"
+          title={l10n('Call back')}
+          aria-label={l10n('Call back')}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
         >
           <Phone size={13} />
-          <span>Call back</span>
+          <span>{l10n('Call back')}</span>
         </button>
       </div>
     </div>

@@ -11,6 +11,7 @@ import { DeferredDocumentPreviewModal as DocumentPreviewModal } from './Deferred
 import type { ChatThemeConfig } from '../model/chatTheme';
 import type { ContrastTheme } from '../lib/themeUtils';
 import { isVideoAttachment, isImageAttachment } from '../lib/chatMediaUtils';
+import { l10n } from '@/shared/lib/i18n';
 
 export interface MessageAttachmentsProps {
   attachments: AttachmentView[];
@@ -142,7 +143,7 @@ export default function MessageAttachments({
               ? 'bg-purple-500/15 border-purple-400/20 hover:bg-purple-500/25 hover:border-purple-400/35 shadow-sm'
               : 'bg-white/10 border-white/10 hover:bg-white/15 hover:border-white/20 shadow-sm'
           }`}
-          title="Click to preview document"
+          title={l10n('Click to preview document')}
         >
           <div className="shrink-0 group-hover/file:scale-105 transition-transform">
             <FileIconBadge fileName={a.fileName} mimeType={a.mimeType} size="sm" />
@@ -169,8 +170,8 @@ export default function MessageAttachments({
               document.body.removeChild(link);
             }}
             className="p-1.5 rounded-full hover:bg-white/20 text-gray-400 hover:text-white transition-colors cursor-pointer shrink-0"
-            title="Download file"
-            aria-label="Download file"
+            title={l10n('Download file')}
+            aria-label={l10n('Download file')}
           >
             <Download size={16} />
           </button>

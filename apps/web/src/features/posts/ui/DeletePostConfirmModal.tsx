@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Trash2 } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface DeletePostConfirmModalProps {
   isOpen: boolean;
@@ -47,9 +48,9 @@ export function DeletePostConfirmModal({
           <Trash2 size={24} />
         </div>
 
-        <h3 className="text-lg font-bold text-white mb-2">Delete post?</h3>
+        <h3 className="text-lg font-bold text-white mb-2">{l10n('Delete post?')}</h3>
         <p className="text-sm text-gray-400 mb-6">
-          Are you sure you want to delete this post? This action cannot be undone.
+          {l10n('Are you sure you want to delete this post? This action cannot be undone.')}
         </p>
 
         <div className="flex flex-col gap-2.5">
@@ -67,7 +68,7 @@ export function DeletePostConfirmModal({
             onClick={onClose}
             className="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 active:scale-[0.98] text-gray-300 hover:text-white font-semibold text-sm transition-all cursor-pointer"
           >
-            Cancel
+            {l10n('Cancel')}
           </button>
         </div>
       </div>

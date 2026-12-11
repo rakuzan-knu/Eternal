@@ -23,6 +23,7 @@ import {
 } from '@/features/chat/lib/webrtc/callPiPTransition';
 import { usePiPStackOffset } from '@/shared/lib/pipStackCoordinator';
 import { SpotifyQueuePopover } from './SpotifyQueuePopover';
+import { l10n } from '@/shared/lib/i18n';
 
 const CARD_SIZE = 196;
 
@@ -418,7 +419,7 @@ export const SpotifySquareDock: React.FC = () => {
       <div
         ref={cardRef}
         role="region"
-        aria-label="Spotify Compact Square Player"
+        aria-label={l10n('Spotify Compact Square Player')}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onPointerDown={handlePointerDown}
@@ -517,8 +518,8 @@ export const SpotifySquareDock: React.FC = () => {
           <button
             type="button"
             onClick={handleExpand}
-            title="Expand to Fullscreen (Double-click)"
-            aria-label="Expand to Fullscreen"
+            title={l10n('Expand to Fullscreen (Double-click)')}
+            aria-label={l10n('Expand to Fullscreen')}
             className={topBtnStyle}
           >
             <Maximize2 size={13} />
@@ -536,8 +537,8 @@ export const SpotifySquareDock: React.FC = () => {
           <button
             type="button"
             onClick={closeDock}
-            title="Close Player"
-            aria-label="Close Player"
+            title={l10n('Close Player')}
+            aria-label={l10n('Close Player')}
             className={`${topBtnStyle} hover:border-rose-400/40 hover:bg-rose-500/20 hover:text-rose-200`}
           >
             <X size={14} />
@@ -562,7 +563,7 @@ export const SpotifySquareDock: React.FC = () => {
               ref={scrubberRef}
               onPointerDown={handleScrubberPointerDown}
               className="relative flex-1 h-3 flex items-center cursor-pointer group/scrub touch-none"
-              title="Seek playback position"
+              title={l10n('Seek playback position')}
             >
               {/* Background Track */}
               <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
@@ -645,7 +646,7 @@ export const SpotifySquareDock: React.FC = () => {
                       ref={volumeTrackRef}
                       onPointerDown={handleVolumePointerDown}
                       className="relative w-2 h-20 bg-white/20 hover:bg-white/30 rounded-full cursor-pointer touch-none shadow-[0_2px_8px_rgba(0,0,0,0.5)] backdrop-blur-sm"
-                      title="Adjust volume"
+                      title={l10n('Adjust volume')}
                     >
                       {/* Filled bar from bottom up */}
                       <div
@@ -667,8 +668,8 @@ export const SpotifySquareDock: React.FC = () => {
             <button
               type="button"
               onClick={prevTrack}
-              title="Previous / Restart"
-              aria-label="Previous / Restart"
+              title={l10n('Previous / Restart')}
+              aria-label={l10n('Previous / Restart')}
               className={buttonBaseStyle}
             >
               <SkipBack size={11} className="fill-current" />
@@ -693,8 +694,8 @@ export const SpotifySquareDock: React.FC = () => {
             <button
               type="button"
               onClick={nextTrack}
-              title="Next Track"
-              aria-label="Next Track"
+              title={l10n('Next Track')}
+              aria-label={l10n('Next Track')}
               className={buttonBaseStyle}
             >
               <SkipForward size={11} className="fill-current" />
@@ -742,8 +743,8 @@ export const SpotifySquareDock: React.FC = () => {
               type="button"
               data-queue-toggle="true"
               onClick={toggleQueue}
-              title="Playback Queue"
-              aria-label="Playback Queue"
+              title={l10n('Playback Queue')}
+              aria-label={l10n('Playback Queue')}
               className={`${buttonBaseStyle} ${
                 isQueueOpen
                   ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400/40 shadow-[0_0_12px_rgba(52,211,153,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)]'

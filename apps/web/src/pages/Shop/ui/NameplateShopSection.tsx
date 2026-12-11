@@ -5,6 +5,7 @@ import type { NameplateDto } from '@social-network/shared-contracts';
 import { useCurrentUser } from '@/entities/profile/model/useCurrentUser';
 import { useNameplates } from '../model/useNameplates';
 import { NameplatePreview } from './NameplatePreview';
+import { l10n } from '@/shared/lib/i18n';
 
 const focus =
   'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--app-accent-color)]';
@@ -37,18 +38,18 @@ export function NameplateShopSection() {
     <>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Nameplates</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{l10n('Nameplates')}</h1>
           <p className="mt-2 text-sm opacity-70">
-            Background for your name row in chats and user lists.
+            {l10n('Background for your name row in chats and user lists.')}
           </p>
-          <p className="mt-2 text-sm opacity-60">$1.99 per item · Sales closed for now</p>
+          <p className="mt-2 text-sm opacity-60">{l10n('$1.99 per item · Sales closed for now')}</p>
         </div>
         <label className="flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2">
           <Search size={17} aria-hidden="true" />
           <input
             ref={input}
-            aria-label="Search Nameplates"
-            placeholder="Find Nameplate"
+            aria-label={l10n('Search Nameplates')}
+            placeholder={l10n('Find Nameplate')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="bg-transparent outline-none w-40 text-sm"
@@ -56,7 +57,7 @@ export function NameplateShopSection() {
           {search && (
             <button
               type="button"
-              aria-label="Clear Nameplate search"
+              aria-label={l10n('Clear Nameplate search')}
               className={focus + ' rounded p-1 hover:bg-white/10'}
               onClick={() => {
                 setSearch('');
@@ -68,25 +69,25 @@ export function NameplateShopSection() {
           )}
         </label>
       </div>
-      {catalog.isPending && <p role="status">Loading Nameplates…</p>}
+      {catalog.isPending && <p role="status">{l10n('Loading Nameplates…')}</p>}
       {catalog.isError && (
         <div role="alert">
-          <p>Failed to load Nameplates.</p>
+          <p>{l10n('Failed to load Nameplates.')}</p>
           <button className={focus + ' mt-3 underline'} onClick={() => void catalog.refetch()}>
-            Retry
+            {l10n('Retry')}
           </button>
         </div>
       )}
       {inventory.isError && (
         <div role="alert" className="mb-4 text-sm">
-          <p>Failed to verify your collection.</p>
+          <p>{l10n('Failed to verify your collection.')}</p>
           <button className={focus + ' underline'} onClick={() => void inventory.refetch()}>
-            Retry loading collection
+            {l10n('Retry loading collection')}
           </button>
         </div>
       )}
       {!catalog.isPending && !catalog.isError && !items.length && (
-        <p role="status">No Nameplates found.</p>
+        <p role="status">{l10n('No Nameplates found.')}</p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
         {items.map((item) => (
@@ -113,9 +114,9 @@ export function NameplateShopSection() {
             <div className="flex items-center justify-between gap-2 mt-5">
               <h2 className="font-bold text-lg">{item.name}</h2>
               {inventory.data?.activeNameplateId === item.id ? (
-                <Check size={18} aria-label="Equipped" />
+                <Check size={18} aria-label={l10n('Equipped')} />
               ) : owns(item.id) ? (
-                <span className="text-xs opacity-60">Owned</span>
+                <span className="text-xs opacity-60">{l10n('Owned')}</span>
               ) : null}
             </div>
             <p className="font-semibold mt-5">{price(item.priceCents)}</p>
@@ -190,7 +191,7 @@ function NameplateDialog({
           <button
             type="button"
             autoFocus
-            aria-label="Close Nameplate"
+            aria-label={l10n('Close Nameplate')}
             onClick={onClose}
             className={focus + ' rounded-full p-2 hover:bg-white/10'}
           >
@@ -224,7 +225,7 @@ function NameplateDialog({
         </button>
         <div className="min-h-6 mt-3 text-sm">
           {error ? (
-            <p role="alert">Failed to save. Please try again.</p>
+            <p role="alert">{l10n('Failed to save. Please try again.')}</p>
           ) : saved ? (
             <p role="status">{active ? 'Nameplate equipped.' : 'Nameplate unequipped.'}</p>
           ) : null}

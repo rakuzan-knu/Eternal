@@ -1,5 +1,6 @@
 import React from 'react';
 import { VolumeX, Play } from 'lucide-react';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AutoplayBlockedBannerProps {
   onUnblock: () => void;
@@ -16,12 +17,16 @@ export function AutoplayBlockedBanner({ onUnblock }: AutoplayBlockedBannerProps)
         <VolumeX size={20} className="text-black" />
       </div>
       <div className="flex-1 text-left min-w-0">
-        <div className="text-xs font-bold uppercase tracking-wider">Audio Blocked by Browser</div>
-        <p className="text-[11px] opacity-90 truncate">Click here to enable participant audio</p>
+        <div className="text-xs font-bold uppercase tracking-wider">
+          {l10n('Audio Blocked by Browser')}
+        </div>
+        <p className="text-[11px] opacity-90 truncate">
+          {l10n('Click here to enable participant audio')}
+        </p>
       </div>
       <div className="px-3 py-1.5 rounded-xl bg-black text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shrink-0">
         <Play size={12} fill="currentColor" />
-        <span>Enable</span>
+        <span>{l10n('Enable')}</span>
       </div>
     </div>
   );

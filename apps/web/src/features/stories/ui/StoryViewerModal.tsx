@@ -53,6 +53,7 @@ import Hls from 'hls.js';
 import { integrationsApi } from '@/entities/showcase/api/integrationsApi';
 import { StoryMusicStickerView } from './StoryMusicStickerView';
 import { DeleteStoryConfirmModal } from './DeleteStoryConfirmModal';
+import { l10n } from '@/shared/lib/i18n';
 
 const STORY_DURATION_MS = 15000; // 15 seconds per Instagram standard
 
@@ -910,7 +911,7 @@ export function StoryViewerModal() {
         {/* Top Left Brand Logo (Instagram/Eternal Desktop style) */}
         <div className="absolute top-5 left-6 z-50 hidden md:flex items-center gap-2 select-none pointer-events-none">
           <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-gray-200 to-purple-300 bg-clip-text text-transparent drop-shadow-md">
-            Eternal
+            {l10n('Eternal')}
           </span>
         </div>
 
@@ -918,7 +919,7 @@ export function StoryViewerModal() {
         <button
           type="button"
           onClick={closeViewer}
-          aria-label="Close story viewer"
+          aria-label={l10n('Close story viewer')}
           className="absolute top-5 right-5 md:top-6 md:right-6 z-50 w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer shadow-2xl hover:scale-105 backdrop-blur-xl border border-white/15"
         >
           <X size={20} />
@@ -1017,7 +1018,7 @@ export function StoryViewerModal() {
               <button
                 type="button"
                 onClick={handleGoPrev}
-                aria-label="Previous story"
+                aria-label={l10n('Previous story')}
                 className="hidden md:flex absolute -left-14 lg:-left-16 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#181822]/80 hover:bg-[#252535] border border-white/15 text-white items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all hover:scale-110 active:scale-95 cursor-pointer z-30"
               >
                 <ChevronLeft size={22} />
@@ -1086,7 +1087,7 @@ export function StoryViewerModal() {
                       ) && (
                         <img
                           src={activeStory.mediaUrl}
-                          alt="Story"
+                          alt={l10n('Story')}
                           style={{
                             filter: getStoryFilterCss(activeStory.filter || undefined),
                             willChange: 'filter',
@@ -1405,7 +1406,7 @@ export function StoryViewerModal() {
                             {activeStory.privacy === 'CLOSE_FRIENDS' && (
                               <div
                                 className="w-3.5 h-3.5 rounded-full bg-emerald-500 text-black flex items-center justify-center text-[8px] font-black"
-                                title="Close Friends"
+                                title={l10n('Close Friends')}
                               >
                                 ★
                               </div>
@@ -1508,7 +1509,7 @@ export function StoryViewerModal() {
                               setMenuOpen(next);
                             }}
                             className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-white/10"
-                            title="Story options"
+                            title={l10n('Story options')}
                           >
                             <MoreHorizontal size={16} />
                           </button>
@@ -1546,7 +1547,7 @@ export function StoryViewerModal() {
                                     className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-gray-200 hover:text-white hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
                                   >
                                     <Share2 size={14} className="text-blue-400" />
-                                    <span>Share</span>
+                                    <span>{l10n('Share')}</span>
                                   </button>
                                   {isOwnStory ? (
                                     <button
@@ -1559,7 +1560,7 @@ export function StoryViewerModal() {
                                       className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
                                     >
                                       <Trash2 size={14} />
-                                      <span>Delete story</span>
+                                      <span>{l10n('Delete story')}</span>
                                     </button>
                                   ) : (
                                     <button
@@ -1572,7 +1573,7 @@ export function StoryViewerModal() {
                                       className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
                                     >
                                       <AlertCircle size={14} />
-                                      <span>Report</span>
+                                      <span>{l10n('Report')}</span>
                                     </button>
                                   )}
                                 </motion.div>
@@ -1603,7 +1604,10 @@ export function StoryViewerModal() {
                         className="w-full flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all cursor-pointer backdrop-blur-md shadow-lg"
                       >
                         <Eye size={16} className="text-purple-400" />
-                        <span>Views ({activeStory.viewsCount})</span>
+                        <span>
+                          {l10n('Views (')}
+                          {activeStory.viewsCount})
+                        </span>
                       </button>
                     ) : (
                       <div className="relative w-full">
@@ -1616,7 +1620,7 @@ export function StoryViewerModal() {
                               className="absolute -top-10 left-1/2 -translate-y-0 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-[0_4px_16px_rgba(147,51,234,0.4)] backdrop-blur-md border border-white/20 pointer-events-none z-40 whitespace-nowrap"
                             >
                               <Check size={13} className="text-white" />
-                              <span>Reply sent</span>
+                              <span>{l10n('Reply sent')}</span>
                             </motion.div>
                           )}
                         </AnimatePresence>
@@ -1679,7 +1683,7 @@ export function StoryViewerModal() {
               <button
                 type="button"
                 onClick={handleGoNext}
-                aria-label="Next story"
+                aria-label={l10n('Next story')}
                 className="hidden md:flex absolute -right-14 lg:-right-16 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#181822]/80 hover:bg-[#252535] border border-white/15 text-white items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all hover:scale-110 active:scale-95 cursor-pointer z-30"
               >
                 <ChevronRight size={22} />
@@ -1772,7 +1776,8 @@ export function StoryViewerModal() {
           <div className="absolute inset-x-0 bottom-0 z-50 max-h-[60vh] bg-[#14141c]/95 backdrop-blur-2xl border-t border-white/15 rounded-t-3xl p-5 shadow-2xl flex flex-col gap-4 animate-slideUp">
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-white">
-                Views ({viewersData?.totalViews || 0})
+                {l10n('Views (')}
+                {viewersData?.totalViews || 0})
               </span>
               <button
                 type="button"
@@ -1788,7 +1793,9 @@ export function StoryViewerModal() {
 
             <div className="flex-1 overflow-y-auto max-h-[45vh] flex flex-col gap-2.5 pr-1">
               {isLoadingViewers ? (
-                <div className="py-8 text-center text-gray-500 text-xs">Loading views...</div>
+                <div className="py-8 text-center text-gray-500 text-xs">
+                  {l10n('Loading views...')}
+                </div>
               ) : viewersData?.viewers && viewersData.viewers.length > 0 ? (
                 viewersData.viewers.map((item: any, i: number) => (
                   <div
@@ -1823,7 +1830,7 @@ export function StoryViewerModal() {
                 ))
               ) : (
                 <div className="py-8 text-center text-gray-500 text-xs">
-                  No one has viewed this story yet
+                  {l10n('No one has viewed this story yet')}
                 </div>
               )}
             </div>

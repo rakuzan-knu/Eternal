@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { BarChart2, Check } from 'lucide-react';
 import { useChatPollVotesStore } from '../model/useChatPollVotesStore';
 import type { ChatPollData } from '../lib/chatPoll';
+import { l10n } from '@/shared/lib/i18n';
 
 interface ChatPollCardProps {
   readOnly?: boolean;
@@ -48,7 +49,7 @@ export default function ChatPollCard({ messageId, poll, readOnly = false }: Chat
         <div className="flex items-center gap-1.5 min-w-0">
           <BarChart2 size={15} className="text-purple-400 shrink-0" />
           <span className="text-xs font-semibold text-purple-300 uppercase tracking-wider">
-            Poll
+            {l10n('Poll')}
           </span>
         </div>
         <span className="text-[11px] text-gray-400 tabular-nums">

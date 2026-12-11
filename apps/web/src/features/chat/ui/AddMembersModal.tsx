@@ -6,6 +6,7 @@ import Modal from '../../../shared/ui/Modal';
 import { useUserSearch } from '../model/useUserSearch';
 import { UserSearchResult } from '../api/userSearchApi';
 import { useAddMembers } from '../model/useConversationMutations';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AddMembersModalProps {
   conversationId: string;
@@ -64,16 +65,16 @@ export default function AddMembersModal({
             <div className="flex items-center justify-between px-5 pt-5 pb-4 flex-shrink-0">
               <div>
                 <h2 id={titleId} className="text-lg font-bold text-white">
-                  Add members
+                  {l10n('Add members')}
                 </h2>
                 <p className="text-xs text-gray-400 mt-1">
-                  {selected.length}/{MAX_MEMBERS_PER_REQUEST} selected · Add up to 100 people at a
-                  time
+                  {selected.length}/{MAX_MEMBERS_PER_REQUEST}{' '}
+                  {l10n('selected · Add up to 100 people at a time')}
                 </p>
               </div>
               <button
                 type="button"
-                aria-label="Close add members"
+                aria-label={l10n('Close add members')}
                 onClick={close}
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors active:scale-90"
               >
@@ -114,17 +115,17 @@ export default function AddMembersModal({
                 <input
                   ref={searchRef}
                   autoFocus
-                  aria-label="Search by username"
+                  aria-label={l10n('Search by username')}
                   value={query}
                   maxLength={32}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by username"
+                  placeholder={l10n('Search by username')}
                   className="w-full h-10 pl-10 pr-12 rounded-full bg-white/5 border border-white/5 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-white/20 transition-colors"
                 />
                 {query && (
                   <button
                     type="button"
-                    aria-label="Clear people search"
+                    aria-label={l10n('Clear people search')}
                     onClick={() => {
                       setQuery('');
                       searchRef.current?.focus();
@@ -140,28 +141,30 @@ export default function AddMembersModal({
             <div className="flex-1 overflow-y-auto custom-scrollbar px-2 pb-2">
               {isSearching && (
                 <p role="status" className="text-center text-sm text-gray-400 py-4">
-                  Searching people…
+                  {l10n('Searching people…')}
                 </p>
               )}
               {!query.trim() && (
                 <p className="text-center text-sm text-gray-500 mt-8 px-6">
-                  Search for people to add to this group
+                  {l10n('Search for people to add to this group')}
                 </p>
               )}
               {isError && (
                 <div role="alert" className="text-center text-sm text-red-400 mt-8 px-6">
-                  People could not be loaded.{' '}
+                  {l10n('People could not be loaded.')}{' '}
                   <button
                     type="button"
                     className="underline cursor-pointer"
                     onClick={() => void retry()}
                   >
-                    Try again
+                    {l10n('Try again')}
                   </button>
                 </div>
               )}
               {query.trim() && !isSearching && !isError && filteredResults.length === 0 && (
-                <p className="text-center text-sm text-gray-500 mt-8 px-6">No users found</p>
+                <p className="text-center text-sm text-gray-500 mt-8 px-6">
+                  {l10n('No users found')}
+                </p>
               )}
 
               {filteredResults.map((user: UserSearchResult) => {
@@ -206,7 +209,7 @@ export default function AddMembersModal({
             <div className="px-5 py-4 border-t border-white/10 flex-shrink-0">
               {addMembers.isError && (
                 <p role="alert" className="text-sm text-red-400 mb-3">
-                  Could not add members. Your selection is kept. Try again.
+                  {l10n('Could not add members. Your selection is kept. Try again.')}
                 </p>
               )}
               <button

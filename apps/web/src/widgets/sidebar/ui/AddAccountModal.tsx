@@ -6,6 +6,7 @@ import { LoginForm } from '@/features/auth/ui/LoginForm';
 import { RegisterForm } from '@/features/auth/ui/RegisterForm';
 import { useAccountsStore } from '@/shared/model/useAccountsStore';
 import type { AuthResponse } from '@/features/auth/api/authApi';
+import { l10n } from '@/shared/lib/i18n';
 
 interface AddAccountModalProps {
   onClose: () => void;
@@ -33,17 +34,19 @@ export function AddAccountModal({ onClose, onBack }: AddAccountModalProps) {
                 type="button"
                 onClick={onBack}
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors active:scale-90"
-                aria-label="Go back"
+                aria-label={l10n('Go back')}
               >
                 <ArrowLeft size={16} />
               </button>
-              <h2 className="text-lg font-bold text-gray-950 dark:text-white">Add account</h2>
+              <h2 className="text-lg font-bold text-gray-950 dark:text-white">
+                {l10n('Add account')}
+              </h2>
             </div>
             <button
               type="button"
               onClick={close}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors active:scale-90"
-              aria-label="Close"
+              aria-label={l10n('Close')}
             >
               <X size={16} />
             </button>
@@ -60,7 +63,7 @@ export function AddAccountModal({ onClose, onBack }: AddAccountModalProps) {
                   : 'text-gray-400 hover:text-white'
               }`}
             >
-              Sign In
+              {l10n('Sign In')}
             </button>
             <button
               type="button"
@@ -71,7 +74,7 @@ export function AddAccountModal({ onClose, onBack }: AddAccountModalProps) {
                   : 'text-gray-400 hover:text-white'
               }`}
             >
-              Create Account
+              {l10n('Create Account')}
             </button>
           </div>
 
