@@ -12,6 +12,8 @@ import {
 const SENSITIVE_KEYS =
   /pass(word)?|token|secret|hash|otp|cookie|authorization|api_?key|private_?key|jti/i;
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 export function redactAuditValue(value: unknown, depth = 0): Prisma.InputJsonValue | null {
   if (value === null || value === undefined) return null;
   if (depth > 4) return '[depth]';
@@ -19,11 +21,12 @@ export function redactAuditValue(value: unknown, depth = 0): Prisma.InputJsonVal
   if (Array.isArray(value))
     return value.slice(0, 50).map((item) => redactAuditValue(item, depth + 1));
   if (typeof value === 'object') {
-    const out: Record<string, Prisma.InputJsonValue | null> = {};
-    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-      out[key] = SENSITIVE_KEYS.test(key) ? '[redacted]' : redactAuditValue(item, depth + 1);
+    const out = new Map<string, Prisma.InputJsonValue | null>();
+    for (const [key, item] of Object.entries(value as Record<string, unknown>).slice(0, 100)) {
+      if (UNSAFE_KEYS.has(key)) continue;
+      out.set(key, SENSITIVE_KEYS.test(key) ? '[redacted]' : redactAuditValue(item, depth + 1));
     }
-    return out;
+    return Object.fromEntries(out) as Prisma.InputJsonObject;
   }
   if (typeof value === 'string') return value.length > 2000 ? `${value.slice(0, 2000)}…` : value;
   if (typeof value === 'number' || typeof value === 'boolean') return value;
