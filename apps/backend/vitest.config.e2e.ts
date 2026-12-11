@@ -61,7 +61,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['test/**/*.e2e-spec.ts'],
-    setupFiles: ['./src/test-setup.ts'],
+    setupFiles: ['./src/test-setup.ts', './test/e2e-db-guard.ts'],
     testTimeout: 30000,
     hookTimeout: 30000,
     fileParallelism: false,
