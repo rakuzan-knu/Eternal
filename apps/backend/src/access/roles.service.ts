@@ -5,8 +5,15 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { canGrantRole, canRevokeRole, isScopedRole } from '@social-network/shared-permissions';
-import type { GrantRoleDto, UserRoleView } from '@common/contracts';
+import {
+  canGrantRole,
+  canRevokeRole,
+  grantablePermissionsFor,
+  isPlatformRole,
+  isScopedRole,
+  type GrantablePlatformRole,
+} from '@social-network/shared-permissions';
+import type { GrantRoleDto, SetRolePermissionsDto, UserRoleView } from '@common/contracts';
 import type { AccessActor } from './actor';
 import { auditEntryFor } from './audit.service';
 import { PermissionsService } from './permissions.service';
@@ -25,8 +32,16 @@ function toView(row: UserRoleWithUser): UserRoleView {
     grantedAt: row.grantedAt.toISOString(),
     expiresAt: row.expiresAt?.toISOString() ?? null,
     note: row.note,
+    deniedPermissions: row.deniedPermissions,
     source: 'database',
   };
+}
+
+/** Keeps only permissions the role actually has, so a toggle can never add access. */
+function sanitizeDenied(role: string, denied: readonly string[] | undefined): string[] {
+  if (!denied?.length || !isPlatformRole(role)) return [];
+  const allowed = new Set<string>(grantablePermissionsFor(role));
+  return [...new Set(denied)].filter((permission) => allowed.has(permission)).sort();
 }
 
 @Injectable()
@@ -52,6 +67,7 @@ export class RolesService {
       grantedAt: new Date(0).toISOString(),
       expiresAt: null,
       note: 'PLATFORM_ADMIN_USER_IDS',
+      deniedPermissions: [],
       source: 'environment',
     }));
     return [...ownerViews, ...rows];
@@ -85,6 +101,7 @@ export class RolesService {
         grantedById: actor.id,
         expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : null,
         note: dto.note ?? null,
+        deniedPermissions: scoped ? [] : sanitizeDenied(role, dto.deniedPermissions),
       },
       auditEntryFor(actor, {
         action: 'role.grant',
@@ -94,6 +111,33 @@ export class RolesService {
     );
     await this.permissions.invalidate(dto.userId);
     return toView(created);
+  }
+
+  async setPermissions(
+    actor: AccessActor,
+    id: string,
+    dto: SetRolePermissionsDto,
+  ): Promise<UserRoleView> {
+    const existing = await this.roles.findById(id);
+    if (!existing) throw new NotFoundException('Role not found');
+    if (existing.userId === actor.id)
+      throw new ForbiddenException('You cannot change your own role');
+    if (existing.scopeType !== 'platform')
+      throw new BadRequestException('Only platform roles have toggles');
+    const targetRole = await this.permissions.roleOf(existing.userId);
+    if (
+      !canRevokeRole(actor.permissions.role, existing.role as GrantablePlatformRole, targetRole)
+    ) {
+      throw new ForbiddenException('You cannot change the role of an equal or higher user');
+    }
+    const updated = await this.roles.setDenied(
+      id,
+      sanitizeDenied(existing.role, dto.deniedPermissions),
+      auditEntryFor(actor, { action: 'role.permissions', targetType: 'user', reason: dto.reason }),
+    );
+    if (!updated) throw new NotFoundException('Role not found');
+    await this.permissions.invalidate(existing.userId);
+    return toView(updated);
   }
 
   async revoke(actor: AccessActor, id: string, reason: string): Promise<void> {

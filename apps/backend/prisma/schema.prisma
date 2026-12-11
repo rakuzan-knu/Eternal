@@ -1816,6 +1816,7 @@ enum StaffRole {
   junior_moderator
   community_moderator
   investor
+  security
 
   @@map("staff_role")
 }
@@ -1837,6 +1838,7 @@ model UserRole {
   grantedAt   DateTime      @default(now()) @map("granted_at")
   expiresAt   DateTime?     @map("expires_at")
   note        String?
+  deniedPermissions String[] @default([]) @map("denied_permissions")
 
   user User @relation("UserRoles", fields: [userId], references: [id], onDelete: Cascade)
 

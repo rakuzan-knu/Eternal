@@ -21,20 +21,20 @@ const STATUSES = [
 const columns: Column<AdminUserListItem>[] = [
   {
     id: 'user',
+    accessorFn: (r) => r.username,
     header: 'Пользователь',
-    enableSorting: false,
     cell: ({ row }) => <UserCell user={row.original} link={false} />,
   },
   {
     id: 'email',
+    accessorFn: (r) => r.email ?? '',
     header: 'Email',
-    enableSorting: false,
     cell: ({ row }) => <span className="text-muted">{row.original.email ?? '—'}</span>,
   },
   {
     id: 'state',
+    accessorFn: (r) => (r.isBanned ? 2 : r.activeRestrictions ? 1 : 0),
     header: 'Статус',
-    enableSorting: false,
     cell: ({ row }) => {
       const user = row.original;
       return (

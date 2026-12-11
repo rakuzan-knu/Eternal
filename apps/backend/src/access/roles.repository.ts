@@ -68,6 +68,7 @@ export class RolesRepository {
       grantedById: string;
       expiresAt: Date | null;
       note: string | null;
+      deniedPermissions: string[];
     },
     audit: AuditEntry,
   ): Promise<{ role: UserRoleWithUser; previous: UserRole | null }> {
@@ -93,6 +94,7 @@ export class RolesRepository {
           grantedById: input.grantedById,
           expiresAt: input.expiresAt,
           note: input.note,
+          deniedPermissions: input.deniedPermissions,
         },
         include: { user: userSelect },
       });
@@ -103,6 +105,29 @@ export class RolesRepository {
         after: serializeRole(role),
       });
       return { role, previous };
+    });
+  }
+
+  async setDenied(
+    id: string,
+    denied: string[],
+    audit: AuditEntry,
+  ): Promise<UserRoleWithUser | null> {
+    return this.prisma.$transaction(async (tx) => {
+      const existing = await tx.userRole.findUnique({ where: { id } });
+      if (!existing) return null;
+      const role = await tx.userRole.update({
+        where: { id },
+        data: { deniedPermissions: denied },
+        include: { user: userSelect },
+      });
+      await this.audit.insert(tx, {
+        ...audit,
+        targetId: existing.userId,
+        before: serializeRole(existing),
+        after: serializeRole(role),
+      });
+      return role;
     });
   }
 
@@ -128,6 +153,7 @@ function serializeRole(role: UserRole): Prisma.InputJsonValue {
     role: role.role,
     scopeType: role.scopeType,
     scopeId: role.scopeId,
+    deniedPermissions: role.deniedPermissions,
     expiresAt: role.expiresAt?.toISOString() ?? null,
   };
 }

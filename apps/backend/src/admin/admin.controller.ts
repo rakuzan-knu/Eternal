@@ -23,7 +23,9 @@ import {
   auditQuerySchema,
   grantRoleSchema,
   revokeSessionsSchema,
+  setRolePermissionsSchema,
   type RevokeSessionsDto,
+  type SetRolePermissionsDto,
   moderateContentSchema,
   moderationContentTypeSchema,
   restrictionsQuerySchema,
@@ -226,6 +228,20 @@ export class AdminController {
     return this.roles.grant(actor, body);
   }
 
+  @Post('roles/:id/permissions')
+  @RequirePermission('roles.grant')
+  @UseGuards(StepUpGuard)
+  @RequireStepUp()
+  @Throttle({ sensitive: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Switch individual permissions off for a staff role' })
+  setRolePermissions(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(new ZodValidationPipe(setRolePermissionsSchema)) body: SetRolePermissionsDto,
+    @Actor() actor: AccessActor,
+  ) {
+    return this.roles.setPermissions(actor, id, body);
+  }
+
   @Post('roles/:id/revoke')
   @RequirePermission('roles.grant')
   @UseGuards(StepUpGuard)
@@ -247,6 +263,17 @@ export class AdminController {
   @ApiOperation({ summary: 'Security posture, privileged activity and session anomalies' })
   securityOverview() {
     return this.security.overview();
+  }
+
+  @Get('security/staff-sessions')
+  @RequirePermission('security.sessions.read')
+  @UseGuards(StepUpGuard)
+  @RequireStepUp()
+  @Header('Cache-Control', 'private, no-store')
+  @Throttle({ sensitive: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Exact IP and city of staff sessions (audited)' })
+  staffSessions(@Actor() actor: AccessActor) {
+    return this.security.staffSessions(actor);
   }
 
   @Post('security/users/:id/revoke-sessions')

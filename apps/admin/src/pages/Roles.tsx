@@ -10,10 +10,12 @@ import {
   canGrantRole,
   canRevokeRole,
   type GrantablePlatformRole,
+  type PlatformRole,
   type ScopedRole,
 } from '@social-network/shared-permissions';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
+import { PermissionToggles } from '@/features/PermissionToggles';
 import { ReasonDialog } from '@/features/ReasonDialog';
 import { useAccess } from '@/lib/access';
 import { api } from '@/lib/api';
@@ -105,6 +107,7 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
   const [scopeId, setScopeId] = useState('');
   const [expires, setExpires] = useState('');
   const [note, setNote] = useState('');
+  const [denied, setDenied] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const scoped = (SCOPED_ROLES as readonly string[]).includes(role);
@@ -118,6 +121,7 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
     setScopeId('');
     setExpires('');
     setNote('');
+    setDenied([]);
     setError(null);
   };
 
@@ -135,6 +139,9 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
       ...(scoped ? { scopeId: scopeId.trim() } : {}),
       ...(expires ? { expiresAt: new Date(`${expires}T23:59:59`).toISOString() } : {}),
       ...(note.trim() ? { note: note.trim() } : {}),
+      ...(!scoped && denied.length
+        ? { deniedPermissions: denied as GrantRoleDto['deniedPermissions'] }
+        : {}),
     };
     setBusy(true);
     setError(null);
@@ -169,7 +176,10 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
           <SelectField
             label="Роль"
             value={role}
-            onChange={(e) => setRole(e.target.value as GrantableRole)}
+            onChange={(e) => {
+              setRole(e.target.value as GrantableRole);
+              setDenied([]);
+            }}
             options={allowed.map((value) => ({ value, label: ROLE_LABEL[value] }))}
           />
           <InputField
@@ -188,6 +198,9 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
             onChange={(e) => setScopeId(e.target.value)}
             error={scopeId && !UUID.test(scopeId.trim()) ? 'Нужен UUID сообщества' : null}
           />
+        )}
+        {!scoped && (
+          <PermissionToggles role={role as PlatformRole} denied={denied} onChange={setDenied} />
         )}
         <TextareaField
           label="Заметка"
@@ -222,6 +235,7 @@ export default function Roles() {
   const userId = params.get('userId') ?? undefined;
   const [granting, setGranting] = useState(false);
   const [revoking, setRevoking] = useState<UserRoleView | null>(null);
+  const [editing, setEditing] = useState<UserRoleView | null>(null);
 
   const query = useQuery({
     queryKey: ['admin', 'roles', userId],
@@ -240,14 +254,14 @@ export default function Roles() {
   const columns: Column<UserRoleView>[] = [
     {
       id: 'user',
+      accessorFn: (r) => r.user.username,
       header: 'Пользователь',
-      enableSorting: false,
       cell: ({ row }) => <UserCell user={row.original.user} />,
     },
     {
       id: 'role',
+      accessorFn: (r) => r.role,
       header: 'Роль',
-      enableSorting: false,
       cell: ({ row }) => (
         <span className="flex flex-wrap items-center gap-1.5">
           <Badge tone="accent">{ROLE_LABEL[row.original.role]}</Badge>
@@ -269,8 +283,8 @@ export default function Roles() {
     },
     {
       id: 'expires',
+      accessorFn: (r) => r.expiresAt ?? '9999',
       header: 'До',
-      enableSorting: false,
       cell: ({ row }) => (
         <span className="text-muted tabular-nums">
           {row.original.expiresAt ? formatDate(row.original.expiresAt) : '—'}
@@ -293,9 +307,16 @@ export default function Roles() {
             role.scopeType === 'platform' ? (role.role as GrantablePlatformRole) : 'user',
           );
         return allowed ? (
-          <Button size="sm" variant="ghost" onClick={() => setRevoking(role)}>
-            Снять
-          </Button>
+          <span className="flex justify-end gap-1">
+            {role.scopeType === 'platform' && (
+              <Button size="sm" variant="ghost" onClick={() => setEditing(role)}>
+                Права
+              </Button>
+            )}
+            <Button size="sm" variant="ghost" onClick={() => setRevoking(role)}>
+              Снять
+            </Button>
+          </span>
         ) : null;
       },
     },
@@ -330,6 +351,7 @@ export default function Roles() {
         />
       )}
       <GrantDialog open={granting} onClose={() => setGranting(false)} />
+      {editing && <EditPermissions role={editing} onClose={() => setEditing(null)} />}
       <ReasonDialog
         open={revoking !== null}
         danger
@@ -343,5 +365,67 @@ export default function Roles() {
         onConfirm={(reason) => revoke.mutateAsync({ id: revoking!.id, reason })}
       />
     </>
+  );
+}
+
+function EditPermissions({ role, onClose }: { role: UserRoleView; onClose: () => void }) {
+  const stepUp = useStepUp();
+  const client = useQueryClient();
+  const [denied, setDenied] = useState<string[]>(role.deniedPermissions ?? []);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      await stepUp(() =>
+        api.post(`/admin/roles/${role.id}/permissions`, {
+          deniedPermissions: denied,
+          reason: reason.trim(),
+        }),
+      );
+      toast(`Права @${role.user.username} обновлены`);
+      void client.invalidateQueries({ queryKey: ['admin', 'roles'] });
+      onClose();
+    } catch (err) {
+      if (!(err instanceof StepUpCancelled)) setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Dialog
+      open
+      title={`Права: @${role.user.username}`}
+      description={`${ROLE_LABEL[role.role]}. Выключенные права действуют только для этого человека и применяются сразу.`}
+      onClose={() => !busy && onClose()}
+    >
+      <form onSubmit={save} className="flex flex-col gap-4">
+        <PermissionToggles role={role.role as PlatformRole} denied={denied} onChange={setDenied} />
+        <TextareaField
+          label="Причина"
+          rows={2}
+          maxLength={500}
+          required
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+        />
+        {error && (
+          <p role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        )}
+        <div className="flex justify-end gap-2 border-t border-line pt-3">
+          <Button onClick={onClose} disabled={busy}>
+            Отмена
+          </Button>
+          <Button type="submit" variant="primary" busy={busy} disabled={reason.trim().length < 3}>
+            Сохранить
+          </Button>
+        </div>
+      </form>
+    </Dialog>
   );
 }

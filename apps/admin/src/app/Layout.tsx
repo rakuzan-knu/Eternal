@@ -228,7 +228,7 @@ export function Layout() {
   const { user } = useSession();
   const { can, me } = useAccess();
   const location = useLocation();
-  const visible = NAV.filter((item) => can(item.permission));
+  const visible = NAV.filter((item) => can(item.permission) || !!item.anyOf?.some(can));
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(() => {

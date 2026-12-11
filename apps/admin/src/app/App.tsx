@@ -43,7 +43,7 @@ const queryClient = new QueryClient({
 function Guard({ permission, children }: { permission: Permission; children: ReactNode }) {
   const { can } = useAccess();
   if (can(permission)) return <>{children}</>;
-  const first = NAV.find((item) => can(item.permission));
+  const first = NAV.find((item) => can(item.permission) || !!item.anyOf?.some(can));
   return first && first.permission !== permission ? (
     <Navigate to={first.to} replace />
   ) : (
@@ -69,16 +69,86 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { index: true, element: <Guard permission="dashboard.read"><Overview /></Guard> },
-      { path: 'business', element: <Guard permission="business.read"><Business /></Guard> },
-      { path: 'features', element: <Guard permission="flags.read"><Features /></Guard> },
-      { path: 'reports', element: <Guard permission="report.read"><Reports /></Guard> },
-      { path: 'users', element: <Guard permission="user.read"><Users /></Guard> },
-      { path: 'users/:id', element: <Guard permission="user.read"><UserDetail /></Guard> },
-      { path: 'restrictions', element: <Guard permission="user.read"><Restrictions /></Guard> },
-      { path: 'roles', element: <Guard permission="roles.read"><Roles /></Guard> },
-      { path: 'audit', element: <Guard permission="audit.read"><Audit /></Guard> },
-      { path: 'announcements', element: <Guard permission="announcement.write"><Announcements /></Guard> },
+      {
+        index: true,
+        element: (
+          <Guard permission="dashboard.read">
+            <Overview />
+          </Guard>
+        ),
+      },
+      {
+        path: 'business',
+        element: (
+          <Guard permission="business.read">
+            <Business />
+          </Guard>
+        ),
+      },
+      {
+        path: 'features',
+        element: (
+          <Guard permission="flags.read">
+            <Features />
+          </Guard>
+        ),
+      },
+      {
+        path: 'reports',
+        element: (
+          <Guard permission="report.read">
+            <Reports />
+          </Guard>
+        ),
+      },
+      {
+        path: 'users',
+        element: (
+          <Guard permission="user.read">
+            <Users />
+          </Guard>
+        ),
+      },
+      {
+        path: 'users/:id',
+        element: (
+          <Guard permission="user.read">
+            <UserDetail />
+          </Guard>
+        ),
+      },
+      {
+        path: 'restrictions',
+        element: (
+          <Guard permission="user.read">
+            <Restrictions />
+          </Guard>
+        ),
+      },
+      {
+        path: 'roles',
+        element: (
+          <Guard permission="roles.read">
+            <Roles />
+          </Guard>
+        ),
+      },
+      {
+        path: 'audit',
+        element: (
+          <Guard permission="audit.read">
+            <Audit />
+          </Guard>
+        ),
+      },
+      {
+        path: 'announcements',
+        element: (
+          <Guard permission="announcement.write">
+            <Announcements />
+          </Guard>
+        ),
+      },
       { path: 'security', element: <Security /> },
       { path: '*', element: <NotFound /> },
     ],
@@ -142,7 +212,12 @@ function Gate() {
         <ErrorState error={access.error} onRetry={() => void access.refetch()} />
       </main>
     );
-  if (!access.can('moderation.panel') && !access.can('business.read')) return <NoAccess />;
+  if (
+    !access.can('moderation.panel') &&
+    !access.can('business.read') &&
+    !access.can('security.read')
+  )
+    return <NoAccess />;
   return (
     <StepUpProvider>
       <RouterProvider router={router} />

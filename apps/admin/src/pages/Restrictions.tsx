@@ -35,28 +35,28 @@ export default function Restrictions() {
   const columns: Column<RestrictionView>[] = [
     {
       id: 'user',
+      accessorFn: (r) => r.user.username,
       header: 'Пользователь',
-      enableSorting: false,
       cell: ({ row }) => <UserCell user={row.original.user} />,
     },
     {
       id: 'type',
+      accessorFn: (r) => r.type,
       header: 'Что запрещено',
-      enableSorting: false,
       cell: ({ row }) => <Badge tone="warn">{RESTRICTION_LABEL[row.original.type]}</Badge>,
     },
     {
       id: 'reason',
+      accessorFn: (r) => r.reason ?? '',
       header: 'Причина',
-      enableSorting: false,
       cell: ({ row }) => (
         <span className="line-clamp-2 max-w-xs text-muted">{row.original.reason}</span>
       ),
     },
     {
       id: 'until',
+      accessorFn: (r) => r.expiresAt ?? '9999',
       header: 'Срок',
-      enableSorting: false,
       cell: ({ row }) => {
         const r = row.original;
         if (r.revokedAt)

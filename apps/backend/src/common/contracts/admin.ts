@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   GRANTABLE_PLATFORM_ROLES,
+  PERMISSIONS,
   RESTRICTION_DURATIONS,
   RESTRICTION_TYPES,
   SCOPED_ROLES,
@@ -51,6 +52,7 @@ export const grantRoleSchema = z
     scopeId: uuid.optional(),
     expiresAt: z.string().datetime().optional(),
     note: z.string().trim().max(500).optional(),
+    deniedPermissions: z.array(z.enum(PERMISSIONS)).max(64).optional(),
   })
   .superRefine((value, ctx) => {
     const scoped = (SCOPED_ROLES as readonly string[]).includes(value.role);
@@ -71,6 +73,12 @@ export const grantRoleSchema = z
 export type GrantRoleDto = z.infer<typeof grantRoleSchema>;
 
 export const revokeRoleSchema = z.object({ reason });
+
+export const setRolePermissionsSchema = z.object({
+  deniedPermissions: z.array(z.enum(PERMISSIONS)).max(64),
+  reason,
+});
+export type SetRolePermissionsDto = z.infer<typeof setRolePermissionsSchema>;
 export type RevokeRoleDto = z.infer<typeof revokeRoleSchema>;
 
 export const auditQuerySchema = z.object({
@@ -211,6 +219,7 @@ export interface UserRoleView {
   grantedAt: string;
   expiresAt: string | null;
   note: string | null;
+  deniedPermissions: string[];
   source: 'database' | 'environment';
 }
 
@@ -446,3 +455,17 @@ export const revokeSessionsSchema = z.object({
   reason: z.string().trim().min(3).max(500),
 });
 export type RevokeSessionsDto = z.infer<typeof revokeSessionsSchema>;
+
+export interface StaffSessionView {
+  id: string;
+  userId: string;
+  username: string;
+  role: string;
+  deviceName: string | null;
+  userAgent: string | null;
+  ip: string | null;
+  city: string | null;
+  country: string | null;
+  createdAt: string;
+  lastActiveAt: string;
+}

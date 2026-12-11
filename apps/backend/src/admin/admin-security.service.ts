@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { ROLE_RANK } from '@social-network/shared-permissions';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '@common/prisma';
@@ -6,7 +7,9 @@ import {
   getRegistrationPolicy,
   type SecurityControl,
   type SecurityOverviewView,
+  type StaffSessionView,
 } from '@common/contracts';
+import { PermissionsService } from '../access/permissions.service';
 import type { AccessActor } from '../access/actor';
 import { AuditService } from '../access/audit.service';
 import { platformOwnerIds } from '../access/platform-owners';
@@ -58,6 +61,7 @@ export class AdminSecurityService {
     private readonly config: ConfigService,
     private readonly audit: AuditService,
     private readonly revocation: TokenRevocationService,
+    private readonly permissions: PermissionsService,
   ) {}
 
   async overview(): Promise<SecurityOverviewView> {
@@ -343,6 +347,56 @@ export class AdminSecurityService {
     };
   }
 
+  /**
+   * Exact IP and city of every staff session. Sensitive: the route needs step-up,
+   * and every view is written to the audit log with who looked.
+   */
+  async staffSessions(actor: AccessActor): Promise<StaffSessionView[]> {
+    const now = new Date();
+    const roles = await this.prisma.userRole.findMany({
+      where: { scopeType: 'platform', OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+      select: { userId: true, role: true },
+    });
+    const roleBy = new Map<string, string>();
+    for (const role of roles) roleBy.set(role.userId, role.role);
+    for (const id of platformOwnerIds(this.config)) roleBy.set(id, 'owner');
+    const sessions = await this.prisma.session.findMany({
+      where: { userId: { in: [...roleBy.keys()] } },
+      select: {
+        id: true,
+        userId: true,
+        deviceName: true,
+        userAgent: true,
+        ip: true,
+        city: true,
+        country: true,
+        createdAt: true,
+        lastActiveAt: true,
+        user: { select: { username: true } },
+      },
+      orderBy: { lastActiveAt: 'desc' },
+      take: 1000,
+    });
+    await this.audit.record(actor, {
+      action: 'security.staff_sessions.view',
+      targetType: 'security',
+      after: { sessions: sessions.length },
+    });
+    return sessions.map((s) => ({
+      id: s.id,
+      userId: s.userId,
+      username: s.user.username,
+      role: roleBy.get(s.userId) ?? 'user',
+      deviceName: s.deviceName,
+      userAgent: s.userAgent,
+      ip: s.ip,
+      city: s.city,
+      country: s.country,
+      createdAt: s.createdAt.toISOString(),
+      lastActiveAt: s.lastActiveAt.toISOString(),
+    }));
+  }
+
   /** Signs a user out everywhere: drops session rows and revokes every token already issued. */
   async revokeSessions(
     actor: AccessActor,
@@ -351,6 +405,12 @@ export class AdminSecurityService {
   ): Promise<{ revoked: number }> {
     const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
     if (!user) throw new NotFoundException('User not found');
+    if (userId !== actor.id) {
+      const target = await this.permissions.roleOf(userId);
+      if (ROLE_RANK[target] >= ROLE_RANK[actor.permissions.role]) {
+        throw new ForbiddenException('You cannot sign out a user with an equal or higher role');
+      }
+    }
     const { count } = await this.prisma.session.deleteMany({ where: { userId } });
     await this.revocation.revokeAllUserTokens(userId);
     await this.audit.record(actor, {

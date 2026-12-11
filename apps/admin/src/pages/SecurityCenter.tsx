@@ -1,6 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { SecurityOverviewView, SecurityStaffMember } from '@social-network/shared-contracts';
-import { useMemo, useState } from 'react';
+import type {
+  SecurityOverviewView,
+  SecurityStaffMember,
+  StaffSessionView,
+} from '@social-network/shared-contracts';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ReasonDialog } from '@/features/ReasonDialog';
 import { useAccess } from '@/lib/access';
@@ -17,7 +21,7 @@ import { ErrorState, Skeleton } from '@/ui/States';
 import { toast } from '@/ui/Toast';
 
 const KEY = ['admin', 'security'] as const;
-type Tab = 'posture' | 'staff' | 'activity' | 'sessions';
+type Tab = 'posture' | 'staff' | 'staffSessions' | 'activity' | 'sessions';
 
 const CONTROL_TITLE: Record<string, string> = {
   staff_passkeys: 'Passkey у всего персонала',
@@ -287,6 +291,9 @@ export function SecurityCenter() {
           options={[
             { value: 'posture', label: 'Состояние' },
             { value: 'staff', label: 'Персонал' },
+            ...(can('security.sessions.read')
+              ? [{ value: 'staffSessions' as const, label: 'Сессии персонала' }]
+              : []),
             { value: 'activity', label: 'Действия персонала' },
             { value: 'sessions', label: 'Сессии и аномалии' },
           ]}
@@ -380,6 +387,13 @@ export function SecurityCenter() {
             exportName="eternal-staff"
           />
         </Panel>
+      )}
+
+      {tab === 'staffSessions' && (
+        <StaffSessions
+          onRevoke={(userId, username) => setTarget({ userId, username })}
+          canRevoke={canRevoke}
+        />
       )}
 
       {tab === 'activity' && (
@@ -541,4 +555,186 @@ export function SecurityCenter() {
       />
     </div>
   );
+}
+
+function deviceOf(s: StaffSessionView): string {
+  if (s.deviceName) return s.deviceName;
+  const ua = (s.userAgent ?? '').toLowerCase();
+  const os = ua.includes('iphone')
+    ? 'iPhone'
+    : ua.includes('android')
+      ? 'Android'
+      : ua.includes('windows')
+        ? 'Windows'
+        : ua.includes('mac os')
+          ? 'macOS'
+          : ua.includes('linux')
+            ? 'Linux'
+            : 'Неизвестно';
+  const browser = ua.includes('edg/')
+    ? 'Edge'
+    : ua.includes('chrome')
+      ? 'Chrome'
+      : ua.includes('firefox')
+        ? 'Firefox'
+        : ua.includes('safari')
+          ? 'Safari'
+          : ua.includes('electron')
+            ? 'Приложение'
+            : '';
+  return browser ? `${browser}, ${os}` : os;
+}
+
+/**
+ * Exact IP and city of staff sessions. Loaded only on an explicit click after step-up,
+ * never cached, and every load is written to the audit log on the server.
+ */
+function StaffSessions({
+  onRevoke,
+  canRevoke,
+}: {
+  onRevoke: (userId: string, username: string) => void;
+  canRevoke: boolean;
+}) {
+  const stepUp = useStepUp();
+  const [rows, setRows] = useState<StaffSessionView[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [reveal, setReveal] = useState(false);
+
+  const load = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      setRows(await stepUp(() => api.get<StaffSessionView[]>('/admin/security/staff-sessions')));
+    } catch (err) {
+      if (!(err instanceof StepUpCancelled)) setError('Не удалось загрузить сессии');
+    } finally {
+      setBusy(false);
+    }
+  };
+  // Drop the data when the tab closes, so it never lingers in memory or the query cache.
+  useEffect(() => () => setRows(null), []);
+
+  const columns: Column<StaffSessionView>[] = [
+    {
+      accessorKey: 'username',
+      header: 'Сотрудник',
+      cell: ({ row }) => (
+        <Link to={`/users/${row.original.userId}`} className="font-medium text-ink hover:underline">
+          @{row.original.username}
+        </Link>
+      ),
+    },
+    {
+      id: 'role',
+      accessorFn: (r) => ROLE_LABEL[r.role as keyof typeof ROLE_LABEL] ?? r.role,
+      header: 'Роль',
+    },
+    {
+      id: 'ip',
+      accessorFn: (r) => r.ip ?? '',
+      header: 'IP',
+      cell: ({ row }) => (
+        <span className="font-mono text-xs">
+          {row.original.ip ? (reveal ? row.original.ip : maskIp(row.original.ip)) : '—'}
+        </span>
+      ),
+    },
+    {
+      id: 'city',
+      accessorFn: (r) => r.city ?? '',
+      header: 'Город',
+      cell: ({ row }) => row.original.city ?? '—',
+    },
+    {
+      id: 'country',
+      accessorFn: (r) => r.country ?? '',
+      header: 'Страна',
+      cell: ({ row }) => row.original.country ?? '—',
+    },
+    { id: 'device', accessorFn: deviceOf, header: 'Устройство' },
+    {
+      accessorKey: 'createdAt',
+      header: 'Вход',
+      cell: ({ row }) => formatDateTime(row.original.createdAt),
+    },
+    {
+      accessorKey: 'lastActiveAt',
+      header: 'Активность',
+      cell: ({ row }) => formatRelative(row.original.lastActiveAt),
+    },
+    ...(canRevoke
+      ? [
+          {
+            id: 'actions',
+            header: '',
+            enableSorting: false,
+            cell: ({ row }: { row: { original: StaffSessionView } }) => (
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => onRevoke(row.original.userId, row.original.username)}
+              >
+                Завершить все
+              </Button>
+            ),
+          } satisfies Column<StaffSessionView>,
+        ]
+      : []),
+  ];
+
+  if (!rows)
+    return (
+      <Panel
+        title="Сессии персонала"
+        subtitle="Точный IP, город, страна и устройство каждой сессии"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <p className="max-w-xl text-sm text-muted">
+            Это чувствительные данные. Чтобы их открыть, нужно повторно подтвердить вход. Каждый
+            просмотр записывается в журнал аудита с вашим именем. Данные не кэшируются и исчезают,
+            когда вы уходите со вкладки.
+          </p>
+          {error && (
+            <p role="alert" className="text-sm text-danger">
+              {error}
+            </p>
+          )}
+          <Button variant="primary" busy={busy} onClick={() => void load()}>
+            Подтвердить и показать
+          </Button>
+        </div>
+      </Panel>
+    );
+
+  return (
+    <Panel
+      title="Сессии персонала"
+      subtitle={`${rows.length} сессий. Просмотр записан в аудит.`}
+      actions={
+        <span className="flex gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => setReveal((v) => !v)}
+            aria-pressed={reveal}
+          >
+            {reveal ? 'Скрыть IP' : 'Показать полный IP'}
+          </Button>
+          <Button size="sm" variant="secondary" busy={busy} onClick={() => void load()}>
+            Обновить
+          </Button>
+        </span>
+      }
+    >
+      <DataTable label="Сессии персонала" columns={columns} data={rows} rowKey={(r) => r.id} />
+    </Panel>
+  );
+}
+
+function maskIp(ip: string): string {
+  if (ip.includes(':')) return `${ip.split(':').slice(0, 3).join(':')}:…`;
+  const parts = ip.split('.');
+  return parts.length === 4 ? `${parts.slice(0, 3).join('.')}.•••` : ip;
 }

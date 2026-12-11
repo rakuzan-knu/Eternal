@@ -37,6 +37,7 @@ export const RESTRICTION_DURATION_SECONDS: Readonly<Record<RestrictionDuration, 
 const MAX_RESTRICTION_SECONDS: Readonly<Record<RoleOrUser, number>> = {
   user: 0,
   investor: 0,
+  security: 0,
   junior_moderator: DAY,
   moderator: 30 * DAY,
   admin: Number.POSITIVE_INFINITY,
@@ -46,6 +47,7 @@ const MAX_RESTRICTION_SECONDS: Readonly<Record<RoleOrUser, number>> = {
 const MAX_BAN_SECONDS: Readonly<Record<RoleOrUser, number>> = {
   user: 0,
   investor: 0,
+  security: 0,
   junior_moderator: 0,
   moderator: 30 * DAY,
   admin: Number.POSITIVE_INFINITY,

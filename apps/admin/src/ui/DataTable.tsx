@@ -130,11 +130,15 @@ export function DataTable<T extends RowData>({
                         <button
                           type="button"
                           onClick={header.column.getToggleSortingHandler()}
-                          className="inline-flex items-center gap-1 hover:text-ink"
+                          className="group/th inline-flex items-center gap-1 hover:text-ink"
+                          title="Нажмите, чтобы отсортировать"
                         >
                           <table.FlexRender header={header} />
-                          <span aria-hidden="true" className="w-2 text-[10px]">
-                            {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : ''}
+                          <span
+                            aria-hidden="true"
+                            className={`w-2 text-[10px] ${sorted ? 'text-ink' : 'opacity-40 group-hover/th:opacity-100'}`}
+                          >
+                            {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : '↕'}
                           </span>
                         </button>
                       ) : (
