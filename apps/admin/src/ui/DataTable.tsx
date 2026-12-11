@@ -8,7 +8,9 @@ import {
   type RowData,
 } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
+import { downloadXlsx, printPdf, type Cell } from '@/lib/export';
 import { Button } from './Button';
+import { Icon } from './Icon';
 
 export const tableFeatureSet = tableFeatures({
   rowSortingFeature,
@@ -28,6 +30,8 @@ interface DataTableProps<T extends RowData> {
   hasMore?: boolean;
   loadingMore?: boolean;
   onLoadMore?: () => void;
+  /** File name for Excel/PDF export; omit to hide the export buttons. */
+  exportName?: string;
 }
 
 export function DataTable<T extends RowData>({
@@ -40,6 +44,7 @@ export function DataTable<T extends RowData>({
   hasMore = false,
   loadingMore = false,
   onLoadMore,
+  exportName,
 }: DataTableProps<T>) {
   const table = useTable({
     features: tableFeatureSet,
@@ -50,8 +55,56 @@ export function DataTable<T extends RowData>({
 
   if (data.length === 0 && empty) return <>{empty}</>;
 
+  const toCell = (value: unknown): Cell => {
+    if (value === null || value === undefined) return '';
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean')
+      return value;
+    if (value instanceof Date) return value.toISOString();
+    if (Array.isArray(value)) return value.map((v) => String(toCell(v))).join(', ');
+    if (typeof value === 'object') {
+      const o = value as Record<string, unknown>;
+      return String(o.username ?? o.name ?? o.title ?? o.id ?? '');
+    }
+    return String(value);
+  };
+  const exportXlsx = () => {
+    const columns = table.getAllLeafColumns().filter((c) => c.accessorFn);
+    const header = columns.map((c) =>
+      typeof c.columnDef.header === 'string' ? c.columnDef.header : c.id,
+    );
+    const rows = table
+      .getRowModel()
+      .rows.map((row) => columns.map((c) => toCell(row.getValue(c.id))));
+    downloadXlsx(exportName ?? 'export', [{ name: label, header, rows }]);
+  };
+
   return (
     <div className="overflow-hidden card">
+      {exportName && (
+        <div className="no-print flex items-center justify-between gap-2 border-b border-line/70 px-4 py-2">
+          <span className="text-xs text-muted tabular-nums">
+            {data.length} {hasMore ? 'загружено, есть ещё' : 'всего'}
+          </span>
+          <div className="flex gap-1">
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={exportXlsx}
+              aria-label={`Скачать «${label}» в Excel`}
+            >
+              <Icon name="download" size={13} /> Excel
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => printPdf(label)}
+              aria-label={`Сохранить «${label}» в PDF`}
+            >
+              PDF
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="overflow-x-auto">
         <table aria-label={label} className="w-full border-collapse text-left text-[13px]">
           <thead className="border-b border-line bg-white/[0.02]">

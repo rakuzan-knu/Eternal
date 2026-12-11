@@ -2,7 +2,8 @@
 @import 'uplot/dist/uPlot.min.css';
 
 @theme {
-  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-canvas: #07070b;
   --color-surface: #0e0e15;
@@ -62,6 +63,8 @@
 @layer base {
   html {
     color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     background: var(--color-canvas);
   }
   body {

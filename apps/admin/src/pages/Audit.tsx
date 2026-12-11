@@ -1,4 +1,5 @@
 import type { AuditLogView } from '@social-network/shared-contracts';
+import { downloadXlsx, printPdf } from '@/lib/export';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useAccess } from '@/lib/access';
@@ -63,7 +64,8 @@ function toIso(date: string, endOfDay: boolean): string | undefined {
 }
 
 function Diff({ entry }: { entry: AuditLogView }) {
-  if (entry.before == null && entry.after == null) return <p className="text-sm text-faint">Изменений полей нет.</p>;
+  if (entry.before == null && entry.after == null)
+    return <p className="text-sm text-faint">Изменений полей нет.</p>;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {(['before', 'after'] as const).map((side) => (
@@ -106,6 +108,33 @@ export default function Audit() {
     setParams(next, { replace: true });
   };
 
+  const exportXlsx = () =>
+    downloadXlsx('eternal-audit', [
+      {
+        name: 'Аудит',
+        header: [
+          'Время',
+          'Кто',
+          'Роль',
+          'Действие',
+          'Тип цели',
+          'ID цели',
+          'Причина',
+          'Request ID',
+        ],
+        rows: list.items.map((e) => [
+          e.createdAt,
+          e.actor ? `@${e.actor.username}` : 'система',
+          e.actorRole,
+          auditActionLabel(e.action),
+          e.targetType,
+          e.targetId,
+          e.reason,
+          e.requestId,
+        ]),
+      },
+    ]);
+
   const exportCsv = async () => {
     setExporting(true);
     try {
@@ -133,21 +162,55 @@ export default function Audit() {
         description="Каждое действие команды. Записи нельзя изменить или удалить, хранятся 2 года."
         actions={
           can('audit.export') && (
-            <Button busy={exporting} onClick={() => void exportCsv()}>
-              Выгрузить CSV
-            </Button>
+            <>
+              <Button variant="ghost" onClick={exportXlsx} disabled={list.items.length === 0}>
+                Excel (загруженное)
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={() => printPdf('Аудит')}
+                disabled={list.items.length === 0}
+              >
+                PDF
+              </Button>
+              <Button busy={exporting} onClick={() => void exportCsv()}>
+                Выгрузить CSV
+              </Button>
+            </>
           )
         }
       />
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
-        <SelectField label="Действие" options={ACTION_OPTIONS} value={filters.action} onChange={(e) => set('action', e.target.value)} />
-        <InputField label="ID цели" placeholder="UUID" value={filters.targetId} onChange={(e) => set('targetId', e.target.value.trim())} />
-        <InputField label="С" type="date" value={filters.from} onChange={(e) => set('from', e.target.value)} />
-        <InputField label="По" type="date" value={filters.to} onChange={(e) => set('to', e.target.value)} />
+        <SelectField
+          label="Действие"
+          options={ACTION_OPTIONS}
+          value={filters.action}
+          onChange={(e) => set('action', e.target.value)}
+        />
+        <InputField
+          label="ID цели"
+          placeholder="UUID"
+          value={filters.targetId}
+          onChange={(e) => set('targetId', e.target.value.trim())}
+        />
+        <InputField
+          label="С"
+          type="date"
+          value={filters.from}
+          onChange={(e) => set('from', e.target.value)}
+        />
+        <InputField
+          label="По"
+          type="date"
+          value={filters.to}
+          onChange={(e) => set('to', e.target.value)}
+        />
       </div>
       {list.isError && <ErrorState error={list.error} onRetry={() => void list.refetch()} />}
       {list.isPending && <TableSkeleton />}
-      {list.isSuccess && list.items.length === 0 && <EmptyState title="Записей нет">Смените фильтры или период.</EmptyState>}
+      {list.isSuccess && list.items.length === 0 && (
+        <EmptyState title="Записей нет">Смените фильтры или период.</EmptyState>
+      )}
       {list.items.length > 0 && (
         <ol className="divide-y divide-line overflow-hidden card">
           {list.items.map((entry) => (
@@ -167,9 +230,13 @@ export default function Audit() {
                       {entry.targetId && ` ${entry.targetId.slice(0, 8)}`}
                     </span>
                   </span>
-                  {entry.reason && <span className="block truncate text-xs text-muted">{entry.reason}</span>}
+                  {entry.reason && (
+                    <span className="block truncate text-xs text-muted">{entry.reason}</span>
+                  )}
                 </span>
-                <span className="text-xs text-faint tabular-nums sm:text-right">{formatDateTime(entry.createdAt)}</span>
+                <span className="text-xs text-faint tabular-nums sm:text-right">
+                  {formatDateTime(entry.createdAt)}
+                </span>
               </button>
             </li>
           ))}
@@ -177,17 +244,28 @@ export default function Audit() {
       )}
       {list.hasNextPage && (
         <div className="mt-4 flex justify-center">
-          <Button variant="ghost" busy={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
+          <Button
+            variant="ghost"
+            busy={list.isFetchingNextPage}
+            onClick={() => void list.fetchNextPage()}
+          >
             Показать ещё
           </Button>
         </div>
       )}
-      <Dialog open={open !== null} width="lg" title={open ? auditActionLabel(open.action) : ''} onClose={() => setOpen(null)}>
+      <Dialog
+        open={open !== null}
+        width="lg"
+        title={open ? auditActionLabel(open.action) : ''}
+        onClose={() => setOpen(null)}
+      >
         {open && (
           <>
             <dl className="grid grid-cols-[120px_1fr] gap-y-1.5 text-[13px]">
               <dt className="text-muted">Кто</dt>
-              <dd>{open.actor ? `@${open.actor.username}` : 'система'} · {open.actorRole}</dd>
+              <dd>
+                {open.actor ? `@${open.actor.username}` : 'система'} · {open.actorRole}
+              </dd>
               <dt className="text-muted">Цель</dt>
               <dd className="font-mono text-xs break-all">
                 {open.targetType} {open.targetId}

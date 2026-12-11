@@ -6,6 +6,7 @@ import type {
 } from '@social-network/shared-contracts';
 import { useMemo, useState } from 'react';
 import { api } from '@/lib/api';
+import { downloadXlsx, printPdf } from '@/lib/export';
 import { formatNumber, formatRelative } from '@/lib/format';
 import { Button } from '@/ui/Button';
 import { BarChart, CountUp, DeltaBadge, Donut, SERIES, StatCard, delta } from '@/ui/Charts';
@@ -47,16 +48,25 @@ const RARITY: Record<string, string> = {
   legendary: 'Легендарная',
 };
 
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
 const usdCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const money = (cents: number) => usd.format(cents / 100);
 const moneyExact = (cents: number) => usdCents.format(cents / 100);
 const shortDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('ru-RU', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
 
 function toCsv(data: BusinessOverviewView): string {
   const rows: string[][] = [['section', 'key', 'total', 'period', 'previous']];
-  for (const t of data.totals) rows.push(['totals', t.key, `${t.total}`, `${t.period}`, `${t.previous}`]);
+  for (const t of data.totals)
+    rows.push(['totals', t.key, `${t.total}`, `${t.period}`, `${t.previous}`]);
   rows.push(['audience', 'dau', `${data.audience.dau}`, '', '']);
   rows.push(['audience', 'wau', `${data.audience.wau}`, '', '']);
   rows.push(['audience', 'mau', `${data.audience.mau}`, '', '']);
@@ -70,7 +80,8 @@ function toCsv(data: BusinessOverviewView): string {
   ]);
   for (const c of data.revenue.byCategory)
     rows.push(['revenue_category_usd', c.category, '', (c.cents / 100).toFixed(2), '']);
-  for (const d of data.revenue.daily) rows.push(['revenue_daily_usd', d.date, '', (d.cents / 100).toFixed(2), '']);
+  for (const d of data.revenue.daily)
+    rows.push(['revenue_daily_usd', d.date, '', (d.cents / 100).toFixed(2), '']);
   for (const d of data.audience.signups) rows.push(['signups_daily', d.date, '', `${d.value}`, '']);
   return rows.map((r) => r.map((v) => `"${v.replaceAll('"', '""')}"`).join(',')).join('\n');
 }
@@ -85,9 +96,69 @@ function download(data: BusinessOverviewView) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function exportExcel(data: BusinessOverviewView) {
+  const r = data.revenue;
+  downloadXlsx(`eternal-business-${data.days}d`, [
+    {
+      name: 'Сводка',
+      header: ['Показатель', 'Значение'],
+      rows: [
+        ['Период, дней', data.days],
+        ['Выручка за период, USD', r.periodCents / 100],
+        ['Выручка за прошлый период, USD', r.previousCents / 100],
+        ['Выручка за всё время, USD', r.lifetimeCents / 100],
+        ['Покупок за период', r.purchases],
+        ['Платящих за период', r.payingUsers],
+        ['Платящих за всё время', r.lifetimePayingUsers],
+        ['DAU', data.audience.dau],
+        ['WAU', data.audience.wau],
+        ['MAU', data.audience.mau],
+      ],
+    },
+    {
+      name: 'Объёмы',
+      header: ['Метрика', 'Всего', 'За период', 'За прошлый период'],
+      rows: data.totals.map((t) => [TOTALS[t.key].label, t.total, t.period, t.previous]),
+    },
+    {
+      name: 'Выручка по дням',
+      header: ['Дата', 'Выручка, USD', 'Покупок'],
+      rows: r.daily.map((d) => [d.date, d.cents / 100, d.purchases]),
+    },
+    {
+      name: 'Категории',
+      header: ['Категория', 'Выручка, USD', 'Покупок'],
+      rows: r.byCategory.map((c) => [CATEGORY[c.category], c.cents / 100, c.purchases]),
+    },
+    {
+      name: 'Топ товаров',
+      header: ['Товар', 'Категория', 'Редкость', 'Покупок', 'Выручка, USD'],
+      rows: r.topItems.map((i) => [
+        i.name,
+        CATEGORY[i.category],
+        RARITY[i.rarity] ?? i.rarity,
+        i.purchases,
+        i.cents / 100,
+      ]),
+    },
+    {
+      name: 'Регистрации',
+      header: ['Дата', 'Новые', 'Всего'],
+      rows: data.audience.signups.map((p, i) => [
+        p.date,
+        p.value,
+        data.audience.cumulative[i]?.value ?? null,
+      ]),
+    },
+  ]);
+}
+
 export default function Business() {
   const [days, setDays] = useState<number>(30);
-  const [sort, setSort] = useState<{ key: 'cents' | 'purchases' | 'name'; desc: boolean }>({ key: 'cents', desc: true });
+  const [sort, setSort] = useState<{ key: 'cents' | 'purchases' | 'name'; desc: boolean }>({
+    key: 'cents',
+    desc: true,
+  });
   const query = useQuery({
     queryKey: ['business', days],
     queryFn: ({ signal }) => api.get<BusinessOverviewView>('/admin/business', { days }, signal),
@@ -113,7 +184,13 @@ export default function Business() {
       data
         ? {
             dates: data.audience.cumulative.map((p) => p.date),
-            series: [{ label: 'Всего пользователей', color: SERIES[0], values: data.audience.cumulative.map((p) => p.value) }],
+            series: [
+              {
+                label: 'Всего пользователей',
+                color: SERIES[0],
+                values: data.audience.cumulative.map((p) => p.value),
+              },
+            ],
           }
         : null,
     [data],
@@ -131,10 +208,18 @@ export default function Business() {
         actions={
           <>
             <Segmented label="Период" value={days} options={RANGES} onChange={setDays} />
-            <Button size="sm" onClick={() => data && download(data)} disabled={!data}>
-              <Icon name="download" size={14} /> CSV
+            <Button size="sm" onClick={() => data && exportExcel(data)} disabled={!data}>
+              <Icon name="download" size={14} /> Excel
             </Button>
-            <Button size="sm" onClick={() => window.print()} disabled={!data}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => data && download(data)}
+              disabled={!data}
+            >
+              CSV
+            </Button>
+            <Button size="sm" onClick={() => printPdf('Eternal — бизнес-метрики')} disabled={!data}>
               PDF
             </Button>
           </>
@@ -164,7 +249,9 @@ export default function Business() {
               <dl className="relative mt-6 grid grid-cols-3 gap-4 border-t border-white/[0.06] pt-4">
                 <div>
                   <dt className="text-[11px] text-faint">За всё время</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">{money(data.revenue.lifetimeCents)}</dd>
+                  <dd className="mt-0.5 font-semibold tabular-nums">
+                    {money(data.revenue.lifetimeCents)}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] text-faint">Годовой темп, оценка</dt>
@@ -172,7 +259,9 @@ export default function Business() {
                 </div>
                 <div>
                   <dt className="text-[11px] text-faint">Покупок</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">{formatNumber(data.revenue.purchases)}</dd>
+                  <dd className="mt-0.5 font-semibold tabular-nums">
+                    {formatNumber(data.revenue.purchases)}
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -205,7 +294,9 @@ export default function Business() {
               <div>
                 <div className="flex justify-between text-xs">
                   <span className="text-muted">Липкость DAU/MAU</span>
-                  <span className="font-semibold tabular-nums">{derived.stickiness.toFixed(1)}%</span>
+                  <span className="font-semibold tabular-nums">
+                    {derived.stickiness.toFixed(1)}%
+                  </span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/5">
                   <div
@@ -219,9 +310,26 @@ export default function Business() {
 
           {/* Unit economics */}
           <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatCard label="Платящие за период" icon="coins" value={data.revenue.payingUsers} hint={`${formatNumber(data.revenue.lifetimePayingUsers)} за всё время`} />
-            <StatCard label="ARPPU" icon="business" value={derived.arppu} format={moneyExact} hint="Выручка на платящего" />
-            <StatCard label="Средний чек" icon="coins" value={derived.avgCheck} format={moneyExact} hint="На одну покупку" />
+            <StatCard
+              label="Платящие за период"
+              icon="coins"
+              value={data.revenue.payingUsers}
+              hint={`${formatNumber(data.revenue.lifetimePayingUsers)} за всё время`}
+            />
+            <StatCard
+              label="ARPPU"
+              icon="business"
+              value={derived.arppu}
+              format={moneyExact}
+              hint="Выручка на платящего"
+            />
+            <StatCard
+              label="Средний чек"
+              icon="coins"
+              value={derived.avgCheck}
+              format={moneyExact}
+              hint="На одну покупку"
+            />
             <StatCard
               label="Конверсия в оплату"
               icon="spark"
@@ -254,7 +362,9 @@ export default function Business() {
                 }))}
                 center={
                   <span>
-                    <span className="block text-lg font-semibold tabular-nums">{money(data.revenue.periodCents)}</span>
+                    <span className="block text-lg font-semibold tabular-nums">
+                      {money(data.revenue.periodCents)}
+                    </span>
                     <span className="block text-[10px] text-faint">всего</span>
                   </span>
                 }
@@ -263,25 +373,37 @@ export default function Business() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Panel title="Рост пользовательской базы" subtitle="Зарегистрировано на конец каждого дня">
+            <Panel
+              title="Рост пользовательской базы"
+              subtitle="Зарегистрировано на конец каждого дня"
+            >
               {userChart && <LineChart label="Всего пользователей по дням" {...userChart} />}
             </Panel>
             <Panel title="Регистрации по дням" subtitle="Новые аккаунты">
               <BarChart
                 label="Новые регистрации по дням"
                 color={SERIES[2]}
-                data={data.audience.signups.map((p) => ({ label: shortDate(p.date), value: p.value }))}
+                data={data.audience.signups.map((p) => ({
+                  label: shortDate(p.date),
+                  value: p.value,
+                }))}
               />
             </Panel>
           </div>
 
-          <Panel title="Объём платформы" subtitle={`Всего и прирост за ${data.days} дн. против предыдущих ${data.days} дн.`}>
+          <Panel
+            title="Объём платформы"
+            subtitle={`Всего и прирост за ${data.days} дн. против предыдущих ${data.days} дн.`}
+          >
             <div className="stagger grid grid-cols-2 gap-3 md:grid-cols-4">
               {data.totals.map((t) => (
-                <div key={t.key} className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4">
+                <div
+                  key={t.key}
+                  className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4"
+                >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-xs text-muted">
-                                            {TOTALS[t.key].label}
+                      {TOTALS[t.key].label}
                     </span>
                     <DeltaBadge value={delta(t.period, t.previous)} />
                   </div>
@@ -307,19 +429,65 @@ export default function Business() {
                   <thead>
                     <tr className="text-left text-[11px] tracking-wide text-faint uppercase">
                       <th className="px-5 py-2.5 font-medium">#</th>
-                      <th className="py-2.5 font-medium" aria-sort={sort.key === 'name' ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
-                        <button type="button" className="uppercase hover:text-ink" onClick={() => setSort((p) => ({ key: 'name', desc: p.key === 'name' ? !p.desc : true }))}>
+                      <th
+                        className="py-2.5 font-medium"
+                        aria-sort={
+                          sort.key === 'name' ? (sort.desc ? 'descending' : 'ascending') : 'none'
+                        }
+                      >
+                        <button
+                          type="button"
+                          className="uppercase hover:text-ink"
+                          onClick={() =>
+                            setSort((p) => ({
+                              key: 'name',
+                              desc: p.key === 'name' ? !p.desc : true,
+                            }))
+                          }
+                        >
                           Товар{sort.key === 'name' ? (sort.desc ? ' ↓' : ' ↑') : ''}
                         </button>
                       </th>
                       <th className="py-2.5 font-medium">Категория</th>
-                      <th className="py-2.5 text-right font-medium" aria-sort={sort.key === 'purchases' ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
-                        <button type="button" className="uppercase hover:text-ink" onClick={() => setSort((p) => ({ key: 'purchases', desc: p.key === 'purchases' ? !p.desc : true }))}>
+                      <th
+                        className="py-2.5 text-right font-medium"
+                        aria-sort={
+                          sort.key === 'purchases'
+                            ? sort.desc
+                              ? 'descending'
+                              : 'ascending'
+                            : 'none'
+                        }
+                      >
+                        <button
+                          type="button"
+                          className="uppercase hover:text-ink"
+                          onClick={() =>
+                            setSort((p) => ({
+                              key: 'purchases',
+                              desc: p.key === 'purchases' ? !p.desc : true,
+                            }))
+                          }
+                        >
                           Покупок{sort.key === 'purchases' ? (sort.desc ? ' ↓' : ' ↑') : ''}
                         </button>
                       </th>
-                      <th className="px-5 py-2.5 text-right font-medium" aria-sort={sort.key === 'cents' ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
-                        <button type="button" className="uppercase hover:text-ink" onClick={() => setSort((p) => ({ key: 'cents', desc: p.key === 'cents' ? !p.desc : true }))}>
+                      <th
+                        className="px-5 py-2.5 text-right font-medium"
+                        aria-sort={
+                          sort.key === 'cents' ? (sort.desc ? 'descending' : 'ascending') : 'none'
+                        }
+                      >
+                        <button
+                          type="button"
+                          className="uppercase hover:text-ink"
+                          onClick={() =>
+                            setSort((p) => ({
+                              key: 'cents',
+                              desc: p.key === 'cents' ? !p.desc : true,
+                            }))
+                          }
+                        >
                           Выручка{sort.key === 'cents' ? (sort.desc ? ' ↓' : ' ↑') : ''}
                         </button>
                       </th>
@@ -328,21 +496,33 @@ export default function Business() {
                   <tbody>
                     {[...data.revenue.topItems]
                       .sort((a, b) => {
-                        const d = sort.key === 'name' ? a.name.localeCompare(b.name, 'ru') : a[sort.key] - b[sort.key];
+                        const d =
+                          sort.key === 'name'
+                            ? a.name.localeCompare(b.name, 'ru')
+                            : a[sort.key] - b[sort.key];
                         return sort.desc ? -d : d;
                       })
                       .map((item, i) => (
-                      <tr key={`${item.category}-${item.name}`} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
-                        <td className="px-5 py-3 text-faint tabular-nums">{i + 1}</td>
-                        <td className="py-3">
-                          <span className="font-medium">{item.name}</span>
-                          <span className="ml-2 text-[11px] text-faint">{RARITY[item.rarity] ?? item.rarity}</span>
-                        </td>
-                        <td className="py-3 text-muted">{CATEGORY[item.category]}</td>
-                        <td className="py-3 text-right tabular-nums">{formatNumber(item.purchases)}</td>
-                        <td className="px-5 py-3 text-right font-semibold tabular-nums">{moneyExact(item.cents)}</td>
-                      </tr>
-                    ))}
+                        <tr
+                          key={`${item.category}-${item.name}`}
+                          className="border-t border-white/[0.05] hover:bg-white/[0.02]"
+                        >
+                          <td className="px-5 py-3 text-faint tabular-nums">{i + 1}</td>
+                          <td className="py-3">
+                            <span className="font-medium">{item.name}</span>
+                            <span className="ml-2 text-[11px] text-faint">
+                              {RARITY[item.rarity] ?? item.rarity}
+                            </span>
+                          </td>
+                          <td className="py-3 text-muted">{CATEGORY[item.category]}</td>
+                          <td className="py-3 text-right tabular-nums">
+                            {formatNumber(item.purchases)}
+                          </td>
+                          <td className="px-5 py-3 text-right font-semibold tabular-nums">
+                            {moneyExact(item.cents)}
+                          </td>
+                        </tr>
+                      ))}
                   </tbody>
                 </table>
               )}
@@ -359,9 +539,9 @@ export default function Business() {
           </div>
 
           <p className="text-[11px] leading-relaxed text-faint">
-            Выручка считается по текущей цене товара на каждую покупку, до вычета комиссий платёжных систем и
-            налогов. Годовой темп — это средняя выручка за период, умноженная на 365, а не прогноз. Активность
-            считается по последнему визиту пользователя.
+            Выручка считается по текущей цене товара на каждую покупку, до вычета комиссий платёжных
+            систем и налогов. Годовой темп — это средняя выручка за период, умноженная на 365, а не
+            прогноз. Активность считается по последнему визиту пользователя.
           </p>
         </div>
       )}

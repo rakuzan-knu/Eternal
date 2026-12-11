@@ -32,7 +32,13 @@ export function useCountUp(target: number, duration = 900): number {
   return value;
 }
 
-export function CountUp({ value, format = formatNumber }: { value: number; format?: (n: number) => string }) {
+export function CountUp({
+  value,
+  format = formatNumber,
+}: {
+  value: number;
+  format?: (n: number) => string;
+}) {
   const shown = useCountUp(value);
   return <>{format(Math.round(shown))}</>;
 }
@@ -84,7 +90,9 @@ export function Sparkline({
       (i / (values.length - 1)) * 100,
       height - 2 - ((v - min) / span) * (height - 6),
     ]);
-    const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x!.toFixed(2)},${y!.toFixed(2)}`).join('');
+    const line = pts
+      .map(([x, y], i) => `${i ? 'L' : 'M'}${x!.toFixed(2)},${y!.toFixed(2)}`)
+      .join('');
     return { line, area: `${line}L100,${height}L0,${height}Z`, last: pts[pts.length - 1]! };
   }, [values, height]);
   if (!path) return <div style={{ height }} />;
@@ -124,7 +132,10 @@ export interface BarDatum {
   detail?: string;
 }
 
-/** Vertical bars with a hover tooltip; one series, so no legend. */
+/**
+ * Vertical bars with a floating tooltip on hover and focus. Arrow keys move
+ * between bars, and the order can switch between time and value.
+ */
 export function BarChart({
   data,
   color = SERIES[0],
@@ -139,54 +150,117 @@ export function BarChart({
   label: string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
-  const max = Math.max(...data.map((d) => d.value), 1);
-  const gap = data.length > 60 ? 1 : 2;
-  const active = hover !== null ? data[hover] : null;
+  const [byValue, setByValue] = useState(false);
+  const rows = useMemo(
+    () => (byValue ? [...data].sort((a, b) => b.value - a.value) : data),
+    [data, byValue],
+  );
+  const max = Math.max(...rows.map((d) => d.value), 1);
+  const total = rows.reduce((sum, d) => sum + d.value, 0);
+  const gap = rows.length > 60 ? 1 : 2;
+  const active = hover !== null ? rows[hover] : null;
+  const move = (next: number) => setHover(Math.max(0, Math.min(rows.length - 1, next)));
+
   return (
     <figure className="relative" aria-label={label}>
-      <div className="mb-2 flex h-5 items-center justify-between text-xs text-muted">
-        <span>{active ? active.label : `Макс. ${format(max)}`}</span>
-        {active && (
-          <span className="font-semibold text-ink tabular-nums">
-            {format(active.value)}
-            {active.detail && <span className="ml-1.5 font-normal text-muted">{active.detail}</span>}
-          </span>
-        )}
+      <div className="mb-3 flex items-center justify-between gap-3 text-xs">
+        <span className="text-muted tabular-nums">
+          Всего <span className="font-semibold text-ink">{format(total)}</span>
+          <span className="mx-1.5 text-faint">·</span>
+          макс. {format(max)}
+        </span>
+        <div
+          role="group"
+          aria-label="Порядок столбцов"
+          className="flex rounded-lg bg-white/[0.04] p-0.5"
+        >
+          {[
+            { v: false, t: 'По дате' },
+            { v: true, t: 'По значению' },
+          ].map((o) => (
+            <button
+              key={o.t}
+              type="button"
+              aria-pressed={byValue === o.v}
+              onClick={() => {
+                setByValue(o.v);
+                setHover(null);
+              }}
+              className={`rounded-md px-2 py-0.5 transition-colors ${byValue === o.v ? 'bg-white/10 text-ink' : 'text-faint hover:text-muted'}`}
+            >
+              {o.t}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="relative" style={{ height }} onPointerLeave={() => setHover(null)}>
+      <div
+        className="relative rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        style={{ height }}
+        tabIndex={0}
+        role="group"
+        aria-roledescription="диаграмма"
+        aria-label={`${label}. Стрелки влево и вправо переключают столбцы.`}
+        onPointerLeave={() => setHover(null)}
+        onBlur={() => setHover(null)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') move((hover ?? -1) + 1);
+          else if (event.key === 'ArrowLeft') move((hover ?? rows.length) - 1);
+          else if (event.key === 'Home') move(0);
+          else if (event.key === 'End') move(rows.length - 1);
+          else if (event.key === 'Escape') setHover(null);
+          else return;
+          event.preventDefault();
+        }}
+      >
         <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-between">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="border-t border-dashed border-white/[0.05]" />
           ))}
         </div>
-        <div
-          role="img"
-          aria-label={label}
-          className="relative flex h-full items-end"
-          style={{ gap: `${gap}px` }}
-        >
-          {data.map((d, i) => (
+        <div className="relative flex h-full items-end" style={{ gap: `${gap}px` }}>
+          {rows.map((d, i) => (
             <div
               key={d.label}
-              className="flex h-full min-w-0 flex-1 items-end"
+              className="flex h-full min-w-0 flex-1 cursor-crosshair items-end"
               onPointerEnter={() => setHover(i)}
             >
               <div
-                className="bar-grow w-full rounded-t-[4px] transition-opacity"
+                className="bar-grow w-full rounded-t-[4px] transition-[opacity,filter] duration-150"
                 style={{
                   height: `${Math.max(d.value > 0 ? 2 : 0.5, (d.value / max) * 100)}%`,
                   background: color,
-                  animationDelay: `${Math.min(i * 12, 500)}ms`,
-                  opacity: hover === null || hover === i ? (d.value > 0 ? 0.95 : 0.25) : 0.35,
+                  animationDelay: `${Math.min(i * 10, 400)}ms`,
+                  opacity: hover === null || hover === i ? (d.value > 0 ? 0.95 : 0.25) : 0.3,
+                  filter: hover === i ? 'brightness(1.25)' : undefined,
                 }}
               />
             </div>
           ))}
         </div>
+        {active && hover !== null && (
+          <div
+            role="status"
+            className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 -translate-y-full rounded-xl border border-white/10 bg-[#15151f]/95 px-3 py-2 text-xs whitespace-nowrap shadow-xl backdrop-blur"
+            style={{
+              left: `clamp(60px, ${((hover + 0.5) / rows.length) * 100}%, calc(100% - 60px))`,
+            }}
+          >
+            <p className="text-faint">{active.label}</p>
+            <p className="mt-0.5 text-sm font-semibold text-ink tabular-nums">
+              {format(active.value)}
+            </p>
+            {active.detail && <p className="text-muted">{active.detail}</p>}
+            {total > 0 && (
+              <p className="text-faint tabular-nums">
+                {((active.value / total) * 100).toFixed(1)}% от суммы
+              </p>
+            )}
+          </div>
+        )}
       </div>
       <div className="mt-2 flex justify-between text-[11px] text-faint tabular-nums">
-        <span>{data[0]?.label}</span>
-        <span>{data[data.length - 1]?.label}</span>
+        <span>{byValue ? 'больше' : rows[0]?.label}</span>
+        <span>{byValue ? 'меньше' : rows[rows.length - 1]?.label}</span>
       </div>
     </figure>
   );
@@ -216,7 +290,12 @@ export function Donut({
   return (
     <div className="flex flex-wrap items-center gap-6">
       <div className="relative h-40 w-40 shrink-0">
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" role="img" aria-label={label}>
+        <svg
+          viewBox="0 0 100 100"
+          className="h-full w-full -rotate-90"
+          role="img"
+          aria-label={label}
+        >
           <circle cx="50" cy="50" r={r} fill="none" stroke="#ffffff0d" strokeWidth="10" />
           {total > 0 &&
             slices.map((s) => {

@@ -1,5 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { AdminUserListItem, GrantRoleDto, UserRoleView } from '@social-network/shared-contracts';
+import type {
+  AdminUserListItem,
+  GrantRoleDto,
+  UserRoleView,
+} from '@social-network/shared-contracts';
 import {
   GRANTABLE_PLATFORM_ROLES,
   SCOPED_ROLES,
@@ -29,7 +33,13 @@ import { UserCell } from '@/ui/UserCell';
 type GrantableRole = GrantablePlatformRole | ScopedRole;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function UserPicker({ value, onChange }: { value: AdminUserListItem | null; onChange: (user: AdminUserListItem | null) => void }) {
+function UserPicker({
+  value,
+  onChange,
+}: {
+  value: AdminUserListItem | null;
+  onChange: (user: AdminUserListItem | null) => void;
+}) {
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
   useEffect(() => {
@@ -54,19 +64,31 @@ function UserPicker({ value, onChange }: { value: AdminUserListItem | null; onCh
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-xs font-medium text-muted">Пользователь</span>
-      <SearchInput label="Найти пользователя" placeholder="@username или имя" value={text} onChange={(e) => setText(e.target.value)} autoFocus />
+      <SearchInput
+        label="Найти пользователя"
+        placeholder="@username или имя"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        autoFocus
+      />
       {(query.data?.items ?? []).length > 0 && (
         <ul className="overflow-hidden rounded-xl border border-line">
           {query.data!.items.map((user) => (
             <li key={user.id}>
-              <button type="button" onClick={() => onChange(user)} className="w-full px-3 py-2 text-left hover:bg-raised">
+              <button
+                type="button"
+                onClick={() => onChange(user)}
+                className="w-full px-3 py-2 text-left hover:bg-raised"
+              >
                 <UserCell user={user} link={false} />
               </button>
             </li>
           ))}
         </ul>
       )}
-      {q.length >= 2 && query.isSuccess && query.data.items.length === 0 && <p className="text-xs text-faint">Никого не нашли.</p>}
+      {q.length >= 2 && query.isSuccess && query.data.items.length === 0 && (
+        <p className="text-xs text-faint">Никого не нашли.</p>
+      )}
     </div>
   );
 }
@@ -99,7 +121,10 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
     setError(null);
   };
 
-  const valid = user && (!scoped || UUID.test(scopeId.trim())) && (!expires || Date.parse(expires) > Date.now());
+  const valid =
+    user &&
+    (!scoped || UUID.test(scopeId.trim())) &&
+    (!expires || Date.parse(expires) > Date.now());
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -147,7 +172,13 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
             onChange={(e) => setRole(e.target.value as GrantableRole)}
             options={allowed.map((value) => ({ value, label: ROLE_LABEL[value] }))}
           />
-          <InputField label="Действует до" type="date" hint="Пусто — бессрочно" value={expires} onChange={(e) => setExpires(e.target.value)} />
+          <InputField
+            label="Действует до"
+            type="date"
+            hint="Пусто — бессрочно"
+            value={expires}
+            onChange={(e) => setExpires(e.target.value)}
+          />
         </div>
         {scoped && (
           <InputField
@@ -158,7 +189,13 @@ function GrantDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
             error={scopeId && !UUID.test(scopeId.trim()) ? 'Нужен UUID сообщества' : null}
           />
         )}
-        <TextareaField label="Заметка" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+        <TextareaField
+          label="Заметка"
+          rows={2}
+          maxLength={500}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
         {error && (
           <p role="alert" className="text-sm text-danger">
             {error}
@@ -201,7 +238,12 @@ export default function Roles() {
   });
 
   const columns: Column<UserRoleView>[] = [
-    { id: 'user', header: 'Пользователь', enableSorting: false, cell: ({ row }) => <UserCell user={row.original.user} /> },
+    {
+      id: 'user',
+      header: 'Пользователь',
+      enableSorting: false,
+      cell: ({ row }) => <UserCell user={row.original.user} />,
+    },
     {
       id: 'role',
       header: 'Роль',
@@ -209,17 +251,31 @@ export default function Roles() {
       cell: ({ row }) => (
         <span className="flex flex-wrap items-center gap-1.5">
           <Badge tone="accent">{ROLE_LABEL[row.original.role]}</Badge>
-          {row.original.scopeId && <span className="font-mono text-[11px] text-faint">{row.original.scopeId.slice(0, 8)}</span>}
+          {row.original.scopeId && (
+            <span className="font-mono text-[11px] text-faint">
+              {row.original.scopeId.slice(0, 8)}
+            </span>
+          )}
           {row.original.source === 'environment' && <Badge>из конфигурации</Badge>}
         </span>
       ),
     },
-    { accessorKey: 'grantedAt', header: 'Выдана', cell: ({ row }) => <span className="text-muted tabular-nums">{formatDate(row.original.grantedAt)}</span> },
+    {
+      accessorKey: 'grantedAt',
+      header: 'Выдана',
+      cell: ({ row }) => (
+        <span className="text-muted tabular-nums">{formatDate(row.original.grantedAt)}</span>
+      ),
+    },
     {
       id: 'expires',
       header: 'До',
       enableSorting: false,
-      cell: ({ row }) => <span className="text-muted tabular-nums">{row.original.expiresAt ? formatDate(row.original.expiresAt) : '—'}</span>,
+      cell: ({ row }) => (
+        <span className="text-muted tabular-nums">
+          {row.original.expiresAt ? formatDate(row.original.expiresAt) : '—'}
+        </span>
+      ),
     },
     {
       id: 'actions',
@@ -266,6 +322,7 @@ export default function Roles() {
       ) : (
         <DataTable
           label="Роли команды"
+          exportName="eternal-roles"
           columns={columns}
           data={query.data ?? []}
           rowKey={(row) => row.id}
@@ -278,7 +335,9 @@ export default function Roles() {
         danger
         presets={false}
         title="Снять роль"
-        description={revoking ? `${ROLE_LABEL[revoking.role]} у @${revoking.user.username}` : undefined}
+        description={
+          revoking ? `${ROLE_LABEL[revoking.role]} у @${revoking.user.username}` : undefined
+        }
         confirmLabel="Снять"
         onClose={() => setRevoking(null)}
         onConfirm={(reason) => revoke.mutateAsync({ id: revoking!.id, reason })}

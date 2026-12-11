@@ -33,13 +33,25 @@ export default function Restrictions() {
   });
 
   const columns: Column<RestrictionView>[] = [
-    { id: 'user', header: 'Пользователь', enableSorting: false, cell: ({ row }) => <UserCell user={row.original.user} /> },
-    { id: 'type', header: 'Что запрещено', enableSorting: false, cell: ({ row }) => <Badge tone="warn">{RESTRICTION_LABEL[row.original.type]}</Badge> },
+    {
+      id: 'user',
+      header: 'Пользователь',
+      enableSorting: false,
+      cell: ({ row }) => <UserCell user={row.original.user} />,
+    },
+    {
+      id: 'type',
+      header: 'Что запрещено',
+      enableSorting: false,
+      cell: ({ row }) => <Badge tone="warn">{RESTRICTION_LABEL[row.original.type]}</Badge>,
+    },
     {
       id: 'reason',
       header: 'Причина',
       enableSorting: false,
-      cell: ({ row }) => <span className="line-clamp-2 max-w-xs text-muted">{row.original.reason}</span>,
+      cell: ({ row }) => (
+        <span className="line-clamp-2 max-w-xs text-muted">{row.original.reason}</span>
+      ),
     },
     {
       id: 'until',
@@ -47,8 +59,13 @@ export default function Restrictions() {
       enableSorting: false,
       cell: ({ row }) => {
         const r = row.original;
-        if (r.revokedAt) return <span className="text-faint">снято {formatRelative(r.revokedAt)}</span>;
-        return <span className="text-muted tabular-nums">{r.expiresAt ? `до ${formatDateTime(r.expiresAt)}` : 'бессрочно'}</span>;
+        if (r.revokedAt)
+          return <span className="text-faint">снято {formatRelative(r.revokedAt)}</span>;
+        return (
+          <span className="text-muted tabular-nums">
+            {r.expiresAt ? `до ${formatDateTime(r.expiresAt)}` : 'бессрочно'}
+          </span>
+        );
       },
     },
     {
@@ -73,12 +90,26 @@ export default function Restrictions() {
 
   return (
     <>
-      <PageHeader icon="restrictions" eyebrow="Модерация" title="Ограничения" description="Временные запреты и баны. Истёкшие перестают действовать сами." />
+      <PageHeader
+        icon="restrictions"
+        eyebrow="Модерация"
+        title="Ограничения"
+        description="Временные запреты и баны. Истёкшие перестают действовать сами."
+      />
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="w-48">
-          <SelectField label="Тип" options={TYPE_OPTIONS} value={type} onChange={(e) => set('type', e.target.value)} />
+          <SelectField
+            label="Тип"
+            options={TYPE_OPTIONS}
+            value={type}
+            onChange={(e) => set('type', e.target.value)}
+          />
         </div>
-        <div role="group" aria-label="Состояние" className="flex rounded-xl border border-line bg-black/30 p-0.5">
+        <div
+          role="group"
+          aria-label="Состояние"
+          className="flex rounded-xl border border-line bg-black/30 p-0.5"
+        >
           {[
             ['true', 'Действуют'],
             ['false', 'История'],
@@ -101,6 +132,7 @@ export default function Restrictions() {
       ) : (
         <DataTable
           label="Ограничения"
+          exportName="eternal-restrictions"
           columns={columns}
           data={list.items}
           rowKey={(row) => row.id}

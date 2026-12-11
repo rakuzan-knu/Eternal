@@ -1,4 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { downloadXlsx, printPdf } from '@/lib/export';
+import { Icon } from '@/ui/Icon';
 import type { AdminReportView, ModerationActionDto } from '@social-network/shared-contracts';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
@@ -11,7 +13,7 @@ import { useStepUp } from '@/lib/stepUp';
 import { useCursorList } from '@/lib/useCursorList';
 import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
-import { SelectField } from '@/ui/Field';
+import { SearchInput, SelectField } from '@/ui/Field';
 import { PageHeader } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { toast } from '@/ui/Toast';
@@ -32,13 +34,37 @@ const CATEGORY_OPTIONS = [
   ...Object.entries(REPORT_CATEGORY_LABEL).map(([value, label]) => ({ value, label })),
 ];
 
-const ACTION_COPY: Record<Action, { title: string; confirm: string; done: string; danger: boolean }> = {
-  DISMISS: { title: 'Отклонить жалобу', confirm: 'Отклонить', done: 'Жалоба отклонена', danger: false },
-  DELETE_CONTENT: { title: 'Удалить пост', confirm: 'Удалить пост', done: 'Пост удалён', danger: true },
-  BAN_USER: { title: 'Заблокировать автора навсегда', confirm: 'Заблокировать', done: 'Пользователь заблокирован', danger: true },
+const ACTION_COPY: Record<
+  Action,
+  { title: string; confirm: string; done: string; danger: boolean }
+> = {
+  DISMISS: {
+    title: 'Отклонить жалобу',
+    confirm: 'Отклонить',
+    done: 'Жалоба отклонена',
+    danger: false,
+  },
+  DELETE_CONTENT: {
+    title: 'Удалить пост',
+    confirm: 'Удалить пост',
+    done: 'Пост удалён',
+    danger: true,
+  },
+  BAN_USER: {
+    title: 'Заблокировать автора навсегда',
+    confirm: 'Заблокировать',
+    done: 'Пользователь заблокирован',
+    danger: true,
+  },
 };
 
-function ReportCard({ report, onAction }: { report: AdminReportView; onAction: (action: Action) => void }) {
+function ReportCard({
+  report,
+  onAction,
+}: {
+  report: AdminReportView;
+  onAction: (action: Action) => void;
+}) {
   const { can } = useAccess();
   const open = report.status === 'PENDING' || report.status === 'REVIEWED';
   return (
@@ -64,7 +90,9 @@ function ReportCard({ report, onAction }: { report: AdminReportView; onAction: (
               {report.post.content || <span className="text-faint">Пост без текста</span>}
             </blockquote>
           ) : report.messageId ? (
-            <p className="text-[13px] text-muted">Жалоба на сообщение в чате. Содержимое зашифровано и в панели не показывается.</p>
+            <p className="text-[13px] text-muted">
+              Жалоба на сообщение в чате. Содержимое зашифровано и в панели не показывается.
+            </p>
           ) : (
             <p className="text-[13px] text-muted">Жалоба на профиль.</p>
           )}
@@ -135,14 +163,118 @@ export default function Reports() {
   };
 
   const copy = target ? ACTION_COPY[target.action] : null;
+  const order = params.get('order') ?? 'oldest';
+  const needle = (params.get('q') ?? '').trim().toLowerCase();
+  const items = list.items
+    .filter(
+      (r) =>
+        !needle ||
+        `${r.reported.username} ${r.reporter.username} ${r.details ?? ''} ${r.post?.content ?? ''}`
+          .toLowerCase()
+          .includes(needle),
+    )
+    .sort((a, b) => {
+      if (order === 'reported') return a.reported.username.localeCompare(b.reported.username);
+      const d = Date.parse(a.createdAt) - Date.parse(b.createdAt);
+      return order === 'newest' ? -d : d;
+    });
+  const exportReports = () =>
+    downloadXlsx('eternal-reports', [
+      {
+        name: 'Жалобы',
+        header: [
+          'ID',
+          'Создана',
+          'Статус',
+          'Категория',
+          'На кого',
+          'Заблокирован',
+          'От кого',
+          'Описание',
+          'Пост',
+          'Решение',
+          'Рассмотрена',
+        ],
+        rows: items.map((r) => [
+          r.id,
+          r.createdAt,
+          REPORT_STATUS_LABEL[r.status] ?? r.status,
+          REPORT_CATEGORY_LABEL[r.category] ?? r.category,
+          `@${r.reported.username}`,
+          r.reported.isBanned ? 'да' : 'нет',
+          `@${r.reporter.username}`,
+          r.details,
+          r.post?.content,
+          r.resolutionNote,
+          r.reviewedAt,
+        ]),
+      },
+    ]);
 
   return (
     <>
-      <PageHeader icon="reports" eyebrow="Модерация" title="Жалобы" description="Сначала самые старые. Решение и причина попадают в журнал аудита." />
-      <div className="mb-4 flex flex-wrap gap-3 [&>*]:w-48">
-        <SelectField label="Статус" options={STATUS_OPTIONS} value={status} onChange={(e) => setFilter('status', e.target.value)} />
-        <SelectField label="Категория" options={CATEGORY_OPTIONS} value={category} onChange={(e) => setFilter('category', e.target.value)} />
+      <PageHeader
+        icon="reports"
+        eyebrow="Модерация"
+        title="Жалобы"
+        description="Сначала самые старые. Решение и причина попадают в журнал аудита."
+      />
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        <div className="w-48">
+          <SelectField
+            label="Статус"
+            options={STATUS_OPTIONS}
+            value={status}
+            onChange={(e) => setFilter('status', e.target.value)}
+          />
+        </div>
+        <div className="w-48">
+          <SelectField
+            label="Категория"
+            options={CATEGORY_OPTIONS}
+            value={category}
+            onChange={(e) => setFilter('category', e.target.value)}
+          />
+        </div>
+        <div className="w-48">
+          <SelectField
+            label="Порядок"
+            options={[
+              { value: 'oldest', label: 'Сначала старые' },
+              { value: 'newest', label: 'Сначала новые' },
+              { value: 'reported', label: 'По пользователю' },
+            ]}
+            value={order}
+            onChange={(e) => setFilter('order', e.target.value === 'oldest' ? '' : e.target.value)}
+          />
+        </div>
+        <SearchInput
+          label="Поиск по жалобам"
+          placeholder="Пользователь или текст"
+          value={params.get('q') ?? ''}
+          onChange={(e) => setFilter('q', e.target.value)}
+          className="w-64"
+        />
+        <div className="ml-auto flex gap-1">
+          <Button size="sm" variant="ghost" onClick={exportReports} disabled={items.length === 0}>
+            <Icon name="download" size={13} /> Excel
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => printPdf('Жалобы')}
+            disabled={items.length === 0}
+          >
+            PDF
+          </Button>
+        </div>
       </div>
+      {list.isSuccess && list.items.length > 0 && (
+        <p className="mb-3 text-xs text-muted tabular-nums">
+          Показано {items.length} из {list.items.length}
+          {list.hasNextPage ? ', есть ещё' : ''}
+        </p>
+      )}
       {list.isError && <ErrorState error={list.error} onRetry={() => void list.refetch()} />}
       {list.isPending && <TableSkeleton rows={4} />}
       {list.isSuccess && list.items.length === 0 && (
@@ -151,7 +283,7 @@ export default function Reports() {
         </EmptyState>
       )}
       <div className="flex flex-col gap-3">
-        {list.items.map((report) => (
+        {items.map((report) => (
           <ReportCard
             key={report.id}
             report={report}
@@ -164,7 +296,11 @@ export default function Reports() {
       </div>
       {list.hasNextPage && (
         <div className="mt-4 flex justify-center">
-          <Button variant="ghost" busy={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
+          <Button
+            variant="ghost"
+            busy={list.isFetchingNextPage}
+            onClick={() => void list.fetchNextPage()}
+          >
             Показать ещё
           </Button>
         </div>

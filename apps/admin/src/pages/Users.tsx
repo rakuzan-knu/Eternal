@@ -19,8 +19,18 @@ const STATUSES = [
 ] as const;
 
 const columns: Column<AdminUserListItem>[] = [
-  { id: 'user', header: 'Пользователь', enableSorting: false, cell: ({ row }) => <UserCell user={row.original} link={false} /> },
-  { id: 'email', header: 'Email', enableSorting: false, cell: ({ row }) => <span className="text-muted">{row.original.email ?? '—'}</span> },
+  {
+    id: 'user',
+    header: 'Пользователь',
+    enableSorting: false,
+    cell: ({ row }) => <UserCell user={row.original} link={false} />,
+  },
+  {
+    id: 'email',
+    header: 'Email',
+    enableSorting: false,
+    cell: ({ row }) => <span className="text-muted">{row.original.email ?? '—'}</span>,
+  },
   {
     id: 'state',
     header: 'Статус',
@@ -30,13 +40,25 @@ const columns: Column<AdminUserListItem>[] = [
       return (
         <span className="flex flex-wrap gap-1">
           {user.role !== 'user' && <Badge tone="accent">{ROLE_LABEL[user.role]}</Badge>}
-          {user.isBanned && <Badge tone="danger">{user.bannedUntil ? `Бан до ${formatDate(user.bannedUntil)}` : 'Бан'}</Badge>}
-          {user.activeRestrictions > 0 && <Badge tone="warn">Ограничений: {user.activeRestrictions}</Badge>}
+          {user.isBanned && (
+            <Badge tone="danger">
+              {user.bannedUntil ? `Бан до ${formatDate(user.bannedUntil)}` : 'Бан'}
+            </Badge>
+          )}
+          {user.activeRestrictions > 0 && (
+            <Badge tone="warn">Ограничений: {user.activeRestrictions}</Badge>
+          )}
         </span>
       );
     },
   },
-  { accessorKey: 'createdAt', header: 'Регистрация', cell: ({ row }) => <span className="text-muted tabular-nums">{formatDate(row.original.createdAt)}</span> },
+  {
+    accessorKey: 'createdAt',
+    header: 'Регистрация',
+    cell: ({ row }) => (
+      <span className="text-muted tabular-nums">{formatDate(row.original.createdAt)}</span>
+    ),
+  },
 ];
 
 export default function Users() {
@@ -64,10 +86,25 @@ export default function Users() {
 
   return (
     <>
-      <PageHeader icon="users" eyebrow="Модерация" title="Пользователи" description="Поиск по имени, @username или email." />
+      <PageHeader
+        icon="users"
+        eyebrow="Модерация"
+        title="Пользователи"
+        description="Поиск по имени, @username или email."
+      />
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <SearchInput label="Поиск пользователей" placeholder="Поиск" value={text} onChange={(e) => setText(e.target.value)} className="max-w-xs" />
-        <div role="group" aria-label="Фильтр" className="flex rounded-xl border border-line bg-black/30 p-0.5">
+        <SearchInput
+          label="Поиск пользователей"
+          placeholder="Поиск"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          className="max-w-xs"
+        />
+        <div
+          role="group"
+          aria-label="Фильтр"
+          className="flex rounded-xl border border-line bg-black/30 p-0.5"
+        >
           {STATUSES.map((item) => (
             <button
               key={item.value}
@@ -91,11 +128,14 @@ export default function Users() {
       ) : (
         <DataTable
           label="Пользователи"
+          exportName="eternal-users"
           columns={columns}
           data={list.items}
           rowKey={(row) => row.id}
           onRowClick={(row) => navigate(`/users/${row.id}`)}
-          empty={<EmptyState title="Никого не нашли">Проверьте написание или смените фильтр.</EmptyState>}
+          empty={
+            <EmptyState title="Никого не нашли">Проверьте написание или смените фильтр.</EmptyState>
+          }
           hasMore={list.hasNextPage}
           loadingMore={list.isFetchingNextPage}
           onLoadMore={() => void list.fetchNextPage()}
