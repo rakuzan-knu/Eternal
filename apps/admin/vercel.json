@@ -6,7 +6,11 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/).*)",
+      "source": "/v1/:path*",
+      "destination": "https://social-network-backend-4h47.onrender.com/v1/:path*"
+    },
+    {
+      "source": "/((?!assets/|v1/).*)",
       "destination": "/index.html"
     }
   ],

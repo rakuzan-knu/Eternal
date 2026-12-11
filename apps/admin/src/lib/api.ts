@@ -1,6 +1,10 @@
 import { session } from './session';
 
-const API_ORIGIN = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
+// Production calls go through the same-origin /v1 rewrite (see vercel.json) so refresh
+// cookies stay first-party; VITE_API_URL overrides it for local development.
+const API_ORIGIN = (
+  import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:3000')
+).replace(/\/+$/, '');
 const API_BASE = API_ORIGIN.endsWith('/v1') ? API_ORIGIN : `${API_ORIGIN}/v1`;
 
 export class ApiError extends Error {
