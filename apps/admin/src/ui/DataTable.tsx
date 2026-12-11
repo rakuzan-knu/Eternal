@@ -5,6 +5,7 @@ import {
   tableFeatures,
   useTable,
   type ColumnDef,
+  type RowData,
 } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
 import { Button } from './Button';
@@ -15,9 +16,9 @@ export const tableFeatureSet = tableFeatures({
   sortFns,
 });
 
-export type Column<T> = ColumnDef<typeof tableFeatureSet, T>;
+export type Column<T extends RowData> = ColumnDef<typeof tableFeatureSet, T>;
 
-interface DataTableProps<T> {
+interface DataTableProps<T extends RowData> {
   label: string;
   columns: Column<T>[];
   data: T[];
@@ -29,7 +30,7 @@ interface DataTableProps<T> {
   onLoadMore?: () => void;
 }
 
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   label,
   columns,
   data,
