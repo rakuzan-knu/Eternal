@@ -70,7 +70,10 @@ export class ModerationController {
     @CurrentUser() user: RequestUser,
   ) {
     // A ban from the report queue is permanent, so it needs the same step-up as /users/:id/ban.
-    if (body.action === 'BAN_USER' && !(await this.stepUp.verifiedUntil(user.id, user.sessionJti))) {
+    if (
+      body.action === 'BAN_USER' &&
+      !(await this.stepUp.verifiedUntil(user.id, user.sessionJti))
+    ) {
       throw new ForbiddenException({
         errorCode: 'STEP_UP_REQUIRED',
         message: 'Confirm your identity to continue',

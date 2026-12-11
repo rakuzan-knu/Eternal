@@ -100,7 +100,7 @@ describe('admin route protection', () => {
     for (const [controller, name] of dangerous) {
       const handler = (controller.prototype as Record<string, object>)[name];
       expect(handler, `${controller.name}.${name}`).toBeDefined();
-      expect(guardsOf(handler!), `${controller.name}.${name}`).toContain(StepUpGuard);
+      expect(guardsOf(handler), `${controller.name}.${name}`).toContain(StepUpGuard);
     }
   });
 

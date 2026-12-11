@@ -26,7 +26,7 @@ export function redactAuditValue(value: unknown, depth = 0): Prisma.InputJsonVal
       if (UNSAFE_KEYS.has(key)) continue;
       out.set(key, SENSITIVE_KEYS.test(key) ? '[redacted]' : redactAuditValue(item, depth + 1));
     }
-    return Object.fromEntries(out) as Prisma.InputJsonObject;
+    return Object.fromEntries(out);
   }
   if (typeof value === 'string') return value.length > 2000 ? `${value.slice(0, 2000)}…` : value;
   if (typeof value === 'number' || typeof value === 'boolean') return value;
