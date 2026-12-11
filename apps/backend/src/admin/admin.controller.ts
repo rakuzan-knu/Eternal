@@ -22,6 +22,8 @@ import {
   auditExportQuerySchema,
   auditQuerySchema,
   grantRoleSchema,
+  revokeSessionsSchema,
+  type RevokeSessionsDto,
   moderateContentSchema,
   moderationContentTypeSchema,
   restrictionsQuerySchema,
@@ -56,6 +58,7 @@ import { AdminContentService } from './admin-content.service';
 import type { ContentOperation } from './admin-content.repository';
 import { AdminStatsService } from './admin-stats.service';
 import { AdminBusinessService } from './admin-business.service';
+import { AdminSecurityService } from './admin-security.service';
 import { AdminUsersService } from './admin-users.service';
 
 const contentOperationSchema = z.enum(['hide', 'unhide', 'delete', 'restore']);
@@ -92,6 +95,7 @@ export class AdminController {
     private readonly audit: AuditService,
     private readonly stats: AdminStatsService,
     private readonly business: AdminBusinessService,
+    private readonly security: AdminSecurityService,
   ) {}
 
   @Get('overview')
@@ -235,6 +239,28 @@ export class AdminController {
     @Actor() actor: AccessActor,
   ): Promise<void> {
     await this.roles.revoke(actor, id, body.reason);
+  }
+
+  @Get('security')
+  @RequirePermission('security.read')
+  @Header('Cache-Control', 'private, no-store')
+  @ApiOperation({ summary: 'Security posture, privileged activity and session anomalies' })
+  securityOverview() {
+    return this.security.overview();
+  }
+
+  @Post('security/users/:id/revoke-sessions')
+  @RequirePermission('security.sessions.revoke')
+  @UseGuards(StepUpGuard)
+  @RequireStepUp()
+  @Throttle({ sensitive: { limit: 10, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Sign a user out of every device' })
+  revokeSessions(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(new ZodValidationPipe(revokeSessionsSchema)) body: RevokeSessionsDto,
+    @Actor() actor: AccessActor,
+  ) {
+    return this.security.revokeSessions(actor, id, body.reason);
   }
 
   @Get('audit')

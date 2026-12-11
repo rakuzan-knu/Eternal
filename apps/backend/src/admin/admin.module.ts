@@ -7,6 +7,8 @@ import { AdminContentService } from './admin-content.service';
 import { AdminController } from './admin.controller';
 import { AdminInsightsRepository } from './admin-insights.repository';
 import { AdminBusinessService } from './admin-business.service';
+import { AdminSecurityService } from './admin-security.service';
+import { AuthModule } from '../auth/auth.module';
 import { AdminStatsService } from './admin-stats.service';
 import { AdminUsersRepository } from './admin-users.repository';
 import { AdminUsersService } from './admin-users.service';
@@ -14,7 +16,7 @@ import { AdminAnnouncementsController, AnnouncementsController } from './announc
 import { AnnouncementsService } from './announcements.service';
 
 @Module({
-  imports: [PrismaModule, PostsModule],
+  imports: [PrismaModule, PostsModule, AuthModule],
   controllers: roleControllers('core', [
     AdminController,
     AdminAnnouncementsController,
@@ -28,6 +30,7 @@ import { AnnouncementsService } from './announcements.service';
     AdminInsightsRepository,
     AdminStatsService,
     AdminBusinessService,
+    AdminSecurityService,
     AnnouncementsService,
   ],
 })

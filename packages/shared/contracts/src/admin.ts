@@ -380,3 +380,69 @@ export interface BusinessOverviewView {
   /** Subscriptions are not launched yet; the panel shows a placeholder until they are. */
   subscriptions: null;
 }
+
+export interface SecurityStaffMember {
+  userId: string;
+  username: string;
+  displayName: string | null;
+  roles: string[];
+  passkeys: number;
+  passkeyLastUsedAt: string | null;
+  sessions: number;
+  lastActiveAt: string | null;
+  countries: string[];
+  actions7d: number;
+  grantedAt: string;
+  expiresAt: string | null;
+}
+export interface SecurityControl {
+  key: string;
+  ok: boolean;
+  detail: string;
+}
+export interface SecurityOverviewView {
+  generatedAt: string;
+  score: number;
+  controls: SecurityControl[];
+  staff: SecurityStaffMember[];
+  privileged: {
+    total7d: number;
+    previous7d: number;
+    offHours7d: number;
+    daily: Array<{ date: string; value: number; sensitive: number }>;
+    byAction: Array<{ action: string; count: number }>;
+    byActor: Array<{ actorId: string | null; username: string | null; count: number }>;
+    recentSensitive: Array<{
+      id: string;
+      action: string;
+      actor: string | null;
+      targetType: string;
+      targetId: string | null;
+      reason: string | null;
+      createdAt: string;
+    }>;
+  };
+  sessions: {
+    active30d: number;
+    active24h: number;
+    created24h: number;
+    countries: Array<{ country: string; count: number }>;
+    platforms: Array<{ platform: string; count: number }>;
+  };
+  anomalies: {
+    sharedIps: Array<{ ipMasked: string; accounts: number; sessions: number; lastSeenAt: string }>;
+    sessionHeavyUsers: Array<{
+      userId: string;
+      username: string;
+      sessions: number;
+      countries: number;
+    }>;
+    staffWithoutPasskey: number;
+    expiringRoles: number;
+  };
+}
+
+export const revokeSessionsSchema = z.object({
+  reason: z.string().trim().min(3).max(500),
+});
+export type RevokeSessionsDto = z.infer<typeof revokeSessionsSchema>;
