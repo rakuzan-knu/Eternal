@@ -10,6 +10,8 @@ import {
   Optional,
   forwardRef,
 } from '@nestjs/common';
+import { RestrictionsService } from '../access/restrictions.service';
+import { FeatureSwitchesService } from '../feature-flags/feature-switches.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { type CreatePostDto, type EditPostDto, PostResponseDto } from '@common/contracts';
 import { POSTS_REPOSITORY } from './interfaces/posts-repository.interface';
@@ -64,6 +66,8 @@ export class PostsService {
     private readonly feedScoringService?: FeedScoringService,
     @Optional()
     private readonly eventsService?: EventsService,
+    @Optional() private readonly restrictions?: RestrictionsService,
+    @Optional() private readonly featureSwitches?: FeatureSwitchesService,
   ) {}
 
   private extractMentions(text: string): string[] {
@@ -140,6 +144,7 @@ export class PostsService {
     authorId: string,
     files?: Express.Multer.File[],
   ): Promise<PostResponseDto> {
+    await this.restrictions?.assertCan(authorId, 'POST');
     if (files !== undefined && !Array.isArray(files))
       throw new BadRequestException('Uploaded files must be an array');
     const uploadedFiles = Array.isArray(files) ? files : [];
@@ -181,6 +186,10 @@ export class PostsService {
     }
     const contentText = (dto.content ?? '').trim();
     const pollOptions = dto.poll?.map((option) => String(option).trim()).filter(Boolean) ?? [];
+    if (mediaItems.some((item) => item.type === MediaType.VIDEO)) {
+      this.featureSwitches?.assertEnabled('post_video');
+    }
+    if (pollOptions.length > 0) this.featureSwitches?.assertEnabled('polls');
     if (!contentText && mediaItems.length === 0 && pollOptions.length < 2) {
       throw new BadRequestException('Add text, media or a poll before publishing');
     }
@@ -427,6 +436,7 @@ export class PostsService {
   }
 
   async repost(postId: string, userId: string): Promise<{ success: true }> {
+    await this.restrictions?.assertCan(userId, 'POST');
     const post = await this.postsRepository.getPostById(postId);
     if (!post) throw new NotFoundException('Post not found');
 

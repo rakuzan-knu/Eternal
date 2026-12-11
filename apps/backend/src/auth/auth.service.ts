@@ -37,6 +37,7 @@ import { InMemoryBloomFilterService } from '../common/bloom/in-memory-bloom-filt
 import { makeJwtAccessPayload, makeJwtRefreshPayload } from '../common/v8/shape-stable';
 import { RegistrationPolicyService } from './registration-policy.service';
 import { timingSafeEqual } from '../common/crypto/timing-safe';
+import { isBanActive } from '../access/platform-owners';
 
 // Pre-computed dummy Argon2id hash for constant-time login rejection when user is not found
 const DUMMY_ARGON2_HASH =
@@ -166,7 +167,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    if (user.isBanned) {
+    if (isBanActive(user)) {
       throw new ForbiddenException({
         errorCode: 'ACCOUNT_BANNED',
         message: 'Account is banned',
@@ -213,7 +214,7 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('User no longer exists');
     }
-    if (user.isBanned) {
+    if (isBanActive(user)) {
       throw new UnauthorizedException({
         errorCode: 'ACCOUNT_BANNED',
         message: 'Account is banned',

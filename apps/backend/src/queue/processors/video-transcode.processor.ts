@@ -1,4 +1,9 @@
 import {
+  FEATURE_SWITCHES_CHANGED,
+  type FeatureSwitchesChangedEvent,
+} from '../../feature-flags/feature-switches.service';
+import { syncWorkerWithFeatures } from '../feature-worker-gate';
+import {
   Inject,
   Injectable,
   Logger,
@@ -6,7 +11,7 @@ import {
   OnModuleInit,
   Optional,
 } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { REEL_TRANSCODE_STATUS_EVENT } from '../../reels/reel-status-stream.service';
 import { GetObjectCommand, PutObjectCommand, type S3Client } from '@aws-sdk/client-s3';
 import { ConfigService } from '@nestjs/config';
@@ -55,6 +60,11 @@ export const HLS_VARIANTS: HlsQualityVariant[] = [
 export class VideoTranscodeProcessor implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(VideoTranscodeProcessor.name);
   private worker?: Worker;
+
+  @OnEvent(FEATURE_SWITCHES_CHANGED)
+  onFeatureSwitchesChanged(event: FeatureSwitchesChangedEvent): void {
+    syncWorkerWithFeatures(this.worker, QUEUE_VIDEO_TRANSCODE, event, this.logger);
+  }
   private connection?: Redis;
 
   constructor(

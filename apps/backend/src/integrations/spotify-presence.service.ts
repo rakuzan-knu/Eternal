@@ -1,4 +1,5 @@
-import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { FeatureSwitchesService } from '../feature-flags/feature-switches.service';
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import { MessengerGateway } from '../messenger/gateway/messenger.gateway';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -41,6 +42,7 @@ export class SpotifyPresenceService implements OnModuleInit, OnModuleDestroy {
     private readonly messengerGateway: MessengerGateway,
     private readonly eventEmitter: EventEmitter2,
     private readonly spotifyService: SpotifyService,
+    @Optional() private readonly featureSwitches?: FeatureSwitchesService,
   ) {}
 
   onModuleInit() {
@@ -65,6 +67,7 @@ export class SpotifyPresenceService implements OnModuleInit, OnModuleDestroy {
 
   async pollOnlineSpotifyUsers(): Promise<void> {
     if (!runsBackground('messenger')) return;
+    if (this.featureSwitches?.backgroundEnabled('spotify-presence') === false) return;
     if (this.isPolling) return;
     this.isPolling = true;
 

@@ -13,6 +13,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@social-network/shared-features": "workspace:*",
+    "@social-network/shared-permissions": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {

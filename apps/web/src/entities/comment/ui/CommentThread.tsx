@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useState } from 'react';
 import { ChevronDown, CornerDownRight } from 'lucide-react';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -16,6 +17,15 @@ interface CommentThreadProps {
   onLike?: (commentId: string) => void;
   onReport?: (comment: CommentType) => void;
   autoExpand?: boolean;
+  renderExtraMenuItems?: (
+    comment: CommentType,
+    renderItem: (
+      icon: React.ReactNode,
+      label: string,
+      onClick: () => void,
+      variant?: 'default' | 'danger',
+    ) => React.ReactNode,
+  ) => React.ReactNode;
 }
 
 export function CommentThread({
@@ -28,6 +38,7 @@ export function CommentThread({
   onLike,
   onReport,
   autoExpand = false,
+  renderExtraMenuItems,
 }: CommentThreadProps) {
   const [isExpanded, setIsExpanded] = useState(autoExpand);
 
@@ -56,6 +67,7 @@ export function CommentThread({
         onPin={onPin}
         onLike={onLike}
         onReport={onReport}
+        renderExtraMenuItems={renderExtraMenuItems}
         isReply={false}
       />
 
@@ -108,6 +120,7 @@ export function CommentThread({
                       onPin={onPin}
                       onLike={onLike}
                       onReport={onReport}
+                      renderExtraMenuItems={renderExtraMenuItems}
                       isReply={true}
                     />
                   ))}

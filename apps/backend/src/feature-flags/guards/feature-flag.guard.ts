@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { FeatureFlagsService } from '../feature-flags.service';
+import { PermissionsService } from '../../access/permissions.service';
 
 export const FEATURE_FLAG_KEY = 'FEATURE_FLAG_KEY';
 
@@ -20,6 +21,7 @@ export class FeatureFlagGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly featureFlagsService: FeatureFlagsService,
+    private readonly permissions: PermissionsService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -35,7 +37,8 @@ export class FeatureFlagGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<{ user?: { id?: string } }>();
     const userId = request.user?.id;
 
-    const evaluation = await this.featureFlagsService.evaluateFlag(flagKey, userId);
+    const roles = userId ? (await this.permissions.getEffective(userId)).roles : [];
+    const evaluation = await this.featureFlagsService.evaluateFlag(flagKey, userId, roles);
 
     if (!evaluation.enabled) {
       throw new ForbiddenException(`Feature "${flagKey}" is currently unavailable.`);

@@ -1,3 +1,4 @@
+import { ModerationMenuSlot } from '@/features/moderation';
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -689,6 +690,15 @@ export function CommentModal() {
                 onReport={() => setIsReportOpen(true)}
                 onDelete={() => setIsDeleteOpen(true)}
                 onEdit={() => setIsEditOpen(true)}
+                renderExtraItems={(renderItem) => (
+                  <ModerationMenuSlot
+                    type="post"
+                    id={String(activePostForComments.id)}
+                    authorId={activePostForComments.authorId}
+                    authorUsername={activePostForComments.handle}
+                    renderItem={renderItem}
+                  />
+                )}
               />
 
               <button
@@ -820,6 +830,17 @@ export function CommentModal() {
                             onPin={(cId) => togglePinMutation.mutate(cId)}
                             onLike={(cId) => toggleLikeMutation.mutate(cId)}
                             onReport={(c) => setReportingComment(c)}
+                            renderExtraMenuItems={(target, renderItem) =>
+                              target.userId ? (
+                                <ModerationMenuSlot
+                                  type="comment"
+                                  id={target.id}
+                                  authorId={target.userId}
+                                  authorUsername={target.handle}
+                                  renderItem={renderItem}
+                                />
+                              ) : null
+                            }
                           />
                         </div>
                       );

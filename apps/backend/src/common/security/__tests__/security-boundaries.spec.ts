@@ -4,6 +4,8 @@ import { ConfigService } from '@nestjs/config';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { PlatformAdminGuard } from '../../../auth/guards/platform-admin.guard';
 import { AuthGuard } from '../../../auth/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../access/permissions.guard';
+import { PermissionsService } from '../../../access/permissions.service';
 import { publicIntegrationData } from '../public-integration-data';
 import { issueOAuthState, consumeOAuthState, encryptOAuthState } from '../oauth-state';
 import { storyAccess } from '../../../stories/story-access';
@@ -326,25 +328,41 @@ describe('security boundaries', () => {
     await expect(issueOAuthState(redis, 'github', 'alice')).rejects.toThrow('Redis unavailable');
   });
 
-  it('denies platform administration by default and permits only configured verified accounts', () => {
+  it('denies platform administration by default and permits owners and stored admins', async () => {
     const context = (id: string) =>
       ({ switchToHttp: () => ({ getRequest: () => ({ user: { id } }) }) }) as any;
+    const grant = (role: string) => [{ role, scopeType: 'platform', scopeId: '', expiresAt: null }];
+    const permissionsFor = (env: Record<string, string>, grants: Record<string, unknown[]>) =>
+      new PermissionsService(
+        { findGrants: async (id: string) => grants[id] ?? [] } as any,
+        {
+          getOrSet: async (_key: string, _ttl: number, loader: () => Promise<unknown>) => loader(),
+          del: async () => undefined,
+        } as any,
+        new ConfigService(env),
+      );
     const guard = new PlatformAdminGuard(
-      new ConfigService({ PLATFORM_ADMIN_USER_IDS: 'alice,bob' }),
+      permissionsFor(
+        { PLATFORM_ADMIN_USER_IDS: 'alice,bob' },
+        { carol: grant('admin'), dave: grant('moderator') },
+      ),
     );
-    expect(guard.canActivate(context('alice'))).toBe(true);
-    expect(() => guard.canActivate(context('mallory'))).toThrow();
-    expect(() =>
-      new PlatformAdminGuard(new ConfigService({})).canActivate(context('alice')),
-    ).toThrow();
-    for (const [controller, methods] of [
-      [HealthController, ['triggerSelfHealPost', 'triggerSelfHealGet', 'getRedisMemoryInfo']],
-      [FeatureFlagsController, ['listAdmin', 'createFlag', 'updateFlag', 'deleteFlag']],
-    ] as const) {
-      for (const method of methods)
-        expect(Reflect.getMetadata(GUARDS_METADATA, (controller.prototype as any)[method])).toEqual(
-          [AuthGuard, PlatformAdminGuard],
-        );
+    await expect(guard.canActivate(context('alice'))).resolves.toBe(true);
+    await expect(guard.canActivate(context('carol'))).resolves.toBe(true);
+    await expect(guard.canActivate(context('dave'))).rejects.toThrow();
+    await expect(guard.canActivate(context('mallory'))).rejects.toThrow();
+    await expect(
+      new PlatformAdminGuard(permissionsFor({}, {})).canActivate(context('alice')),
+    ).rejects.toThrow();
+    for (const method of ['triggerSelfHealPost', 'triggerSelfHealGet', 'getRedisMemoryInfo']) {
+      expect(
+        Reflect.getMetadata(GUARDS_METADATA, (HealthController.prototype as any)[method]),
+      ).toEqual([AuthGuard, PlatformAdminGuard]);
+    }
+    for (const method of ['listAdmin', 'createFlag', 'updateFlag', 'deleteFlag']) {
+      expect(
+        Reflect.getMetadata(GUARDS_METADATA, (FeatureFlagsController.prototype as any)[method]),
+      ).toEqual([AuthGuard, PermissionsGuard]);
     }
     for (const [controller, methods] of [
       [PostsController, ['createPost', 'uploadChunk']],

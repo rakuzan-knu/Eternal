@@ -73,6 +73,8 @@
     "@social-network/blinded-crypto": "workspace:*",
     "@social-network/feed-score": "workspace:*",
     "@social-network/native": "workspace:*",
+    "@social-network/shared-features": "workspace:*",
+    "@social-network/shared-permissions": "workspace:*",
     "@social-network/shared-proto": "workspace:*",
     "@social-network/text-pipeline": "workspace:*",
     "@socket.io/redis-adapter": "^8.3.0",

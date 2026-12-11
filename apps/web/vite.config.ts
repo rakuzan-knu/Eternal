@@ -393,6 +393,14 @@ export default defineConfig({
         __dirname,
         '../../packages/feed-score/src/index.ts',
       ),
+      '@social-network/shared-features': path.resolve(
+        __dirname,
+        '../../packages/shared/features/src/index.ts',
+      ),
+      '@social-network/shared-permissions': path.resolve(
+        __dirname,
+        '../../packages/shared/permissions/src/index.ts',
+      ),
     },
   },
   server: {

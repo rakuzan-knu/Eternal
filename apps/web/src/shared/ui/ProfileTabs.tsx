@@ -7,6 +7,7 @@ interface ProfileTabsProps {
   activeTab: ProfileTabType;
   setActiveTab: (tab: ProfileTabType) => void;
   showSavedTab?: boolean;
+  showReelsTab?: boolean;
   hasProfileTheme?: boolean;
   idPrefix?: string;
   panelId?: string;
@@ -16,6 +17,7 @@ export default function ProfileTabs({
   activeTab,
   setActiveTab,
   showSavedTab = false,
+  showReelsTab = true,
   hasProfileTheme = false,
   idPrefix,
   panelId,
@@ -37,9 +39,12 @@ export default function ProfileTabs({
   const generatedId = useId();
   const prefix = idPrefix ?? generatedId;
   const buttons = useRef(new Map<ProfileTabType, HTMLButtonElement>());
-  const tabs: ProfileTabType[] = showSavedTab
-    ? ['posts', 'reposts', 'reels', 'saved']
-    : ['posts', 'reposts', 'reels'];
+  const tabs: ProfileTabType[] = [
+    'posts',
+    'reposts',
+    ...(showReelsTab ? (['reels'] as const) : []),
+    ...(showSavedTab ? (['saved'] as const) : []),
+  ];
   const tabProps = (tab: ProfileTabType) => ({
     role: 'tab',
     id: `${prefix}-${tab}`,
@@ -95,18 +100,20 @@ export default function ProfileTabs({
         {activeTab === 'reposts' && <div className={indicatorClass} />}
       </button>
 
-      <button
-        type="button"
-        {...tabProps('reels')}
-        onClick={() => setActiveTab('reels')}
-        className={`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(
-          'reels',
-        )}`}
-      >
-        <Film size={15} />
-        <span>Reels</span>
-        {activeTab === 'reels' && <div className={indicatorClass} />}
-      </button>
+      {showReelsTab && (
+        <button
+          type="button"
+          {...tabProps('reels')}
+          onClick={() => setActiveTab('reels')}
+          className={`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(
+            'reels',
+          )}`}
+        >
+          <Film size={15} />
+          <span>Reels</span>
+          {activeTab === 'reels' && <div className={indicatorClass} />}
+        </button>
+      )}
 
       {showSavedTab && (
         <button

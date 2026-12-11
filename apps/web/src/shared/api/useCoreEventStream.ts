@@ -18,7 +18,8 @@ export type CoreSseEventType =
   | 'family.updated'
   | 'session.revoked'
   | 'moderation.updated'
-  | 'feature_flags.updated';
+  | 'feature_flags.updated'
+  | 'announcements.updated';
 
 export interface CoreSseMessage {
   id?: string;
@@ -120,6 +121,9 @@ export function useCoreEventStream(options?: {
           break;
         case 'feature_flags.updated':
           void queryClient.invalidateQueries({ queryKey: ['feature-flags'] });
+          break;
+        case 'announcements.updated':
+          void queryClient.invalidateQueries({ queryKey: ['announcements'] });
           break;
         case 'session.revoked':
           void queryClient.invalidateQueries({ queryKey: [SESSIONS_KEY] });

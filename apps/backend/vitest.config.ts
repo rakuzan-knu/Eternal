@@ -51,6 +51,14 @@ export default defineConfig({
         __dirname,
         '../../packages/shared/proto/src/gen/internal/users/v1/users_pb.ts',
       ),
+      '@social-network/shared-permissions': path.resolve(
+        __dirname,
+        '../../packages/shared/permissions/src/index.ts',
+      ),
+      '@social-network/shared-features': path.resolve(
+        __dirname,
+        '../../packages/shared/features/src/index.ts',
+      ),
       '@social-network/shared-proto': path.resolve(
         __dirname,
         '../../packages/shared/proto/src/index.ts',

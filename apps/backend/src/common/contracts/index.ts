@@ -29,3 +29,4 @@ export * from './profile-frames';
 export * from './push';
 export * from './data-export';
 export * from './events';
+export * from './admin';

@@ -1,21 +1,17 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { ROLE_RANK } from '@social-network/shared-permissions';
+import { PermissionsService } from '../../access/permissions.service';
 
-/** Platform administration is granted by deployment configuration, never by client data. */
+/** Platform administration requires the owner role from deployment configuration or a stored admin role. */
 @Injectable()
 export class PlatformAdminGuard implements CanActivate {
-  constructor(private readonly config: ConfigService) {}
+  constructor(private readonly permissions: PermissionsService) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const user = context.switchToHttp().getRequest<{ user?: { id?: string } }>().user;
-    const administrators = new Set(
-      this.config
-        .get<string>('PLATFORM_ADMIN_USER_IDS', '')
-        .split(',')
-        .map((id) => id.trim())
-        .filter(Boolean),
-    );
-    if (!user?.id || !administrators.has(user.id)) {
+    if (!user?.id) throw new ForbiddenException('Platform administrator access required');
+    const role = await this.permissions.roleOf(user.id);
+    if (ROLE_RANK[role] < ROLE_RANK.admin) {
       throw new ForbiddenException('Platform administrator access required');
     }
     return true;

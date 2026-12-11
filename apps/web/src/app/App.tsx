@@ -6,6 +6,13 @@ import DeviceLockGate from '../features/profile/ui/security/DeviceLockGate';
 import { GlobalMessengerEvents } from './GlobalMessengerEvents';
 import { useDesktopIntegration } from './useDesktopIntegration';
 import { isDesktop } from '@/shared/lib/platform';
+import { useFeatureSwitchesSync } from './useFeatureSwitchesSync';
+import { ModerationOverlays } from '@/features/moderation';
+import {
+  useBlockedWebFeature,
+  useFeatureEnabled,
+  useFeatureGatePending,
+} from '@/shared/model/useFeatureSwitchesStore';
 const DesktopBadge = lazy(() =>
   import('./DesktopBadge').then((module) => ({ default: module.DesktopBadge })),
 );
@@ -143,6 +150,9 @@ const PaidServicesPage = lazy(() => import('../pages/Terms/PaidServicesPage'));
 const LawEnforcementPage = lazy(() => import('../pages/Safety/LawEnforcementPage'));
 const DeveloperTermsPage = lazy(() => import('../pages/Terms/DeveloperTermsPage'));
 const NotFoundPage = lazy(() => import('../pages/NotFound/NotFoundPage'));
+const FeatureUnavailablePage = lazy(
+  () => import('../pages/FeatureUnavailable/FeatureUnavailablePage'),
+);
 const GuidelinesPage = lazy(() => import('../pages/Guidelines/GuidelinesPage'));
 const AcknowledgementsPage = lazy(() => import('../pages/Acknowledgements/AcknowledgementsPage'));
 const LicensesPage = lazy(() => import('../pages/Licenses/LicensesPage'));
@@ -234,6 +244,7 @@ function FeedLayout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useFeatureSwitchesSync();
   return (
     <>
       {isDesktop() && (
@@ -262,6 +273,14 @@ function AppContent() {
   const toggleGlobalSearch = useUIStore((state) => state.toggleGlobalSearch);
   const location = useLocation();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const blockedFeature = useBlockedWebFeature(location.pathname);
+  const featureGatePending = useFeatureGatePending(location.pathname);
+  const storiesEnabled = useFeatureEnabled('stories');
+  const reelsEnabled = useFeatureEnabled('reels');
+  const musicEnabled = useFeatureEnabled('music');
+  const callsEnabled = useFeatureEnabled('calls');
+  const videoNotesEnabled = useFeatureEnabled('video_notes');
+  const commentsEnabled = useFeatureEnabled('comments');
 
   // Global Ctrl+K / Cmd+K listener to open global search from anywhere across the platform
   React.useEffect(() => {
@@ -478,106 +497,115 @@ function AppContent() {
         <CursorVfxOverlay />
         <ScrollToTop />
         <Suspense fallback={<PageFallback />}>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/communities" element={<CommunitiesPage />} />
-            <Route path="/communities/:communityId" element={<CommunityPage />} />
-            <Route
-              path="/communities/:communityId/channels/:channelId"
-              element={<CommunityPage />}
-            />
-            <Route path="/invite/:token" element={<CommunityInvitePage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/terms" element={<TermsPage />} />
-            <Route
-              path="/terms/applicant-candidate-privacy-policy"
-              element={<ApplicantCandidatePrivacyPage />}
-            />
-            <Route path="/terms/applicant-candidate" element={<ApplicantCandidatePrivacyPage />} />
-            <Route path="/terms/cookie-policy" element={<CookiePolicyPage />} />
-            <Route path="/terms/cookies" element={<CookiePolicyPage />} />
-            <Route path="/terms/local-laws" element={<RegionalPrivacyPage />} />
-            <Route path="/terms/regional-privacy" element={<RegionalPrivacyPage />} />
-            <Route path="/privacy/regional" element={<RegionalPrivacyPage />} />
-            <Route path="/terms/retention-policy" element={<RetentionPolicyPage />} />
-            <Route path="/terms/retention" element={<RetentionPolicyPage />} />
-            <Route path="/privacy/retention" element={<RetentionPolicyPage />} />
-            <Route path="/terms/data-privacy-controls" element={<DataPrivacyControlsPage />} />
-            <Route path="/terms/privacy-controls" element={<DataPrivacyControlsPage />} />
-            <Route path="/privacy/controls" element={<DataPrivacyControlsPage />} />
-            <Route path="/terms/your-eternal-data-package" element={<YourDataPackagePage />} />
-            <Route path="/terms/data-package" element={<YourDataPackagePage />} />
-            <Route path="/privacy/data-package" element={<YourDataPackagePage />} />
-            <Route path="/copyright" element={<CopyrightPolicyPage />} />
-            <Route path="/dmca" element={<CopyrightPolicyPage />} />
-            <Route path="/terms/copyright" element={<CopyrightPolicyPage />} />
-            <Route path="/terms/dmca" element={<CopyrightPolicyPage />} />
-            <Route path="/terms/paid-services" element={<PaidServicesPage />} />
-            <Route path="/terms/paid" element={<PaidServicesPage />} />
-            <Route path="/terms/refunds" element={<PaidServicesPage />} />
-            <Route path="/terms/refund-policy" element={<PaidServicesPage />} />
-            <Route path="/safety-law-enforcement" element={<LawEnforcementPage />} />
-            <Route path="/safety/law-enforcement" element={<LawEnforcementPage />} />
-            <Route path="/safety/law" element={<LawEnforcementPage />} />
-            <Route path="/law-enforcement" element={<LawEnforcementPage />} />
-            <Route path="/terms/developer" element={<DeveloperTermsPage />} />
-            <Route path="/terms/developers" element={<DeveloperTermsPage />} />
-            <Route path="/developers" element={<DeveloperTermsPage />} />
-            <Route path="/developer" element={<DeveloperTermsPage />} />
-            <Route path="/guidelines" element={<GuidelinesPage />} />
-            <Route path="/acknowledgements" element={<AcknowledgementsPage />} />
-            <Route path="/licenses" element={<LicensesPage />} />
-            <Route path="/licences" element={<LicensesPage />} />
-            <Route path="/company-information" element={<CompanyInformationPage />} />
-            <Route path="/impressum" element={<CompanyInformationPage />} />
-            <Route path="/company" element={<CompanyAboutPage />} />
-            <Route path="/about" element={<CompanyAboutPage />} />
-            <Route path="/careers" element={<CareersPage />} />
-            <Route path="/jobs" element={<CareersPage />} />
-            <Route path="/branding" element={<BrandingPage />} />
-            <Route path="/brand" element={<BrandingPage />} />
-            <Route path="/download" element={<DownloadPage />} />
-            <Route path="/newsroom" element={<NewsroomPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/category/:categoryId" element={<CategoryPage />} />
-            <Route path="/category/community" element={<CategoryPage />} />
-            <Route path="/safety-family-center" element={<FamilyCenterPage />} />
-            <Route path="/safety/family-center" element={<FamilyCenterPage />} />
-            <Route path="/safety-library" element={<SafetyLibraryPage />} />
-            <Route path="/safety/library" element={<SafetyLibraryPage />} />
-            <Route path="/safety-privacy" element={<PrivacyHubPage />} />
-            <Route path="/safety/privacy" element={<PrivacyHubPage />} />
-            <Route path="/safety-transparency" element={<TransparencyHubPage />} />
-            <Route path="/safety/transparency" element={<TransparencyHubPage />} />
-            <Route path="/transparency" element={<TransparencyHubPage />} />
-            <Route path="/safety-news" element={<SafetyNewsHubPage />} />
-            <Route path="/safety/news" element={<SafetyNewsHubPage />} />
-            <Route path="/safety-policies" element={<PolicyHubPage />} />
-            <Route path="/safety/policies" element={<PolicyHubPage />} />
-            <Route path="/policies" element={<PolicyHubPage />} />
-            <Route path="/safety-teen-charter" element={<TeenCharterPage />} />
-            <Route path="/safety/teen-charter" element={<TeenCharterPage />} />
-            <Route path="/teen-charter" element={<TeenCharterPage />} />
-            <Route path="/safety-wellbeing" element={<WellbeingHubPage />} />
-            <Route path="/safety/wellbeing" element={<WellbeingHubPage />} />
-            <Route path="/wellbeing" element={<WellbeingHubPage />} />
-            <Route path="/safety" element={<SafetyCenterPage />} />
-            <Route path="/faq" element={<Navigate to="/safety" replace />} />
-            <Route path="/help-center" element={<Navigate to="/safety" replace />} />
-            <Route path="/creators" element={<CreatorsPage />} />
-            <Route path="/api/auth/:platform/callback" element={<OAuthCallbackHandler />} />
-            <Route path="/integrations/:platform/callback" element={<OAuthCallbackHandler />} />
-            <Route path="/auth/:platform/callback" element={<OAuthCallbackHandler />} />
-            <Route path="/oauth/callback" element={<OAuthCallbackHandler />} />
-            <Route path="/callback" element={<OAuthCallbackHandler />} />
-            <Route path="/shop" element={<ShopPage />} />
-            <Route path="/shop/:category" element={<ShopPage />} />
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="/404" element={<NotFoundPage />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
-          </Routes>
+          {featureGatePending ? (
+            <PageFallback />
+          ) : blockedFeature ? (
+            <FeatureUnavailablePage feature={blockedFeature} />
+          ) : (
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/communities" element={<CommunitiesPage />} />
+              <Route path="/communities/:communityId" element={<CommunityPage />} />
+              <Route
+                path="/communities/:communityId/channels/:channelId"
+                element={<CommunityPage />}
+              />
+              <Route path="/invite/:token" element={<CommunityInvitePage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route
+                path="/terms/applicant-candidate-privacy-policy"
+                element={<ApplicantCandidatePrivacyPage />}
+              />
+              <Route
+                path="/terms/applicant-candidate"
+                element={<ApplicantCandidatePrivacyPage />}
+              />
+              <Route path="/terms/cookie-policy" element={<CookiePolicyPage />} />
+              <Route path="/terms/cookies" element={<CookiePolicyPage />} />
+              <Route path="/terms/local-laws" element={<RegionalPrivacyPage />} />
+              <Route path="/terms/regional-privacy" element={<RegionalPrivacyPage />} />
+              <Route path="/privacy/regional" element={<RegionalPrivacyPage />} />
+              <Route path="/terms/retention-policy" element={<RetentionPolicyPage />} />
+              <Route path="/terms/retention" element={<RetentionPolicyPage />} />
+              <Route path="/privacy/retention" element={<RetentionPolicyPage />} />
+              <Route path="/terms/data-privacy-controls" element={<DataPrivacyControlsPage />} />
+              <Route path="/terms/privacy-controls" element={<DataPrivacyControlsPage />} />
+              <Route path="/privacy/controls" element={<DataPrivacyControlsPage />} />
+              <Route path="/terms/your-eternal-data-package" element={<YourDataPackagePage />} />
+              <Route path="/terms/data-package" element={<YourDataPackagePage />} />
+              <Route path="/privacy/data-package" element={<YourDataPackagePage />} />
+              <Route path="/copyright" element={<CopyrightPolicyPage />} />
+              <Route path="/dmca" element={<CopyrightPolicyPage />} />
+              <Route path="/terms/copyright" element={<CopyrightPolicyPage />} />
+              <Route path="/terms/dmca" element={<CopyrightPolicyPage />} />
+              <Route path="/terms/paid-services" element={<PaidServicesPage />} />
+              <Route path="/terms/paid" element={<PaidServicesPage />} />
+              <Route path="/terms/refunds" element={<PaidServicesPage />} />
+              <Route path="/terms/refund-policy" element={<PaidServicesPage />} />
+              <Route path="/safety-law-enforcement" element={<LawEnforcementPage />} />
+              <Route path="/safety/law-enforcement" element={<LawEnforcementPage />} />
+              <Route path="/safety/law" element={<LawEnforcementPage />} />
+              <Route path="/law-enforcement" element={<LawEnforcementPage />} />
+              <Route path="/terms/developer" element={<DeveloperTermsPage />} />
+              <Route path="/terms/developers" element={<DeveloperTermsPage />} />
+              <Route path="/developers" element={<DeveloperTermsPage />} />
+              <Route path="/developer" element={<DeveloperTermsPage />} />
+              <Route path="/guidelines" element={<GuidelinesPage />} />
+              <Route path="/acknowledgements" element={<AcknowledgementsPage />} />
+              <Route path="/licenses" element={<LicensesPage />} />
+              <Route path="/licences" element={<LicensesPage />} />
+              <Route path="/company-information" element={<CompanyInformationPage />} />
+              <Route path="/impressum" element={<CompanyInformationPage />} />
+              <Route path="/company" element={<CompanyAboutPage />} />
+              <Route path="/about" element={<CompanyAboutPage />} />
+              <Route path="/careers" element={<CareersPage />} />
+              <Route path="/jobs" element={<CareersPage />} />
+              <Route path="/branding" element={<BrandingPage />} />
+              <Route path="/brand" element={<BrandingPage />} />
+              <Route path="/download" element={<DownloadPage />} />
+              <Route path="/newsroom" element={<NewsroomPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/category/:categoryId" element={<CategoryPage />} />
+              <Route path="/category/community" element={<CategoryPage />} />
+              <Route path="/safety-family-center" element={<FamilyCenterPage />} />
+              <Route path="/safety/family-center" element={<FamilyCenterPage />} />
+              <Route path="/safety-library" element={<SafetyLibraryPage />} />
+              <Route path="/safety/library" element={<SafetyLibraryPage />} />
+              <Route path="/safety-privacy" element={<PrivacyHubPage />} />
+              <Route path="/safety/privacy" element={<PrivacyHubPage />} />
+              <Route path="/safety-transparency" element={<TransparencyHubPage />} />
+              <Route path="/safety/transparency" element={<TransparencyHubPage />} />
+              <Route path="/transparency" element={<TransparencyHubPage />} />
+              <Route path="/safety-news" element={<SafetyNewsHubPage />} />
+              <Route path="/safety/news" element={<SafetyNewsHubPage />} />
+              <Route path="/safety-policies" element={<PolicyHubPage />} />
+              <Route path="/safety/policies" element={<PolicyHubPage />} />
+              <Route path="/policies" element={<PolicyHubPage />} />
+              <Route path="/safety-teen-charter" element={<TeenCharterPage />} />
+              <Route path="/safety/teen-charter" element={<TeenCharterPage />} />
+              <Route path="/teen-charter" element={<TeenCharterPage />} />
+              <Route path="/safety-wellbeing" element={<WellbeingHubPage />} />
+              <Route path="/safety/wellbeing" element={<WellbeingHubPage />} />
+              <Route path="/wellbeing" element={<WellbeingHubPage />} />
+              <Route path="/safety" element={<SafetyCenterPage />} />
+              <Route path="/faq" element={<Navigate to="/safety" replace />} />
+              <Route path="/help-center" element={<Navigate to="/safety" replace />} />
+              <Route path="/creators" element={<CreatorsPage />} />
+              <Route path="/api/auth/:platform/callback" element={<OAuthCallbackHandler />} />
+              <Route path="/integrations/:platform/callback" element={<OAuthCallbackHandler />} />
+              <Route path="/auth/:platform/callback" element={<OAuthCallbackHandler />} />
+              <Route path="/oauth/callback" element={<OAuthCallbackHandler />} />
+              <Route path="/callback" element={<OAuthCallbackHandler />} />
+              <Route path="/shop" element={<ShopPage />} />
+              <Route path="/shop/:category" element={<ShopPage />} />
+              <Route path="/" element={<Navigate to="/login" replace />} />
+              <Route path="/404" element={<NotFoundPage />} />
+              <Route path="*" element={<Navigate to="/login" replace />} />
+            </Routes>
+          )}
         </Suspense>
       </div>
     );
@@ -599,7 +627,7 @@ function AppContent() {
           <GlobalThemeBackgroundLayer />
           <CursorVfxOverlay />
           <ScrollToTop />
-          {isGameModeOpen ? (
+          {isGameModeOpen && musicEnabled ? (
             <Suspense fallback={null}>
               <SpotifyGameModePlayer />
               {isLyricsOpen && <SpotifyLyricsModal />}
@@ -610,19 +638,20 @@ function AppContent() {
               <Suspense fallback={null}>
                 {isEditProfileOpen && <EditProfileModal />}
                 {isShareModalOpen && <ShareModal />}
-                {isCommentModalOpen && <CommentModal />}
-                {isCreateReelOpen && (
+                <ModerationOverlays />
+                {isCommentModalOpen && commentsEnabled && <CommentModal />}
+                {isCreateReelOpen && reelsEnabled && (
                   <CreateReelModal isOpen={isCreateReelOpen} onClose={closeCreateReel} />
                 )}
                 {isGlobalSearchOpen && (
                   <GlobalSearchModal isOpen={isGlobalSearchOpen} onClose={closeGlobalSearch} />
                 )}
-                {isStoryViewerOpen && <StoryViewerModal />}
-                {isStoryEditorOpen && <StoryEditorModal />}
-                {callStatus !== 'idle' && <CallModal />}
-                {hasIncomingCall && <IncomingCallToast />}
-                {isCallPiP && <PictureInPicture />}
-                {callStatus === 'connected' && <VoiceWarningBanner />}
+                {isStoryViewerOpen && storiesEnabled && <StoryViewerModal />}
+                {isStoryEditorOpen && storiesEnabled && <StoryEditorModal />}
+                {callStatus !== 'idle' && callsEnabled && <CallModal />}
+                {hasIncomingCall && callsEnabled && <IncomingCallToast />}
+                {isCallPiP && callsEnabled && <PictureInPicture />}
+                {callStatus === 'connected' && callsEnabled && <VoiceWarningBanner />}
                 <MediaDetailModal />
               </Suspense>
               <Suspense fallback={null}>
@@ -630,13 +659,13 @@ function AppContent() {
                 {hasClearUndo && <UndoClearHistorySnackbar />}
               </Suspense>
               <Suspense fallback={null}>
-                {hasVideoNote && <FloatingVideoNotePiP />}
+                {hasVideoNote && videoNotesEnabled && <FloatingVideoNotePiP />}
                 {isMessengerRoute && <ReactionBurstCanvas />}
                 {!isMessengerRoute && hasToasts && <MessageToastViewport />}
               </Suspense>
 
               {/* Global Spotify Apple Liquid Glass Player Dock & Overlays */}
-              {!isReelsRoute && (
+              {!isReelsRoute && musicEnabled && (
                 <Suspense fallback={null}>
                   {isSpotifyDockVisible && <SpotifyBottomDock />}
                   {isLyricsOpen && <SpotifyLyricsModal />}
@@ -662,223 +691,232 @@ function AppContent() {
                 }
               >
                 <Suspense fallback={<PageFallback />}>
-                  <Routes>
-                    <Route path="/communities" element={<CommunitiesPage />} />
-                    <Route path="/communities/:communityId" element={<CommunityPage />} />
-                    <Route
-                      path="/communities/:communityId/channels/:channelId"
-                      element={<CommunityPage />}
-                    />
-                    <Route path="/invite/:token" element={<CommunityInvitePage />} />
-                    <Route path="/privacy" element={<PrivacyPage />} />
-                    <Route path="/terms" element={<TermsPage />} />
-                    <Route
-                      path="/terms/applicant-candidate-privacy-policy"
-                      element={<ApplicantCandidatePrivacyPage />}
-                    />
-                    <Route
-                      path="/terms/applicant-candidate"
-                      element={<ApplicantCandidatePrivacyPage />}
-                    />
-                    <Route path="/terms/cookie-policy" element={<CookiePolicyPage />} />
-                    <Route path="/terms/cookies" element={<CookiePolicyPage />} />
-                    <Route path="/terms/local-laws" element={<RegionalPrivacyPage />} />
-                    <Route path="/terms/regional-privacy" element={<RegionalPrivacyPage />} />
-                    <Route path="/privacy/regional" element={<RegionalPrivacyPage />} />
-                    <Route path="/terms/retention-policy" element={<RetentionPolicyPage />} />
-                    <Route path="/terms/retention" element={<RetentionPolicyPage />} />
-                    <Route path="/privacy/retention" element={<RetentionPolicyPage />} />
-                    <Route
-                      path="/terms/data-privacy-controls"
-                      element={<DataPrivacyControlsPage />}
-                    />
-                    <Route path="/terms/privacy-controls" element={<DataPrivacyControlsPage />} />
-                    <Route path="/privacy/controls" element={<DataPrivacyControlsPage />} />
-                    <Route
-                      path="/terms/your-eternal-data-package"
-                      element={<YourDataPackagePage />}
-                    />
-                    <Route path="/terms/data-package" element={<YourDataPackagePage />} />
-                    <Route path="/privacy/data-package" element={<YourDataPackagePage />} />
-                    <Route path="/copyright" element={<CopyrightPolicyPage />} />
-                    <Route path="/dmca" element={<CopyrightPolicyPage />} />
-                    <Route path="/terms/copyright" element={<CopyrightPolicyPage />} />
-                    <Route path="/terms/dmca" element={<CopyrightPolicyPage />} />
-                    <Route path="/terms/paid-services" element={<PaidServicesPage />} />
-                    <Route path="/terms/paid" element={<PaidServicesPage />} />
-                    <Route path="/terms/refunds" element={<PaidServicesPage />} />
-                    <Route path="/terms/refund-policy" element={<PaidServicesPage />} />
-                    <Route path="/safety-law-enforcement" element={<LawEnforcementPage />} />
-                    <Route path="/safety/law-enforcement" element={<LawEnforcementPage />} />
-                    <Route path="/safety/law" element={<LawEnforcementPage />} />
-                    <Route path="/law-enforcement" element={<LawEnforcementPage />} />
-                    <Route path="/terms/developer" element={<DeveloperTermsPage />} />
-                    <Route path="/terms/developers" element={<DeveloperTermsPage />} />
-                    <Route path="/developers" element={<DeveloperTermsPage />} />
-                    <Route path="/developer" element={<DeveloperTermsPage />} />
-                    <Route path="/guidelines" element={<GuidelinesPage />} />
-                    <Route path="/acknowledgements" element={<AcknowledgementsPage />} />
-                    <Route path="/licenses" element={<LicensesPage />} />
-                    <Route path="/licences" element={<LicensesPage />} />
-                    <Route path="/company-information" element={<CompanyInformationPage />} />
-                    <Route path="/impressum" element={<CompanyInformationPage />} />
-                    <Route path="/company" element={<CompanyAboutPage />} />
-                    <Route path="/about" element={<CompanyAboutPage />} />
-                    <Route path="/careers" element={<CareersPage />} />
-                    <Route path="/jobs" element={<CareersPage />} />
-                    <Route path="/branding" element={<BrandingPage />} />
-                    <Route path="/brand" element={<BrandingPage />} />
-                    <Route path="/download" element={<DownloadPage />} />
-                    <Route path="/newsroom" element={<NewsroomPage />} />
-                    <Route path="/blog" element={<BlogPage />} />
-                    <Route path="/category/:categoryId" element={<CategoryPage />} />
-                    <Route path="/category/community" element={<CategoryPage />} />
-                    <Route path="/safety-family-center" element={<FamilyCenterPage />} />
-                    <Route path="/safety/family-center" element={<FamilyCenterPage />} />
-                    <Route path="/safety-library" element={<SafetyLibraryPage />} />
-                    <Route path="/safety/library" element={<SafetyLibraryPage />} />
-                    <Route path="/safety-privacy" element={<PrivacyHubPage />} />
-                    <Route path="/safety/privacy" element={<PrivacyHubPage />} />
-                    <Route path="/safety-transparency" element={<TransparencyHubPage />} />
-                    <Route path="/safety/transparency" element={<TransparencyHubPage />} />
-                    <Route path="/transparency" element={<TransparencyHubPage />} />
-                    <Route path="/safety-news" element={<SafetyNewsHubPage />} />
-                    <Route path="/safety/news" element={<SafetyNewsHubPage />} />
-                    <Route path="/safety-policies" element={<PolicyHubPage />} />
-                    <Route path="/safety/policies" element={<PolicyHubPage />} />
-                    <Route path="/policies" element={<PolicyHubPage />} />
-                    <Route path="/safety-teen-charter" element={<TeenCharterPage />} />
-                    <Route path="/safety/teen-charter" element={<TeenCharterPage />} />
-                    <Route path="/teen-charter" element={<TeenCharterPage />} />
-                    <Route path="/safety-wellbeing" element={<WellbeingHubPage />} />
-                    <Route path="/safety/wellbeing" element={<WellbeingHubPage />} />
-                    <Route path="/wellbeing" element={<WellbeingHubPage />} />
-                    <Route path="/safety" element={<SafetyCenterPage />} />
-                    <Route path="/faq" element={<Navigate to="/safety" replace />} />
-                    <Route path="/help-center" element={<Navigate to="/safety" replace />} />
-                    <Route path="/creators" element={<CreatorsPage />} />
-                    <Route
-                      path="/"
-                      element={
-                        <FeedLayout>
-                          <FeedPage />
-                        </FeedLayout>
-                      }
-                    />
-                    <Route
-                      path="/feed"
-                      element={
-                        <FeedLayout>
-                          <FeedPage />
-                        </FeedLayout>
-                      }
-                    />
-                    <Route path="/api/auth/:platform/callback" element={<OAuthCallbackHandler />} />
-                    <Route
-                      path="/integrations/:platform/callback"
-                      element={<OAuthCallbackHandler />}
-                    />
-                    <Route path="/auth/:platform/callback" element={<OAuthCallbackHandler />} />
-                    <Route path="/oauth/callback" element={<OAuthCallbackHandler />} />
-                    <Route path="/callback" element={<OAuthCallbackHandler />} />
+                  {featureGatePending ? (
+                    <PageFallback />
+                  ) : blockedFeature ? (
+                    <FeatureUnavailablePage feature={blockedFeature} />
+                  ) : (
+                    <Routes>
+                      <Route path="/communities" element={<CommunitiesPage />} />
+                      <Route path="/communities/:communityId" element={<CommunityPage />} />
+                      <Route
+                        path="/communities/:communityId/channels/:channelId"
+                        element={<CommunityPage />}
+                      />
+                      <Route path="/invite/:token" element={<CommunityInvitePage />} />
+                      <Route path="/privacy" element={<PrivacyPage />} />
+                      <Route path="/terms" element={<TermsPage />} />
+                      <Route
+                        path="/terms/applicant-candidate-privacy-policy"
+                        element={<ApplicantCandidatePrivacyPage />}
+                      />
+                      <Route
+                        path="/terms/applicant-candidate"
+                        element={<ApplicantCandidatePrivacyPage />}
+                      />
+                      <Route path="/terms/cookie-policy" element={<CookiePolicyPage />} />
+                      <Route path="/terms/cookies" element={<CookiePolicyPage />} />
+                      <Route path="/terms/local-laws" element={<RegionalPrivacyPage />} />
+                      <Route path="/terms/regional-privacy" element={<RegionalPrivacyPage />} />
+                      <Route path="/privacy/regional" element={<RegionalPrivacyPage />} />
+                      <Route path="/terms/retention-policy" element={<RetentionPolicyPage />} />
+                      <Route path="/terms/retention" element={<RetentionPolicyPage />} />
+                      <Route path="/privacy/retention" element={<RetentionPolicyPage />} />
+                      <Route
+                        path="/terms/data-privacy-controls"
+                        element={<DataPrivacyControlsPage />}
+                      />
+                      <Route path="/terms/privacy-controls" element={<DataPrivacyControlsPage />} />
+                      <Route path="/privacy/controls" element={<DataPrivacyControlsPage />} />
+                      <Route
+                        path="/terms/your-eternal-data-package"
+                        element={<YourDataPackagePage />}
+                      />
+                      <Route path="/terms/data-package" element={<YourDataPackagePage />} />
+                      <Route path="/privacy/data-package" element={<YourDataPackagePage />} />
+                      <Route path="/copyright" element={<CopyrightPolicyPage />} />
+                      <Route path="/dmca" element={<CopyrightPolicyPage />} />
+                      <Route path="/terms/copyright" element={<CopyrightPolicyPage />} />
+                      <Route path="/terms/dmca" element={<CopyrightPolicyPage />} />
+                      <Route path="/terms/paid-services" element={<PaidServicesPage />} />
+                      <Route path="/terms/paid" element={<PaidServicesPage />} />
+                      <Route path="/terms/refunds" element={<PaidServicesPage />} />
+                      <Route path="/terms/refund-policy" element={<PaidServicesPage />} />
+                      <Route path="/safety-law-enforcement" element={<LawEnforcementPage />} />
+                      <Route path="/safety/law-enforcement" element={<LawEnforcementPage />} />
+                      <Route path="/safety/law" element={<LawEnforcementPage />} />
+                      <Route path="/law-enforcement" element={<LawEnforcementPage />} />
+                      <Route path="/terms/developer" element={<DeveloperTermsPage />} />
+                      <Route path="/terms/developers" element={<DeveloperTermsPage />} />
+                      <Route path="/developers" element={<DeveloperTermsPage />} />
+                      <Route path="/developer" element={<DeveloperTermsPage />} />
+                      <Route path="/guidelines" element={<GuidelinesPage />} />
+                      <Route path="/acknowledgements" element={<AcknowledgementsPage />} />
+                      <Route path="/licenses" element={<LicensesPage />} />
+                      <Route path="/licences" element={<LicensesPage />} />
+                      <Route path="/company-information" element={<CompanyInformationPage />} />
+                      <Route path="/impressum" element={<CompanyInformationPage />} />
+                      <Route path="/company" element={<CompanyAboutPage />} />
+                      <Route path="/about" element={<CompanyAboutPage />} />
+                      <Route path="/careers" element={<CareersPage />} />
+                      <Route path="/jobs" element={<CareersPage />} />
+                      <Route path="/branding" element={<BrandingPage />} />
+                      <Route path="/brand" element={<BrandingPage />} />
+                      <Route path="/download" element={<DownloadPage />} />
+                      <Route path="/newsroom" element={<NewsroomPage />} />
+                      <Route path="/blog" element={<BlogPage />} />
+                      <Route path="/category/:categoryId" element={<CategoryPage />} />
+                      <Route path="/category/community" element={<CategoryPage />} />
+                      <Route path="/safety-family-center" element={<FamilyCenterPage />} />
+                      <Route path="/safety/family-center" element={<FamilyCenterPage />} />
+                      <Route path="/safety-library" element={<SafetyLibraryPage />} />
+                      <Route path="/safety/library" element={<SafetyLibraryPage />} />
+                      <Route path="/safety-privacy" element={<PrivacyHubPage />} />
+                      <Route path="/safety/privacy" element={<PrivacyHubPage />} />
+                      <Route path="/safety-transparency" element={<TransparencyHubPage />} />
+                      <Route path="/safety/transparency" element={<TransparencyHubPage />} />
+                      <Route path="/transparency" element={<TransparencyHubPage />} />
+                      <Route path="/safety-news" element={<SafetyNewsHubPage />} />
+                      <Route path="/safety/news" element={<SafetyNewsHubPage />} />
+                      <Route path="/safety-policies" element={<PolicyHubPage />} />
+                      <Route path="/safety/policies" element={<PolicyHubPage />} />
+                      <Route path="/policies" element={<PolicyHubPage />} />
+                      <Route path="/safety-teen-charter" element={<TeenCharterPage />} />
+                      <Route path="/safety/teen-charter" element={<TeenCharterPage />} />
+                      <Route path="/teen-charter" element={<TeenCharterPage />} />
+                      <Route path="/safety-wellbeing" element={<WellbeingHubPage />} />
+                      <Route path="/safety/wellbeing" element={<WellbeingHubPage />} />
+                      <Route path="/wellbeing" element={<WellbeingHubPage />} />
+                      <Route path="/safety" element={<SafetyCenterPage />} />
+                      <Route path="/faq" element={<Navigate to="/safety" replace />} />
+                      <Route path="/help-center" element={<Navigate to="/safety" replace />} />
+                      <Route path="/creators" element={<CreatorsPage />} />
+                      <Route
+                        path="/"
+                        element={
+                          <FeedLayout>
+                            <FeedPage />
+                          </FeedLayout>
+                        }
+                      />
+                      <Route
+                        path="/feed"
+                        element={
+                          <FeedLayout>
+                            <FeedPage />
+                          </FeedLayout>
+                        }
+                      />
+                      <Route
+                        path="/api/auth/:platform/callback"
+                        element={<OAuthCallbackHandler />}
+                      />
+                      <Route
+                        path="/integrations/:platform/callback"
+                        element={<OAuthCallbackHandler />}
+                      />
+                      <Route path="/auth/:platform/callback" element={<OAuthCallbackHandler />} />
+                      <Route path="/oauth/callback" element={<OAuthCallbackHandler />} />
+                      <Route path="/callback" element={<OAuthCallbackHandler />} />
 
-                    <Route
-                      path="/profile"
-                      element={
-                        <ProfileLayout>
-                          <ProfilePage />
-                        </ProfileLayout>
-                      }
-                    />
-                    <Route
-                      path="/profile/:username"
-                      element={
-                        <ProfileLayout>
-                          <ProfilePage />
-                        </ProfileLayout>
-                      }
-                    />
+                      <Route
+                        path="/profile"
+                        element={
+                          <ProfileLayout>
+                            <ProfilePage />
+                          </ProfileLayout>
+                        }
+                      />
+                      <Route
+                        path="/profile/:username"
+                        element={
+                          <ProfileLayout>
+                            <ProfilePage />
+                          </ProfileLayout>
+                        }
+                      />
 
-                    <Route
-                      path="/search"
-                      element={
-                        <CenteredPage>
-                          <SearchPage />
-                        </CenteredPage>
-                      }
-                    />
+                      <Route
+                        path="/search"
+                        element={
+                          <CenteredPage>
+                            <SearchPage />
+                          </CenteredPage>
+                        }
+                      />
 
-                    <Route
-                      path="/explore"
-                      element={
-                        <CenteredPage>
-                          <SearchPage />
-                        </CenteredPage>
-                      }
-                    />
+                      <Route
+                        path="/explore"
+                        element={
+                          <CenteredPage>
+                            <SearchPage />
+                          </CenteredPage>
+                        }
+                      />
 
-                    <Route path="/shop" element={<ShopPage />} />
-                    <Route path="/shop/:category" element={<ShopPage />} />
-                    <Route path="/music" element={<MusicHubPage />} />
-                    <Route path="/music/content-feed" element={<MusicHubPage />} />
-                    <Route path="/music/feed" element={<MusicHubPage />} />
-                    <Route
-                      path="/content-feed"
-                      element={<Navigate to="/music/content-feed" replace />}
-                    />
-                    <Route path="/music/section/:sectionId" element={<MusicHubPage />} />
-                    <Route path="/section/:sectionId" element={<MusicHubPage />} />
-                    <Route path="/music/playlist/:playlistId" element={<MusicHubPage />} />
-                    <Route path="/music/track/:trackId" element={<MusicHubPage />} />
-                    <Route path="/playlist/:playlistId" element={<MusicHubPage />} />
-                    <Route path="/track/:trackId" element={<MusicHubPage />} />
-                    <Route path="/music/:playlistOrTrackId" element={<MusicHubPage />} />
-                    <Route path="/reels" element={<ReelsPage />} />
+                      <Route path="/shop" element={<ShopPage />} />
+                      <Route path="/shop/:category" element={<ShopPage />} />
+                      <Route path="/music" element={<MusicHubPage />} />
+                      <Route path="/music/content-feed" element={<MusicHubPage />} />
+                      <Route path="/music/feed" element={<MusicHubPage />} />
+                      <Route
+                        path="/content-feed"
+                        element={<Navigate to="/music/content-feed" replace />}
+                      />
+                      <Route path="/music/section/:sectionId" element={<MusicHubPage />} />
+                      <Route path="/section/:sectionId" element={<MusicHubPage />} />
+                      <Route path="/music/playlist/:playlistId" element={<MusicHubPage />} />
+                      <Route path="/music/track/:trackId" element={<MusicHubPage />} />
+                      <Route path="/playlist/:playlistId" element={<MusicHubPage />} />
+                      <Route path="/track/:trackId" element={<MusicHubPage />} />
+                      <Route path="/music/:playlistOrTrackId" element={<MusicHubPage />} />
+                      <Route path="/reels" element={<ReelsPage />} />
 
-                    <Route
-                      path="/messages/standalone/:conversationId"
-                      element={<StandaloneChatPage />}
-                    />
-                    <Route
-                      path="/chat/standalone/:conversationId"
-                      element={<StandaloneChatPage />}
-                    />
-                    <Route path="/messages" element={<MessengerPage />} />
-                    <Route path="/messages/:conversationId" element={<MessengerPage />} />
+                      <Route
+                        path="/messages/standalone/:conversationId"
+                        element={<StandaloneChatPage />}
+                      />
+                      <Route
+                        path="/chat/standalone/:conversationId"
+                        element={<StandaloneChatPage />}
+                      />
+                      <Route path="/messages" element={<MessengerPage />} />
+                      <Route path="/messages/:conversationId" element={<MessengerPage />} />
 
-                    <Route
-                      path="/notifications"
-                      element={
-                        <CenteredPage>
-                          <NotificationsPage />
-                        </CenteredPage>
-                      }
-                    />
-                    <Route
-                      path="/create"
-                      element={
-                        <CenteredPage>
-                          <FeedPage />
-                        </CenteredPage>
-                      }
-                    />
+                      <Route
+                        path="/notifications"
+                        element={
+                          <CenteredPage>
+                            <NotificationsPage />
+                          </CenteredPage>
+                        }
+                      />
+                      <Route
+                        path="/create"
+                        element={
+                          <CenteredPage>
+                            <FeedPage />
+                          </CenteredPage>
+                        }
+                      />
 
-                    <Route path="/login" element={<Navigate to="/" replace />} />
-                    <Route path="/register" element={<Navigate to="/" replace />} />
-                    <Route path="/forgot-password" element={<Navigate to="/" replace />} />
+                      <Route path="/login" element={<Navigate to="/" replace />} />
+                      <Route path="/register" element={<Navigate to="/" replace />} />
+                      <Route path="/forgot-password" element={<Navigate to="/" replace />} />
 
-                    <Route
-                      path="/:username"
-                      element={
-                        <ProfileLayout>
-                          <ProfilePage />
-                        </ProfileLayout>
-                      }
-                    />
+                      <Route
+                        path="/:username"
+                        element={
+                          <ProfileLayout>
+                            <ProfilePage />
+                          </ProfileLayout>
+                        }
+                      />
 
-                    <Route path="/404" element={<NotFoundPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                  </Routes>
+                      <Route path="/404" element={<NotFoundPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  )}
                 </Suspense>
               </main>
             </>

@@ -1,3 +1,9 @@
+import {
+  FEATURE_SWITCHES_CHANGED,
+  type FeatureSwitchesChangedEvent,
+} from '../../feature-flags/feature-switches.service';
+import { syncWorkerWithFeatures } from '../feature-worker-gate';
+import { OnEvent } from '@nestjs/event-emitter';
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Worker, type Job } from 'bullmq';
@@ -19,6 +25,11 @@ export interface SearchIndexJobData {
 export class SearchIndexingProcessor implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(SearchIndexingProcessor.name);
   private worker?: Worker;
+
+  @OnEvent(FEATURE_SWITCHES_CHANGED)
+  onFeatureSwitchesChanged(event: FeatureSwitchesChangedEvent): void {
+    syncWorkerWithFeatures(this.worker, QUEUE_SEARCH_INDEXING, event, this.logger);
+  }
   private connection?: Redis;
 
   constructor(

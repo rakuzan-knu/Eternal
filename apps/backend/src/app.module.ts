@@ -72,6 +72,8 @@ import { DecorationsModule } from './decorations/decorations.module';
 import { ProfileFramesModule } from './profile-frames/profile-frames.module';
 import { ProfileEffectsModule } from './profile-effects/profile-effects.module';
 import { NameplatesModule } from './nameplates/nameplates.module';
+import { AccessModule } from './access/access.module';
+import { AdminModule } from './admin/admin.module';
 import { ModerationModule } from './moderation/moderation.module';
 import { InternalRpcModule } from './internal-rpc/internal-rpc.module';
 
@@ -87,6 +89,8 @@ import type { MiddlewareConsumer, NestModule } from '@nestjs/common';
     NameplatesModule,
     ProfileEffectsModule,
     ProfileFramesModule,
+    AccessModule,
+    AdminModule,
     ModerationModule,
     InternalRpcModule,
     SentryModule.forRoot(),

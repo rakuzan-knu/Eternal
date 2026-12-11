@@ -6,6 +6,7 @@ import type {
   ReportStatus,
 } from '@prisma/client';
 import type { AdminReportView, ModerationActionView } from '@common/contracts';
+import type { AuditEntry } from '../../access/audit.repository';
 
 export const MODERATION_REPOSITORY = Symbol('MODERATION_REPOSITORY');
 
@@ -38,6 +39,7 @@ export interface ApplyReportActionInput {
   reason?: string | undefined;
   note?: string | undefined;
   deleteContent: boolean;
+  audit: AuditEntry;
 }
 
 export interface ApplyReportActionResult {
@@ -58,8 +60,15 @@ export interface IModerationRepository {
     moderatorId: string;
     userId: string;
     reason: string;
+    until: Date | null;
+    audit: AuditEntry;
   }): Promise<ModerationActionView | null>;
-  unbanUser(input: { moderatorId: string; userId: string }): Promise<ModerationActionView | null>;
+  unbanUser(input: {
+    moderatorId: string;
+    userId: string;
+    audit: AuditEntry;
+  }): Promise<ModerationActionView | null>;
+  clearExpiredBans(now: Date): Promise<string[]>;
   listActions(input: ListActionsInput): Promise<{
     items: ModerationActionView[];
     nextCursor: string | null;

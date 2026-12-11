@@ -135,7 +135,12 @@ describe('CommentsRepository', () => {
 
       expect(mockPrisma.comment.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { postId: 'post-100', parentId: null },
+          where: {
+            postId: 'post-100',
+            parentId: null,
+            deletedAt: null,
+            NOT: { hiddenAt: { not: null }, userId: { not: 'usr-1' } },
+          },
           take: 11,
           skip: 1,
           cursor: { id: 'cur-1' },
@@ -159,6 +164,8 @@ describe('CommentsRepository', () => {
         expect.objectContaining({
           where: {
             OR: [{ rootParentId: 'com-root' }, { parentId: 'com-root' }],
+            deletedAt: null,
+            NOT: { hiddenAt: { not: null } },
           },
         }),
       );

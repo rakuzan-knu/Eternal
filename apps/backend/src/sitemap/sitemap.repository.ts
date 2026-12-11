@@ -21,7 +21,7 @@ export class SitemapRepository {
 
   findPublicPosts() {
     return this.prisma.post.findMany({
-      where: { author: { isPrivate: false } },
+      where: { author: { isPrivate: false, isBanned: false }, deletedAt: null, hiddenAt: null },
       select: {
         id: true,
         updatedAt: true,

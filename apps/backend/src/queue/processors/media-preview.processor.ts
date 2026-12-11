@@ -1,6 +1,11 @@
+import {
+  FEATURE_SWITCHES_CHANGED,
+  type FeatureSwitchesChangedEvent,
+} from '../../feature-flags/feature-switches.service';
+import { syncWorkerWithFeatures } from '../feature-worker-gate';
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { Worker, type Job } from 'bullmq';
 import Redis from 'ioredis';
 import { QUEUE_MEDIA_PREVIEWS, MediaJobType } from '../queue.constants';
@@ -34,6 +39,11 @@ export interface LinkPreviewJobData {
 export class MediaPreviewProcessor implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(MediaPreviewProcessor.name);
   private worker?: Worker;
+
+  @OnEvent(FEATURE_SWITCHES_CHANGED)
+  onFeatureSwitchesChanged(event: FeatureSwitchesChangedEvent): void {
+    syncWorkerWithFeatures(this.worker, QUEUE_MEDIA_PREVIEWS, event, this.logger);
+  }
   private connection?: Redis;
 
   constructor(

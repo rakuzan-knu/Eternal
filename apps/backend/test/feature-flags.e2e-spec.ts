@@ -5,7 +5,15 @@ import request from 'supertest';
 import type { App } from 'supertest/types';
 import { randomUUID } from 'node:crypto';
 import { AppModule } from '../src/app.module';
+import { resolvePermissions } from '@social-network/shared-permissions';
 import { FeatureFlagsService } from '../src/feature-flags/feature-flags.service';
+import type { AccessActor } from '../src/access/actor';
+
+const actor: AccessActor = {
+  id: randomUUID(),
+  permissions: resolvePermissions([], { isOwner: true }),
+  context: { requestId: null, ipHash: null, userAgent: null },
+};
 
 describe('Feature Flags (e2e)', () => {
   let app: INestApplication<App>;
@@ -43,14 +51,17 @@ describe('Feature Flags (e2e)', () => {
     const testFlagKey = `e2e_rollout_${Date.now()}`;
 
     // Create flag with 50% rollout
-    await featureFlagsService.createFlag({
-      key: testFlagKey,
-      description: 'E2E test rollout',
-      isEnabled: true,
-      rolloutPercentage: 50,
-      targetUserIds: [],
-      targetRoles: [],
-    });
+    await featureFlagsService.createFlag(
+      {
+        key: testFlagKey,
+        description: 'E2E test rollout',
+        isEnabled: true,
+        rolloutPercentage: 50,
+        targetUserIds: [],
+        targetRoles: [],
+      },
+      actor,
+    );
 
     const userA = randomUUID();
     const userB = randomUUID();
@@ -61,23 +72,27 @@ describe('Feature Flags (e2e)', () => {
     expect(eval1.enabled).toBe(eval2.enabled);
 
     // 2. Kill switch check: disabling flag turns it off for everyone
-    await featureFlagsService.updateFlag(testFlagKey, { isEnabled: false });
+    await featureFlagsService.updateFlag(testFlagKey, { isEnabled: false }, actor);
     const disabledEval = await featureFlagsService.evaluateFlag(testFlagKey, userA);
     expect(disabledEval.enabled).toBe(false);
 
     // 3. Allowlist check: target user gets true even with 0% rollout
-    await featureFlagsService.updateFlag(testFlagKey, {
-      isEnabled: true,
-      rolloutPercentage: 0,
-      targetUserIds: [userB],
-    });
+    await featureFlagsService.updateFlag(
+      testFlagKey,
+      {
+        isEnabled: true,
+        rolloutPercentage: 0,
+        targetUserIds: [userB],
+      },
+      actor,
+    );
     const allowlistedEval = await featureFlagsService.evaluateFlag(testFlagKey, userB);
     const nonAllowlistedEval = await featureFlagsService.evaluateFlag(testFlagKey, userA);
     expect(allowlistedEval.enabled).toBe(true);
     expect(nonAllowlistedEval.enabled).toBe(false);
 
     // Cleanup
-    await featureFlagsService.deleteFlag(testFlagKey);
+    await featureFlagsService.deleteFlag(testFlagKey, actor);
   });
 
   it('GET /flags/:key evaluates a single flag', async () => {

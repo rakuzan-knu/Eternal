@@ -3,6 +3,7 @@ import { createApiClient, setApiClient } from '@social-network/shared-api-client
 import { useAuthStore } from '@social-network/shared-stores';
 import { onlineManager } from '@tanstack/react-query';
 import type { AxiosInstance } from 'axios';
+import { installFeatureGate } from '../lib/featureSwitches';
 
 const origin = (
   process.env.EXPO_PUBLIC_API_URL ||
@@ -60,6 +61,7 @@ export function getMobileApi(): AxiosInstance {
       if (isCurrentSession()) useAuthStore.getState().clearSession();
     },
   });
+  installFeatureGate(client);
   active = { userId, refreshToken: current.refreshToken, client };
   setApiClient(client);
   return client;

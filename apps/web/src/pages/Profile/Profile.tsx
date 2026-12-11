@@ -18,12 +18,18 @@ import CreatePost from '../../features/posts/ui/CreatePost';
 import { BoundedPostList } from '@/widgets/post/ui/BoundedPostList';
 import { SkeletonFeed } from '../../entities/post/ui/SkeletonPostCard';
 import { SavedPostsView } from '@/widgets/profile';
-import { UserReelsView, SavedReelsView } from '@/features/reels';
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { isReservedUsername } from '@/features/profile/model/profileSchema';
 import { SEOHead } from '@/shared/seo';
 import { storiesApi } from '@/features/stories/api/storiesApi';
 import { useStoryViewerStore } from '@/features/stories/model/useStoryViewerStore';
 
+const UserReelsView = React.lazy(() =>
+  import('@/features/reels').then((m) => ({ default: m.UserReelsView })),
+);
+const SavedReelsView = React.lazy(() =>
+  import('@/features/reels').then((m) => ({ default: m.SavedReelsView })),
+);
 const ProfileShowcaseSidebar = React.lazy(() =>
   import('@/widgets/profile/showcase/ProfileShowcaseSidebar').then((m) => ({
     default: m.ProfileShowcaseSidebar,
@@ -65,6 +71,7 @@ export default function ProfilePage() {
     user && (user.id === myUserId || user.username === currentUser?.username),
   );
 
+  const reelsEnabled = useFeatureEnabled('reels');
   const tabParam = searchParams.get('tab') as ProfileTabType | null;
   const [localTab, setLocalTab] = useState<ProfileTabType>('posts');
 
@@ -72,7 +79,7 @@ export default function ProfilePage() {
     tabParam &&
     (tabParam === 'posts' ||
       tabParam === 'reposts' ||
-      tabParam === 'reels' ||
+      (tabParam === 'reels' && reelsEnabled) ||
       (tabParam === 'saved' && isOwnProfile))
       ? tabParam
       : localTab;
@@ -378,6 +385,7 @@ export default function ProfilePage() {
               activeTab={activeTab}
               setActiveTab={handleTabChange}
               showSavedTab={isOwnProfile}
+              showReelsTab={reelsEnabled}
               hasProfileTheme={Boolean(profileTheme)}
               idPrefix="profile-tab"
               panelId="profile-feed-panel"
@@ -405,13 +413,19 @@ export default function ProfilePage() {
 
           {activeTab === 'saved' && isOwnProfile ? (
             <div className="space-y-8">
-              <SavedReelsView key={user.id} userId={user.id} />
+              {reelsEnabled && (
+                <React.Suspense fallback={null}>
+                  <SavedReelsView key={user.id} userId={user.id} />
+                </React.Suspense>
+              )}
               <section aria-label="Saved post collections">
                 <SavedPostsView userId={user.id} />
               </section>
             </div>
-          ) : activeTab === 'reels' ? (
-            <UserReelsView userId={user.id} />
+          ) : activeTab === 'reels' && reelsEnabled ? (
+            <React.Suspense fallback={<SkeletonFeed count={2} />}>
+              <UserReelsView userId={user.id} />
+            </React.Suspense>
           ) : activeQuery.isLoading ? (
             <SkeletonFeed count={4} />
           ) : activeFeed.length > 0 ? (

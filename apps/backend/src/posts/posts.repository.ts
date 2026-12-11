@@ -241,6 +241,19 @@ export class PostsRepository implements IPostRepository {
     return this.mapPost(created, authorId);
   }
 
+  private visiblePostWhere(
+    viewerId?: string,
+    author: Prisma.UserWhereInput = this.visibleAuthorWhere(viewerId),
+  ): Prisma.PostWhereInput {
+    return {
+      author,
+      deletedAt: null,
+      NOT: viewerId
+        ? { hiddenAt: { not: null }, authorId: { not: viewerId } }
+        : { hiddenAt: { not: null } },
+    };
+  }
+
   private visibleAuthorWhere(viewerId?: string): Prisma.UserWhereInput {
     if (!viewerId) {
       return { isPrivate: false, isBanned: false };
@@ -270,7 +283,7 @@ export class PostsRepository implements IPostRepository {
     const posts = await this.prisma.post.findMany({
       where: {
         ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
-        author: this.visibleAuthorWhere(viewerId),
+        ...this.visiblePostWhere(viewerId),
         ...boundary,
       },
       take: limit + 1,
@@ -287,7 +300,7 @@ export class PostsRepository implements IPostRepository {
     const blockedIds = viewerId ? await this.getBlockedUserIds(viewerId) : [];
 
     const post = await this.prisma.post.findFirst({
-      where: { id, author: this.visibleAuthorWhere(viewerId) },
+      where: { id, ...this.visiblePostWhere(viewerId) },
       include: this.postInclude(viewerId),
     });
 
@@ -310,7 +323,7 @@ export class PostsRepository implements IPostRepository {
 
     const boundary = postFeedBoundary(after);
     const posts = await this.prisma.post.findMany({
-      where: { authorId: userId, author: this.visibleAuthorWhere(viewerId), ...boundary },
+      where: { authorId: userId, ...this.visiblePostWhere(viewerId), ...boundary },
       take: limit + 1,
       skip: after && !boundary ? 1 : 0,
       ...(after && !boundary ? { cursor: { id: after } } : {}),
@@ -337,7 +350,7 @@ export class PostsRepository implements IPostRepository {
       where: {
         userId,
         user: this.visibleAuthorWhere(viewerId),
-        post: { author: this.visibleAuthorWhere(viewerId) },
+        post: this.visiblePostWhere(viewerId),
         ...boundary,
       },
       take: limit + 1,
@@ -370,7 +383,7 @@ export class PostsRepository implements IPostRepository {
         userId,
         ...boundary,
         post: {
-          author: { isBanned: false },
+          ...this.visiblePostWhere(userId, { isBanned: false }),
           ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
         },
       },
@@ -397,7 +410,7 @@ export class PostsRepository implements IPostRepository {
 
     const andFilters: Prisma.PostWhereInput[] = [
       { media: { some: {} } },
-      { author: this.visibleAuthorWhere(viewerId) },
+      this.visiblePostWhere(viewerId),
     ];
 
     if (blockedIds.length > 0) {
@@ -414,9 +427,7 @@ export class PostsRepository implements IPostRepository {
     });
 
     if (posts.length === 0 && !after) {
-      const fallbackFilters: Prisma.PostWhereInput[] = [
-        { author: this.visibleAuthorWhere(viewerId) },
-      ];
+      const fallbackFilters: Prisma.PostWhereInput[] = [this.visiblePostWhere(viewerId)];
       if (blockedIds.length > 0) {
         fallbackFilters.push({ authorId: { notIn: blockedIds } });
       }
@@ -445,7 +456,7 @@ export class PostsRepository implements IPostRepository {
 
     const andFilters: Prisma.PostWhereInput[] = [
       { content: { contains: `#${cleanTag}`, mode: 'insensitive' } },
-      { author: this.visibleAuthorWhere(viewerId) },
+      this.visiblePostWhere(viewerId),
     ];
 
     if (blockedIds.length > 0) {
@@ -518,7 +529,7 @@ export class PostsRepository implements IPostRepository {
       const allowed = await this.prisma.post.findMany({
         where: {
           id: { in: rows.map((row) => row.id) },
-          author: this.visibleAuthorWhere(viewerId),
+          ...this.visiblePostWhere(viewerId),
           ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
         },
         include: this.postInclude(viewerId),

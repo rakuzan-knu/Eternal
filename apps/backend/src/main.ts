@@ -24,6 +24,7 @@ import { fastifyConnectPlugin } from '@connectrpc/connect-fastify';
 import { INTERNAL_RPC_PREFIX, isInternalRpcEnabled } from './internal-rpc/internal-rpc.config';
 import { createUserAccessConnectRoutes } from './internal-rpc/user-access.connect.routes';
 import { UserAccessLocalService } from './internal-rpc/user-access.local.service';
+import { registerFeatureGate } from './feature-flags/feature-gate.hook';
 
 EventEmitter.defaultMaxListeners = 50;
 if (typeof process.setMaxListeners === 'function') {
@@ -170,6 +171,7 @@ async function bootstrap() {
     ],
     credentials: true,
   });
+  await registerFeatureGate(app);
 
   const redisIoAdapter = new RedisIoAdapter(app);
   if (getServiceRole() !== 'reels') {
@@ -369,6 +371,7 @@ export default async function handler(req: Request, res: Response): Promise<void
       ],
       credentials: true,
     });
+    await registerFeatureGate(app);
     const redisIoAdapter = new RedisIoAdapter(app);
     await redisIoAdapter.connectToRedis(process.env.REDIS_URL);
     app.useWebSocketAdapter(redisIoAdapter);

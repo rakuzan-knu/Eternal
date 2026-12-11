@@ -1,3 +1,4 @@
+import { FeatureSwitchesService } from '../feature-flags/feature-switches.service';
 import {
   Injectable,
   Logger,
@@ -5,6 +6,7 @@ import {
   OnModuleDestroy,
   Inject,
   forwardRef,
+  Optional,
 } from '@nestjs/common';
 import { IntegrationsShowcaseRepository } from './integrations-showcase.repository';
 import { Prisma } from '@prisma/client';
@@ -67,6 +69,7 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
     private readonly eventEmitter: EventEmitter2,
     @Inject(forwardRef(() => MessengerGateway))
     private readonly messengerGateway: MessengerGateway,
+    @Optional() private readonly featureSwitches?: FeatureSwitchesService,
   ) {}
 
   private readonly gameAssetCache = new Map<
@@ -155,6 +158,7 @@ export class SteamPresenceService implements OnModuleInit, OnModuleDestroy {
 
   async pollOnlineSteamUsers(): Promise<void> {
     if (!runsBackground('messenger')) return;
+    if (this.featureSwitches?.backgroundEnabled('steam-presence') === false) return;
     if (this.isPolling) return;
     this.isPolling = true;
 

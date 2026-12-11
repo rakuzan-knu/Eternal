@@ -26,6 +26,14 @@ export interface ReelOptionsMenuProps {
   isNotInterestedPending?: boolean;
   onOpenReport: () => void;
   onOpenChange?: (open: boolean) => void;
+  renderExtraItems?: (
+    renderItem: (
+      icon: React.ReactNode,
+      label: string,
+      onClick: () => void,
+      variant?: 'default' | 'danger',
+    ) => React.ReactNode,
+  ) => React.ReactNode;
 }
 
 type MenuView = 'main' | 'speed' | 'quality' | 'subtitles';
@@ -45,6 +53,7 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
   isNotInterestedPending = false,
   onOpenReport,
   onOpenChange,
+  renderExtraItems,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState<MenuView>('main');
@@ -199,6 +208,25 @@ export const ReelOptionsMenu: React.FC<ReelOptionsMenuProps> = ({
                 <Flag className="w-4 h-4 text-red-600 dark:text-red-400" />
                 <span>Report</span>
               </button>
+
+              {renderExtraItems?.((icon, label, onClick, variant = 'default') => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    onClick();
+                    handleClose();
+                  }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                    variant === 'danger'
+                      ? 'text-red-600 dark:text-red-400 hover:bg-red-500/10'
+                      : 'text-gray-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'
+                  }`}
+                >
+                  <span className="shrink-0 [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
+                  <span className="truncate">{label}</span>
+                </button>
+              ))}
             </div>
           )}
 

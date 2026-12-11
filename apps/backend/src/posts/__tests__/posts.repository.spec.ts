@@ -188,7 +188,12 @@ describe('PostsRepository', () => {
         expect.objectContaining({
           where: {
             userId: 'usr-viewer',
-            post: { author: { isBanned: false }, authorId: { notIn: ['usr-blocked'] } },
+            post: {
+              author: { isBanned: false },
+              deletedAt: null,
+              NOT: { hiddenAt: { not: null }, authorId: { not: 'usr-viewer' } },
+              authorId: { notIn: ['usr-blocked'] },
+            },
           },
           cursor: { postId_userId: { postId: 'post-cursor', userId: 'usr-viewer' } },
           take: 11,

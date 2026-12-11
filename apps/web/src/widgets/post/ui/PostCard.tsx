@@ -1,3 +1,4 @@
+import { ModerationMenuSlot } from '@/features/moderation';
 import React, { useState, useRef, useEffect, useOptimistic, useTransition } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '@/shared/lib/language/locale';
@@ -319,6 +320,15 @@ export function PostCard({ post, queryKey, isVirtualized = false }: PostCardProp
               hideLikesCount={hideLikesCount}
               isCommentsDisabled={isCommentsDisabled}
               onOpenChange={setIsMenuOpen}
+              renderExtraItems={(renderItem) => (
+                <ModerationMenuSlot
+                  type="post"
+                  id={String(post.id)}
+                  authorId={post.authorId}
+                  authorUsername={post.handle}
+                  renderItem={renderItem}
+                />
+              )}
               onSave={() => saveMutation.mutate(!post.isSaved)}
               onTogglePin={() => pinMutation.mutate()}
               onHide={handleHidePost}

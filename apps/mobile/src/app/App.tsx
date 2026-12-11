@@ -3,6 +3,7 @@ import { View, Text, AppState, BackHandler, Platform, StyleSheet } from 'react-n
 import * as Sentry from '@sentry/react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useFeatureSwitchesSync } from '@/shared/lib/featureSwitches';
 import * as SplashScreen from 'expo-splash-screen';
 import {
   QueryClient,
@@ -144,6 +145,7 @@ function AppContent() {
   const { isAuthenticated, user, clearSession } = useAuthStore();
   useMobileBffBootstrap(user?.id ?? null, isAuthenticated);
   useCoreEventStream();
+  useFeatureSwitchesSync(getMobileApi);
   const { isLocked, unlock } = useAppLock(isAuthenticated);
   const language = useLanguage();
 
