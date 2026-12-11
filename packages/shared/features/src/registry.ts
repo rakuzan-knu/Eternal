@@ -1,4 +1,4 @@
-export type FeatureService = 'core' | 'messenger' | 'reels' | 'music';
+export type FeatureService = 'core' | 'messenger' | 'reels' | 'music' | 'communities' | 'shop';
 
 export interface FeatureDefinition {
   readonly key: string;
@@ -281,6 +281,7 @@ export const FEATURES = define([
     title: { ru: 'Мессенджер', en: 'Messenger' },
     description: { ru: 'Личные и групповые чаты', en: 'Direct and group chats' },
     api: ['/conversations/**', '/crypto/prekeys/**', '/e2ee/**', '/messenger/**'],
+    apiExclude: ['/messenger/communities', '/messenger/communities/**'],
     web: ['/messages', '/messages/**'],
     queues: ['messages-queue'],
     socketEvents: [
@@ -349,20 +350,97 @@ export const FEATURES = define([
   },
   {
     key: 'communities',
-    parent: 'messenger',
-    service: 'messenger',
+    parent: null,
+    service: 'communities',
     title: { ru: 'Сообщества', en: 'Communities' },
     description: {
-      ru: 'Сообщества, каналы и приглашения',
-      en: 'Communities, channels and invites',
+      ru: 'Весь раздел сообществ: список, страницы, каналы и приглашения',
+      en: 'The whole communities area: list, pages, channels and invites',
     },
-    api: ['/messenger/communities/**'],
+    api: ['/messenger/communities', '/messenger/communities/**'],
     web: ['/communities', '/communities/**', '/invite/**'],
+  },
+  {
+    key: 'community_create',
+    parent: 'communities',
+    service: 'communities',
+    title: { ru: 'Создание сообществ', en: 'Creating communities' },
+    description: {
+      ru: 'Новые сообщества; существующие продолжают работать',
+      en: 'New communities; existing ones keep working',
+    },
+    api: [],
+    web: [],
+  },
+  {
+    key: 'community_invites',
+    parent: 'communities',
+    service: 'communities',
+    title: { ru: 'Приглашения', en: 'Invites' },
+    description: {
+      ru: 'Ссылки-приглашения и вступление по ним',
+      en: 'Invite links and joining by them',
+    },
+    api: [
+      '/messenger/communities/invites/**',
+      '/messenger/communities/*/invites',
+      '/messenger/communities/*/invites/**',
+    ],
+    web: ['/invite/**'],
+  },
+  {
+    key: 'community_channels',
+    parent: 'communities',
+    service: 'communities',
+    title: { ru: 'Управление каналами', en: 'Channel management' },
+    description: {
+      ru: 'Создание, порядок, доступ и архив каналов',
+      en: 'Creating, ordering, access and archiving channels',
+    },
+    api: [
+      '/messenger/communities/*/channels',
+      '/messenger/communities/*/channels/*/access',
+      '/messenger/communities/*/channels/*/archive',
+      '/messenger/communities/*/channel-layout',
+    ],
+    web: [],
+  },
+  {
+    key: 'community_moderation',
+    parent: 'communities',
+    service: 'communities',
+    title: { ru: 'Модерация сообществ', en: 'Community moderation' },
+    description: {
+      ru: 'Баны, роли участников и передача владения',
+      en: 'Bans, member roles and ownership transfer',
+    },
+    api: [
+      '/messenger/communities/*/bans',
+      '/messenger/communities/*/bans/**',
+      '/messenger/communities/*/members/*/ban',
+      '/messenger/communities/*/transfer',
+    ],
+    web: [],
+  },
+  {
+    key: 'community_notifications',
+    parent: 'communities',
+    service: 'communities',
+    title: { ru: 'Уведомления сообществ', en: 'Community notifications' },
+    description: {
+      ru: 'Настройки уведомлений сообществ и каналов',
+      en: 'Community and channel notification settings',
+    },
+    api: [
+      '/messenger/communities/*/notification-preferences',
+      '/messenger/communities/*/channels/*/notification-preferences',
+    ],
+    web: [],
   },
   {
     key: 'voice_channels',
     parent: 'communities',
-    service: 'messenger',
+    service: 'communities',
     title: { ru: 'Голосовые каналы', en: 'Voice channels' },
     description: { ru: 'Голосовые комнаты в сообществах', en: 'Voice rooms in communities' },
     api: [],
@@ -438,16 +516,19 @@ export const FEATURES = define([
   {
     key: 'shop',
     parent: null,
-    service: 'core',
+    service: 'shop',
     title: { ru: 'Магазин', en: 'Shop' },
-    description: { ru: 'Магазин оформления профиля', en: 'Profile customization shop' },
+    description: {
+      ru: 'Весь магазин: витрина, покупки и предметы оформления',
+      en: 'The whole shop: storefront, purchases and cosmetics',
+    },
     api: [],
     web: ['/shop', '/shop/**'],
   },
   {
     key: 'decorations',
     parent: 'shop',
-    service: 'core',
+    service: 'shop',
     title: { ru: 'Декорации аватара', en: 'Avatar decorations' },
     description: { ru: 'Рамки и украшения аватара', en: 'Avatar decorations' },
     api: ['/decorations/**'],
@@ -456,7 +537,7 @@ export const FEATURES = define([
   {
     key: 'nameplates',
     parent: 'shop',
-    service: 'core',
+    service: 'shop',
     title: { ru: 'Таблички имени', en: 'Nameplates' },
     description: { ru: 'Фоны для имени пользователя', en: 'Username backgrounds' },
     api: ['/nameplates/**'],
@@ -465,7 +546,7 @@ export const FEATURES = define([
   {
     key: 'profile_effects',
     parent: 'shop',
-    service: 'core',
+    service: 'shop',
     title: { ru: 'Эффекты профиля', en: 'Profile effects' },
     description: { ru: 'Анимированные эффекты профиля', en: 'Animated profile effects' },
     api: ['/profile-effects/**'],
@@ -474,7 +555,7 @@ export const FEATURES = define([
   {
     key: 'profile_frames',
     parent: 'shop',
-    service: 'core',
+    service: 'shop',
     title: { ru: 'Рамки профиля', en: 'Profile frames' },
     description: { ru: 'Рамки карточки профиля', en: 'Profile card frames' },
     api: ['/profile-frames/**'],

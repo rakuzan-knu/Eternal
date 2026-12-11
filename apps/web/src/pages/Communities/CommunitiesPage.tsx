@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Compass, Plus, Search, Users, X } from 'lucide-react';
@@ -80,6 +81,8 @@ export default function CommunitiesPage() {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const composing = useRef(false);
   const [createOpen, setCreateOpen] = useState(false);
+  const createOn = useFeatureEnabled('community_create');
+  const invitesOn = useFeatureEnabled('community_invites');
   const [joinOpen, setJoinOpen] = useState(false);
   const navigate = useNavigate();
   const authenticated = useAuthStore((state) => state.isAuthenticated);
@@ -149,16 +152,20 @@ export default function CommunitiesPage() {
         </div>
         {authenticated ? (
           <div className="flex flex-wrap gap-2">
-            <button className={button} onClick={() => setJoinOpen(true)}>
-              Join with a link
-            </button>
-            <button
-              className={`${button} text-[var(--app-accent-color)]`}
-              onClick={() => setCreateOpen(true)}
-            >
-              <Plus size={18} aria-hidden="true" />
-              Create community
-            </button>
+            {invitesOn && (
+              <button className={button} onClick={() => setJoinOpen(true)}>
+                Join with a link
+              </button>
+            )}
+            {createOn && (
+              <button
+                className={`${button} text-[var(--app-accent-color)]`}
+                onClick={() => setCreateOpen(true)}
+              >
+                <Plus size={18} aria-hidden="true" />
+                Create community
+              </button>
+            )}
           </div>
         ) : (
           <Link to="/login" state={{ from: '/communities' }} className={button}>
@@ -372,8 +379,8 @@ export default function CommunitiesPage() {
           </nav>
         )}
       </section>
-      {joinOpen && <CommunityJoinDialog onClose={() => setJoinOpen(false)} />}
-      {createOpen && (
+      {joinOpen && invitesOn && <CommunityJoinDialog onClose={() => setJoinOpen(false)} />}
+      {createOpen && createOn && (
         <CommunityCreateDialog
           onClose={() => setCreateOpen(false)}
           onCreated={(id) => navigate(`/communities/${id}`)}

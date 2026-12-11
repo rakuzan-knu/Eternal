@@ -46,7 +46,7 @@ describe('api matching', () => {
       expect.arrayContaining(['posts', 'comments']),
     );
     expect(featuresForApiPath('/v1/messenger/communities/1/members')).toEqual(
-      expect.arrayContaining(['communities', 'messenger']),
+      expect.arrayContaining(['communities']),
     );
   });
 
@@ -132,5 +132,19 @@ describe('switch semantics', () => {
     expect(blockedSocketFeature({ messenger: false }, 'sendMessage')).toBe('messenger');
     expect(blockedSocketFeature({ messenger: false }, 'call:initiate')).toBe('calls');
     expect(blockedSocketFeature({ messenger: false }, 'heartbeat')).toBeNull();
+  });
+
+  it('splits communities into their own switches', () => {
+    expect(featuresForApiPath('/messenger/communities/1/members')).not.toContain('messenger');
+    expect(
+      blockedApiFeature({ community_invites: false }, '/messenger/communities/invites/abc/accept'),
+    ).toBe('community_invites');
+    expect(
+      blockedApiFeature({ community_invites: false }, '/messenger/communities/1/members'),
+    ).toBeNull();
+    expect(
+      blockedApiFeature({ communities: false }, '/messenger/communities/1/bans'),
+    ).not.toBeNull();
+    expect(blockedApiFeature({ messenger: false }, '/messenger/communities/mine')).toBeNull();
   });
 });

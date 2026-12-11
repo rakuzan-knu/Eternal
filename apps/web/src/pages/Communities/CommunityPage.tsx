@@ -1,3 +1,4 @@
+import { useFeatureEnabled } from '@/shared/model/useFeatureSwitchesStore';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -43,6 +44,7 @@ const CommunityConversation = lazy(() =>
 );
 
 export default function CommunityPage() {
+  const invitesOn = useFeatureEnabled('community_invites');
   const { communityId = '', channelId } = useParams();
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -177,7 +179,7 @@ export default function CommunityPage() {
               {member ? 'Your community' : 'Join by invitation'}
             </p>
           )}
-          {admin && (
+          {admin && invitesOn && (
             <button
               className="community-action community-action-primary"
               onClick={() => setDialog('invite')}
@@ -518,10 +520,12 @@ export default function CommunityPage() {
                       <Settings2 size={16} />
                       Edit community
                     </button>
-                    <button className="community-action" onClick={() => setDialog('invite')}>
-                      <Link2 size={16} />
-                      Invite people
-                    </button>
+                    {invitesOn && (
+                      <button className="community-action" onClick={() => setDialog('invite')}>
+                        <Link2 size={16} />
+                        Invite people
+                      </button>
+                    )}
                   </div>
                 )}
               </article>
@@ -545,7 +549,7 @@ export default function CommunityPage() {
                           Open {channels.data.data[0].name}
                         </Link>
                       )}
-                      {admin && (
+                      {admin && invitesOn && (
                         <button className="community-action" onClick={() => setDialog('invite')}>
                           <Link2 size={16} />
                           Invite people
@@ -668,7 +672,7 @@ export default function CommunityPage() {
           onClose={() => setDialog(null)}
         />
       )}
-      {admin && community.data && dialog === 'invite' && (
+      {admin && invitesOn && community.data && dialog === 'invite' && (
         <CommunityInviteDialog community={community.data} onClose={() => setDialog(null)} />
       )}
       {member && dialog === 'notifications' && (

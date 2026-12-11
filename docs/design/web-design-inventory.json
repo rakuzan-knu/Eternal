@@ -123589,244 +123589,239 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 19,
+          "line": 20,
           "attribute": "className",
           "expression": "\"relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-current/10 bg-[var(--app-surface-elevated)] text-lg font-bold\""
         },
         {
-          "line": 26,
+          "line": 27,
           "attribute": "className",
           "expression": "\"size-full object-cover\""
         },
         {
-          "line": 44,
+          "line": 45,
           "attribute": "className",
           "expression": "\"inline-flex items-center gap-1.5 text-xs text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 45,
+          "line": 46,
           "attribute": "size",
           "expression": "{14}"
         },
         {
-          "line": 55,
+          "line": 56,
           "attribute": "className",
           "expression": "{`group flex min-w-0 flex-col gap-4 rounded-2xl border border-current/10 bg-[var(--app-surface-card)] p-5 hover:border-[var(--app-accent-color)] ${focus}`}"
         },
         {
-          "line": 57,
+          "line": 58,
           "attribute": "className",
           "expression": "\"flex items-center gap-3\""
         },
         {
-          "line": 59,
+          "line": 60,
           "attribute": "className",
           "expression": "\"min-w-0 break-words text-base font-bold leading-snug\""
         },
         {
-          "line": 61,
+          "line": 62,
           "attribute": "className",
           "expression": "\"line-clamp-3 min-h-15 text-sm leading-5 text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 64,
+          "line": 65,
           "attribute": "className",
           "expression": "\"mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-current/10 pt-4\""
         },
         {
-          "line": 66,
+          "line": 67,
           "attribute": "className",
           "expression": "\"inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-color)]\""
         },
         {
-          "line": 67,
+          "line": 68,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 127,
+          "line": 130,
           "attribute": "className",
           "expression": "\"mx-auto w-full max-w-6xl space-y-8 px-4 py-6 text-[var(--app-text-primary)] sm:px-6\""
         },
         {
-          "line": 133,
+          "line": 136,
           "attribute": "className",
           "expression": "\"flex flex-wrap items-center justify-between gap-4\""
         },
         {
-          "line": 134,
+          "line": 137,
           "attribute": "className",
           "expression": "\"flex min-w-0 items-start gap-3\""
         },
         {
-          "line": 135,
+          "line": 138,
           "attribute": "className",
           "expression": "\"mt-1 hidden size-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--app-surface-elevated)] text-[var(--app-accent-color)] sm:flex\""
         },
         {
-          "line": 136,
+          "line": 139,
           "attribute": "size",
           "expression": "{23}"
         },
         {
-          "line": 141,
+          "line": 144,
           "attribute": "className",
           "expression": "{`text-xs font-semibold text-[var(--app-text-secondary)] hover:text-[var(--app-text-primary)] ${focus}`}"
         },
         {
-          "line": 145,
+          "line": 148,
           "attribute": "className",
           "expression": "\"mt-1 text-2xl font-bold tracking-tight sm:text-3xl\""
         },
         {
-          "line": 151,
+          "line": 154,
           "attribute": "className",
           "expression": "\"flex flex-wrap gap-2\""
         },
         {
-          "line": 152,
+          "line": 156,
           "attribute": "className",
           "expression": "{button}"
         },
         {
-          "line": 156,
+          "line": 162,
           "attribute": "className",
           "expression": "{`${button} text-[var(--app-accent-color)]`}"
         },
         {
-          "line": 159,
+          "line": 165,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 164,
+          "line": 171,
           "attribute": "className",
           "expression": "{button}"
         },
         {
-          "line": 177,
+          "line": 184,
           "attribute": "className",
           "expression": "\"space-y-2\""
         },
         {
-          "line": 179,
+          "line": 186,
           "attribute": "className",
           "expression": "\"block text-sm font-semibold\""
         },
         {
-          "line": 182,
+          "line": 189,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 rounded-2xl border border-current/15 bg-[var(--app-surface-card)] px-3 focus-within:border-[var(--app-accent-color)] sm:gap-3 sm:px-4\""
         },
         {
-          "line": 184,
+          "line": 191,
           "attribute": "size",
           "expression": "{20}"
         },
         {
-          "line": 186,
+          "line": 193,
           "attribute": "className",
           "expression": "\"shrink-0 text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 211,
+          "line": 218,
           "attribute": "className",
           "expression": "\"min-h-15 w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-[var(--app-text-secondary)] [&::-webkit-search-cancel-button]:appearance-none\""
         },
         {
-          "line": 218,
+          "line": 225,
           "attribute": "className",
           "expression": "{`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-elevated)] ${focus}`}"
         },
         {
-          "line": 220,
+          "line": 227,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 223,
+          "line": 230,
           "attribute": "className",
           "expression": "{`${button} my-2 px-3`}"
         },
         {
-          "line": 230,
+          "line": 237,
           "attribute": "className",
           "expression": "\"space-y-3\""
         },
         {
-          "line": 231,
+          "line": 238,
           "attribute": "className",
           "expression": "\"flex flex-wrap items-baseline justify-between gap-2\""
         },
         {
-          "line": 232,
+          "line": 239,
           "attribute": "className",
           "expression": "\"text-base font-bold\""
         },
         {
-          "line": 233,
+          "line": 240,
           "attribute": "className",
           "expression": "\"text-xs text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 236,
+          "line": 243,
           "attribute": "className",
           "expression": "\"py-4 text-sm text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 241,
+          "line": 248,
           "attribute": "className",
           "expression": "\"text-sm text-red-500\""
         },
         {
-          "line": 244,
+          "line": 251,
           "attribute": "className",
           "expression": "{`cursor-pointer underline ${focus}`}"
         },
         {
-          "line": 252,
+          "line": 259,
           "attribute": "className",
           "expression": "\"rounded-2xl border border-dashed border-current/15 p-5 text-sm text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 256,
+          "line": 263,
           "attribute": "className",
           "expression": "\"grid gap-2 sm:grid-cols-2 xl:grid-cols-3\""
         },
         {
-          "line": 261,
+          "line": 268,
           "attribute": "className",
           "expression": "{`group flex min-w-0 items-center gap-3 rounded-2xl border border-current/10 bg-[var(--app-surface-card)] p-3 hover:border-[var(--app-accent-color)] ${focus}`}"
         },
         {
-          "line": 264,
+          "line": 271,
           "attribute": "className",
           "expression": "\"min-w-0 flex-1\""
         },
         {
-          "line": 265,
+          "line": 272,
           "attribute": "className",
           "expression": "\"truncate text-sm font-semibold\""
         },
         {
-          "line": 269,
+          "line": 276,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 271,
+          "line": 278,
           "attribute": "className",
           "expression": "\"shrink-0 text-[var(--app-text-secondary)] group-hover:text-[var(--app-accent-color)]\""
         },
         {
-          "line": 277,
+          "line": 284,
           "attribute": "className",
           "expression": "\"flex gap-3\""
-        },
-        {
-          "line": 279,
-          "attribute": "className",
-          "expression": "{button}"
         },
         {
           "line": 286,
@@ -123834,92 +123829,97 @@
           "expression": "{button}"
         },
         {
-          "line": 302,
+          "line": 293,
           "attribute": "className",
-          "expression": "\"space-y-4\""
-        },
-        {
-          "line": 305,
-          "attribute": "className",
-          "expression": "\"space-y-1 border-t border-current/10 pt-6\""
-        },
-        {
-          "line": 306,
-          "attribute": "className",
-          "expression": "\"text-lg font-bold\""
+          "expression": "{button}"
         },
         {
           "line": 309,
           "attribute": "className",
+          "expression": "\"space-y-4\""
+        },
+        {
+          "line": 312,
+          "attribute": "className",
+          "expression": "\"space-y-1 border-t border-current/10 pt-6\""
+        },
+        {
+          "line": 313,
+          "attribute": "className",
+          "expression": "\"text-lg font-bold\""
+        },
+        {
+          "line": 316,
+          "attribute": "className",
           "expression": "\"text-sm text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 314,
+          "line": 321,
           "attribute": "className",
           "expression": "\"py-12 text-center text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 318,
+          "line": 325,
           "attribute": "className",
           "expression": "\"space-y-3 rounded-2xl border border-red-500/20 p-6\""
         },
         {
-          "line": 320,
+          "line": 327,
           "attribute": "className",
           "expression": "{button}"
         },
         {
-          "line": 325,
+          "line": 332,
           "attribute": "className",
           "expression": "\"grid gap-4 sm:grid-cols-2 xl:grid-cols-3\""
         },
         {
-          "line": 331,
+          "line": 338,
           "attribute": "className",
           "expression": "\"space-y-3 rounded-2xl border border-dashed border-current/15 p-8 text-center\""
         },
         {
-          "line": 333,
+          "line": 340,
           "attribute": "size",
           "expression": "{28}"
         },
         {
-          "line": 335,
+          "line": 342,
           "attribute": "className",
           "expression": "\"mx-auto text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 337,
+          "line": 344,
           "attribute": "className",
           "expression": "\"text-lg font-semibold\""
         },
         {
-          "line": 340,
+          "line": 347,
           "attribute": "className",
           "expression": "\"text-sm text-[var(--app-text-secondary)]\""
-        },
-        {
-          "line": 346,
-          "attribute": "className",
-          "expression": "{button}"
         },
         {
           "line": 353,
           "attribute": "className",
+          "expression": "{button}"
+        },
+        {
+          "line": 360,
+          "attribute": "className",
           "expression": "\"flex items-center justify-between gap-4\""
         },
         {
-          "line": 355,
+          "line": 362,
           "attribute": "className",
           "expression": "{button}"
         },
         {
-          "line": 361,
+          "line": 368,
           "attribute": "className",
           "expression": "\"text-sm text-[var(--app-text-secondary)]\""
         },
         {
-          "line": 363,
+          "line": 370,
           "attribute": "className",
           "expression": "{button}"
         }
@@ -124071,154 +124071,149 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 108,
+          "line": 110,
           "attribute": "className",
           "expression": "{`community-workspace ${channelId ? 'has-channel' : ''} ${view !== 'overview' ? 'has-detail' : ''} ${expanded ? 'global-nav-expanded' : ''}`}"
         },
         {
-          "line": 116,
+          "line": 118,
           "attribute": "className",
           "expression": "\"community-server-rail\""
         },
         {
-          "line": 119,
+          "line": 121,
           "attribute": "className",
           "expression": "\"community-server-icon\""
         },
         {
-          "line": 123,
+          "line": 125,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 125,
+          "line": 127,
           "attribute": "className",
           "expression": "\"community-rail-divider\""
         },
         {
-          "line": 133,
+          "line": 135,
           "attribute": "className",
           "expression": "\"community-server-icon\""
         },
         {
-          "line": 145,
+          "line": 147,
           "attribute": "className",
           "expression": "\"community-server-icon\""
         },
         {
-          "line": 149,
+          "line": 151,
           "attribute": "size",
           "expression": "{20}"
         },
         {
-          "line": 154,
+          "line": 156,
           "attribute": "className",
           "expression": "\"community-server-icon community-server-add\""
         },
         {
-          "line": 158,
+          "line": 160,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 161,
+          "line": 163,
           "attribute": "className",
           "expression": "\"community-channel-panel\""
         },
         {
-          "line": 162,
+          "line": 164,
           "attribute": "className",
           "expression": "\"community-back\""
         },
         {
-          "line": 163,
+          "line": 165,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 165,
+          "line": 167,
           "attribute": "className",
           "expression": "\"community-server-heading\""
         },
         {
-          "line": 166,
+          "line": 168,
           "attribute": "className",
           "expression": "\"community-server-mark\""
         },
         {
-          "line": 170,
+          "line": 172,
           "attribute": "size",
           "expression": "{25}"
         },
         {
-          "line": 182,
+          "line": 184,
           "attribute": "className",
           "expression": "\"community-action community-action-primary\""
         },
         {
-          "line": 185,
+          "line": 187,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 189,
+          "line": 191,
           "attribute": "className",
           "expression": "\"community-sections\""
         },
         {
-          "line": 191,
+          "line": 193,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 195,
+          "line": 197,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 200,
+          "line": 202,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 205,
+          "line": 207,
           "attribute": "className",
           "expression": "\"community-channel-label\""
         },
         {
-          "line": 215,
+          "line": 217,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 219,
+          "line": 221,
           "attribute": "className",
           "expression": "\"community-channel-search\""
         },
         {
-          "line": 220,
+          "line": 222,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 236,
+          "line": 238,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 240,
+          "line": 242,
           "attribute": "className",
           "expression": "\"community-channel-list\""
         },
         {
-          "line": 249,
+          "line": 251,
           "attribute": "className",
           "expression": "\"community-channel-group\""
-        },
-        {
-          "line": 260,
-          "attribute": "size",
-          "expression": "{19}"
         },
         {
           "line": 262,
@@ -124226,19 +124221,19 @@
           "expression": "{19}"
         },
         {
-          "line": 267,
+          "line": 264,
+          "attribute": "size",
+          "expression": "{19}"
+        },
+        {
+          "line": 269,
           "attribute": "className",
           "expression": "\"community-channel-unread\""
         },
         {
-          "line": 281,
+          "line": 283,
           "attribute": "className",
           "expression": "\"community-channel-group\""
-        },
-        {
-          "line": 294,
-          "attribute": "size",
-          "expression": "{19}"
         },
         {
           "line": 296,
@@ -124246,89 +124241,89 @@
           "expression": "{19}"
         },
         {
-          "line": 301,
+          "line": 298,
+          "attribute": "size",
+          "expression": "{19}"
+        },
+        {
+          "line": 303,
           "attribute": "className",
           "expression": "\"community-channel-unread\""
         },
         {
-          "line": 307,
+          "line": 309,
           "attribute": "className",
           "expression": "\"sr-only\""
         },
         {
-          "line": 318,
+          "line": 320,
           "attribute": "className",
           "expression": "\"community-channel-footer\""
         },
         {
-          "line": 320,
+          "line": 322,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 321,
+          "line": 323,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 326,
+          "line": 328,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 335,
+          "line": 337,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 339,
+          "line": 341,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 340,
+          "line": 342,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 343,
+          "line": 345,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 344,
+          "line": 346,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 344,
+          "line": 346,
           "attribute": "size",
           "expression": "{14}"
         },
         {
-          "line": 348,
+          "line": 350,
           "attribute": "className",
           "expression": "\"community-content\""
         },
         {
-          "line": 350,
+          "line": 352,
           "attribute": "className",
           "expression": "{`community-content-header ${selectedChannel ? 'community-context-in-thread' : ''}`}"
         },
         {
-          "line": 354,
+          "line": 356,
           "attribute": "className",
           "expression": "\"community-mobile-back\""
         },
         {
-          "line": 358,
+          "line": 360,
           "attribute": "size",
           "expression": "{18}"
-        },
-        {
-          "line": 361,
-          "attribute": "size",
-          "expression": "{20}"
         },
         {
           "line": 363,
@@ -124341,282 +124336,287 @@
           "expression": "{20}"
         },
         {
-          "line": 380,
+          "line": 367,
+          "attribute": "size",
+          "expression": "{20}"
+        },
+        {
+          "line": 382,
           "attribute": "className",
           "expression": "\"community-icon-button\""
         },
         {
-          "line": 384,
+          "line": 386,
           "attribute": "size",
           "expression": "{19}"
         },
         {
-          "line": 389,
+          "line": 391,
           "attribute": "className",
           "expression": "\"community-icon-button\""
         },
         {
-          "line": 393,
+          "line": 395,
           "attribute": "size",
           "expression": "{19}"
         },
         {
-          "line": 398,
-          "attribute": "className",
-          "expression": "\"community-workspace-state\""
-        },
-        {
-          "line": 402,
+          "line": 400,
           "attribute": "className",
           "expression": "\"community-workspace-state\""
         },
         {
           "line": 404,
           "attribute": "className",
+          "expression": "\"community-workspace-state\""
+        },
+        {
+          "line": 406,
+          "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 409,
+          "line": 411,
           "attribute": "className",
           "expression": "\"community-workspace-state\""
         },
         {
-          "line": 410,
+          "line": 412,
           "attribute": "size",
           "expression": "{35}"
         },
         {
-          "line": 418,
+          "line": 420,
           "attribute": "className",
           "expression": "\"community-action community-action-primary\""
         },
         {
-          "line": 426,
+          "line": 428,
           "attribute": "className",
           "expression": "\"community-workspace-state\""
         },
         {
-          "line": 430,
+          "line": 432,
           "attribute": "className",
           "expression": "\"community-workspace-state\""
         },
         {
-          "line": 431,
+          "line": 433,
           "attribute": "size",
           "expression": "{35}"
         },
         {
-          "line": 439,
+          "line": 441,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 448,
+          "line": 450,
           "attribute": "className",
           "expression": "\"community-workspace-state\""
         },
         {
-          "line": 462,
+          "line": 464,
           "attribute": "className",
           "expression": "\"community-workspace-state\""
         },
         {
-          "line": 465,
+          "line": 467,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 471,
+          "line": 473,
           "attribute": "className",
           "expression": "\"community-content-scroll\""
         },
         {
-          "line": 479,
+          "line": 481,
           "attribute": "className",
           "expression": "\"community-about\""
         },
         {
-          "line": 480,
+          "line": 482,
           "attribute": "className",
           "expression": "\"community-eyebrow\""
         },
         {
-          "line": 482,
+          "line": 484,
           "attribute": "className",
           "expression": "\"community-description\""
         },
         {
-          "line": 505,
+          "line": 507,
           "attribute": "className",
           "expression": "\"community-access-note\""
         },
         {
-          "line": 506,
+          "line": 508,
           "attribute": "size",
           "expression": "{20}"
         },
         {
-          "line": 516,
+          "line": 518,
           "attribute": "className",
           "expression": "\"community-about-actions\""
         },
         {
-          "line": 517,
+          "line": 519,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 518,
+          "line": 520,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 521,
+          "line": 524,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 522,
+          "line": 525,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 529,
+          "line": 533,
           "attribute": "className",
           "expression": "\"community-overview-grid\""
         },
         {
-          "line": 531,
+          "line": 535,
           "attribute": "className",
           "expression": "\"community-welcome\""
         },
         {
-          "line": 532,
+          "line": 536,
           "attribute": "className",
           "expression": "\"community-eyebrow\""
         },
         {
-          "line": 538,
+          "line": 542,
           "attribute": "className",
           "expression": "\"community-about-actions\""
         },
         {
-          "line": 541,
+          "line": 545,
           "attribute": "className",
           "expression": "\"community-action community-action-primary\""
         },
         {
-          "line": 544,
+          "line": 548,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 549,
+          "line": 553,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 550,
+          "line": 554,
           "attribute": "size",
           "expression": "{16}"
-        },
-        {
-          "line": 556,
-          "attribute": "className",
-          "expression": "\"community-browse\""
-        },
-        {
-          "line": 557,
-          "attribute": "className",
-          "expression": "\"community-section-heading\""
         },
         {
           "line": 560,
           "attribute": "className",
-          "expression": "\"community-action\""
+          "expression": "\"community-browse\""
         },
         {
           "line": 561,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 571,
-          "attribute": "className",
-          "expression": "\"community-browse-row\""
-        },
-        {
-          "line": 573,
-          "attribute": "className",
-          "expression": "\"community-hash\""
-        },
-        {
-          "line": 575,
-          "attribute": "size",
-          "expression": "{22}"
-        },
-        {
-          "line": 577,
-          "attribute": "size",
-          "expression": "{22}"
-        },
-        {
-          "line": 584,
-          "attribute": "size",
-          "expression": "{17}"
-        },
-        {
-          "line": 588,
-          "attribute": "className",
-          "expression": "\"community-empty\""
-        },
-        {
-          "line": 597,
-          "attribute": "className",
-          "expression": "\"community-people-preview\""
-        },
-        {
-          "line": 598,
           "attribute": "className",
           "expression": "\"community-section-heading\""
         },
         {
-          "line": 607,
+          "line": 564,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 616,
+          "line": 565,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 575,
+          "attribute": "className",
+          "expression": "\"community-browse-row\""
+        },
+        {
+          "line": 577,
+          "attribute": "className",
+          "expression": "\"community-hash\""
+        },
+        {
+          "line": 579,
+          "attribute": "size",
+          "expression": "{22}"
+        },
+        {
+          "line": 581,
+          "attribute": "size",
+          "expression": "{22}"
+        },
+        {
+          "line": 588,
+          "attribute": "size",
+          "expression": "{17}"
+        },
+        {
+          "line": 592,
+          "attribute": "className",
+          "expression": "\"community-empty\""
+        },
+        {
+          "line": 601,
+          "attribute": "className",
+          "expression": "\"community-people-preview\""
+        },
+        {
+          "line": 602,
+          "attribute": "className",
+          "expression": "\"community-section-heading\""
+        },
+        {
+          "line": 611,
+          "attribute": "className",
+          "expression": "\"community-action\""
+        },
+        {
+          "line": 620,
           "attribute": "className",
           "expression": "\"community-person\""
         },
         {
-          "line": 618,
+          "line": 622,
           "attribute": "className",
           "expression": "\"community-person-avatar\""
         },
         {
-          "line": 638,
+          "line": 642,
           "attribute": "className",
           "expression": "\"community-action\""
         },
         {
-          "line": 639,
+          "line": 643,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 641,
+          "line": 645,
           "attribute": "className",
           "expression": "\"community-access-note\""
         },
         {
-          "line": 642,
+          "line": 646,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 667,
+          "line": 671,
           "attribute": "layout",
           "expression": "{{ ...channels.data, communityId, revision: channels.data.revision }}"
         }

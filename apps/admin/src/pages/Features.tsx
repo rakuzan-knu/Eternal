@@ -21,15 +21,19 @@ const GROUP_LABEL = {
   messenger: 'Messenger',
   reels: 'Reels',
   music: 'Music',
+  communities: 'Сообщества',
+  shop: 'Магазин',
   integrations: 'Интеграции',
 } as const;
 type Group = keyof typeof GROUP_LABEL;
 const GROUPS = Object.keys(GROUP_LABEL) as Group[];
 const GROUP_HINT: Record<Group, string> = {
-  core: 'Лента, посты, профиль, уведомления и магазин',
-  messenger: 'Чаты, звонки и сообщества',
+  core: 'Лента, посты, профиль и уведомления',
+  messenger: 'Личные и групповые чаты, звонки',
   reels: 'Короткие видео',
   music: 'Music Hub, плеер и совместное прослушивание',
+  communities: 'Сообщества, каналы, приглашения и модерация. Отдельный сервис',
+  shop: 'Витрина, покупки и оформление профиля. Отдельный сервис',
   integrations:
     'Внешние аккаунты: GitHub, Steam, Twitch, Roblox, Facebook, Spotify, SoundCloud, YouTube',
 };

@@ -41,11 +41,15 @@ import {
   type CommunityTransferDto,
 } from '@common/contracts';
 import { CommunitiesService } from './communities.service';
+import { FeatureSwitchesService } from '../../feature-flags/feature-switches.service';
 
 @ApiTags('Messenger / Communities')
 @Controller('messenger/communities')
 export class CommunitiesController {
-  constructor(private readonly service: CommunitiesService) {}
+  constructor(
+    private readonly service: CommunitiesService,
+    private readonly featureSwitches: FeatureSwitchesService,
+  ) {}
 
   @Get()
   list(@Query(new ZodValidationPipe(communityPageSchema)) query: CommunityPageQuery) {
@@ -82,6 +86,7 @@ export class CommunitiesController {
     @CurrentUser() user: RequestUser,
     @Body(new ZodValidationPipe(createCommunitySchema)) dto: CreateCommunityDto,
   ) {
+    this.featureSwitches.assertEnabled('community_create');
     return this.service.create(user.id, dto);
   }
 
