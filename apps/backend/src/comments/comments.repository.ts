@@ -1,4 +1,5 @@
 import { ForbiddenException, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '@common/prisma';
 import { SnowflakeService } from '../common/id/snowflake.service';
 import type { ICommentsRepository } from './interfaces/comments-repository.interface';
@@ -23,6 +24,15 @@ const replyToUserSelect = {
   avatar: true,
   activeDecoration: true,
 };
+
+function visibleCommentWhere(viewerId?: string): Prisma.CommentWhereInput {
+  return {
+    deletedAt: null,
+    NOT: viewerId
+      ? { hiddenAt: { not: null }, userId: { not: viewerId } }
+      : { hiddenAt: { not: null } },
+  };
+}
 
 @Injectable()
 export class CommentsRepository implements ICommentsRepository {
@@ -86,6 +96,7 @@ export class CommentsRepository implements ICommentsRepository {
       where: {
         postId,
         parentId: null, // Root comments only
+        ...visibleCommentWhere(viewerId),
       },
       take: limit + 1,
       skip: after ? 1 : 0,
@@ -127,11 +138,13 @@ export class CommentsRepository implements ICommentsRepository {
       where: { id: rootCommentId },
       include: { post: { select: { authorId: true } } },
     });
-    if (!rootComment) throw new NotFoundException('Root comment not found');
+    if (!rootComment || rootComment.deletedAt)
+      throw new NotFoundException('Root comment not found');
 
     const replies = await this.prisma.comment.findMany({
       where: {
         OR: [{ rootParentId: rootCommentId }, { parentId: rootCommentId }],
+        ...visibleCommentWhere(viewerId),
       },
       take: limit + 1,
       skip: after ? 1 : 0,

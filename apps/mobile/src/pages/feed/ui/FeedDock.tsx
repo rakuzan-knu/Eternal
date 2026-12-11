@@ -4,6 +4,7 @@ import { Film, Home, MessageSquare, Music2, UserRound } from 'lucide-react-nativ
 import { webOrigin } from '@/shared/api/client';
 import { colors } from './primitives';
 import { tr } from '@/shared/lib/i18n';
+import { useFeatureEnabled } from '@/shared/lib/featureSwitches';
 
 export async function openWebSection(path: string, onError: (failed: boolean) => void) {
   onError(false);
@@ -43,6 +44,9 @@ export function FeedDock({
   onChats: () => void;
   onProfile: () => void;
 }) {
+  const reelsEnabled = useFeatureEnabled('reels');
+  const chatsEnabled = useFeatureEnabled('messenger');
+  const musicEnabled = useFeatureEnabled('music');
   const items: {
     label: string;
     accessibleLabel?: string;
@@ -53,25 +57,33 @@ export function FeedDock({
     badge?: number;
   }[] = [
     { label: tr('Home'), Icon: Home, action: onHome, active: home, disabled: busy },
-    { label: tr('Reels'), Icon: Film, action: onReels, active: reels },
-    {
-      label: tr('Chats'),
-      accessibleLabel: unreadChats
-        ? tr('Messages, {count} unread', { count: unreadChats })
-        : tr('Messages'),
-      Icon: MessageSquare,
-      action: onChats,
-      active: chats,
-      badge: unreadChats,
-    },
-    {
-      label: tr('Music'),
-      accessibleLabel: tr('Music Hub'),
-      Icon: Music2,
-      action: onMusic,
-      active: music,
-      disabled: busy,
-    },
+    ...(reelsEnabled ? [{ label: tr('Reels'), Icon: Film, action: onReels, active: reels }] : []),
+    ...(chatsEnabled
+      ? [
+          {
+            label: tr('Chats'),
+            accessibleLabel: unreadChats
+              ? tr('Messages, {count} unread', { count: unreadChats })
+              : tr('Messages'),
+            Icon: MessageSquare,
+            action: onChats,
+            active: chats,
+            badge: unreadChats,
+          },
+        ]
+      : []),
+    ...(musicEnabled
+      ? [
+          {
+            label: tr('Music'),
+            accessibleLabel: tr('Music Hub'),
+            Icon: Music2,
+            action: onMusic,
+            active: music,
+            disabled: busy,
+          },
+        ]
+      : []),
     {
       label: tr('Profile'),
       accessibleLabel: saved ? tr('Profile, Saved posts') : tr('Profile'),

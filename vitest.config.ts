@@ -7,6 +7,8 @@ export default defineConfig({
       'apps/backend/vitest.config.ts',
       'apps/mobile/vitest.config.ts',
       'apps/desktop/vitest.config.ts',
+      'packages/shared/permissions/vitest.config.ts',
+      'packages/shared/features/vitest.config.ts',
     ],
   },
 });

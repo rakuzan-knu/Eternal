@@ -23,6 +23,7 @@ function setup() {
 }
 
 const authorVisibility = {
+  isBanned: false,
   blockedUsers: { none: { blockedId: 'viewer' } },
   blockedByUsers: { none: { blockerId: 'viewer' } },
   OR: [
@@ -30,6 +31,11 @@ const authorVisibility = {
     { isPrivate: false },
     { followers: { some: { followerId: 'viewer', status: 'ACCEPTED' } } },
   ],
+};
+
+const viewerModeration = {
+  deletedAt: null,
+  NOT: { hiddenAt: { not: null }, authorId: { not: 'viewer' } },
 };
 
 describe('ReelsRepository authorization and saved persistence', () => {
@@ -44,13 +50,19 @@ describe('ReelsRepository authorization and saved persistence', () => {
       expect(call[0]).toMatchObject({ where: { author: authorVisibility } });
     }
     expect(prisma.reel.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { id: 'reel', author: authorVisibility } }),
+      expect.objectContaining({
+        where: { id: 'reel', author: authorVisibility, ...viewerModeration },
+      }),
     );
     expect(prisma.savedReel.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { userId: 'viewer', reel: { author: authorVisibility } } }),
+      expect.objectContaining({
+        where: { userId: 'viewer', reel: { author: authorVisibility, ...viewerModeration } },
+      }),
     );
     expect(tx.reel.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { id: 'reel', author: authorVisibility } }),
+      expect.objectContaining({
+        where: { id: 'reel', author: authorVisibility, ...viewerModeration },
+      }),
     );
   });
 
@@ -66,6 +78,7 @@ describe('ReelsRepository authorization and saved persistence', () => {
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         where: {
           author: authorVisibility,
+          ...viewerModeration,
           id: { notIn: reelIds },
           authorId: { notIn: ['hidden-author'] },
         },
@@ -77,7 +90,14 @@ describe('ReelsRepository authorization and saved persistence', () => {
     const { repo, prisma } = setup();
     await repo.findById('reel');
     expect(prisma.reel.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { id: 'reel', author: { isPrivate: false } } }),
+      expect.objectContaining({
+        where: {
+          id: 'reel',
+          author: { isBanned: false, isPrivate: false },
+          deletedAt: null,
+          NOT: { hiddenAt: { not: null } },
+        },
+      }),
     );
   });
 
@@ -143,7 +163,7 @@ describe('ReelsRepository authorization and saved persistence', () => {
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         where: {
           userId: 'viewer',
-          reel: { author: authorVisibility },
+          reel: { author: authorVisibility, ...viewerModeration },
           OR: [{ createdAt: { lt: createdAt } }, { createdAt, id: { lt: 'saved-row' } }],
         },
       }),

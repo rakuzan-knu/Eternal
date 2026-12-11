@@ -123,6 +123,8 @@ import { WsBackpressureService, type EventPriority } from './ws-backpressure.ser
 import { readReceiptPool } from './ws-event-pools';
 import { buildWsFrameString } from '../../common/v8/zero-alloc-parser';
 import { makeWsEvent } from '../../common/v8/shape-stable';
+import { FeatureSwitchesService } from '../../feature-flags/feature-switches.service';
+import { isBanActive } from '../../access/platform-owners';
 
 export interface AuthenticatedSocket extends Socket {
   userId: string;
@@ -223,6 +225,8 @@ export class MessengerGateway
     private readonly prisma?: PrismaService,
     @Optional()
     private readonly jamService?: JamService,
+    @Optional()
+    private readonly featureSwitches?: FeatureSwitchesService,
   ) {}
 
   afterInit(server?: Server) {
@@ -293,6 +297,24 @@ export class MessengerGateway
     }
   }
 
+  private attachFeatureGate(client: Socket): void {
+    const switches = this.featureSwitches;
+    if (!switches) return;
+    client.use((packet, next) => {
+      const event = packet[0];
+      const feature = typeof event === 'string' ? switches.blockSocketEvent(event) : null;
+      if (!feature) {
+        next();
+        return;
+      }
+      const body = switches.disabledBodyFor(feature);
+      const ack = packet[packet.length - 1];
+      if (typeof ack === 'function')
+        (ack as (response: unknown) => void)({ error: body.code, ...body });
+      client.emit('feature:disabled', { ...body, event });
+    });
+  }
+
   async handleConnection(client: Socket): Promise<void> {
     if (!ownsRole('messenger')) {
       client.disconnect(true);
@@ -306,6 +328,8 @@ export class MessengerGateway
       client.disconnect(true);
       return;
     }
+
+    this.attachFeatureGate(client);
 
     const rawTraceId =
       client.handshake.headers['x-trace-id'] ||
@@ -341,7 +365,7 @@ export class MessengerGateway
 
           const user = await this.usersService.findById(payload.sub);
           if (!user) throw new WsException('User not found');
-          if (user.isBanned) throw new WsException('User is banned');
+          if (isBanActive(user)) throw new WsException('User is banned');
 
           const userId = payload.sub;
           (client as AuthenticatedSocket).userId = userId;

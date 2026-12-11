@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { RestrictionsService } from '../../access/restrictions.service';
 import type {
   CommunityPageQuery,
   CommunitySummary,
@@ -20,6 +21,7 @@ export class CommunitiesService {
   constructor(
     private readonly repository: CommunitiesRepository,
     @Optional() private readonly unreadProjection?: UnreadProjectionService,
+    @Optional() private readonly restrictions?: RestrictionsService,
   ) {}
 
   private summary(row: CommunityPublicRow): CommunitySummary {
@@ -55,6 +57,7 @@ export class CommunitiesService {
     return this.summary(await this.repository.publicDetail(id));
   }
   async create(userId: string, dto: CreateCommunityDto) {
+    await this.restrictions?.assertCan(userId, 'COMMUNITY_CREATE');
     return this.summary(await this.repository.create(userId, dto));
   }
   async update(id: string, userId: string, dto: CreateCommunityDto) {

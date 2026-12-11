@@ -1,4 +1,4 @@
-import axios, { type InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { getServiceBaseUrl } from '@social-network/shared-api-client/service-routing';
 import {
   useAccountsStore,
@@ -6,6 +6,15 @@ import {
   type SavedAccount,
 } from '@/shared/model/useAccountsStore';
 import { useAuthStore } from '@/shared/model/useAuthStore';
+import {
+  blockedFeatureForApi,
+  useFeatureSwitchesStore,
+} from '@/shared/model/useFeatureSwitchesStore';
+import {
+  FEATURE_DISABLED_CODE,
+  isFeatureKey,
+  type FeatureKey,
+} from '@social-network/shared-features';
 import { notifyAuthChange } from '@/shared/lib/broadcastSync';
 
 interface ExtendedRequestConfig extends InternalAxiosRequestConfig {
@@ -241,7 +250,21 @@ export async function getValidAccessToken(): Promise<string | null> {
   }
 }
 
+function featureDisabledError(config: ExtendedRequestConfig, feature: FeatureKey): AxiosError {
+  const message = useFeatureSwitchesStore.getState().snapshot.messages[feature] ?? null;
+  const data = { statusCode: 404, code: FEATURE_DISABLED_CODE, feature, message };
+  return new AxiosError('Feature disabled', 'ERR_FEATURE_DISABLED', config, undefined, {
+    data,
+    status: 404,
+    statusText: 'Not Found',
+    headers: {},
+    config,
+  });
+}
+
 apiClient.interceptors.request.use(async (config: ExtendedRequestConfig) => {
+  const blockedFeature = blockedFeatureForApi(config.url ?? '');
+  if (blockedFeature) throw featureDisabledError(config, blockedFeature);
   const session = config._authSession ?? captureSession();
   if (!isSameIdentity(session)) throw sessionChanged();
   config.baseURL = getServiceBaseUrl(config.url ?? '', serviceOrigins, coreBaseUrl);
@@ -296,6 +319,23 @@ apiClient.interceptors.response.use(
 
     if (originalRequest?._authSession && !isSameIdentity(originalRequest._authSession)) {
       return Promise.reject(sessionChanged());
+    }
+
+    const disabled = error.response?.data as
+      { code?: unknown; feature?: unknown; message?: unknown } | undefined;
+    if (
+      error.response?.status === 404 &&
+      disabled?.code === FEATURE_DISABLED_CODE &&
+      typeof disabled.feature === 'string' &&
+      isFeatureKey(disabled.feature)
+    ) {
+      useFeatureSwitchesStore
+        .getState()
+        .markDisabled(
+          disabled.feature,
+          typeof disabled.message === 'string' ? disabled.message : null,
+        );
+      return Promise.reject(error);
     }
 
     // 1. Handle 429 Too Many Requests with exponential backoff & jitter

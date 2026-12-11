@@ -419,6 +419,8 @@ export class UsersRepository implements IUsersRepository {
       where: {
         authorId: { in: authorIds },
         media: { some: {} },
+        deletedAt: null,
+        hiddenAt: null,
       },
       select: {
         id: true,
@@ -437,6 +439,8 @@ export class UsersRepository implements IUsersRepository {
     return this.prisma.post.findMany({
       where: {
         author: { isPrivate: false, isBanned: false },
+        deletedAt: null,
+        hiddenAt: null,
       },
       select: { content: true },
       take: takeLimit,
@@ -458,6 +462,8 @@ export class UsersRepository implements IUsersRepository {
       where: {
         authorId: { in: authorIds },
         author: { isPrivate: false, isBanned: false },
+        deletedAt: null,
+        hiddenAt: null,
       },
       select: { authorId: true, content: true, createdAt: true },
       orderBy: { createdAt: 'desc' },

@@ -10,6 +10,7 @@ import {
   Optional,
   forwardRef,
 } from '@nestjs/common';
+import { RestrictionsService } from '../access/restrictions.service';
 import { ConfigService } from '@nestjs/config';
 import { S3Client } from '@aws-sdk/client-s3';
 import { uid } from 'uid';
@@ -74,6 +75,7 @@ export class StoriesService implements OnModuleDestroy {
     private readonly messagesService: MessagesService,
     @Optional()
     private readonly storyViewsCoalescer?: StoryViewsCoalescerService,
+    @Optional() private readonly restrictions?: RestrictionsService,
   ) {
     this.bucket =
       this.configService.get<string>('R2_BUCKET') ??
@@ -313,6 +315,7 @@ export class StoriesService implements OnModuleDestroy {
     file?: Express.Multer.File,
     attachments: Express.Multer.File[] = [],
   ): Promise<StoryViewResponse> {
+    await this.restrictions?.assertCan(userId, 'STORY');
     const direct = dto.uploadId
       ? await this.directUploads.resolve(userId, dto.uploadId, 'story')
       : undefined;

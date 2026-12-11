@@ -55,6 +55,15 @@ export interface ReelCardProps {
   onToggleMute: () => void;
   onNavigateNext?: () => void;
   onRemoveReel?: (reelId: string) => void;
+  renderMenuExtras?: (
+    reel: ReelItem,
+    renderItem: (
+      icon: React.ReactNode,
+      label: string,
+      onClick: () => void,
+      variant?: 'default' | 'danger',
+    ) => React.ReactNode,
+  ) => React.ReactNode;
 }
 
 export const ReelCardComponent: React.FC<ReelCardProps> = ({
@@ -66,6 +75,7 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
   onToggleMute,
   onNavigateNext,
   onRemoveReel,
+  renderMenuExtras,
 }) => {
   const locale = useLocale();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -677,6 +687,9 @@ export const ReelCardComponent: React.FC<ReelCardProps> = ({
           {/* Top-Right: Three Dots Menu (Speed, Quality, PiP, Subtitles, Not Interested, Report) */}
           <ReelOptionsMenu
             onOpenChange={setIsOptionsMenuOpen}
+            renderExtraItems={
+              renderMenuExtras ? (renderItem) => renderMenuExtras(reel, renderItem) : undefined
+            }
             playbackRate={playbackRate}
             onSelectPlaybackRate={(rate) => {
               setPlaybackRate(rate);
@@ -911,7 +924,8 @@ export const ReelCard = React.memo(ReelCardComponent, (prev, next) => {
     prev.onToggleMute === next.onToggleMute &&
     prev.onNavigateNext === next.onNavigateNext &&
     prev.sendMessage === next.sendMessage &&
-    prev.onRemoveReel === next.onRemoveReel
+    prev.onRemoveReel === next.onRemoveReel &&
+    prev.renderMenuExtras === next.renderMenuExtras
   );
 });
 

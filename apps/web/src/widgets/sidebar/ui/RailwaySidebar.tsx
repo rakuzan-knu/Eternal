@@ -30,6 +30,7 @@ import { useUnreadMessagesCount } from '@/features/chat/model/useUnreadMessagesC
 import { useUnreadNotificationsCount } from '../model/useUnreadNotificationsCount';
 import { Nameplate } from '@/shared/ui/Nameplate';
 import { useActiveDecorationStore } from '@/shared/model/useActiveDecorationStore';
+import { useVisibleNavItems } from '@/shared/model/useFeatureSwitchesStore';
 
 const menuItems = [
   { to: '/', icon: <Home size={22} />, label: 'Home' },
@@ -44,6 +45,7 @@ const menuItems = [
 ];
 
 export default function MessengerSidebar() {
+  const visibleMenuItems = useVisibleNavItems(menuItems);
   const isSidebarExpanded = useUIStore((s) => s.isSidebarExpanded);
   const toggleSidebar = useUIStore((s) => s.toggleSidebar);
   const openCreateReel = useUIStore((s) => s.openCreateReel);
@@ -205,7 +207,7 @@ export default function MessengerSidebar() {
 
         <div className="relative flex-1 min-h-0 w-full flex flex-col">
           <nav className="flex flex-col gap-1.5 w-full px-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden sidebar-scrollbar sidebar-nav relative py-1">
-            {menuItems.map((item) => {
+            {visibleMenuItems.map((item) => {
               if (item.isAction) {
                 return (
                   <div key={item.label} className="relative shrink-0" ref={createMenuRef}>

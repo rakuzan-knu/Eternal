@@ -19,6 +19,15 @@ interface CommentItemProps {
   isReply?: boolean;
   renderHoverCard?: (username: string, children: React.ReactNode) => React.ReactNode;
   renderBadge?: (props: { isVerified?: boolean; primaryBadge?: string | null }) => React.ReactNode;
+  renderExtraMenuItems?: (
+    comment: CommentType,
+    renderItem: (
+      icon: React.ReactNode,
+      label: string,
+      onClick: () => void,
+      variant?: 'default' | 'danger',
+    ) => React.ReactNode,
+  ) => React.ReactNode;
 }
 
 export function CommentItem({
@@ -30,6 +39,7 @@ export function CommentItem({
   onPin,
   onLike,
   onReport,
+  renderExtraMenuItems,
   isReply = false,
   renderHoverCard,
   renderBadge,
@@ -287,7 +297,7 @@ export function CommentItem({
                 <div
                   role="menu"
                   aria-label="Comment actions"
-                  className="absolute right-0 top-full mt-1 w-36 glass-modal bg-white dark:bg-[#161619] border border-black/10 dark:border-white/10 rounded-2xl p-1 shadow-2xl flex flex-col gap-0.5 z-40 backdrop-blur-xl animate-fadeIn text-gray-900 dark:text-white"
+                  className="absolute right-0 top-full mt-1 min-w-36 w-max max-w-60 glass-modal bg-white dark:bg-[#161619] border border-black/10 dark:border-white/10 rounded-2xl p-1 shadow-2xl flex flex-col gap-0.5 z-40 backdrop-blur-xl animate-fadeIn text-gray-900 dark:text-white"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
@@ -344,6 +354,25 @@ export function CommentItem({
                       <span>Delete</span>
                     </button>
                   )}
+
+                  {renderExtraMenuItems?.(comment, (icon, label, onClick, variant = 'default') => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        onClick();
+                      }}
+                      className={`flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
+                        variant === 'danger'
+                          ? 'text-red-400 hover:bg-red-500/15'
+                          : 'text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8'
+                      }`}
+                    >
+                      <span className="shrink-0 [&>svg]:h-[13px] [&>svg]:w-[13px]">{icon}</span>
+                      <span className="truncate">{label}</span>
+                    </button>
+                  ))}
                 </div>
               )}
             </div>

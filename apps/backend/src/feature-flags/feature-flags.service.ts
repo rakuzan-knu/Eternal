@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Inject,
   Injectable,
@@ -20,7 +21,10 @@ import {
   FEATURE_FLAGS_REPOSITORY,
   type IFeatureFlagsRepository,
 } from './interfaces/feature-flags-repository.interface';
+import { KILL_SWITCH_PREFIX } from '@social-network/shared-features';
 import { RedisService } from '../redis/redis.service';
+import type { AccessActor } from '../access/actor';
+import { auditEntryFor } from '../access/audit.service';
 
 @Injectable()
 export class FeatureFlagsService {
@@ -153,7 +157,7 @@ export class FeatureFlagsService {
   // ─── Admin Management ────────────────────────────────────────────────────────
 
   async getAllFlagsAdmin(): Promise<FeatureFlagAdminDto[]> {
-    const flags = await this.repository.findAll();
+    const flags = (await this.repository.findAll()).filter((f) => f.kind !== 'KILL_SWITCH');
     return flags.map((f) => ({
       id: f.id,
       key: f.key,
@@ -169,7 +173,10 @@ export class FeatureFlagsService {
     }));
   }
 
-  async createFlag(dto: CreateFeatureFlagDto): Promise<FeatureFlagAdminDto> {
+  async createFlag(dto: CreateFeatureFlagDto, actor: AccessActor): Promise<FeatureFlagAdminDto> {
+    if (dto.key.startsWith(KILL_SWITCH_PREFIX)) {
+      throw new BadRequestException('Kill switches are managed from the features page');
+    }
     const existing = await this.repository.findByKey(dto.key);
     if (existing) {
       throw new ConflictException(`Feature flag with key "${dto.key}" already exists`);
@@ -190,7 +197,11 @@ export class FeatureFlagsService {
       createData.metadata = dto.metadata as Prisma.InputJsonValue;
     }
 
-    const created = await this.repository.create(createData);
+    createData.updatedById = actor.id;
+    const created = await this.repository.createAudited(
+      createData,
+      auditEntryFor(actor, { action: 'flag.create', targetType: 'flag', targetId: dto.key }),
+    );
 
     await this.invalidateCache();
 
@@ -209,10 +220,17 @@ export class FeatureFlagsService {
     };
   }
 
-  async updateFlag(key: string, dto: UpdateFeatureFlagDto): Promise<FeatureFlagAdminDto> {
+  async updateFlag(
+    key: string,
+    dto: UpdateFeatureFlagDto,
+    actor: AccessActor,
+  ): Promise<FeatureFlagAdminDto> {
     const existing = await this.repository.findByKey(key);
     if (!existing) {
       throw new NotFoundException(`Feature flag with key "${key}" not found`);
+    }
+    if (existing.kind === 'KILL_SWITCH') {
+      throw new BadRequestException('Kill switches are managed from the features page');
     }
 
     const data: Prisma.FeatureFlagUpdateInput = {};
@@ -224,7 +242,12 @@ export class FeatureFlagsService {
     if (dto.variants !== undefined) data.variants = dto.variants;
     if (dto.metadata !== undefined) data.metadata = dto.metadata as Prisma.InputJsonValue;
 
-    const updated = await this.repository.update(key, data);
+    data.updatedById = actor.id;
+    const updated = await this.repository.updateAudited(
+      key,
+      data,
+      auditEntryFor(actor, { action: 'flag.update', targetType: 'flag', targetId: key }),
+    );
 
     await this.invalidateCache();
     this.eventEmitter?.emit(CORE_SSE_BROADCAST_EVENT, {
@@ -247,13 +270,19 @@ export class FeatureFlagsService {
     };
   }
 
-  async deleteFlag(key: string): Promise<void> {
+  async deleteFlag(key: string, actor: AccessActor): Promise<void> {
     const existing = await this.repository.findByKey(key);
     if (!existing) {
       throw new NotFoundException(`Feature flag with key "${key}" not found`);
     }
+    if (existing.kind === 'KILL_SWITCH') {
+      throw new BadRequestException('Kill switches are managed from the features page');
+    }
 
-    await this.repository.delete(key);
+    await this.repository.deleteAudited(
+      key,
+      auditEntryFor(actor, { action: 'flag.delete', targetType: 'flag', targetId: key }),
+    );
     await this.invalidateCache();
     this.eventEmitter?.emit(CORE_SSE_BROADCAST_EVENT, {
       event: 'feature_flags.updated',

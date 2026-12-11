@@ -40,6 +40,8 @@ RUN pnpm --parallel \
          --filter @social-network/feed-score \
          --filter @social-network/native \
          --filter @social-network/shared-proto \
+         --filter @social-network/shared-permissions \
+         --filter @social-network/shared-features \
          build \
     && pnpm --filter backend build
 

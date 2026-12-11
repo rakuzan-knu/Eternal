@@ -1,3 +1,4 @@
+import { ModerationMenuSlot } from '@/features/moderation';
 import React, {
   lazy,
   Suspense,
@@ -10,7 +11,7 @@ import React, {
 } from 'react';
 import { Film, Plus, Sparkles, ChevronUp, ChevronDown } from 'lucide-react';
 import { useReelsFeed } from '@/features/reels/api/reelsApi';
-import { ReelCard } from '@/features/reels/ui/ReelCard';
+import { ReelCard, type ReelCardProps } from '@/features/reels/ui/ReelCard';
 import { ReelPlaceholder } from '@/features/reels/ui/ReelPlaceholder';
 import SkeletonBone from '@/shared/ui/SkeletonBone';
 import { safeJsonLd } from '@/shared/lib/safeJsonLd';
@@ -21,6 +22,16 @@ const CreateReelModal = lazy(() =>
   import('@/features/reels/ui/CreateReelModal').then((module) => ({
     default: module.CreateReelModal,
   })),
+);
+
+const renderReelModeration: NonNullable<ReelCardProps['renderMenuExtras']> = (reel, renderItem) => (
+  <ModerationMenuSlot
+    type="reel"
+    id={reel.id}
+    authorId={reel.author.id}
+    authorUsername={reel.author.username}
+    renderItem={renderItem}
+  />
 );
 
 export const ReelsPage: React.FC = () => {
@@ -463,6 +474,7 @@ export const ReelsPage: React.FC = () => {
                     onToggleMute={() => setIsMuted((prev) => !prev)}
                     onNavigateNext={() => handleNavigateNext(index)}
                     onRemoveReel={() => handleRemoveReel(reel.id)}
+                    renderMenuExtras={renderReelModeration}
                   />
                 ) : (
                   <ReelPlaceholder reel={reel} showPreview={distance <= 2} />

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '@common/prisma';
+import { AuditRepository, type AuditEntry } from '../access/audit.repository';
 import type { AdminReportView, ModerationActionView } from '@common/contracts';
 import type {
   ApplyReportActionInput,
@@ -23,7 +24,10 @@ const reportInclude = {
 
 @Injectable()
 export class ModerationRepository implements IModerationRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditRepository,
+  ) {}
 
   async listReports(input: ListReportsInput): Promise<{
     items: AdminReportView[];
@@ -98,6 +102,7 @@ export class ModerationRepository implements IModerationRepository {
             data: {
               isBanned: true,
               bannedAt: new Date(),
+              bannedUntil: null,
               bannedReason: input.reason ?? resolutionNote,
             },
           });
@@ -113,30 +118,42 @@ export class ModerationRepository implements IModerationRepository {
           });
           if (input.deleteContent && targetPostId) {
             await tx.report.updateMany({
-              where: { postId: targetPostId },
+              where: { postId: targetPostId, status: { in: ['PENDING', 'REVIEWED'] } },
               data: {
                 status: 'ACTION_TAKEN',
                 reviewedById: input.moderatorId,
                 reviewedAt: new Date(),
                 resolutionNote,
-                postId: null,
               },
             });
-            await tx.post.delete({ where: { id: targetPostId } });
+            await tx.post.updateMany({
+              where: { id: targetPostId, deletedAt: null },
+              data: {
+                deletedAt: new Date(),
+                deletedById: input.moderatorId,
+                deletionReason: resolutionNote,
+              },
+            });
           }
         } else {
           if (targetPostId) {
             await tx.report.updateMany({
-              where: { postId: targetPostId },
+              where: { postId: targetPostId, status: { in: ['PENDING', 'REVIEWED'] } },
               data: {
                 status: 'ACTION_TAKEN',
                 reviewedById: input.moderatorId,
                 reviewedAt: new Date(),
                 resolutionNote,
-                postId: null,
               },
             });
-            await tx.post.delete({ where: { id: targetPostId } });
+            await tx.post.updateMany({
+              where: { id: targetPostId, deletedAt: null },
+              data: {
+                deletedAt: new Date(),
+                deletedById: input.moderatorId,
+                deletionReason: resolutionNote,
+              },
+            });
           }
           await tx.moderationAction.create({
             data: {
@@ -150,6 +167,17 @@ export class ModerationRepository implements IModerationRepository {
           });
         }
       }
+
+      await this.audit.insert(tx, {
+        ...input.audit,
+        targetId: report.id,
+        after: {
+          action: input.action,
+          reportedUserId: report.reportedId,
+          postId: targetPostId,
+          deleteContent: input.deleteContent,
+        },
+      });
 
       const updated = await tx.report.findUnique({
         where: { id: report.id },
@@ -177,6 +205,8 @@ export class ModerationRepository implements IModerationRepository {
     moderatorId: string;
     userId: string;
     reason: string;
+    until: Date | null;
+    audit: AuditEntry;
   }): Promise<ModerationActionView | null> {
     return this.prisma.$transaction(async (tx) => {
       const user = await tx.user.findUnique({
@@ -187,7 +217,17 @@ export class ModerationRepository implements IModerationRepository {
 
       await tx.user.update({
         where: { id: input.userId },
-        data: { isBanned: true, bannedAt: new Date(), bannedReason: input.reason },
+        data: {
+          isBanned: true,
+          bannedAt: new Date(),
+          bannedUntil: input.until,
+          bannedReason: input.reason,
+        },
+      });
+      await this.audit.insert(tx, {
+        ...input.audit,
+        targetId: input.userId,
+        after: { until: input.until ? input.until.toISOString() : null },
       });
       const action = await tx.moderationAction.create({
         data: {
@@ -204,6 +244,7 @@ export class ModerationRepository implements IModerationRepository {
   async unbanUser(input: {
     moderatorId: string;
     userId: string;
+    audit: AuditEntry;
   }): Promise<ModerationActionView | null> {
     return this.prisma.$transaction(async (tx) => {
       const user = await tx.user.findUnique({
@@ -215,8 +256,9 @@ export class ModerationRepository implements IModerationRepository {
 
       await tx.user.update({
         where: { id: input.userId },
-        data: { isBanned: false, bannedAt: null, bannedReason: null },
+        data: { isBanned: false, bannedAt: null, bannedUntil: null, bannedReason: null },
       });
+      await this.audit.insert(tx, { ...input.audit, targetId: input.userId });
       const action = await tx.moderationAction.create({
         data: {
           moderatorId: input.moderatorId,
@@ -248,5 +290,31 @@ export class ModerationRepository implements IModerationRepository {
       items: page.map(toModerationActionView),
       nextCursor: hasMore ? (page[page.length - 1]?.id ?? null) : null,
     };
+  }
+
+  async clearExpiredBans(now: Date): Promise<string[]> {
+    const expired = await this.prisma.user.findMany({
+      where: { isBanned: true, bannedUntil: { lte: now } },
+      select: { id: true },
+      take: 500,
+    });
+    if (expired.length === 0) return [];
+    const ids = expired.map((row) => row.id);
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.updateMany({
+        where: { id: { in: ids }, isBanned: true, bannedUntil: { lte: now } },
+        data: { isBanned: false, bannedAt: null, bannedUntil: null, bannedReason: null },
+      });
+      for (const id of ids) {
+        await this.audit.insert(tx, {
+          actorId: null,
+          actorRole: 'system',
+          action: 'user.ban.expire',
+          targetType: 'user',
+          targetId: id,
+        });
+      }
+    });
+    return ids;
   }
 }

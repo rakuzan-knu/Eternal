@@ -54,6 +54,7 @@ export class ReelsRepository implements IReelsRepository {
   private visibleTo(viewerId?: string): Prisma.ReelWhereInput {
     return {
       author: {
+        isBanned: false,
         ...(viewerId
           ? {
               blockedUsers: { none: { blockedId: viewerId } },
@@ -66,6 +67,10 @@ export class ReelsRepository implements IReelsRepository {
             }
           : { isPrivate: false }),
       },
+      deletedAt: null,
+      NOT: viewerId
+        ? { hiddenAt: { not: null }, authorId: { not: viewerId } }
+        : { hiddenAt: { not: null } },
     };
   }
 

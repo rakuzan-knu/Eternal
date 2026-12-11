@@ -38,9 +38,19 @@ GitHub OAuth belongs to core, including `/integrations/github/callback`. This ex
 6. Gateway instances outside messenger are emitters only; they reject incoming clients. Semantic presence updates use Socket.IO serverSideEmit to messenger, where audience/privacy is resolved. Do not broadcast a presence event from a non-owner's local onlineUsers map, or disconnect remote sockets during shutdown.
 7. Preserve queue job IDs, retries, outbox transaction integrity and client cache updates. Do not enable the same periodic task on every role.
 
+## Feature kill switches and staff access
+
+- `packages/shared/features` is the single registry of switchable features: API patterns, web routes, BullMQ queues, socket events and background tasks per feature, plus parent/child lineage. A disabled parent disables its children. Auth, profile, `/me`, `/flags`, `/admin`, health, metrics and `/announcements` are core paths that are never gated.
+- Switches are `FeatureFlag` rows with key `feature.<key>` and kind `KILL_SWITCH`; a missing row means enabled. Only core writes them (`PATCH /admin/features/:key`, permission `flags.write` plus a fresh step-up). Every role reads the snapshot from the existing Redis connection (`GET ff:ks:snapshot` every 5 s, database refresh every 60 s). No new Redis connection, pub/sub channel or queue is created, so the Redis budget above is unchanged.
+- When a feature is off: the Fastify `onRequest` hook answers its API routes with `404 {code: "feature_disabled"}` before guards run, its BullMQ workers pause, its timers and crons skip work, and its socket events are refused with a `feature:disabled` event. Add new routes, queues, sockets or timers of a feature to the registry in the same change.
+- Staff roles live in `UserRole` (platform roles admin, moderator, junior_moderator, and community-scoped community_moderator). Owners come only from `PLATFORM_ADMIN_USER_IDS`. Every `/admin` route declares `@RequirePermission` and uses `PermissionsGuard`; a test fails otherwise. Every staff mutation writes `AuditLog` in the same transaction; the table is append-only in PostgreSQL and is purged only after two years by the core retention cron. Soft-deleted posts, comments and reels are hard-deleted after 30 days by the same cron.
+- Admin, moderation, retention, stats and ban-expiry crons run only where `runsBackground('core')` is true.
+
 ## Environment
 
 Every Render service: SERVICE_ROLE, NODE_ENV=production, PORT=3000, DATABASE_URL, REDIS_URL, existing shared JWT secrets and TTLs, DATABASE_POOL_LIMIT=5, SENTRY_TRACES_SAMPLE_RATE=0.1, CORS_ORIGIN containing the actual frontend origin. Use REDIS_MAXMEMORY_POLICY=noeviction to protect BullMQ and upload allowance keys. The Free profile sets NODE_OPTIONS=--max-old-space-size=256 --expose-gc, COMPUTE_WORKER_POOL_SIZE=1, SHARP_CONCURRENCY=1 and SHARP_CACHE_MEMORY_MB=16, leaving memory for native buffers. These are resource ceilings, not a capacity guarantee; verify RSS under real traffic. Only core applies migrations (AUTO_MIGRATE=true); specialty services use false. BACKGROUND_ENABLED defaults to true; false is a temporary staged-rollout switch and must not remove HTTP controllers.
+
+Admin panel variables (core only): AUDIT_IP_SALT, ADMIN_WEBAUTHN_RP_ID (the admin host name), ADMIN_WEBAUTHN_ORIGINS (comma-separated exact admin origins), STAFF_PASSKEY_REQUIRED, ADMIN_ALERT_ACTIONS_PER_HOUR. Add the admin origin to core's CORS_ORIGIN only; other roles never serve `/admin`. Admin build variable: VITE_API_URL (core).
 
 Use the existing R2 account with R2_ENDPOINT ending in `.r2.cloudflarestorage.com` (without a bucket path), R2_BUCKET=social-network-media and the configured R2_PUBLIC_URL. STORAGE_DRIVER=r2. Credentials must be object-only and bucket-scoped; keep them out of Git, logs, screenshots and frontend EXPO_PUBLIC_/VITE_ variables. The legacy MINIO aliases, when retained, must point to the same R2 configuration, never localhost in production.
 

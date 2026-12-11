@@ -10,6 +10,8 @@ import {
   OnModuleDestroy,
   Optional,
 } from '@nestjs/common';
+import { FeatureSwitchesService } from '../../feature-flags/feature-switches.service';
+import { RestrictionsService } from '../../access/restrictions.service';
 import { ConfigService } from '@nestjs/config';
 import { AttachmentType, MessageType, PrivacyDimension, type Prisma } from '@prisma/client';
 import { VisibilityResolver } from '../../users/privacy/visibility.resolver';
@@ -88,6 +90,8 @@ export class MessagesService implements OnModuleDestroy {
     @Inject(STORAGE_SERVICE)
     private readonly storageService?: IStorageService,
     @Optional() private readonly messageBodies?: MessageBodyService,
+    @Optional() private readonly featureSwitches?: FeatureSwitchesService,
+    @Optional() private readonly restrictions?: RestrictionsService,
   ) {
     const accountId = this.configService.get<string>('R2_ACCOUNT_ID');
     const endpoint =
@@ -180,6 +184,14 @@ export class MessagesService implements OnModuleDestroy {
     ) {
       attachmentType = AttachmentType.AUDIO;
     }
+
+    this.featureSwitches?.assertEnabled(
+      attachmentType === AttachmentType.AUDIO
+        ? 'voice_messages'
+        : attachmentType === AttachmentType.VIDEO && originalName.includes('video_note')
+          ? 'video_notes'
+          : 'chat_media',
+    );
 
     const fileId = uid(16);
     const originalExt =
@@ -296,12 +308,33 @@ export class MessagesService implements OnModuleDestroy {
     return this.sendMessage(conversationId, senderId, dto, true);
   }
 
+  private assertAttachmentFeatures(dto: SendMessageDto): void {
+    const switches = this.featureSwitches;
+    if (!switches || !dto.attachments?.length) return;
+    for (const att of dto.attachments) {
+      const isVideoNote =
+        att.type === AttachmentType.VIDEO &&
+        (att.fileName?.includes('video_note') ||
+          att.mimeType?.includes('video_note') ||
+          (att.width && att.height && att.width === att.height));
+      switches.assertEnabled(
+        att.type === AttachmentType.AUDIO
+          ? 'voice_messages'
+          : isVideoNote
+            ? 'video_notes'
+            : 'chat_media',
+      );
+    }
+  }
+
   private async sendMessage(
     conversationId: string,
     senderId: string,
     dto: SendMessageDto,
     authorizedStoryReference: boolean,
   ): Promise<MessageView> {
+    await this.restrictions?.assertCan(senderId, 'MESSAGE');
+    this.assertAttachmentFeatures(dto);
     await this.assertCanSend(conversationId, senderId, dto);
     if (dto.replyToId) {
       const source = await this.messagesRepo.findOne(dto.replyToId, senderId);

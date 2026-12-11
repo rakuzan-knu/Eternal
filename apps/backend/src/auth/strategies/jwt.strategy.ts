@@ -5,6 +5,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { UsersService } from '../../users/users.service';
 import { AccessTokenPayload, RequestUser } from '../interfaces/jwt-payload.interface';
 import { TokenRevocationService } from '../token-revocation.service';
+import { isBanActive } from '../../access/platform-owners';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -86,7 +87,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     if (!user) {
       throw new UnauthorizedException('User no longer exists');
     }
-    if (user.isBanned) {
+    if (isBanActive(user)) {
       throw new UnauthorizedException({
         errorCode: 'ACCOUNT_BANNED',
         message: 'Account is banned',

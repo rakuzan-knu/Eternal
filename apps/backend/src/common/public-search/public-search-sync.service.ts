@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { FeatureSwitchesService } from '../../feature-flags/feature-switches.service';
+import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cron } from '@nestjs/schedule';
 import { PublicSearchSyncRepository } from './public-search-sync.repository';
@@ -14,12 +15,14 @@ export class PublicSearchSyncService {
     private readonly config: ConfigService,
     private readonly repo: PublicSearchSyncRepository,
     private readonly provider: PublicSearchService,
+    @Optional() private readonly featureSwitches?: FeatureSwitchesService,
   ) {}
 
   @Cron('*/30 * * * * *')
   async reconcile(): Promise<void> {
     if (
       !runsBackground('core') ||
+      this.featureSwitches?.backgroundEnabled('public-search-sync') === false ||
       this.config.get<string>('PUBLIC_SEARCH_PROVIDER') !== 'algolia' ||
       this.running
     )

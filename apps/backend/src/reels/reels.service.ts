@@ -9,6 +9,7 @@ import {
   NotFoundException,
   Optional,
 } from '@nestjs/common';
+import { RestrictionsService } from '../access/restrictions.service';
 import { ConfigService } from '@nestjs/config';
 import type { S3Client } from '@aws-sdk/client-s3';
 import { uid } from 'uid';
@@ -50,6 +51,7 @@ export class ReelsService {
     private readonly redis: RedisService,
     @Optional()
     private readonly queueService?: QueueService,
+    @Optional() private readonly restrictions?: RestrictionsService,
   ) {
     this.bucket =
       this.configService.get<string>('R2_BUCKET') ??
@@ -170,6 +172,7 @@ export class ReelsService {
     file?: Express.Multer.File,
     thumbnailFile?: Express.Multer.File,
   ): Promise<ReelResponseDto> {
+    await this.restrictions?.assertCan(authorId, 'REEL');
     const direct = dto.uploadId
       ? await this.directUploads.resolve(authorId, dto.uploadId, 'reel')
       : undefined;
@@ -327,6 +330,7 @@ export class ReelsService {
     userId: string,
     content: string,
   ): Promise<ReelCommentResponseDto> {
+    await this.restrictions?.assertCan(userId, 'COMMENT');
     const reel = await this.reelsRepository.findById(reelId, userId);
     if (!reel) {
       throw new NotFoundException('Reel not found');

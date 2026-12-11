@@ -39,6 +39,14 @@ interface PostMenuProps {
   onToggleDisableComments?: () => void;
   onHide?: () => void;
   onOpenChange?: (isOpen: boolean) => void;
+  renderExtraItems?: (
+    renderItem: (
+      icon: React.ReactNode,
+      label: string,
+      onClick: () => void,
+      variant?: 'default' | 'danger',
+    ) => React.ReactNode,
+  ) => React.ReactNode;
 }
 
 export function PostMenu({
@@ -60,6 +68,7 @@ export function PostMenu({
   onToggleDisableComments,
   onHide,
   onOpenChange,
+  renderExtraItems,
 }: PostMenuProps) {
   const activePostMenuId = useUIStore((s) => s.activePostMenuId);
   const setActivePostMenuId = useUIStore((s) => s.setActivePostMenuId);
@@ -128,7 +137,15 @@ export function PostMenu({
       const rafId = requestAnimationFrame(() => {
         updateCoords();
       });
-      return () => cancelAnimationFrame(rafId);
+      const observer =
+        typeof ResizeObserver !== 'undefined' && menuRef.current
+          ? new ResizeObserver(() => updateCoords())
+          : null;
+      if (observer && menuRef.current) observer.observe(menuRef.current);
+      return () => {
+        cancelAnimationFrame(rafId);
+        observer?.disconnect();
+      };
     }
   }, [open, updateCoords, setOpen]);
 
@@ -318,6 +335,7 @@ export function PostMenu({
                 )}
               </>
             )}
+            {renderExtraItems?.(item)}
           </div>,
           document.body,
         )}

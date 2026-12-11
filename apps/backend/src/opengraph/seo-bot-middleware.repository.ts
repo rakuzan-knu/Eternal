@@ -36,6 +36,8 @@ export class SeoBotMiddlewareRepository {
     return this.prisma.post.findFirst({
       where: {
         id: postId,
+        deletedAt: null,
+        hiddenAt: null,
       },
       include: {
         author: {

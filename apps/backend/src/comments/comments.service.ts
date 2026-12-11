@@ -10,6 +10,7 @@ import {
   Optional,
   forwardRef,
 } from '@nestjs/common';
+import { RestrictionsService } from '../access/restrictions.service';
 import { type CreateCommentDto, CommentResponseDto } from '@common/contracts';
 import { COMMENTS_REPOSITORY } from './interfaces/comments-repository.interface';
 import type { ICommentsRepository } from './interfaces/comments-repository.interface';
@@ -43,6 +44,7 @@ export class CommentsService {
     @Optional() private readonly redis?: RedisService,
     @Optional() private readonly eventEmitter?: EventEmitter2,
     @Optional() private readonly textPipeline?: TextPipelineService,
+    @Optional() private readonly restrictions?: RestrictionsService,
   ) {}
 
   async addComment(
@@ -50,6 +52,7 @@ export class CommentsService {
     userId: string,
     dto: CreateCommentDto,
   ): Promise<CommentResponseDto> {
+    await this.restrictions?.assertCan(userId, 'COMMENT');
     if (dto.mediaUrl) await this.directUploads.assertOwnedUrl(userId, dto.mediaUrl, 'comment');
     // 1. Idempotency Key Guard
     if (dto.clientMutationId && this.redis) {

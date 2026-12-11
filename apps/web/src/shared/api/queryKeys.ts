@@ -135,6 +135,7 @@ const profile = {
 const featureFlags = {
   all: ['feature-flags'] as const,
   single: (key: string) => ['feature-flags', key] as const,
+  switches: ['feature-flags', 'switches'] as const,
 } as const;
 
 const bff = {
@@ -235,6 +236,7 @@ export type AppQueryKey =
   | ReturnType<typeof profile.followList>
   | ReturnType<typeof profile.showcase>
   | typeof featureFlags.all
+  | typeof featureFlags.switches
   | ReturnType<typeof featureFlags.single>
   | ReturnType<typeof bff.bootstrap>
   | ReturnType<typeof bff.profile>;

@@ -8,8 +8,8 @@ export class PollRepository implements IPollRepository {
   constructor(private prisma: PrismaService) {}
 
   async findPostById(postId: string): Promise<{ id: string; authorId: string } | null> {
-    return this.prisma.post.findUnique({
-      where: { id: postId },
+    return this.prisma.post.findFirst({
+      where: { id: postId, deletedAt: null },
       select: { id: true, authorId: true },
     });
   }

@@ -19,7 +19,8 @@ export type CoreSseEventType =
   | 'family.updated'
   | 'session.revoked'
   | 'moderation.updated'
-  | 'feature_flags.updated';
+  | 'feature_flags.updated'
+  | 'announcements.updated';
 
 export const CORE_SSE_USER_EVENT = 'core.sse.user';
 export const CORE_SSE_BROADCAST_EVENT = 'core.sse.broadcast';
