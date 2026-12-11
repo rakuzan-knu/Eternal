@@ -373,13 +373,44 @@ export function Layout() {
           } ${hidden ? 'md:hidden' : ''}`}
           aria-label="Боковая панель"
         >
-          <div className="flex h-16 items-center justify-between px-4">
+          <div
+            className={`flex h-16 items-center px-3 ${collapsed ? 'justify-center' : 'justify-between pl-4'}`}
+          >
             {collapsed ? (
-              <span className="mx-auto">
-                <LogoMark size={32} />
-              </span>
+              <button
+                type="button"
+                onClick={toggleCollapsed}
+                aria-label="Развернуть меню"
+                title="Развернуть меню"
+                className="group relative hidden h-10 w-10 place-items-center rounded-lg hover:bg-white/5 md:grid"
+              >
+                <span className="transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0">
+                  <LogoMark size={32} />
+                </span>
+                <Icon
+                  name="sidebar"
+                  size={18}
+                  className="absolute text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+              </button>
             ) : (
               <Wordmark />
+            )}
+            {collapsed && (
+              <span className="md:hidden">
+                <LogoMark size={32} />
+              </span>
+            )}
+            {!collapsed && (
+              <button
+                type="button"
+                onClick={toggleCollapsed}
+                aria-label="Свернуть меню"
+                title="Свернуть меню"
+                className="hidden h-8 w-8 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-ink md:grid"
+              >
+                <Icon name="sidebar" size={18} />
+              </button>
             )}
             <button
               type="button"
@@ -494,15 +525,6 @@ export function Layout() {
                 </button>
               )}
             </div>
-            <button
-              type="button"
-              onClick={toggleCollapsed}
-              className="mt-1 hidden h-8 w-full items-center justify-center gap-2 rounded-lg text-[11px] text-faint hover:bg-white/5 hover:text-muted md:flex"
-              aria-label={collapsed ? 'Развернуть меню' : 'Свернуть меню'}
-            >
-              <Icon name="collapse" size={14} className={collapsed ? 'rotate-180' : ''} />
-              {!collapsed && 'Свернуть'}
-            </button>
           </div>
           <div
             role="separator"
@@ -548,10 +570,9 @@ export function Layout() {
             <button
               type="button"
               onClick={toggleHidden}
-              aria-label={hidden ? 'Показать боковую панель' : 'Скрыть боковую панель'}
-              aria-pressed={!hidden}
-              title={`${hidden ? 'Показать' : 'Скрыть'} боковую панель (Ctrl+Shift+S)`}
-              className="hidden h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-ink md:grid"
+              aria-label="Показать боковую панель"
+              title="Показать боковую панель (Ctrl+Shift+S)"
+              className={`${hidden ? 'md:grid' : ''} hidden h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-ink`}
             >
               <Icon name="sidebar" size={18} />
             </button>
