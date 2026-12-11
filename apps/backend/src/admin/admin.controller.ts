@@ -105,7 +105,7 @@ export class AdminController {
   @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Moderation queue, feature state and daily metrics' })
   overview(@Query(new ZodValidationPipe(statsQuerySchema)) query: StatsQueryDto) {
-    return this.stats.overview(query.days);
+    return this.stats.overview(query.days, query.window);
   }
 
   @Get('business')

@@ -149,6 +149,8 @@ export type AnnouncementDto = z.infer<typeof announcementSchema>;
 
 export const statsQuerySchema = z.object({
   days: z.coerce.number().int().min(1).max(3660).default(30),
+  /** Rolling window in days for exact period totals (counted up to now, not by calendar day). */
+  window: z.coerce.number().int().min(1).max(3660).optional(),
 });
 export type StatsQueryDto = z.infer<typeof statsQuerySchema>;
 
@@ -327,6 +329,11 @@ export interface AdminOverviewView {
     latencyMs: number | null;
   }>;
   disabledFeatures: FeatureKey[];
+  /** Exact totals for the rolling window ending now; previous is the window before it. */
+  window?: {
+    days: number;
+    metrics: Record<string, { value: number; previous: number | null }>;
+  };
 }
 
 export interface StepUpStatusView {

@@ -16,7 +16,7 @@ import { ErrorState, Skeleton } from '@/ui/States';
 
 const ALL_TIME = 3650;
 const RANGES = [
-  { value: 1, label: 'Сегодня' },
+  { value: 1, label: '24 ч' },
   { value: 7, label: '7 дн.' },
   { value: 30, label: '30 дн.' },
   { value: 90, label: '90 дн.' },
@@ -24,7 +24,7 @@ const RANGES = [
   { value: ALL_TIME, label: 'Всё время' },
 ] as const;
 const PERIOD_TITLE: Record<number, string> = {
-  1: 'Сегодня',
+  1: 'За 24 часа',
   7: 'За 7 дней',
   30: 'За 30 дней',
   90: 'За 90 дней',
@@ -32,7 +32,7 @@ const PERIOD_TITLE: Record<number, string> = {
   [ALL_TIME]: 'За всё время',
 };
 const COMPARE_TO: Record<number, string> = {
-  1: 'ко вчера',
+  1: 'к предыдущим 24 часам',
   7: 'к предыдущим 7 дням',
   30: 'к предыдущим 30 дням',
   90: 'к предыдущим 90 дням',
@@ -143,9 +143,13 @@ export default function Overview() {
   // Fetch twice the window so each card can compare with the previous equal period.
   const fetchDays = days === ALL_TIME ? ALL_TIME : Math.max(2, days * 2);
   const query = useQuery({
-    queryKey: ['overview', fetchDays],
+    queryKey: ['overview', fetchDays, days],
     queryFn: ({ signal }) =>
-      api.get<AdminOverviewView>('/admin/overview', { days: fetchDays }, signal),
+      api.get<AdminOverviewView>(
+        '/admin/overview',
+        days === ALL_TIME ? { days: fetchDays } : { days: fetchDays, window: days },
+        signal,
+      ),
     refetchInterval: 60_000,
   });
   const data = query.data;
@@ -218,11 +222,9 @@ export default function Overview() {
             <h2 className="mb-3 flex items-baseline gap-2 text-[17px] font-semibold tracking-tight text-ink">
               {PERIOD_TITLE[days]}
               <span className="text-xs font-normal text-faint">
-                {days === 1
-                  ? 'с 00:00 UTC, изменение ко вчера'
-                  : days === ALL_TIME
-                    ? 'сумма по дням с начала учёта'
-                    : `сумма за период, изменение ${COMPARE_TO[days]}`}
+                {days === ALL_TIME
+                  ? 'всё с начала учёта'
+                  : `итог за период до текущей минуты, изменение ${COMPARE_TO[days]}`}
               </span>
             </h2>
             <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -238,11 +240,7 @@ export default function Overview() {
                 return (
                   <StatCard
                     key={metric.key}
-                    label={
-                      metric.key === 'users.active' && days > 1
-                        ? 'Активные в день, в среднем'
-                        : metric.label
-                    }
+                    label={metric.key === 'users.active' ? 'Активные пользователи' : metric.label}
                     icon={metric.icon}
                     value={card.value}
                     previous={card.previous}
@@ -337,6 +335,17 @@ function trimSeries(
 /** Value for a card: today's live count, the period sum, or the average for daily-active users. */
 function periodCard(data: Overview, key: string, days: number) {
   const points = data.series[key] ?? [];
+  const exact = data.window?.days === days ? data.window.metrics[key] : undefined;
+  if (exact) {
+    // Exact rolling totals from the server; the sparkline still shows the daily shape.
+    const daily = points.map((p) => p.value);
+    if (daily.length) daily[daily.length - 1] = data.today[key] ?? daily.at(-1) ?? 0;
+    return {
+      value: exact.value,
+      previous: exact.previous ?? undefined,
+      trend: days === 1 ? daily.slice(-30) : daily.slice(-days),
+    };
+  }
   const today = data.today[key] ?? 0;
   const values = points.map((p) => p.value);
   if (values.length) values[values.length - 1] = today;
