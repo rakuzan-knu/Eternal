@@ -1,6 +1,15 @@
 name: Deploy 4-Role Backend & Gateway to Render
 
 on:
+  # Deploy automatically after backend changes land on main. The workflow deploys
+  # the roles one by one, which keeps us under the shared Redis connection limit.
+  push:
+    branches: [main]
+    paths:
+      - 'apps/backend/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-backend-render.yml'
   workflow_dispatch:
     inputs:
       skip_gateway:
