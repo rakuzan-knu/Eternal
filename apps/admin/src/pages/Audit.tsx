@@ -127,6 +127,8 @@ export default function Audit() {
   return (
     <>
       <PageHeader
+        icon="audit"
+        eyebrow="Управление"
         title="Аудит"
         description="Каждое действие команды. Записи нельзя изменить или удалить, хранятся 2 года."
         actions={
@@ -147,7 +149,7 @@ export default function Audit() {
       {list.isPending && <TableSkeleton />}
       {list.isSuccess && list.items.length === 0 && <EmptyState title="Записей нет">Смените фильтры или период.</EmptyState>}
       {list.items.length > 0 && (
-        <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ol className="divide-y divide-line overflow-hidden card">
           {list.items.map((entry) => (
             <li key={entry.id}>
               <button

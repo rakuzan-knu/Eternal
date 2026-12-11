@@ -51,10 +51,10 @@ export function DataTable<T extends RowData>({
   if (data.length === 0 && empty) return <>{empty}</>;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="overflow-hidden card">
       <div className="overflow-x-auto">
         <table aria-label={label} className="w-full border-collapse text-left text-[13px]">
-          <thead className="border-b border-line bg-raised/50">
+          <thead className="border-b border-line bg-white/[0.02]">
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>
                 {group.headers.map((header) => {
@@ -71,7 +71,7 @@ export function DataTable<T extends RowData>({
                             ? 'descending'
                             : undefined
                       }
-                      className="h-9 px-3 text-xs font-medium whitespace-nowrap text-faint"
+                      className="h-10 px-4 text-[11px] font-semibold tracking-wide whitespace-nowrap text-faint uppercase"
                     >
                       {header.isPlaceholder ? null : sortable ? (
                         <button
@@ -98,10 +98,10 @@ export function DataTable<T extends RowData>({
               <tr
                 key={row.id}
                 onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-                className={`border-b border-line/70 last:border-0 ${onRowClick ? 'cursor-pointer hover:bg-raised/60' : ''}`}
+                className={`border-b border-line/70 last:border-0 ${onRowClick ? 'cursor-pointer hover:bg-violet-500/[0.05]' : ''}`}
               >
                 {row.getAllCells().map((cell) => (
-                  <td key={cell.id} className="h-11 px-3 align-middle">
+                  <td key={cell.id} className="h-12 px-4 align-middle">
                     <table.FlexRender cell={cell} />
                   </td>
                 ))}

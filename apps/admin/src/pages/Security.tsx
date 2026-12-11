@@ -80,6 +80,8 @@ export default function Security() {
   return (
     <>
       <PageHeader
+        icon="security"
+        eyebrow="Аккаунт"
         title="Безопасность"
         description="Опасные действия (баны навсегда, роли, рубильники, выгрузка журнала) требуют подтверждения входа. С passkey это одно касание."
       />

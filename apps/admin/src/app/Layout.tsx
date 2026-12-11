@@ -1,19 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import type { StepUpStatusView } from '@social-network/shared-contracts';
-import { Suspense } from 'react';
-import { NavLink, Outlet } from 'react-router';
+import type { AdminOverviewView, StepUpStatusView } from '@social-network/shared-contracts';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAccess } from '@/lib/access';
 import { api } from '@/lib/api';
 import { signOut } from '@/lib/auth';
 import { ROLE_LABEL } from '@/lib/labels';
 import { useSession } from '@/lib/session';
 import { STEP_UP_KEY } from '@/lib/stepUp';
-import { Dot } from '@/ui/Badge';
-import { Button } from '@/ui/Button';
+import { Backdrop, LogoMark, Wordmark } from '@/ui/Brand';
+import { Icon } from '@/ui/Icon';
 import { TableSkeleton } from '@/ui/States';
-import { NAV } from './nav';
+import { NAV, NAV_GROUPS, type NavItem } from './nav';
 
-const GROUPS = ['Работа', 'Управление', 'Аккаунт'] as const;
+const COLLAPSE_KEY = 'eternal-admin.sidebar';
 
 function StepUpIndicator() {
   const { data } = useQuery({
@@ -21,76 +21,410 @@ function StepUpIndicator() {
     queryFn: ({ signal }) => api.get<StepUpStatusView>('/auth/step-up', undefined, signal),
     refetchInterval: 60_000,
   });
-  const active = data?.verifiedUntil && Date.parse(data.verifiedUntil) > Date.now();
-  if (!active) return null;
+  const until = data?.verifiedUntil ? Date.parse(data.verifiedUntil) : 0;
+  const active = until > Date.now();
   return (
-    <span className="flex items-center gap-1.5 text-xs text-muted" title="Опасные действия подтверждены">
-      <Dot tone="ok" />
-      Подтверждено
+    <NavLink
+      to="/security"
+      title={active ? 'Опасные действия подтверждены' : 'Подтверждение личности не активно'}
+      className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs sm:flex ${
+        active
+          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+          : 'border-white/10 bg-white/5 text-muted hover:text-ink'
+      }`}
+    >
+      <Icon name={active ? 'check' : 'security'} size={13} />
+      {active
+        ? `Подтверждено до ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`
+        : 'Не подтверждено'}
+    </NavLink>
+  );
+}
+
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <span className="hidden items-center gap-1.5 text-xs text-faint tabular-nums md:flex" title="UTC">
+      <Icon name="clock" size={13} />
+      {now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+      <span className="text-faint/70">
+        · UTC {now.toISOString().slice(11, 16)}
+      </span>
     </span>
+  );
+}
+
+function initials(name: string | undefined): string {
+  if (!name) return '·';
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+/** Ctrl/⌘+K palette: jump to any section or search a user. */
+function CommandPalette({ items, open, onClose }: { items: NavItem[]; open: boolean; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const navigate = useNavigate();
+  const { can } = useAccess();
+  const [query, setQuery] = useState('');
+  const [cursor, setCursor] = useState(0);
+
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    if (open && !el.open) {
+      setQuery('');
+      setCursor(0);
+      el.showModal();
+    } else if (!open && el.open) el.close();
+  }, [open]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const sections = items
+      .filter((item) => !q || `${item.label} ${item.description}`.toLowerCase().includes(q))
+      .map((item) => ({ key: item.to, icon: item.icon, title: item.label, hint: item.description, go: item.to }));
+    const extra =
+      q && can('user.read')
+        ? [
+            {
+              key: 'user-search',
+              icon: 'search' as const,
+              title: `Найти пользователя «${query.trim()}»`,
+              hint: 'Поиск по имени, email или id',
+              go: `/users?q=${encodeURIComponent(query.trim())}`,
+            },
+          ]
+        : [];
+    return [...extra, ...sections];
+  }, [items, query, can]);
+
+  const run = (index: number) => {
+    const target = results[index];
+    if (!target) return;
+    onClose();
+    void navigate(target.go);
+  };
+
+  return (
+    <dialog
+      ref={dialog}
+      onClose={onClose}
+      onClick={(event) => event.target === dialog.current && onClose()}
+      aria-label="Быстрый переход"
+      className="mx-auto mt-[12vh] w-[min(94vw,600px)] overflow-hidden rounded-2xl border border-white/10 bg-surface/95 p-0 text-ink shadow-2xl backdrop-blur-xl"
+    >
+      <div className="flex items-center gap-3 border-b border-line px-4">
+        <Icon name="search" size={18} className="text-faint" />
+        <input
+          autoFocus
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setCursor(0);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowDown') {
+              event.preventDefault();
+              setCursor((c) => Math.min(results.length - 1, c + 1));
+            } else if (event.key === 'ArrowUp') {
+              event.preventDefault();
+              setCursor((c) => Math.max(0, c - 1));
+            } else if (event.key === 'Enter') {
+              event.preventDefault();
+              run(cursor);
+            }
+          }}
+          placeholder="Раздел, действие или пользователь…"
+          aria-label="Что найти"
+          className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint"
+        />
+        <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[10px] text-faint">Esc</kbd>
+      </div>
+      <ul role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
+        {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">Ничего не нашлось</li>}
+        {results.map((result, index) => (
+          <li key={result.key} role="option" aria-selected={index === cursor}>
+            <button
+              type="button"
+              onPointerMove={() => setCursor(index)}
+              onClick={() => run(index)}
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ${
+                index === cursor ? 'bg-violet-500/15 text-ink' : 'text-muted'
+              }`}
+            >
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/5">
+                <Icon name={result.icon} size={16} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-ink">{result.title}</span>
+                <span className="block truncate text-xs text-faint">{result.hint}</span>
+              </span>
+              {index === cursor && <Icon name="chevron" size={14} className="text-faint" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="flex gap-4 border-t border-line px-4 py-2 text-[11px] text-faint">
+        <span>↑↓ выбрать</span>
+        <span>Enter открыть</span>
+        <span>Esc закрыть</span>
+      </div>
+    </dialog>
   );
 }
 
 export function Layout() {
   const { user } = useSession();
   const { can, me } = useAccess();
+  const location = useLocation();
   const visible = NAV.filter((item) => can(item.permission));
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(COLLAPSE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const overview = useQuery({
+    queryKey: ['overview', 30],
+    queryFn: ({ signal }) => api.get<AdminOverviewView>('/admin/overview', { days: 30 }, signal),
+    enabled: can('dashboard.read'),
+    refetchInterval: 60_000,
+  });
+  const counters: Record<string, number | undefined> = {
+    '/reports': overview.data?.queue.pendingReports,
+    '/features': overview.data?.disabledFeatures.length,
+  };
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  const toggleCollapsed = () => {
+    setCollapsed((value) => {
+      try {
+        localStorage.setItem(COLLAPSE_KEY, value ? '0' : '1');
+      } catch {
+        /* ignore */
+      }
+      return !value;
+    });
+  };
+
+  const current = visible.find((item) =>
+    item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to),
+  );
+  const name = user?.displayName ?? user?.username;
 
   return (
-    <div className="grid min-h-dvh grid-cols-1 md:grid-cols-[220px_1fr]">
-      <aside className="flex flex-col border-b border-line bg-surface md:sticky md:top-0 md:h-dvh md:border-r md:border-b-0">
-        <div className="flex h-14 items-center gap-2 px-4">
-          <span aria-hidden="true" className="h-5 w-5 rounded-md bg-accent" />
-          <span className="font-semibold tracking-tight">Eternal</span>
-          <span className="text-faint">панель</span>
-        </div>
-        <nav aria-label="Разделы" className="flex gap-4 overflow-x-auto px-2 pb-3 md:flex-1 md:flex-col md:overflow-visible">
-          {GROUPS.map((group) => {
-            const items = visible.filter((item) => item.group === group);
-            if (items.length === 0) return null;
-            return (
-              <div key={group} className="flex shrink-0 gap-0.5 md:flex-col">
-                <p className="hidden px-2 pb-1 text-[11px] font-medium tracking-wide text-faint uppercase md:block">
-                  {group}
-                </p>
-                {items.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.to === '/'}
-                    className={({ isActive }) =>
-                      `rounded-lg px-2 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
-                        isActive
-                          ? 'bg-raised font-medium text-ink'
-                          : 'text-muted hover:bg-raised/60 hover:text-ink'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            );
-          })}
-        </nav>
-        <div className="hidden border-t border-line p-3 md:block">
-          <p className="truncate text-[13px] font-medium">{user?.displayName ?? user?.username}</p>
-          <p className="truncate text-xs text-faint">{me ? ROLE_LABEL[me.role] : '…'}</p>
-          <div className="mt-2 flex items-center justify-between">
-            <StepUpIndicator />
-            <Button variant="ghost" size="sm" onClick={() => void signOut()}>
-              Выйти
-            </Button>
+    <div className="relative min-h-dvh">
+      <Backdrop subtle />
+      <div
+        className={`relative z-10 grid min-h-dvh grid-cols-1 transition-[grid-template-columns] duration-300 ${
+          collapsed ? 'md:grid-cols-[76px_1fr]' : 'md:grid-cols-[260px_1fr]'
+        }`}
+      >
+        <aside
+          className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/[0.06] bg-[#0a0a11]/85 backdrop-blur-xl transition-transform md:sticky md:top-0 md:h-dvh md:w-auto md:translate-x-0 ${
+            mobileOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <div className="flex h-16 items-center justify-between px-4">
+            {collapsed ? (
+              <span className="mx-auto">
+                <LogoMark size={32} />
+              </span>
+            ) : (
+              <Wordmark subtitle="Control" />
+            )}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Закрыть меню"
+              className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-white/5 md:hidden"
+            >
+              <Icon name="close" size={16} />
+            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className={`mx-3 mb-3 flex h-9 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 text-xs text-faint hover:border-white/15 hover:text-muted ${
+              collapsed ? 'justify-center' : ''
+            }`}
+            aria-label="Быстрый переход (Ctrl+K)"
+          >
+            <Icon name="search" size={15} />
+            {!collapsed && (
+              <>
+                <span className="flex-1 text-left">Поиск и переход</span>
+                <kbd className="rounded border border-white/10 px-1 text-[10px]">Ctrl K</kbd>
+              </>
+            )}
+          </button>
+
+          <nav aria-label="Разделы" className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 pb-3">
+            {NAV_GROUPS.map((group) => {
+              const items = visible.filter((item) => item.group === group);
+              if (items.length === 0) return null;
+              return (
+                <div key={group} className="flex flex-col gap-0.5">
+                  {!collapsed && (
+                    <p className="px-2.5 pb-1.5 text-[10px] font-semibold tracking-[0.14em] text-faint uppercase">
+                      {group}
+                    </p>
+                  )}
+                  {items.map((item) => {
+                    const count = counters[item.to];
+                    return (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        end={item.to === '/'}
+                        title={collapsed ? item.label : undefined}
+                        className={({ isActive }) =>
+                          `group relative flex h-9 items-center gap-3 rounded-xl px-2.5 text-[13px] transition-all ${
+                            collapsed ? 'justify-center' : ''
+                          } ${
+                            isActive
+                              ? 'bg-gradient-to-r from-violet-500/20 to-violet-500/[0.03] font-medium text-ink shadow-[inset_0_0_0_1px_#8b5cf633]'
+                              : 'text-muted hover:bg-white/[0.04] hover:text-ink'
+                          }`
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            {isActive && (
+                              <span className="absolute top-2 bottom-2 -left-3 w-[3px] rounded-r-full bg-gradient-to-b from-violet-400 to-cyan-400" />
+                            )}
+                            <Icon
+                              name={item.icon}
+                              size={17}
+                              className={isActive ? 'text-violet-300' : 'text-faint group-hover:text-muted'}
+                            />
+                            {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
+                            {!!count && (
+                              <span
+                                className={`rounded-full px-1.5 text-[10px] leading-4 font-semibold tabular-nums ${
+                                  collapsed ? 'absolute top-0.5 right-0.5' : ''
+                                } ${item.to === '/reports' ? 'bg-amber-400 text-black' : 'bg-white/10 text-muted'}`}
+                              >
+                                {count > 99 ? '99+' : count}
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </nav>
+
+          <div className="border-t border-white/[0.06] p-3">
+            <div className={`flex items-center gap-3 rounded-xl p-1.5 ${collapsed ? 'justify-center' : ''}`}>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_#8b5cf6]">
+                {initials(name)}
+              </span>
+              {!collapsed && (
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium">{name}</p>
+                  <p className="truncate text-[11px] text-faint">{me ? ROLE_LABEL[me.role] : '…'}</p>
+                </div>
+              )}
+              {!collapsed && (
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  aria-label="Выйти"
+                  title="Выйти"
+                  className="grid h-8 w-8 place-items-center rounded-lg text-faint hover:bg-white/5 hover:text-red-300"
+                >
+                  <Icon name="logout" size={16} />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              className="mt-1 hidden h-8 w-full items-center justify-center gap-2 rounded-lg text-[11px] text-faint hover:bg-white/5 hover:text-muted md:flex"
+              aria-label={collapsed ? 'Развернуть меню' : 'Свернуть меню'}
+            >
+              <Icon name="collapse" size={14} className={collapsed ? 'rotate-180' : ''} />
+              {!collapsed && 'Свернуть'}
+            </button>
+          </div>
+        </aside>
+        {mobileOpen && (
+          <button
+            type="button"
+            aria-label="Закрыть меню"
+            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm md:hidden"
+            onClick={() => setMobileOpen(false)}
+          />
+        )}
+
+        <div className="min-w-0">
+          <header className="no-print sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-white/[0.05] bg-canvas/60 px-4 backdrop-blur-xl md:px-8">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Открыть меню"
+              className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-white/5 md:hidden"
+            >
+              <Icon name="menu" size={18} />
+            </button>
+            <nav aria-label="Путь" className="flex min-w-0 items-center gap-1.5 text-sm">
+              <span className="text-faint">Eternal</span>
+              <Icon name="chevron" size={13} className="text-faint" />
+              <span className="truncate font-medium text-ink">{current?.label ?? 'Раздел'}</span>
+              {current && location.pathname !== current.to && current.to !== '/' && (
+                <>
+                  <Icon name="chevron" size={13} className="text-faint" />
+                  <span className="truncate text-muted">Карточка</span>
+                </>
+              )}
+            </nav>
+            <div className="ml-auto flex items-center gap-3">
+              <Clock />
+              <StepUpIndicator />
+              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-2.5 py-1 text-xs text-emerald-200 lg:flex">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400" />
+                Прод
+              </span>
+            </div>
+          </header>
+          <main className="px-4 py-7 md:px-8">
+            <div key={location.pathname} className="mx-auto max-w-[1280px] animate-fade-up">
+              <Suspense fallback={<TableSkeleton />}>
+                <Outlet />
+              </Suspense>
+            </div>
+          </main>
         </div>
-      </aside>
-      <main className="min-w-0 px-4 py-6 md:px-8">
-        <div className="mx-auto max-w-6xl">
-          <Suspense fallback={<TableSkeleton />}>
-            <Outlet />
-          </Suspense>
-        </div>
-      </main>
+      </div>
+      <CommandPalette items={visible} open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

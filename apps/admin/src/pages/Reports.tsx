@@ -42,7 +42,7 @@ function ReportCard({ report, onAction }: { report: AdminReportView; onAction: (
   const { can } = useAccess();
   const open = report.status === 'PENDING' || report.status === 'REVIEWED';
   return (
-    <article className="rounded-2xl border border-line bg-surface">
+    <article className="card">
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5 text-xs text-muted">
         <Badge tone={report.category === 'SUICIDE_SELF_HARM' ? 'danger' : 'neutral'}>
           {REPORT_CATEGORY_LABEL[report.category] ?? report.category}
@@ -138,7 +138,7 @@ export default function Reports() {
 
   return (
     <>
-      <PageHeader title="Жалобы" description="Сначала самые старые. Решение и причина попадают в журнал аудита." />
+      <PageHeader icon="reports" eyebrow="Модерация" title="Жалобы" description="Сначала самые старые. Решение и причина попадают в журнал аудита." />
       <div className="mb-4 flex flex-wrap gap-3 [&>*]:w-48">
         <SelectField label="Статус" options={STATUS_OPTIONS} value={status} onChange={(e) => setFilter('status', e.target.value)} />
         <SelectField label="Категория" options={CATEGORY_OPTIONS} value={category} onChange={(e) => setFilter('category', e.target.value)} />

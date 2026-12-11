@@ -6,6 +6,7 @@ import { AdminContentRepository } from './admin-content.repository';
 import { AdminContentService } from './admin-content.service';
 import { AdminController } from './admin.controller';
 import { AdminInsightsRepository } from './admin-insights.repository';
+import { AdminBusinessService } from './admin-business.service';
 import { AdminStatsService } from './admin-stats.service';
 import { AdminUsersRepository } from './admin-users.repository';
 import { AdminUsersService } from './admin-users.service';
@@ -26,6 +27,7 @@ import { AnnouncementsService } from './announcements.service';
     AdminContentService,
     AdminInsightsRepository,
     AdminStatsService,
+    AdminBusinessService,
     AnnouncementsService,
   ],
 })

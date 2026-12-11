@@ -73,12 +73,12 @@ export default function Restrictions() {
 
   return (
     <>
-      <PageHeader title="Ограничения" description="Временные запреты и баны. Истёкшие перестают действовать сами." />
+      <PageHeader icon="restrictions" eyebrow="Модерация" title="Ограничения" description="Временные запреты и баны. Истёкшие перестают действовать сами." />
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="w-48">
           <SelectField label="Тип" options={TYPE_OPTIONS} value={type} onChange={(e) => set('type', e.target.value)} />
         </div>
-        <div role="group" aria-label="Состояние" className="flex rounded-xl border border-line p-0.5">
+        <div role="group" aria-label="Состояние" className="flex rounded-xl border border-line bg-black/30 p-0.5">
           {[
             ['true', 'Действуют'],
             ['false', 'История'],

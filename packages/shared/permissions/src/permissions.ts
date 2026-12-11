@@ -34,6 +34,7 @@ export const PERMISSIONS = [
   'audit.read',
   'audit.export',
   'dashboard.read',
+  'business.read',
   'announcement.write',
   'community.message.delete',
   'community.member.restrict',
@@ -87,6 +88,7 @@ const ADMIN: readonly Permission[] = [
   'roles.grant',
   'audit.export',
   'dashboard.read',
+  'business.read',
   'announcement.write',
 ];
 

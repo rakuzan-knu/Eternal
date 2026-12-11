@@ -248,6 +248,8 @@ export default function Roles() {
   return (
     <>
       <PageHeader
+        icon="roles"
+        eyebrow="Команда"
         title="Роли"
         description="Владельцы задаются только в конфигурации сервера. Выдать роль можно только ниже своей."
         actions={

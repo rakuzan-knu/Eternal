@@ -55,6 +55,7 @@ import { RequireStepUp, StepUpGuard } from '../access/step-up.guard';
 import { AdminContentService } from './admin-content.service';
 import type { ContentOperation } from './admin-content.repository';
 import { AdminStatsService } from './admin-stats.service';
+import { AdminBusinessService } from './admin-business.service';
 import { AdminUsersService } from './admin-users.service';
 
 const contentOperationSchema = z.enum(['hide', 'unhide', 'delete', 'restore']);
@@ -90,6 +91,7 @@ export class AdminController {
     private readonly roles: RolesService,
     private readonly audit: AuditService,
     private readonly stats: AdminStatsService,
+    private readonly business: AdminBusinessService,
   ) {}
 
   @Get('overview')
@@ -98,6 +100,14 @@ export class AdminController {
   @ApiOperation({ summary: 'Moderation queue, feature state and daily metrics' })
   overview(@Query(new ZodValidationPipe(statsQuerySchema)) query: StatsQueryDto) {
     return this.stats.overview(query.days);
+  }
+
+  @Get('business')
+  @RequirePermission('business.read')
+  @Header('Cache-Control', 'private, no-store')
+  @ApiOperation({ summary: 'Totals, audience and revenue for owners and investors' })
+  businessOverview(@Query(new ZodValidationPipe(statsQuerySchema)) query: StatsQueryDto) {
+    return this.business.overview(query.days);
   }
 
   @Get('stats')

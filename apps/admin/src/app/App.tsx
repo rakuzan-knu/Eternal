@@ -1,20 +1,23 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Permission } from '@social-network/shared-permissions';
 import { lazy, useEffect, type ReactNode } from 'react';
-import { Navigate, RouterProvider, createBrowserRouter } from 'react-router';
+import { Link, Navigate, RouterProvider, createBrowserRouter } from 'react-router';
 import { useAccess } from '@/lib/access';
 import { ApiError } from '@/lib/api';
 import { restoreSession, signOut } from '@/lib/auth';
 import { useSession } from '@/lib/session';
 import { StepUpProvider } from '@/lib/stepUp';
+import { Backdrop, LogoMark } from '@/ui/Brand';
 import { Button } from '@/ui/Button';
-import { ErrorState, Skeleton } from '@/ui/States';
+import { Mascot } from '@/ui/Mascot';
+import { ErrorState } from '@/ui/States';
 import { Toaster } from '@/ui/Toast';
 import { Layout } from './Layout';
 import { NAV } from './nav';
 
 const Login = lazy(() => import('@/pages/Login'));
 const Overview = lazy(() => import('@/pages/Overview'));
+const Business = lazy(() => import('@/pages/Business'));
 const Features = lazy(() => import('@/pages/Features'));
 const Reports = lazy(() => import('@/pages/Reports'));
 const Users = lazy(() => import('@/pages/Users'));
@@ -50,11 +53,14 @@ function Guard({ permission, children }: { permission: Permission; children: Rea
 
 function NotFound() {
   return (
-    <div className="py-16 text-center">
-      <p className="text-lg font-semibold">Страница не найдена</p>
-      <a href="/" className="mt-2 inline-block text-sm text-muted hover:text-ink">
-        На главную панели
-      </a>
+    <div className="flex animate-fade-up flex-col items-center py-16 text-center">
+      <Mascot mood="sad" size={150} />
+      <p className="mt-4 text-6xl font-semibold tracking-tight text-gradient">404</p>
+      <p className="mt-2 text-lg font-semibold">Вечик обыскал всё, но страницы тут нет</p>
+      <p className="mt-1 text-sm text-muted">Возможно, ссылка устарела или раздел переехал.</p>
+      <Link to="/" className="mt-6">
+        <Button variant="primary">На главную панели</Button>
+      </Link>
     </div>
   );
 }
@@ -64,6 +70,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Guard permission="dashboard.read"><Overview /></Guard> },
+      { path: 'business', element: <Guard permission="business.read"><Business /></Guard> },
       { path: 'features', element: <Guard permission="flags.read"><Features /></Guard> },
       { path: 'reports', element: <Guard permission="report.read"><Reports /></Guard> },
       { path: 'users', element: <Guard permission="user.read"><Users /></Guard> },
@@ -80,8 +87,14 @@ const router = createBrowserRouter([
 
 function Splash() {
   return (
-    <div role="status" aria-label="Загрузка" className="grid min-h-dvh place-items-center">
-      <Skeleton className="h-5 w-5 rounded-md" />
+    <div role="status" aria-label="Загрузка" className="relative grid min-h-dvh place-items-center">
+      <Backdrop subtle />
+      <div className="relative flex flex-col items-center gap-4">
+        <LogoMark size={64} />
+        <div className="h-1 w-32 overflow-hidden rounded-full bg-white/5">
+          <div className="shimmer h-full w-full" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -89,13 +102,18 @@ function Splash() {
 function NoAccess() {
   const { user } = useSession();
   return (
-    <main className="grid min-h-dvh place-items-center px-4">
-      <div className="max-w-sm text-center">
-        <h1 className="text-lg font-semibold">Нет доступа к панели</h1>
-        <p className="mt-2 text-sm text-muted">
-          Аккаунт @{user?.username} не входит в команду модерации. Если это ошибка, попросите администратора выдать роль.
+    <main className="relative grid min-h-dvh place-items-center px-4">
+      <Backdrop subtle />
+      <div className="glass relative max-w-md animate-fade-up rounded-3xl p-8 text-center">
+        <div className="flex justify-center">
+          <Mascot mood="guard" size={140} />
+        </div>
+        <h1 className="mt-3 text-xl font-semibold tracking-tight">Сюда только команде</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Аккаунт @{user?.username} пока не входит в команду модерации. Если это ошибка, попросите
+          администратора выдать роль в разделе «Роли».
         </p>
-        <Button className="mt-5" onClick={() => void signOut()}>
+        <Button className="mt-6" onClick={() => void signOut()}>
           Выйти
         </Button>
       </div>

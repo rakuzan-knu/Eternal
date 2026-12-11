@@ -10,7 +10,7 @@ import { formatRelative } from '@/lib/format';
 import { useStepUp } from '@/lib/stepUp';
 import { Badge } from '@/ui/Badge';
 import { TextareaField } from '@/ui/Field';
-import { PageHeader } from '@/ui/Page';
+import { PageHeader, Segmented, Toolbar } from '@/ui/Page';
 import { EmptyState, ErrorState, TableSkeleton } from '@/ui/States';
 import { SearchInput } from '@/ui/Field';
 import { toast } from '@/ui/Toast';
@@ -50,14 +50,14 @@ function Switch({ checked, label, disabled, onChange }: { checked: boolean; labe
       aria-label={label}
       disabled={disabled}
       onClick={onChange}
-      className={`relative h-5 w-9 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-        checked ? 'bg-accent' : 'bg-line-strong'
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+        checked ? 'bg-gradient-to-r from-violet-500 to-cyan-500 shadow-[0_0_16px_-4px_#8b5cf6]' : 'bg-line-strong'
       }`}
     >
       <span
         aria-hidden="true"
-        className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white transition-transform motion-reduce:transition-none ${
-          checked ? 'translate-x-4' : ''
+        className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${
+          checked ? 'translate-x-5' : ''
         }`}
       />
     </button>
@@ -70,6 +70,8 @@ export default function Features() {
   const stepUp = useStepUp();
   const client = useQueryClient();
   const [filter, setFilter] = useState('');
+  const [state, setState] = useState<'all' | 'on' | 'off'>('all');
+  const [service, setService] = useState<'all' | keyof typeof SERVICE_LABEL>('all');
   const [target, setTarget] = useState<FeatureSwitchView | null>(null);
   const [message, setMessage] = useState('');
 
@@ -91,47 +93,92 @@ export default function Features() {
   const rows = useMemo(() => {
     const all = flatten(query.data ?? []);
     const needle = filter.trim().toLowerCase();
-    if (!needle) return all;
-    return all.filter(({ item }) =>
-      `${featureTitle(item.key)} ${item.key}`.toLowerCase().includes(needle),
-    );
-  }, [query.data, filter]);
+    return all.filter(({ item }) => {
+      if (needle && !`${featureTitle(item.key)} ${item.key}`.toLowerCase().includes(needle)) return false;
+      if (state === 'on' && !item.effective) return false;
+      if (state === 'off' && item.effective) return false;
+      if (service !== 'all' && FEATURE_BY_KEY.get(item.key)?.service !== service) return false;
+      return true;
+    });
+  }, [query.data, filter, state, service]);
+  const flat = !!filter.trim() || state !== 'all' || service !== 'all';
 
   const off = (query.data ?? []).filter((item) => !item.enabled).length;
 
   return (
     <>
       <PageHeader
+        icon="features"
+        eyebrow="Управление"
         title="Фичи"
         description="Выключенная фича пропадает из интерфейса, её код не загружается, а сервер отклоняет её запросы ещё до базы данных. Дочерние фичи выключаются вместе с родительской."
       />
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      {query.data && (
+        <div className="stagger mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {(['core', 'messenger', 'reels', 'music'] as const).map((svc) => {
+            const items = query.data.filter((item) => FEATURE_BY_KEY.get(item.key)?.service === svc);
+            const disabled = items.filter((item) => !item.effective).length;
+            return (
+              <button
+                key={svc}
+                type="button"
+                onClick={() => setService(service === svc ? 'all' : svc)}
+                aria-pressed={service === svc}
+                className={`card card-interactive p-4 text-left ${service === svc ? 'border-violet-400/50' : ''}`}
+              >
+                <span className="flex items-center justify-between text-xs text-muted">
+                  {SERVICE_LABEL[svc]}
+                  <span className={`h-2 w-2 rounded-full ${disabled ? 'bg-amber-400' : 'bg-emerald-400'}`} />
+                </span>
+                <span className="mt-1 block text-xl font-semibold tabular-nums">
+                  {items.length - disabled}
+                  <span className="text-sm font-normal text-faint"> / {items.length}</span>
+                </span>
+                <span className="text-[11px] text-faint">
+                  {disabled ? `${disabled} выключено` : 'всё работает'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <Toolbar>
         <SearchInput
           label="Поиск фичи"
-          placeholder="Поиск"
+          placeholder="Поиск по названию или ключу"
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
           className="max-w-xs"
         />
+        <Segmented
+          label="Состояние"
+          value={state}
+          onChange={setState}
+          options={[
+            { value: 'all', label: 'Все' },
+            { value: 'on', label: 'Работают' },
+            { value: 'off', label: 'Выключены' },
+          ]}
+        />
         {query.data && (
-          <span className="text-xs text-muted">
+          <span className="ml-auto pr-2 text-xs text-muted">
             {query.data.length - off} включено · {off} выключено
           </span>
         )}
-      </div>
+      </Toolbar>
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.isPending && <TableSkeleton rows={10} />}
-      {query.data && rows.length === 0 && <EmptyState title="Ничего не найдено" />}
+      {query.data && rows.length === 0 && <EmptyState title="Ничего не найдено" mood="sad">Попробуйте другой запрос или сбросьте фильтры.</EmptyState>}
       {rows.length > 0 && (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="card divide-y divide-line/70 overflow-hidden">
           {rows.map(({ item, depth }) => {
             const definition = FEATURE_BY_KEY.get(item.key);
             const inherited = item.enabled && !item.effective;
             return (
               <li
                 key={item.key}
-                className="flex items-center gap-4 px-4 py-3"
-                style={{ paddingLeft: `${16 + (filter ? 0 : depth) * 24}px` }}
+                className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-white/[0.02]"
+                style={{ paddingLeft: `${16 + (flat ? 0 : depth) * 24}px` }}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

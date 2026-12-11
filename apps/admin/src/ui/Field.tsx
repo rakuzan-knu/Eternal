@@ -7,7 +7,7 @@ import {
 } from 'react';
 
 const CONTROL =
-  'w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink placeholder:text-faint transition-colors hover:border-line-strong focus:border-accent focus:outline-none disabled:opacity-50';
+  'w-full rounded-xl border border-line bg-black/25 px-3 text-sm text-ink shadow-[inset_0_1px_2px_#0006] placeholder:text-faint transition-all hover:border-line-strong focus:border-accent focus:bg-black/35 focus:ring-4 focus:ring-accent/15 focus:outline-none disabled:opacity-50 aria-[invalid=true]:border-danger';
 
 interface FieldShellProps {
   label: string;

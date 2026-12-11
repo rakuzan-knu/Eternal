@@ -64,10 +64,10 @@ export default function Users() {
 
   return (
     <>
-      <PageHeader title="Пользователи" description="Поиск по имени, @username или email." />
+      <PageHeader icon="users" eyebrow="Модерация" title="Пользователи" description="Поиск по имени, @username или email." />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <SearchInput label="Поиск пользователей" placeholder="Поиск" value={text} onChange={(e) => setText(e.target.value)} className="max-w-xs" />
-        <div role="group" aria-label="Фильтр" className="flex rounded-xl border border-line p-0.5">
+        <div role="group" aria-label="Фильтр" className="flex rounded-xl border border-line bg-black/30 p-0.5">
           {STATUSES.map((item) => (
             <button
               key={item.value}

@@ -324,3 +324,59 @@ export interface StepUpStatusView {
   verifiedUntil: string | null;
   hasPasskey: boolean;
 }
+
+export type BusinessMetricKey =
+  | 'users'
+  | 'posts'
+  | 'comments'
+  | 'reels'
+  | 'stories'
+  | 'messages'
+  | 'conversations'
+  | 'communities';
+
+export interface BusinessTotal {
+  key: BusinessMetricKey;
+  total: number;
+  /** Created inside the selected period. */
+  period: number;
+  /** Created inside the period of equal length right before it. */
+  previous: number;
+}
+
+export type RevenueCategory = 'decorations' | 'nameplates' | 'effects' | 'frames';
+
+export interface BusinessOverviewView {
+  generatedAt: string;
+  days: number;
+  totals: BusinessTotal[];
+  audience: {
+    dau: number;
+    wau: number;
+    mau: number;
+    /** New users per day inside the period, oldest first. */
+    signups: DailyStatPoint[];
+    /** Registered users at the end of each day, oldest first. */
+    cumulative: DailyStatPoint[];
+  };
+  revenue: {
+    currency: 'USD';
+    lifetimeCents: number;
+    periodCents: number;
+    previousCents: number;
+    purchases: number;
+    payingUsers: number;
+    lifetimePayingUsers: number;
+    byCategory: Array<{ category: RevenueCategory; cents: number; purchases: number }>;
+    daily: Array<{ date: string; cents: number; purchases: number }>;
+    topItems: Array<{
+      category: RevenueCategory;
+      name: string;
+      rarity: string;
+      purchases: number;
+      cents: number;
+    }>;
+  };
+  /** Subscriptions are not launched yet; the panel shows a placeholder until they are. */
+  subscriptions: null;
+}

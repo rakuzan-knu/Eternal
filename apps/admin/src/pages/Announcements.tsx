@@ -125,6 +125,8 @@ export default function Announcements() {
   return (
     <>
       <PageHeader
+        icon="announcements"
+        eyebrow="Управление"
         title="Объявления"
         description="Баннер над лентой у всех пользователей. «Техработы» показываются и на страницах, которые выключены."
         actions={
@@ -140,7 +142,7 @@ export default function Announcements() {
         {(query.data ?? []).map((item) => {
           const state = status(item);
           return (
-            <li key={item.id} className="rounded-2xl border border-line bg-surface p-4">
+            <li key={item.id} className="card p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">

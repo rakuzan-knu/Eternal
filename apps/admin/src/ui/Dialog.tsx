@@ -44,7 +44,7 @@ export function Dialog({
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
-      className={`m-auto w-[calc(100%-2rem)] ${WIDTH[width]} rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl`}
+      className={`m-auto w-[calc(100%-2rem)] ${WIDTH[width]} card p-0 text-ink shadow-2xl`}
     >
       {open && (
         <div className="flex flex-col">

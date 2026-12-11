@@ -128,9 +128,19 @@ export default function UserDetail() {
         <span aria-hidden="true"> / </span>@{user.username}
       </nav>
 
-      <header className="mb-5 flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Avatar user={user} size={56} />
+      <header className="card relative mb-5 flex flex-wrap items-end justify-between gap-4 overflow-hidden p-5 pt-16">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-x-0 top-0 h-20 ${
+            user.isBanned
+              ? 'bg-gradient-to-r from-red-600/40 via-red-500/15 to-transparent'
+              : 'bg-gradient-to-r from-violet-600/40 via-cyan-500/15 to-transparent'
+          }`}
+        />
+        <div className="relative flex items-center gap-4">
+          <span className="rounded-full ring-4 ring-surface">
+            <Avatar user={user} size={72} />
+          </span>
           <div className="min-w-0">
             <h1 className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-tight">
               {user.displayName ?? user.username}
@@ -144,9 +154,19 @@ export default function UserDetail() {
               {user.email && can('user.read.private') && ` · ${user.email}`} · с {formatDate(user.createdAt)}
               {user.lastSeenAt && ` · был ${formatRelative(user.lastSeenAt)}`}
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(user.id).then(() => toast('ID скопирован'));
+              }}
+              className="mt-1 font-mono text-[11px] text-faint hover:text-muted"
+              title="Скопировать ID"
+            >
+              {user.id}
+            </button>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="relative flex flex-wrap gap-2">
           {canRestrict && <Button onClick={() => setDialog('restrict')}>Ограничить</Button>}
           {user.isBanned
             ? can('user.unban') && <Button onClick={() => setDialog('unban')}>Разблокировать</Button>
