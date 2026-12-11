@@ -71,6 +71,24 @@ describe('api matching', () => {
     expect(blockedApiFeature({ music: false }, '/v1/integrations/spotify/link')).toBe('music');
   });
 
+  it('gates each integration on its own and through its group', () => {
+    expect(blockedApiFeature({ steam: false }, '/v1/integrations/steam/auth')).toBe('steam');
+    expect(blockedApiFeature({ music: false }, '/v1/integrations/steam/auth')).toBeNull();
+    expect(
+      blockedApiFeature({ integrations: false }, '/v1/integrations/twitch/link'),
+    ).not.toBeNull();
+    expect(
+      blockedApiFeature({ integrations: false }, '/v1/integrations/github/callback'),
+    ).not.toBeNull();
+    expect(blockedApiFeature({ soundcloud: false }, '/v1/integrations/soundcloud/search')).toBe(
+      'soundcloud',
+    );
+    expect(blockedApiFeature({ spotify: false }, '/v1/integrations/soundcloud/search')).toBeNull();
+    expect(blockedApiFeature({ music: false }, '/v1/integrations/youtube/desktop/start')).toBe(
+      'music',
+    );
+  });
+
   it('keeps post search under search, not posts', () => {
     expect(blockedApiFeature({ posts: false }, '/v1/posts/search')).toBeNull();
     expect(blockedApiFeature({ search: false }, '/v1/posts/search')).toBe('search');

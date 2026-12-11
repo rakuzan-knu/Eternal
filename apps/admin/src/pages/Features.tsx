@@ -16,7 +16,32 @@ import { SearchInput } from '@/ui/Field';
 import { toast } from '@/ui/Toast';
 
 const KEY = ['admin', 'features'] as const;
-const SERVICE_LABEL = { core: 'Core', messenger: 'Messenger', reels: 'Reels', music: 'Music' };
+const GROUP_LABEL = {
+  core: 'Core',
+  messenger: 'Messenger',
+  reels: 'Reels',
+  music: 'Music',
+  integrations: 'Интеграции',
+} as const;
+type Group = keyof typeof GROUP_LABEL;
+const GROUPS = Object.keys(GROUP_LABEL) as Group[];
+const GROUP_HINT: Record<Group, string> = {
+  core: 'Лента, посты, профиль, уведомления и магазин',
+  messenger: 'Чаты, звонки и сообщества',
+  reels: 'Короткие видео',
+  music: 'Music Hub, плеер и совместное прослушивание',
+  integrations:
+    'Внешние аккаунты: GitHub, Steam, Twitch, Roblox, Facebook, Spotify, SoundCloud, YouTube',
+};
+/** Music platforms live under Music Hub on the server, but admins look for them among integrations. */
+const MUSIC_INTEGRATIONS = new Set(['spotify', 'soundcloud', 'youtube']);
+function groupOf(key: string): Group {
+  if (MUSIC_INTEGRATIONS.has(key)) return 'integrations';
+  const definition = FEATURE_BY_KEY.get(key as FeatureKey);
+  if (!definition) return 'core';
+  if (key === 'integrations' || definition.parent === 'integrations') return 'integrations';
+  return definition.service;
+}
 
 interface Node {
   item: FeatureSwitchView;
@@ -41,7 +66,17 @@ function flatten(items: FeatureSwitchView[]): Node[] {
   return out;
 }
 
-function Switch({ checked, label, disabled, onChange }: { checked: boolean; label: string; disabled: boolean; onChange: () => void }) {
+function Switch({
+  checked,
+  label,
+  disabled,
+  onChange,
+}: {
+  checked: boolean;
+  label: string;
+  disabled: boolean;
+  onChange: () => void;
+}) {
   return (
     <button
       type="button"
@@ -51,7 +86,9 @@ function Switch({ checked, label, disabled, onChange }: { checked: boolean; labe
       disabled={disabled}
       onClick={onChange}
       className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-        checked ? 'bg-gradient-to-r from-violet-500 to-cyan-500 shadow-[0_0_16px_-4px_#8b5cf6]' : 'bg-line-strong'
+        checked
+          ? 'bg-gradient-to-r from-violet-500 to-cyan-500 shadow-[0_0_16px_-4px_#8b5cf6]'
+          : 'bg-line-strong'
       }`}
     >
       <span
@@ -71,7 +108,7 @@ export default function Features() {
   const client = useQueryClient();
   const [filter, setFilter] = useState('');
   const [state, setState] = useState<'all' | 'on' | 'off'>('all');
-  const [service, setService] = useState<'all' | keyof typeof SERVICE_LABEL>('all');
+  const [service, setService] = useState<'all' | Group>('all');
   const [target, setTarget] = useState<FeatureSwitchView | null>(null);
   const [message, setMessage] = useState('');
 
@@ -94,10 +131,11 @@ export default function Features() {
     const all = flatten(query.data ?? []);
     const needle = filter.trim().toLowerCase();
     return all.filter(({ item }) => {
-      if (needle && !`${featureTitle(item.key)} ${item.key}`.toLowerCase().includes(needle)) return false;
+      if (needle && !`${featureTitle(item.key)} ${item.key}`.toLowerCase().includes(needle))
+        return false;
       if (state === 'on' && !item.effective) return false;
       if (state === 'off' && item.effective) return false;
-      if (service !== 'all' && FEATURE_BY_KEY.get(item.key)?.service !== service) return false;
+      if (service !== 'all' && groupOf(item.key) !== service) return false;
       return true;
     });
   }, [query.data, filter, state, service]);
@@ -114,9 +152,9 @@ export default function Features() {
         description="Выключенная фича пропадает из интерфейса, её код не загружается, а сервер отклоняет её запросы ещё до базы данных. Дочерние фичи выключаются вместе с родительской."
       />
       {query.data && (
-        <div className="stagger mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {(['core', 'messenger', 'reels', 'music'] as const).map((svc) => {
-            const items = query.data.filter((item) => FEATURE_BY_KEY.get(item.key)?.service === svc);
+        <div className="stagger mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {GROUPS.map((svc) => {
+            const items = query.data.filter((item) => groupOf(item.key) === svc);
             const disabled = items.filter((item) => !item.effective).length;
             return (
               <button
@@ -127,8 +165,10 @@ export default function Features() {
                 className={`card card-interactive p-4 text-left ${service === svc ? 'border-violet-400/50' : ''}`}
               >
                 <span className="flex items-center justify-between text-xs text-muted">
-                  {SERVICE_LABEL[svc]}
-                  <span className={`h-2 w-2 rounded-full ${disabled ? 'bg-amber-400' : 'bg-emerald-400'}`} />
+                  {GROUP_LABEL[svc]}
+                  <span
+                    className={`h-2 w-2 rounded-full ${disabled ? 'bg-amber-400' : 'bg-emerald-400'}`}
+                  />
                 </span>
                 <span className="mt-1 block text-xl font-semibold tabular-nums">
                   {items.length - disabled}
@@ -168,59 +208,92 @@ export default function Features() {
       </Toolbar>
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.isPending && <TableSkeleton rows={10} />}
-      {query.data && rows.length === 0 && <EmptyState title="Ничего не найдено" mood="sad">Попробуйте другой запрос или сбросьте фильтры.</EmptyState>}
-      {rows.length > 0 && (
-        <ul className="card divide-y divide-line/70 overflow-hidden">
-          {rows.map(({ item, depth }) => {
-            const definition = FEATURE_BY_KEY.get(item.key);
-            const inherited = item.enabled && !item.effective;
-            return (
-              <li
-                key={item.key}
-                className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-white/[0.02]"
-                style={{ paddingLeft: `${16 + (flat ? 0 : depth) * 24}px` }}
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className={`font-medium ${item.effective ? 'text-ink' : 'text-muted'}`}>
-                      {featureTitle(item.key)}
-                    </span>
-                    {definition && definition.service !== 'core' && (
-                      <Badge>{SERVICE_LABEL[definition.service]}</Badge>
-                    )}
-                    {!item.enabled && <Badge tone="warn">Выключено</Badge>}
-                    {inherited && (
-                      <Badge>Выключено через «{featureTitle(item.parent ?? '')}»</Badge>
-                    )}
-                  </div>
-                  <p className="mt-0.5 truncate text-xs text-faint">
-                    {definition?.description.ru}
-                    {item.updatedAt &&
-                      ` · изменено ${formatRelative(item.updatedAt)}${item.updatedBy ? ` · @${item.updatedBy.username}` : ''}`}
-                  </p>
-                  {!item.enabled && item.disabledMessage && (
-                    <p className="mt-1 text-xs text-muted">«{item.disabledMessage}»</p>
-                  )}
-                </div>
-                <Switch
-                  checked={item.enabled}
-                  label={`${featureTitle(item.key)}: ${item.enabled ? 'выключить' : 'включить'}`}
-                  disabled={!canWrite || mutation.isPending}
-                  onChange={() => {
-                    setMessage(item.disabledMessage ?? '');
-                    setTarget(item);
-                  }}
-                />
-              </li>
-            );
-          })}
-        </ul>
+      {query.data && rows.length === 0 && (
+        <EmptyState title="Ничего не найдено" mood="sad">
+          Попробуйте другой запрос или сбросьте фильтры.
+        </EmptyState>
       )}
+      {rows.length > 0 &&
+        GROUPS.map((group) => {
+          const groupRows = rows
+            .filter(({ item }) => groupOf(item.key) === group)
+            .sort(
+              (x, y) =>
+                Number(MUSIC_INTEGRATIONS.has(x.item.key)) -
+                Number(MUSIC_INTEGRATIONS.has(y.item.key)),
+            );
+          if (groupRows.length === 0) return null;
+          const groupOff = groupRows.filter(({ item }) => !item.effective).length;
+          return (
+            <section key={group} aria-labelledby={`grp-${group}`} className="mb-5">
+              <header className="mb-2 flex items-baseline gap-3 px-1">
+                <h2 id={`grp-${group}`} className="text-[15px] font-semibold text-ink">
+                  {GROUP_LABEL[group]}
+                </h2>
+                <span className="truncate text-xs text-faint">{GROUP_HINT[group]}</span>
+                <span className="ml-auto shrink-0 text-xs text-muted tabular-nums">
+                  {groupRows.length - groupOff} из {groupRows.length} работают
+                </span>
+              </header>
+              <ul className="card divide-y divide-line/70 overflow-hidden">
+                {groupRows.map(({ item, depth }) => {
+                  const definition = FEATURE_BY_KEY.get(item.key);
+                  const inherited = item.enabled && !item.effective;
+                  return (
+                    <li
+                      key={item.key}
+                      className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-white/[0.02]"
+                      style={{
+                        paddingLeft: `${16 + (flat ? 0 : groupOf(item.key) === 'integrations' ? (item.key === 'integrations' ? 0 : 1) : depth) * 24}px`,
+                      }}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`font-medium ${item.effective ? 'text-ink' : 'text-muted'}`}
+                          >
+                            {featureTitle(item.key)}
+                          </span>
+                          {!item.enabled && <Badge tone="warn">Выключено</Badge>}
+                          {inherited && (
+                            <Badge>Выключено через «{featureTitle(item.parent ?? '')}»</Badge>
+                          )}
+                        </div>
+                        <p className="mt-0.5 truncate text-xs text-faint">
+                          {definition?.description.ru}
+                          {MUSIC_INTEGRATIONS.has(item.key) && ' · входит в Music Hub'}
+                          {item.updatedAt &&
+                            ` · изменено ${formatRelative(item.updatedAt)}${item.updatedBy ? ` · @${item.updatedBy.username}` : ''}`}
+                        </p>
+                        {!item.enabled && item.disabledMessage && (
+                          <p className="mt-1 text-xs text-muted">«{item.disabledMessage}»</p>
+                        )}
+                      </div>
+                      <Switch
+                        checked={item.enabled}
+                        label={`${featureTitle(item.key)}: ${item.enabled ? 'выключить' : 'включить'}`}
+                        disabled={!canWrite || mutation.isPending}
+                        onChange={() => {
+                          setMessage(item.disabledMessage ?? '');
+                          setTarget(item);
+                        }}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       <ReasonDialog
         open={target !== null}
         presets={false}
         danger={target?.enabled ?? false}
-        title={target ? `${target.enabled ? 'Выключить' : 'Включить'} «${featureTitle(target.key)}»?` : ''}
+        title={
+          target
+            ? `${target.enabled ? 'Выключить' : 'Включить'} «${featureTitle(target.key)}»?`
+            : ''
+        }
         description={
           target?.enabled
             ? 'Изменение применится для всех пользователей за несколько секунд, без деплоя.'
