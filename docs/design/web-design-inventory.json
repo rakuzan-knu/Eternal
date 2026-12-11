@@ -433,9 +433,9 @@
     }
   },
   "summary": {
-    "scannedSources": 1008,
-    "designSources": 584,
-    "literalColors": 1484,
+    "scannedSources": 1023,
+    "designSources": 590,
+    "literalColors": 1488,
     "assets": 690,
     "stories": 181
   },
@@ -629,7 +629,7 @@
     {
       "value": "#0095F6",
       "references": [
-        "apps/web/src/entities/comment/ui/CommentItem.tsx:241",
+        "apps/web/src/entities/comment/ui/CommentItem.tsx:251",
         "apps/web/src/entities/profile/ui/VerifiedCheckmark.tsx:46",
         "apps/web/src/shared/ui/editor/MentionAutocomplete.tsx:213"
       ]
@@ -1033,7 +1033,7 @@
     },
     {
       "value": "#06070a",
-      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:489"]
+      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:490"]
     },
     {
       "value": "#061317",
@@ -1275,9 +1275,9 @@
         "apps/web/index.html:255",
         "apps/web/public/manifest.json:8",
         "apps/web/public/manifest.json:9",
-        "apps/web/src/app/App.tsx:355",
-        "apps/web/src/app/App.tsx:467",
-        "apps/web/src/app/App.tsx:477",
+        "apps/web/src/app/App.tsx:374",
+        "apps/web/src/app/App.tsx:486",
+        "apps/web/src/app/App.tsx:496",
         "apps/web/src/features/profile/ui/appearance/CanvasThemesSection.tsx:16",
         "apps/web/src/features/profile/ui/appearance/ThemeLivePreviewCard.tsx:17",
         "apps/web/src/features/stories/ui/StoryViewerModal.tsx:895",
@@ -1456,7 +1456,7 @@
     },
     {
       "value": "#090a12",
-      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:576"]
+      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:577"]
     },
     {
       "value": "#090a14",
@@ -1687,8 +1687,8 @@
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:476",
         "apps/web/src/features/chat/ui/SelectThemeModal.tsx:95",
         "apps/web/src/features/profile/ui/security/DeviceLockGate.tsx:36",
-        "apps/web/src/pages/Profile/Profile.tsx:254",
-        "apps/web/src/pages/Profile/Profile.tsx:38",
+        "apps/web/src/pages/Profile/Profile.tsx:261",
+        "apps/web/src/pages/Profile/Profile.tsx:44",
         "apps/web/src/shared/ui/ErrorFallback.tsx:22",
         "apps/web/src/widgets/profile/ui/ProfileHeader.tsx:176"
       ]
@@ -2472,6 +2472,10 @@
       ]
     },
     {
+      "value": "#111018",
+      "references": ["apps/web/src/features/moderation/ui/ModerationDialog.tsx:159"]
+    },
+    {
       "value": "#111019",
       "references": ["apps/web/src/entities/opengraph/ui/embeds/GitHubEmbedCard.tsx:34"]
     },
@@ -2767,6 +2771,10 @@
       "references": ["apps/web/src/pages/Privacy/ui/InteractivePrivacyDemo.tsx:11"]
     },
     {
+      "value": "#120f1f",
+      "references": ["apps/web/src/features/moderation/ui/AnnouncementBanner.tsx:21"]
+    },
+    {
       "value": "#120f24",
       "references": [
         "apps/web/src/pages/Brand/ui/BrandClearspaceSection.tsx:20",
@@ -2901,7 +2909,7 @@
     },
     {
       "value": "#121324",
-      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:576"]
+      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:577"]
     },
     {
       "value": "#130b2c",
@@ -3287,7 +3295,7 @@
     {
       "value": "#161619",
       "references": [
-        "apps/web/src/entities/comment/ui/CommentItem.tsx:290",
+        "apps/web/src/entities/comment/ui/CommentItem.tsx:300",
         "apps/web/src/features/profile/ui/EditProfileModal.tsx:1232"
       ]
     },
@@ -3303,10 +3311,10 @@
         "apps/web/src/shared/ui/OnlineStatusIndicator.tsx:97",
         "apps/web/src/widgets/feed/ui/StoriesBar.tsx:137",
         "apps/web/src/widgets/feed/ui/StoriesBar.tsx:149",
-        "apps/web/src/widgets/sidebar/ui/RailwaySidebar.tsx:277",
-        "apps/web/src/widgets/sidebar/ui/RailwaySidebar.tsx:285",
-        "apps/web/src/widgets/sidebar/ui/Sidebar.tsx:443",
-        "apps/web/src/widgets/sidebar/ui/Sidebar.tsx:451"
+        "apps/web/src/widgets/sidebar/ui/RailwaySidebar.tsx:279",
+        "apps/web/src/widgets/sidebar/ui/RailwaySidebar.tsx:287",
+        "apps/web/src/widgets/sidebar/ui/Sidebar.tsx:445",
+        "apps/web/src/widgets/sidebar/ui/Sidebar.tsx:453"
       ]
     },
     {
@@ -3570,7 +3578,7 @@
     },
     {
       "value": "#18112a",
-      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:576"]
+      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:577"]
     },
     {
       "value": "#181132",
@@ -4029,6 +4037,13 @@
       "references": ["apps/web/src/pages/Blog/ui/BlogVisualMockups.tsx:1075"]
     },
     {
+      "value": "#1a1408",
+      "references": [
+        "apps/web/src/features/moderation/ui/AnnouncementBanner.tsx:22",
+        "apps/web/src/features/moderation/ui/RestrictionBanner.tsx:21"
+      ]
+    },
+    {
       "value": "#1a1435",
       "references": ["apps/web/src/pages/Creators/CreatorsPage.tsx:388"]
     },
@@ -4192,7 +4207,7 @@
         "apps/web/src/features/posts/ui/ReportPostModal.tsx:69",
         "apps/web/src/features/stories/ui/DeleteStoryConfirmModal.tsx:54",
         "apps/web/src/features/stories/ui/StoryMusicStickerView.tsx:194",
-        "apps/web/src/widgets/post/ui/PostCard.tsx:294"
+        "apps/web/src/widgets/post/ui/PostCard.tsx:295"
       ]
     },
     {
@@ -4541,6 +4556,10 @@
         "apps/web/src/shared/model/useThemeStore.ts:65",
         "apps/web/src/shared/model/useThemeStore.ts:66"
       ]
+    },
+    {
+      "value": "#1f0c0e",
+      "references": ["apps/web/src/features/moderation/ui/AnnouncementBanner.tsx:23"]
     },
     {
       "value": "#1f1938",
@@ -9066,9 +9085,9 @@
     {
       "value": "#ec4899",
       "references": [
-        "apps/web/src/entities/comment/ui/CommentItem.tsx:170",
-        "apps/web/src/entities/comment/ui/CommentItem.tsx:413",
-        "apps/web/src/entities/comment/ui/CommentItem.tsx:422",
+        "apps/web/src/entities/comment/ui/CommentItem.tsx:180",
+        "apps/web/src/entities/comment/ui/CommentItem.tsx:442",
+        "apps/web/src/entities/comment/ui/CommentItem.tsx:451",
         "apps/web/src/entities/profile/ui/ContributorBadge.tsx:18",
         "apps/web/src/features/chat/lib/extractChatMedia.ts:100",
         "apps/web/src/features/chat/lib/themeUtils.ts:598",
@@ -9181,8 +9200,8 @@
         "apps/web/src/shared/lib/useLiquidGlassTheme.ts:113",
         "apps/web/src/shared/ui/StyledDisplayName.tsx:160",
         "apps/web/src/shared/ui/VideoEditorModal.tsx:90",
-        "apps/web/src/widgets/comment/ui/CommentModal.tsx:497",
-        "apps/web/src/widgets/comment/ui/CommentModal.tsx:880",
+        "apps/web/src/widgets/comment/ui/CommentModal.tsx:498",
+        "apps/web/src/widgets/comment/ui/CommentModal.tsx:901",
         "apps/web/src/widgets/profile/showcase/ShowcaseQuickEditor.tsx:116"
       ]
     },
@@ -9930,10 +9949,10 @@
     {
       "value": "#fe2c55",
       "references": [
-        "apps/web/src/features/reels/ui/ReelCard.tsx:368",
-        "apps/web/src/features/reels/ui/ReelCard.tsx:394",
-        "apps/web/src/features/reels/ui/ReelCard.tsx:400",
-        "apps/web/src/features/reels/ui/ReelCard.tsx:607",
+        "apps/web/src/features/reels/ui/ReelCard.tsx:378",
+        "apps/web/src/features/reels/ui/ReelCard.tsx:404",
+        "apps/web/src/features/reels/ui/ReelCard.tsx:410",
+        "apps/web/src/features/reels/ui/ReelCard.tsx:617",
         "apps/web/src/features/reels/ui/ReelProgressBar.tsx:61",
         "apps/web/src/features/reels/ui/ReelSendFriendsModal.tsx:260",
         "apps/web/src/features/reels/ui/ReelSendFriendsModal.tsx:301"
@@ -11571,7 +11590,7 @@
       "value": "rgba(147,51,234,0.25)",
       "references": [
         "apps/web/src/pages/Blog/ui/BlogVisualMockups.tsx:414",
-        "apps/web/src/widgets/comment/ui/CommentModal.tsx:577"
+        "apps/web/src/widgets/comment/ui/CommentModal.tsx:578"
       ]
     },
     {
@@ -12481,7 +12500,7 @@
     },
     {
       "value": "rgba(255,255,255,0)",
-      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:577"]
+      "references": ["apps/web/src/widgets/comment/ui/CommentModal.tsx:578"]
     },
     {
       "value": "rgba(255,255,255,0.02)",
@@ -13069,62 +13088,62 @@
       "colorLiterals": ["#070709"],
       "presentation": [
         {
-          "line": 207,
+          "line": 217,
           "attribute": "className",
           "expression": "\"flex h-64 w-full items-center justify-center\""
         },
         {
-          "line": 208,
+          "line": 218,
           "attribute": "className",
           "expression": "\"h-8 w-8 animate-spin rounded-full border-2 border-violet-500 border-t-transparent\""
         },
         {
-          "line": 215,
+          "line": 225,
           "attribute": "className",
           "expression": "\"flex w-full justify-center py-8\""
         },
         {
-          "line": 216,
+          "line": 226,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl px-4\""
         },
         {
-          "line": 222,
+          "line": 232,
           "attribute": "className",
           "expression": "\"flex w-full justify-center py-8 px-4\""
         },
         {
-          "line": 227,
+          "line": 237,
           "attribute": "className",
           "expression": "\"flex w-full justify-center gap-8 py-8 px-4\""
         },
         {
-          "line": 228,
+          "line": 238,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl\""
         },
         {
-          "line": 467,
+          "line": 486,
           "attribute": "className",
           "expression": "\"relative min-h-screen bg-[#070709] text-white flex items-center justify-center\""
         },
         {
-          "line": 477,
+          "line": 496,
           "attribute": "className",
           "expression": "\"relative min-h-screen bg-[#070709] text-white\""
         },
         {
-          "line": 596,
+          "line": 624,
           "attribute": "className",
           "expression": "{`relative ${isGameModeOpen || isReelsRoute ? 'h-screen overflow-hidden' : 'min-h-screen'} text-white transition-colors duration-200`}"
         },
         {
-          "line": 597,
+          "line": 625,
           "attribute": "style",
           "expression": "{appBackgroundStyle}"
         },
         {
-          "line": 648,
+          "line": 677,
           "attribute": "className",
           "expression": "{\n                  isStandaloneRoute\n                    ? `min-h-screen flex-1 transition-[padding-bottom] duration-300 ${\n                        isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''\n                      }`\n                    : isCommunityWorkspace\n                      ? `flex h-dvh min-h-0 flex-1 overflow-hidden transition-[padding-left] duration-200 motion-reduce:transition-none ${isSidebarPinned ? 'pl-72' : 'pl-24'} max-md:pl-0 max-md:pt-16 ${isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''}`\n                      : isReelsRoute\n                        ? `h-screen overflow-hidden flex-1 transition-[padding-left] duration-200 ease-out motion-reduce:transition-none ${\n                            isSidebarExpanded ? 'pl-72' : 'pl-24'\n                          } max-md:pl-0`\n                        : `flex min-h-screen flex-1 justify-center py-8 transition-[padding-left,padding-bottom] duration-300 motion-reduce:transition-none ${\n                            isSidebarExpanded ? 'pl-72' : 'pl-24'\n                          } max-md:pl-0 max-md:pt-20 ${isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''}`\n                }"
         }
@@ -13214,6 +13233,8 @@
     {
       "path": "apps/web/src/entities/comment/ui/CommentItem.tsx",
       "utilityLiterals": [
+        "[&>svg]:h-[13px]",
+        "[&>svg]:w-[13px]",
         "absolute",
         "animate-fadeIn",
         "animate-popIn",
@@ -13275,9 +13296,11 @@
         "justify-center",
         "leading-relaxed",
         "max-h-64",
+        "max-w-60",
         "max-w-full",
         "max-w-sm",
         "min-w-0",
+        "min-w-36",
         "ml-auto",
         "mt-1",
         "mt-2",
@@ -13324,42 +13347,37 @@
         "transition-opacity",
         "transition-transform",
         "w-3.5",
-        "w-36",
         "w-full",
+        "w-max",
         "z-30",
         "z-40"
       ],
       "colorLiterals": ["#0095F6", "#161619", "#ec4899"],
       "presentation": [
         {
-          "line": 158,
+          "line": 168,
           "attribute": "className",
           "expression": "{`group relative flex gap-3 items-start py-2.5 px-3 rounded-2xl transition-all duration-200 ${\n        comment.isPinned\n          ? 'bg-purple-950/20 border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.1)]'\n          : 'hover:bg-white/3'\n      }`}"
         },
         {
-          "line": 167,
+          "line": 177,
           "attribute": "className",
           "expression": "\"absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-popIn\""
         },
         {
-          "line": 169,
+          "line": 179,
           "attribute": "size",
           "expression": "{44}"
         },
         {
-          "line": 170,
+          "line": 180,
           "attribute": "className",
           "expression": "\"fill-[#ec4899] text-[#ec4899] drop-shadow-[0_0_15px_rgba(236,72,153,0.8)]\""
         },
         {
-          "line": 176,
+          "line": 186,
           "attribute": "className",
           "expression": "\"shrink-0 pt-0.5\""
-        },
-        {
-          "line": 182,
-          "attribute": "size",
-          "expression": "{isReply ? 'xs' : 'sm'}"
         },
         {
           "line": 192,
@@ -13368,196 +13386,216 @@
         },
         {
           "line": 202,
-          "attribute": "className",
-          "expression": "\"flex-1 min-w-0 flex flex-col\""
-        },
-        {
-          "line": 204,
-          "attribute": "className",
-          "expression": "\"flex items-center justify-between gap-2\""
-        },
-        {
-          "line": 205,
-          "attribute": "className",
-          "expression": "\"flex items-center gap-1.5 flex-wrap\""
+          "attribute": "size",
+          "expression": "{isReply ? 'xs' : 'sm'}"
         },
         {
           "line": 212,
           "attribute": "className",
-          "expression": "\"hover:underline inline-flex items-center text-xs font-semibold text-gray-900 dark:text-white truncate\""
+          "expression": "\"flex-1 min-w-0 flex flex-col\""
         },
         {
-          "line": 226,
+          "line": 214,
+          "attribute": "className",
+          "expression": "\"flex items-center justify-between gap-2\""
+        },
+        {
+          "line": 215,
+          "attribute": "className",
+          "expression": "\"flex items-center gap-1.5 flex-wrap\""
+        },
+        {
+          "line": 222,
           "attribute": "className",
           "expression": "\"hover:underline inline-flex items-center text-xs font-semibold text-gray-900 dark:text-white truncate\""
         },
         {
-          "line": 240,
+          "line": 236,
+          "attribute": "className",
+          "expression": "\"hover:underline inline-flex items-center text-xs font-semibold text-gray-900 dark:text-white truncate\""
+        },
+        {
+          "line": 250,
           "attribute": "viewBox",
           "expression": "\"0 0 24 24\""
         },
         {
-          "line": 241,
+          "line": 251,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5 fill-[#0095F6] shrink-0\""
         },
         {
-          "line": 250,
+          "line": 260,
           "attribute": "className",
           "expression": "\"bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-[10px] px-1.5 py-0.2 rounded-full font-medium select-none\""
         },
         {
-          "line": 257,
+          "line": 267,
           "attribute": "className",
           "expression": "\"bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/40 text-[10px] px-1.5 py-0.2 rounded-full font-semibold flex items-center gap-1 shadow-[0_0_10px_rgba(168,85,247,0.3)]\""
         },
         {
-          "line": 258,
+          "line": 268,
           "attribute": "size",
           "expression": "{10}"
         },
         {
-          "line": 258,
+          "line": 268,
           "attribute": "className",
           "expression": "\"fill-purple-400 text-purple-400\""
         },
         {
-          "line": 263,
+          "line": 273,
           "attribute": "className",
           "expression": "\"text-[11px] text-gray-500 dark:text-gray-400 font-normal\""
         },
         {
-          "line": 270,
+          "line": 280,
           "attribute": "className",
           "expression": "\"relative\""
         },
         {
-          "line": 280,
+          "line": 290,
           "attribute": "className",
           "expression": "\"opacity-0 group-hover:opacity-100 p-1 text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-lg transition-all cursor-pointer\""
         },
         {
-          "line": 283,
+          "line": 293,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 290,
+          "line": 300,
           "attribute": "className",
-          "expression": "\"absolute right-0 top-full mt-1 w-36 glass-modal bg-white dark:bg-[#161619] border border-black/10 dark:border-white/10 rounded-2xl p-1 shadow-2xl flex flex-col gap-0.5 z-40 backdrop-blur-xl animate-fadeIn text-gray-900 dark:text-white\""
+          "expression": "\"absolute right-0 top-full mt-1 min-w-36 w-max max-w-60 glass-modal bg-white dark:bg-[#161619] border border-black/10 dark:border-white/10 rounded-2xl p-1 shadow-2xl flex flex-col gap-0.5 z-40 backdrop-blur-xl animate-fadeIn text-gray-900 dark:text-white\""
         },
         {
-          "line": 296,
+          "line": 306,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8 transition-colors cursor-pointer\""
         },
         {
-          "line": 299,
+          "line": 309,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 299,
+          "line": 309,
           "attribute": "className",
           "expression": "\"text-green-500 dark:text-green-400\""
         },
         {
-          "line": 301,
+          "line": 311,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 313,
+          "line": 323,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8 transition-colors cursor-pointer\""
         },
         {
-          "line": 315,
+          "line": 325,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 315,
+          "line": 325,
           "attribute": "className",
           "expression": "\"text-purple-500 dark:text-purple-400\""
         },
         {
-          "line": 327,
+          "line": 337,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer\""
         },
         {
-          "line": 329,
+          "line": 339,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 341,
+          "line": 351,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer\""
         },
         {
-          "line": 343,
+          "line": 353,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 355,
+          "line": 366,
+          "attribute": "className",
+          "expression": "{`flex items-center gap-2 w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${\n                        variant === 'danger'\n                          ? 'text-red-400 hover:bg-red-500/15'\n                          : 'text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8'\n                      }`}"
+        },
+        {
+          "line": 372,
+          "attribute": "className",
+          "expression": "\"shrink-0 [&>svg]:h-[13px] [&>svg]:w-[13px]\""
+        },
+        {
+          "line": 373,
+          "attribute": "className",
+          "expression": "\"truncate\""
+        },
+        {
+          "line": 384,
           "attribute": "className",
           "expression": "{`text-sm mt-1 leading-relaxed wrap-break-word max-w-full ${\n            comment.isDeleted ? 'text-gray-500 italic' : 'text-gray-800 dark:text-gray-200'\n          }`}"
         },
         {
-          "line": 367,
+          "line": 396,
           "attribute": "className",
           "expression": "\"mt-2 max-w-sm rounded-xl overflow-hidden border border-black/10 dark:border-white/8 bg-black/40\""
         },
         {
-          "line": 371,
+          "line": 400,
           "attribute": "className",
           "expression": "\"w-full max-h-64 object-cover cursor-pointer hover:opacity-95 transition-opacity\""
         },
         {
-          "line": 383,
+          "line": 412,
           "attribute": "className",
           "expression": "\"flex items-center gap-4 mt-2 text-xs\""
         },
         {
-          "line": 392,
+          "line": 421,
           "attribute": "className",
           "expression": "\"text-gray-500 hover:text-purple-600 dark:text-gray-400 dark:hover:text-purple-400 font-semibold transition-colors cursor-pointer\""
         },
         {
-          "line": 400,
+          "line": 429,
           "attribute": "className",
           "expression": "\"flex items-center gap-1 text-[11px] text-purple-600 dark:text-purple-400 font-medium\""
         },
         {
-          "line": 401,
+          "line": 430,
           "attribute": "size",
           "expression": "{11}"
         },
         {
-          "line": 401,
+          "line": 430,
           "attribute": "className",
           "expression": "\"fill-purple-400 text-purple-400\""
         },
         {
-          "line": 411,
+          "line": 440,
           "attribute": "className",
           "expression": "{`flex items-center gap-1.5 font-medium transition-all duration-200 cursor-pointer ml-auto disabled:opacity-50 ${\n                optimisticLike.isLiked\n                  ? 'text-[#ec4899]'\n                  : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-300'\n              }`}"
         },
         {
-          "line": 419,
+          "line": 448,
           "attribute": "size",
           "expression": "{14}"
         },
         {
-          "line": 420,
+          "line": 449,
           "attribute": "className",
           "expression": "{`transition-transform duration-200 ${\n                  optimisticLike.isLiked\n                    ? 'fill-[#ec4899] drop-shadow-[0_0_8px_rgba(236,72,153,0.6)]'\n                    : ''\n                } ${isHeartPopping ? 'scale-125' : 'scale-100'}`}"
         },
         {
-          "line": 427,
+          "line": 456,
           "attribute": "className",
           "expression": "\"text-[11px] tabular-nums font-semibold\""
         }
@@ -13622,62 +13660,62 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 48,
+          "line": 59,
           "attribute": "className",
           "expression": "\"flex flex-col w-full\""
         },
         {
-          "line": 64,
+          "line": 76,
           "attribute": "className",
           "expression": "\"ml-5 sm:ml-6 pl-3 sm:pl-4 border-l-2 border-black/10 dark:border-white/[0.08] relative mt-0.5\""
         },
         {
-          "line": 69,
+          "line": 81,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 text-xs font-semibold text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300 py-1.5 px-2 rounded-xl hover:bg-purple-500/10 transition-all cursor-pointer group select-none\""
         },
         {
-          "line": 71,
+          "line": 83,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5\""
         },
         {
-          "line": 73,
+          "line": 85,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 74,
+          "line": 86,
           "attribute": "className",
           "expression": "\"text-purple-600/80 dark:text-purple-400/80 group-hover:translate-x-0.5 transition-transform\""
         },
         {
-          "line": 83,
+          "line": 95,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 84,
+          "line": 96,
           "attribute": "className",
           "expression": "{`text-purple-600/70 dark:text-purple-400/70 transition-transform duration-300 ${\n                isExpanded ? 'rotate-180' : ''\n              }`}"
         },
         {
-          "line": 92,
+          "line": 104,
           "attribute": "className",
           "expression": "\"space-y-1.5 pt-1 animate-fadeIn\""
         },
         {
-          "line": 94,
+          "line": 106,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 py-3 px-2 text-xs text-gray-500 dark:text-gray-400\""
         },
         {
-          "line": 95,
+          "line": 107,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5 border-2 border-purple-500/50 border-t-transparent rounded-full animate-spin\""
         },
         {
-          "line": 121,
+          "line": 134,
           "attribute": "className",
           "expression": "\"text-xs text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300 font-semibold py-1.5 px-2 rounded-lg hover:bg-purple-500/10 transition-colors cursor-pointer disabled:opacity-50\""
         }
@@ -66019,6 +66057,475 @@
       ]
     },
     {
+      "path": "apps/web/src/features/moderation/ui/AnnouncementBanner.tsx",
+      "utilityLiterals": [
+        "-mr-1",
+        "backdrop-blur-xl",
+        "bg-[#120f1f]/95",
+        "bg-[#1a1408]/95",
+        "bg-[#1f0c0e]/95",
+        "border-amber-400/25",
+        "border-red-400/30",
+        "border-violet-400/25",
+        "flex",
+        "flex-1",
+        "font-medium",
+        "gap-3",
+        "h-7",
+        "hover:bg-white/10",
+        "hover:opacity-100",
+        "items-center",
+        "items-start",
+        "justify-center",
+        "min-w-0",
+        "mt-0.5",
+        "opacity-70",
+        "opacity-80",
+        "opacity-85",
+        "px-4",
+        "py-3",
+        "rounded-2xl",
+        "rounded-full",
+        "shadow-2xl",
+        "text-amber-50",
+        "text-red-50",
+        "text-sm",
+        "text-violet-50",
+        "w-7"
+      ],
+      "colorLiterals": ["#120f1f", "#1a1408", "#1f0c0e"],
+      "presentation": [
+        {
+          "line": 59,
+          "attribute": "className",
+          "expression": "{`flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-2xl backdrop-blur-xl ${TONE_CLASS[item.tone]}`}"
+        },
+        {
+          "line": 61,
+          "attribute": "size",
+          "expression": "{18}"
+        },
+        {
+          "line": 61,
+          "attribute": "className",
+          "expression": "\"mt-0.5 shrink-0 opacity-80\""
+        },
+        {
+          "line": 62,
+          "attribute": "className",
+          "expression": "\"min-w-0 flex-1\""
+        },
+        {
+          "line": 63,
+          "attribute": "className",
+          "expression": "\"font-medium\""
+        },
+        {
+          "line": 64,
+          "attribute": "className",
+          "expression": "\"mt-0.5 whitespace-pre-line opacity-85\""
+        },
+        {
+          "line": 71,
+          "attribute": "className",
+          "expression": "\"-mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full opacity-70 transition hover:bg-white/10 hover:opacity-100\""
+        },
+        {
+          "line": 73,
+          "attribute": "size",
+          "expression": "{14}"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/src/features/moderation/ui/ModerationDialog.tsx",
+      "utilityLiterals": [
+        "backdrop-blur-2xl",
+        "bg-[#111018]/95",
+        "bg-red-500/10",
+        "bg-red-600",
+        "bg-violet-500/15",
+        "bg-violet-600",
+        "bg-white/5",
+        "border-violet-400/60",
+        "border-white/10",
+        "cursor-pointer",
+        "disabled:cursor-not-allowed",
+        "disabled:opacity-40",
+        "flex",
+        "flex-col",
+        "flex-wrap",
+        "focus:border-violet-400/60",
+        "font-medium",
+        "font-semibold",
+        "gap-1.5",
+        "gap-2",
+        "gap-4",
+        "gap-5",
+        "grid",
+        "grid-cols-2",
+        "h-8",
+        "hover:bg-red-500",
+        "hover:bg-violet-500",
+        "hover:bg-white/10",
+        "hover:bg-white/5",
+        "hover:border-white/20",
+        "hover:text-white",
+        "items-center",
+        "items-start",
+        "justify-between",
+        "justify-center",
+        "justify-end",
+        "leading-relaxed",
+        "max-w-md",
+        "mb-2",
+        "mt-1",
+        "p-5",
+        "placeholder:text-slate-500",
+        "px-2.5",
+        "px-3",
+        "px-4",
+        "py-1",
+        "py-1.5",
+        "py-2",
+        "rounded-2xl",
+        "rounded-full",
+        "rounded-xl",
+        "shadow-2xl",
+        "text-base",
+        "text-red-300",
+        "text-slate-300",
+        "text-slate-400",
+        "text-slate-500",
+        "text-sm",
+        "text-white",
+        "text-xs",
+        "transition-colors",
+        "w-8",
+        "w-full"
+      ],
+      "colorLiterals": ["#111018"],
+      "presentation": [
+        {
+          "line": 152,
+          "attribute": "className",
+          "expression": "\"w-full max-w-md\""
+        },
+        {
+          "line": 159,
+          "attribute": "className",
+          "expression": "\"flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#111018]/95 p-5 text-white shadow-2xl backdrop-blur-2xl\""
+        },
+        {
+          "line": 161,
+          "attribute": "className",
+          "expression": "\"flex items-start justify-between gap-4\""
+        },
+        {
+          "line": 163,
+          "attribute": "className",
+          "expression": "\"text-base font-semibold\""
+        },
+        {
+          "line": 166,
+          "attribute": "className",
+          "expression": "\"mt-1 text-sm leading-relaxed text-slate-400\""
+        },
+        {
+          "line": 172,
+          "attribute": "className",
+          "expression": "\"flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white\""
+        },
+        {
+          "line": 174,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 179,
+          "attribute": "className",
+          "expression": "\"flex flex-col gap-2\""
+        },
+        {
+          "line": 180,
+          "attribute": "className",
+          "expression": "\"mb-2 text-xs font-medium text-slate-300\""
+        },
+        {
+          "line": 181,
+          "attribute": "className",
+          "expression": "\"grid grid-cols-2 gap-2\""
+        },
+        {
+          "line": 185,
+          "attribute": "className",
+          "expression": "{`cursor-pointer rounded-xl border px-3 py-2 text-sm transition-colors ${\n                      restrictionType === type\n                        ? 'border-violet-400/60 bg-violet-500/15 text-white'\n                        : 'border-white/10 text-slate-300 hover:border-white/20'\n                    }`}"
+        },
+        {
+          "line": 197,
+          "attribute": "className",
+          "expression": "\"sr-only\""
+        },
+        {
+          "line": 208,
+          "attribute": "className",
+          "expression": "\"mb-2 text-xs font-medium text-slate-300\""
+        },
+        {
+          "line": 210,
+          "attribute": "className",
+          "expression": "\"text-sm text-slate-400\""
+        },
+        {
+          "line": 214,
+          "attribute": "className",
+          "expression": "\"flex flex-wrap gap-2\""
+        },
+        {
+          "line": 218,
+          "attribute": "className",
+          "expression": "{`cursor-pointer rounded-full border px-3 py-1.5 text-sm transition-colors ${\n                        selectedDuration === value\n                          ? 'border-violet-400/60 bg-violet-500/15 text-white'\n                          : 'border-white/10 text-slate-300 hover:border-white/20'\n                      }`}"
+        },
+        {
+          "line": 230,
+          "attribute": "className",
+          "expression": "\"sr-only\""
+        },
+        {
+          "line": 240,
+          "attribute": "className",
+          "expression": "\"flex flex-col gap-2\""
+        },
+        {
+          "line": 241,
+          "attribute": "className",
+          "expression": "\"text-xs font-medium text-slate-300\""
+        },
+        {
+          "line": 243,
+          "attribute": "className",
+          "expression": "\"text-slate-500\""
+        },
+        {
+          "line": 247,
+          "attribute": "className",
+          "expression": "\"flex flex-wrap gap-1.5\""
+        },
+        {
+          "line": 253,
+          "attribute": "className",
+          "expression": "\"rounded-full bg-white/5 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10 hover:text-white\""
+        },
+        {
+          "line": 268,
+          "attribute": "className",
+          "expression": "\"resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none\""
+        },
+        {
+          "line": 273,
+          "attribute": "className",
+          "expression": "\"rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-300\""
+        },
+        {
+          "line": 278,
+          "attribute": "className",
+          "expression": "\"flex justify-end gap-2\""
+        },
+        {
+          "line": 282,
+          "attribute": "className",
+          "expression": "\"rounded-xl px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white\""
+        },
+        {
+          "line": 289,
+          "attribute": "className",
+          "expression": "{`rounded-xl px-4 py-2 text-sm font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${\n                destructive ? 'bg-red-600 hover:bg-red-500' : 'bg-violet-600 hover:bg-violet-500'\n              }`}"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/src/features/moderation/ui/ModerationMenuSection.tsx",
+      "utilityLiterals": [
+        "border-black/10",
+        "border-t",
+        "dark:border-white/10",
+        "dark:text-red-400",
+        "dark:text-violet-300",
+        "font-semibold",
+        "mt-1",
+        "pb-1",
+        "pt-1",
+        "pt-1.5",
+        "px-3",
+        "text-[11px]",
+        "text-red-600",
+        "text-violet-600",
+        "tracking-wider"
+      ],
+      "colorLiterals": [],
+      "presentation": [
+        {
+          "line": 58,
+          "attribute": "className",
+          "expression": "\"mt-1 border-t border-black/10 pt-1 dark:border-white/10\""
+        },
+        {
+          "line": 60,
+          "attribute": "className",
+          "expression": "\"px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300\""
+        },
+        {
+          "line": 64,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 69,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 69,
+          "attribute": "className",
+          "expression": "\"text-red-600 dark:text-red-400\""
+        },
+        {
+          "line": 75,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 80,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 80,
+          "attribute": "className",
+          "expression": "\"text-red-600 dark:text-red-400\""
+        }
+      ]
+    },
+    {
+      "path": "apps/web/src/features/moderation/ui/ModerationOverlays.tsx",
+      "utilityLiterals": [
+        "fixed",
+        "flex",
+        "flex-col",
+        "gap-2",
+        "max-md:left-3",
+        "max-md:right-3",
+        "max-md:top-20",
+        "max-md:w-auto",
+        "right-4",
+        "top-4",
+        "w-[min(24rem,calc(100vw-1.5rem))]",
+        "z-[60]"
+      ],
+      "colorLiterals": [],
+      "presentation": [
+        {
+          "line": 12,
+          "attribute": "className",
+          "expression": "\"pointer-events-none fixed right-4 top-4 z-[60] flex w-[min(24rem,calc(100vw-1.5rem))] flex-col gap-2 max-md:left-3 max-md:right-3 max-md:top-20 max-md:w-auto [&>*]:pointer-events-auto\""
+        }
+      ]
+    },
+    {
+      "path": "apps/web/src/features/moderation/ui/RestrictionBanner.tsx",
+      "utilityLiterals": [
+        "-mr-1",
+        "backdrop-blur-xl",
+        "bg-[#1a1408]/95",
+        "border-amber-400/25",
+        "flex",
+        "flex-1",
+        "font-medium",
+        "gap-3",
+        "h-7",
+        "hover:bg-white/10",
+        "hover:text-amber-50",
+        "items-center",
+        "items-start",
+        "justify-center",
+        "min-w-0",
+        "mt-0.5",
+        "px-4",
+        "py-3",
+        "rounded-2xl",
+        "rounded-full",
+        "shadow-2xl",
+        "space-y-1",
+        "space-y-1.5",
+        "text-amber-100",
+        "text-amber-100/70",
+        "text-amber-100/90",
+        "text-amber-200/70",
+        "text-amber-300",
+        "text-amber-50",
+        "text-sm",
+        "w-7"
+      ],
+      "colorLiterals": ["#1a1408"],
+      "presentation": [
+        {
+          "line": 21,
+          "attribute": "className",
+          "expression": "\"rounded-2xl border border-amber-400/25 bg-[#1a1408]/95 px-4 py-3 text-sm text-amber-100 shadow-2xl backdrop-blur-xl\""
+        },
+        {
+          "line": 23,
+          "attribute": "className",
+          "expression": "\"flex items-start gap-3\""
+        },
+        {
+          "line": 24,
+          "attribute": "size",
+          "expression": "{18}"
+        },
+        {
+          "line": 24,
+          "attribute": "className",
+          "expression": "\"mt-0.5 shrink-0 text-amber-300\""
+        },
+        {
+          "line": 25,
+          "attribute": "className",
+          "expression": "\"min-w-0 flex-1 space-y-1.5\""
+        },
+        {
+          "line": 26,
+          "attribute": "className",
+          "expression": "\"font-medium text-amber-50\""
+        },
+        {
+          "line": 27,
+          "attribute": "className",
+          "expression": "\"space-y-1 text-amber-100/90\""
+        },
+        {
+          "line": 30,
+          "attribute": "className",
+          "expression": "\"font-medium\""
+        },
+        {
+          "line": 34,
+          "attribute": "className",
+          "expression": "\"text-amber-100/70\""
+        },
+        {
+          "line": 43,
+          "attribute": "className",
+          "expression": "\"-mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-amber-200/70 transition hover:bg-white/10 hover:text-amber-50\""
+        },
+        {
+          "line": 45,
+          "attribute": "size",
+          "expression": "{14}"
+        }
+      ]
+    },
+    {
       "path": "apps/web/src/features/music/model/types.ts",
       "utilityLiterals": ["grid-cards", "grid-covers", "mr-popular"],
       "colorLiterals": [],
@@ -78399,99 +78906,79 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 211,
+          "line": 228,
           "attribute": "className",
           "expression": "{`flex items-center gap-3 w-full px-3 py-2.5 text-sm rounded-xl transition-colors cursor-pointer text-left ${\n        variant === 'danger'\n          ? 'text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-500/10'\n          : 'text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'\n      }`}"
         },
         {
-          "line": 217,
+          "line": 234,
           "attribute": "className",
           "expression": "\"shrink-0\""
         },
         {
-          "line": 218,
+          "line": 235,
           "attribute": "className",
           "expression": "\"truncate\""
         },
         {
-          "line": 223,
+          "line": 240,
           "attribute": "className",
           "expression": "\"relative inline-block\""
         },
         {
-          "line": 231,
+          "line": 248,
           "attribute": "className",
           "expression": "\"text-gray-500 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all cursor-pointer\""
         },
         {
-          "line": 233,
+          "line": 250,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 245,
+          "line": 262,
           "attribute": "style",
           "expression": "{{\n              position: 'fixed',\n              top: coords.top,\n              bottom: coords.bottom,\n              right: coords.right,\n              zIndex: resolveOverlayLayer(buttonRef.current, '--eternal-layer-menu', 1000, 10),\n            }}"
         },
         {
-          "line": 252,
+          "line": 269,
           "attribute": "className",
           "expression": "{`w-64 max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto custom-scrollbar glass-modal border border-black/10 dark:border-white/12 rounded-2xl shadow-2xl p-1.5 animate-fadeIn space-y-0.5 text-gray-800 dark:text-gray-200`}"
         },
         {
-          "line": 257,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 257,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 261,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 263,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 268,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
           "line": 274,
           "attribute": "size",
           "expression": "{16}"
         },
         {
           "line": 274,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 278,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 280,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 285,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 291,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 291,
           "attribute": "className",
           "expression": "\"text-sky-500 dark:text-sky-400\""
-        },
-        {
-          "line": 276,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 281,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 283,
-          "attribute": "size",
-          "expression": "{16}"
-        },
-        {
-          "line": 283,
-          "attribute": "className",
-          "expression": "\"text-red-600 dark:text-red-400\""
         },
         {
           "line": 293,
@@ -78499,12 +78986,7 @@
           "expression": "{16}"
         },
         {
-          "line": 293,
-          "attribute": "className",
-          "expression": "\"text-sky-500 dark:text-sky-400\""
-        },
-        {
-          "line": 295,
+          "line": 298,
           "attribute": "size",
           "expression": "{16}"
         },
@@ -78514,9 +78996,19 @@
           "expression": "{16}"
         },
         {
-          "line": 302,
+          "line": 300,
+          "attribute": "className",
+          "expression": "\"text-red-600 dark:text-red-400\""
+        },
+        {
+          "line": 310,
           "attribute": "size",
           "expression": "{16}"
+        },
+        {
+          "line": 310,
+          "attribute": "className",
+          "expression": "\"text-sky-500 dark:text-sky-400\""
         },
         {
           "line": 312,
@@ -78524,12 +79016,27 @@
           "expression": "{16}"
         },
         {
-          "line": 314,
+          "line": 317,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 314,
+          "line": 319,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 329,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 331,
+          "attribute": "size",
+          "expression": "{16}"
+        },
+        {
+          "line": 331,
           "attribute": "className",
           "expression": "\"text-red-600 dark:text-red-400\""
         }
@@ -107407,412 +107914,412 @@
       "colorLiterals": ["#fe2c55"],
       "presentation": [
         {
-          "line": 342,
+          "line": 352,
           "attribute": "className",
           "expression": "{`flex flex-col items-center ${isMobile ? 'gap-3' : 'gap-4 sm:gap-4.5'}`}"
         },
         {
-          "line": 344,
+          "line": 354,
           "attribute": "className",
           "expression": "\"relative mb-0.5 sm:mb-1 flex flex-col items-center\""
         },
         {
-          "line": 348,
+          "line": 358,
           "attribute": "className",
           "expression": "\"block group\""
         },
         {
-          "line": 355,
+          "line": 365,
           "attribute": "size",
           "expression": "\"md\""
         },
         {
-          "line": 356,
+          "line": 366,
           "attribute": "className",
           "expression": "{`w-11 h-11 sm:w-12 sm:h-12 group-hover:scale-105 transition-transform ring-2 ${\n                isMobile ? 'ring-white/80' : 'ring-black/15 dark:ring-white/60'\n              }`}"
         },
         {
-          "line": 365,
+          "line": 375,
           "attribute": "className",
           "expression": "{`absolute -bottom-1.5 left-1/2 -translate-x-1/2 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 z-30 cursor-pointer ${\n                isFollowAnimating\n                  ? 'w-5 h-5 bg-emerald-500 scale-125'\n                  : 'w-5 h-5 bg-[#fe2c55] hover:scale-110 active:scale-95 text-white'\n              }`}"
         },
         {
-          "line": 373,
+          "line": 383,
           "attribute": "className",
           "expression": "\"w-3 h-3 text-white stroke-[3]\""
         },
         {
-          "line": 375,
+          "line": 385,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5 text-white stroke-[3]\""
         },
         {
-          "line": 388,
+          "line": 398,
           "attribute": "className",
           "expression": "\"flex flex-col items-center group cursor-pointer\""
         },
         {
-          "line": 392,
+          "line": 402,
           "attribute": "className",
           "expression": "{`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${\n              reel.isLiked\n                ? 'bg-[#fe2c55]/20 text-[#fe2c55] border border-[#fe2c55]/40'\n                : unselectedBtnClass\n            }`}"
         },
         {
-          "line": 399,
+          "line": 409,
           "attribute": "className",
           "expression": "{`w-6 h-6 transition-transform duration-200 ${\n                reel.isLiked ? 'fill-[#fe2c55] text-[#fe2c55] scale-110' : 'text-current'\n              }`}"
         },
         {
-          "line": 404,
+          "line": 414,
           "attribute": "className",
           "expression": "{countBadgeClass}"
         },
         {
-          "line": 414,
+          "line": 424,
           "attribute": "className",
           "expression": "\"flex flex-col items-center group cursor-pointer\""
         },
         {
-          "line": 418,
+          "line": 428,
           "attribute": "className",
           "expression": "{`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}"
         },
         {
-          "line": 420,
+          "line": 430,
           "attribute": "className",
           "expression": "\"w-6 h-6 text-current fill-current/15\""
         },
         {
-          "line": 422,
+          "line": 432,
           "attribute": "className",
           "expression": "{countBadgeClass}"
         },
         {
-          "line": 434,
+          "line": 444,
           "attribute": "className",
           "expression": "\"flex flex-col items-center group cursor-pointer\""
         },
         {
-          "line": 438,
+          "line": 448,
           "attribute": "className",
           "expression": "{`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all group-hover:scale-110 active:scale-90 shadow-lg ${\n              reel.isSaved\n                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'\n                : unselectedBtnClass\n            }`}"
         },
         {
-          "line": 445,
+          "line": 455,
           "attribute": "className",
           "expression": "{`w-6 h-6 transition-transform duration-200 ${\n                reel.isSaved ? 'fill-amber-400 text-amber-400 scale-110' : 'text-current'\n              }`}"
         },
         {
-          "line": 450,
+          "line": 460,
           "attribute": "className",
           "expression": "{countBadgeClass}"
         },
         {
-          "line": 460,
+          "line": 470,
           "attribute": "className",
           "expression": "\"flex flex-col items-center group cursor-pointer\""
         },
         {
-          "line": 464,
+          "line": 474,
           "attribute": "className",
           "expression": "{`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110 active:scale-90 shadow-lg ${unselectedBtnClass}`}"
         },
         {
-          "line": 466,
+          "line": 476,
           "attribute": "className",
           "expression": "\"w-6 h-6 text-current\""
         },
         {
-          "line": 468,
+          "line": 478,
           "attribute": "className",
           "expression": "{countBadgeClass}"
         },
         {
-          "line": 472,
+          "line": 482,
           "attribute": "className",
           "expression": "\"pt-1.5 flex flex-col items-center\""
         },
         {
-          "line": 474,
+          "line": 484,
           "attribute": "className",
           "expression": "{`w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-zinc-950 border-[3px] ${\n              isMobile ? 'border-zinc-800' : 'border-black/15 dark:border-zinc-800'\n            } p-1 flex items-center justify-center shadow-xl relative overflow-hidden ${\n              isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''\n            }`}"
         },
         {
-          "line": 480,
+          "line": 490,
           "attribute": "className",
           "expression": "\"absolute inset-0 rounded-full border border-zinc-700/40 pointer-events-none\""
         },
         {
-          "line": 481,
+          "line": 491,
           "attribute": "className",
           "expression": "\"absolute inset-1.5 rounded-full border border-zinc-700/30 pointer-events-none\""
         },
         {
-          "line": 486,
+          "line": 496,
           "attribute": "className",
           "expression": "\"w-full h-full rounded-full object-cover\""
         },
         {
-          "line": 489,
+          "line": 499,
           "attribute": "className",
           "expression": "\"w-full h-full rounded-full bg-linear-to-tr from-emerald-500 to-teal-700 flex items-center justify-center\""
         },
         {
-          "line": 490,
+          "line": 500,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5 text-white\""
         },
         {
-          "line": 502,
+          "line": 512,
           "attribute": "className",
           "expression": "\"relative flex flex-row items-end justify-center gap-3 sm:gap-4 md:gap-5 h-full max-h-full w-auto max-w-full mx-auto select-none\""
         },
         {
-          "line": 505,
+          "line": 515,
           "attribute": "className",
           "expression": "\"group/card relative aspect-9/16 h-full max-h-full max-w-[calc(100vw-16px)] sm:max-w-[calc(100vw-120px)] bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-end border border-white/10 shrink-0\""
         },
         {
-          "line": 509,
+          "line": 519,
           "attribute": "className",
           "expression": "{`absolute inset-0 z-0 transition-opacity duration-700 ${\n              isVideoLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'\n            }`}"
         },
         {
-          "line": 516,
+          "line": 526,
           "attribute": "className",
           "expression": "\"w-full h-full object-cover\""
         },
         {
-          "line": 522,
+          "line": 532,
           "attribute": "className",
           "expression": "\"absolute inset-0 z-0\""
         },
         {
-          "line": 526,
+          "line": 536,
           "attribute": "className",
           "expression": "\"absolute inset-0 z-35 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center animate-in fade-in\""
         },
         {
-          "line": 527,
+          "line": 537,
           "attribute": "className",
           "expression": "\"w-12 h-12 text-red-400 mb-3\""
         },
         {
-          "line": 528,
+          "line": 538,
           "attribute": "className",
           "expression": "\"text-white font-bold text-sm mb-1\""
         },
         {
-          "line": 529,
+          "line": 539,
           "attribute": "className",
           "expression": "\"text-zinc-400 text-xs mb-4\""
         },
         {
-          "line": 536,
+          "line": 546,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 px-4 py-2 bg-white/15 hover:bg-white/25 rounded-xl text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer\""
         },
         {
-          "line": 538,
+          "line": 548,
           "attribute": "className",
           "expression": "\"w-4 h-4\""
         },
         {
-          "line": 547,
+          "line": 557,
           "attribute": "className",
           "expression": "\"absolute inset-0 z-10 cursor-pointer\""
         },
         {
-          "line": 561,
+          "line": 571,
           "attribute": "className",
           "expression": "\"absolute inset-0 flex items-center justify-center z-25 pointer-events-none bg-black/15 transition-all\""
         },
         {
-          "line": 568,
+          "line": 578,
           "attribute": "className",
           "expression": "\"w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-black/65 hover:bg-black/85 border border-white/40 flex items-center justify-center text-white shadow-[0_12px_48px_rgba(0,0,0,0.85)] hover:scale-105 active:scale-95 transition-all duration-200 pointer-events-auto cursor-pointer animate-in zoom-in-75 fade-in duration-200 group/play\""
         },
         {
-          "line": 571,
+          "line": 581,
           "attribute": "className",
           "expression": "\"flex items-center justify-center w-full h-full\""
         },
         {
-          "line": 572,
+          "line": 582,
           "attribute": "className",
           "expression": "\"w-10 h-10 sm:w-12 sm:h-12 fill-white text-white drop-shadow-lg group-hover/play:scale-105 transition-transform\""
         },
         {
-          "line": 580,
+          "line": 590,
           "attribute": "className",
           "expression": "\"absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-out fade-out zoom-out-50 duration-500\""
         },
         {
-          "line": 581,
+          "line": 591,
           "attribute": "className",
           "expression": "\"w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-black/65 border border-white/40 flex items-center justify-center text-white shadow-2xl\""
         },
         {
-          "line": 583,
-          "attribute": "className",
-          "expression": "\"w-10 h-10 sm:w-12 sm:h-12 fill-white text-white\""
-        },
-        {
-          "line": 585,
+          "line": 593,
           "attribute": "className",
           "expression": "\"w-10 h-10 sm:w-12 sm:h-12 fill-white text-white\""
         },
         {
           "line": 595,
           "attribute": "className",
-          "expression": "\"absolute top-14 left-1/2 -translate-x-1/2 z-40 bg-black/90 backdrop-blur-xl border border-white/20 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow-2xl animate-in fade-in slide-in-from-top-2 duration-150 flex items-center gap-2 pointer-events-none whitespace-nowrap\""
-        },
-        {
-          "line": 604,
-          "attribute": "className",
-          "expression": "\"absolute z-30 pointer-events-none transform -translate-x-1/2 -translate-y-1/2 animate-bounce\""
+          "expression": "\"w-10 h-10 sm:w-12 sm:h-12 fill-white text-white\""
         },
         {
           "line": 605,
-          "attribute": "style",
-          "expression": "{{ left: heartCoords.x, top: heartCoords.y }}"
-        },
-        {
-          "line": 607,
           "attribute": "className",
-          "expression": "\"w-20 h-20 text-[#fe2c55] fill-[#fe2c55] drop-shadow-lg\""
+          "expression": "\"absolute top-14 left-1/2 -translate-x-1/2 z-40 bg-black/90 backdrop-blur-xl border border-white/20 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow-2xl animate-in fade-in slide-in-from-top-2 duration-150 flex items-center gap-2 pointer-events-none whitespace-nowrap\""
         },
         {
           "line": 614,
           "attribute": "className",
+          "expression": "\"absolute z-30 pointer-events-none transform -translate-x-1/2 -translate-y-1/2 animate-bounce\""
+        },
+        {
+          "line": 615,
+          "attribute": "style",
+          "expression": "{{ left: heartCoords.x, top: heartCoords.y }}"
+        },
+        {
+          "line": 617,
+          "attribute": "className",
+          "expression": "\"w-20 h-20 text-[#fe2c55] fill-[#fe2c55] drop-shadow-lg\""
+        },
+        {
+          "line": 624,
+          "attribute": "className",
           "expression": "{`absolute top-0 inset-x-0 h-24 bg-linear-to-b from-black/60 to-transparent z-20 flex items-start justify-between p-3 sm:p-4 transition-opacity duration-300 ${\n            isVolumeHovered || isOptionsMenuOpen\n              ? 'opacity-100 pointer-events-auto'\n              : 'max-[879px]:opacity-100 min-[880px]:opacity-0 min-[880px]:pointer-events-none min-[880px]:group-hover/card:opacity-100 min-[880px]:group-hover/card:pointer-events-auto'\n          }`}"
         },
         {
-          "line": 622,
+          "line": 632,
           "attribute": "className",
           "expression": "\"flex items-center bg-black/40 backdrop-blur-md rounded-full transition-all duration-200 pointer-events-auto p-1.5 shadow-lg group hover:bg-black/70\""
         },
         {
-          "line": 639,
+          "line": 649,
           "attribute": "className",
           "expression": "\"p-1 rounded-full text-white hover:text-pink-400 transition-colors cursor-pointer\""
         },
         {
-          "line": 643,
+          "line": 653,
           "attribute": "className",
           "expression": "\"w-5 h-5 text-white\""
         },
         {
-          "line": 645,
+          "line": 655,
           "attribute": "className",
           "expression": "\"w-5 h-5 text-white\""
         },
         {
-          "line": 647,
+          "line": 657,
           "attribute": "className",
           "expression": "\"w-5 h-5 text-white\""
         },
         {
-          "line": 651,
+          "line": 661,
           "attribute": "className",
           "expression": "{`overflow-hidden transition-all duration-200 flex items-center ${\n                isVolumeHovered ? 'w-16 sm:w-20 px-2 opacity-100' : 'w-0 px-0 opacity-0'\n              }`}"
         },
         {
-          "line": 671,
+          "line": 681,
           "attribute": "className",
           "expression": "\"w-full h-1 bg-white/30 accent-pink-500 rounded-full cursor-pointer appearance-none\""
         },
         {
-          "line": 738,
+          "line": 751,
           "attribute": "className",
           "expression": "\"absolute top-28 inset-x-4 z-40 rounded-xl bg-black/90 px-4 py-3 text-sm text-white\""
         },
         {
-          "line": 746,
+          "line": 759,
           "attribute": "className",
           "expression": "\"absolute top-28 inset-x-4 z-40 rounded-xl bg-black/90 px-4 py-3 text-sm text-white\""
         },
         {
-          "line": 757,
+          "line": 770,
           "attribute": "className",
           "expression": "\"mt-2 rounded-lg border border-white/30 px-3 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-white\""
         },
         {
-          "line": 765,
+          "line": 778,
           "attribute": "className",
           "expression": "\"absolute bottom-0 inset-x-0 h-48 sm:h-56 bg-linear-to-t from-black/90 via-black/40 to-transparent pointer-events-none z-10\""
         },
         {
-          "line": 768,
+          "line": 781,
           "attribute": "className",
           "expression": "\"relative z-20 flex flex-col p-4 pb-5 pr-14 sm:pr-4 w-full\""
         },
         {
-          "line": 771,
+          "line": 784,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-white/95 text-[11px] font-medium w-fit mb-2 shadow-sm\""
         },
         {
-          "line": 772,
+          "line": 785,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5 rounded-xs bg-white flex items-center justify-center text-black font-black text-[9px] leading-none\""
         },
         {
-          "line": 775,
+          "line": 788,
           "attribute": "className",
           "expression": "\"truncate max-w-[210px]\""
         },
         {
-          "line": 784,
+          "line": 797,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5 mb-1\""
         },
         {
-          "line": 787,
+          "line": 800,
           "attribute": "className",
           "expression": "\"hover:underline truncate drop-shadow tracking-wide\""
         },
         {
-          "line": 792,
+          "line": 805,
           "attribute": "style",
           "expression": "{reel.author.displayNameStyle}"
         },
         {
-          "line": 795,
+          "line": 808,
           "attribute": "className",
           "expression": "\"font-black text-white text-base sm:text-lg\""
         },
         {
-          "line": 799,
+          "line": 812,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-blue-400 fill-blue-400 shrink-0\""
         },
         {
-          "line": 805,
+          "line": 818,
           "attribute": "className",
           "expression": "\"text-white text-xs sm:text-sm leading-relaxed drop-shadow font-normal max-w-[95%]\""
         },
         {
-          "line": 808,
+          "line": 821,
           "attribute": "className",
           "expression": "{isCaptionExpanded ? 'inline' : 'line-clamp-2 inline'}"
         },
         {
-          "line": 819,
+          "line": 832,
           "attribute": "className",
           "expression": "\"ml-1.5 font-bold text-white hover:text-zinc-300 inline-block cursor-pointer underline-offset-2 hover:underline\""
         },
         {
-          "line": 835,
+          "line": 848,
           "attribute": "className",
           "expression": "\"text-[11px] font-medium text-zinc-300 hover:text-white cursor-pointer mt-1 drop-shadow transition-colors block text-left\""
         },
         {
-          "line": 846,
+          "line": 859,
           "attribute": "className",
           "expression": "{`sm:hidden absolute right-2 bottom-5 ${hasPlaybackError ? 'z-40' : 'z-30'} pointer-events-auto`}"
         },
         {
-          "line": 858,
+          "line": 871,
           "attribute": "className",
           "expression": "\"hidden sm:flex flex-col items-center pb-2 z-20 shrink-0 pointer-events-auto\""
         }
@@ -108193,6 +108700,8 @@
     {
       "path": "apps/web/src/features/reels/ui/ReelOptionsMenu.tsx",
       "utilityLiterals": [
+        "[&>svg]:h-4",
+        "[&>svg]:w-4",
         "absolute",
         "active:scale-95",
         "animate-in",
@@ -108299,267 +108808,282 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 81,
+          "line": 90,
           "attribute": "className",
           "expression": "\"relative pointer-events-auto\""
         },
         {
-          "line": 89,
+          "line": 98,
           "attribute": "className",
           "expression": "\"p-2 rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/70 hover:scale-105 active:scale-95 transition-all shadow-lg pointer-events-auto cursor-pointer\""
         },
         {
-          "line": 92,
+          "line": 101,
           "attribute": "className",
           "expression": "\"w-4 h-4 sm:w-5 sm:h-5 text-white\""
         },
         {
-          "line": 99,
+          "line": 108,
           "attribute": "className",
           "expression": "\"pointer-events-auto absolute right-0 top-full mt-2 w-64 glass-modal border border-black/10 dark:border-white/15 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150 text-gray-800 dark:text-gray-200 select-none\""
         },
         {
-          "line": 103,
+          "line": 112,
           "attribute": "className",
           "expression": "\"space-y-0.5\""
         },
         {
-          "line": 108,
+          "line": 117,
           "attribute": "className",
           "expression": "\"w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gray-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer\""
         },
         {
-          "line": 110,
+          "line": 119,
           "attribute": "className",
           "expression": "\"flex items-center gap-2.5\""
         },
         {
-          "line": 111,
+          "line": 120,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-purple-500 dark:text-purple-400\""
         },
         {
-          "line": 114,
+          "line": 123,
           "attribute": "className",
           "expression": "\"flex items-center gap-1 text-gray-400 dark:text-zinc-400\""
         },
         {
-          "line": 115,
+          "line": 124,
           "attribute": "className",
           "expression": "\"text-[11px] font-mono\""
         },
         {
-          "line": 118,
+          "line": 127,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5\""
         },
         {
-          "line": 126,
+          "line": 135,
           "attribute": "className",
           "expression": "\"w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gray-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer\""
         },
         {
-          "line": 128,
+          "line": 137,
           "attribute": "className",
           "expression": "\"flex items-center gap-2.5\""
         },
         {
-          "line": 129,
+          "line": 138,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-blue-500 dark:text-blue-400\""
         },
         {
-          "line": 132,
+          "line": 141,
           "attribute": "className",
           "expression": "\"flex items-center gap-1 text-gray-400 dark:text-zinc-400\""
         },
         {
-          "line": 133,
+          "line": 142,
           "attribute": "className",
           "expression": "\"text-[11px]\""
         },
         {
-          "line": 134,
+          "line": 143,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5\""
         },
         {
-          "line": 145,
+          "line": 154,
           "attribute": "className",
           "expression": "\"w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gray-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer\""
         },
         {
-          "line": 147,
+          "line": 156,
           "attribute": "className",
           "expression": "\"flex items-center gap-2.5\""
         },
         {
-          "line": 148,
+          "line": 157,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-emerald-500 dark:text-emerald-400\""
         },
         {
-          "line": 151,
+          "line": 160,
           "attribute": "className",
           "expression": "\"text-[10px] text-gray-400 dark:text-zinc-500 uppercase font-bold\""
         },
         {
-          "line": 160,
+          "line": 169,
           "attribute": "className",
           "expression": "\"w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gray-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white transition-colors cursor-pointer\""
         },
         {
-          "line": 162,
+          "line": 171,
           "attribute": "className",
           "expression": "\"flex items-center gap-2.5\""
         },
         {
-          "line": 163,
+          "line": 172,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-pink-500 dark:text-pink-400\""
         },
         {
-          "line": 166,
+          "line": 175,
           "attribute": "className",
           "expression": "\"flex items-center gap-1 text-gray-400 dark:text-zinc-400\""
         },
         {
-          "line": 167,
+          "line": 176,
           "attribute": "className",
           "expression": "\"text-[11px]\""
         },
         {
-          "line": 170,
+          "line": 179,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5\""
         },
         {
-          "line": 174,
+          "line": 183,
           "attribute": "className",
           "expression": "\"h-px bg-black/10 dark:bg-white/10 my-1\""
         },
         {
-          "line": 184,
+          "line": 193,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-amber-600 dark:text-amber-300 hover:bg-amber-500/10 transition-colors cursor-pointer\""
         },
         {
-          "line": 186,
+          "line": 195,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-amber-500 dark:text-amber-400\""
         },
         {
-          "line": 197,
+          "line": 206,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer\""
         },
         {
-          "line": 199,
+          "line": 208,
           "attribute": "className",
           "expression": "\"w-4 h-4 text-red-600 dark:text-red-400\""
         },
         {
-          "line": 208,
+          "line": 220,
+          "attribute": "className",
+          "expression": "{`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${\n                    variant === 'danger'\n                      ? 'text-red-600 dark:text-red-400 hover:bg-red-500/10'\n                      : 'text-gray-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'\n                  }`}"
+        },
+        {
+          "line": 226,
+          "attribute": "className",
+          "expression": "\"shrink-0 [&>svg]:h-4 [&>svg]:w-4\""
+        },
+        {
+          "line": 227,
+          "attribute": "className",
+          "expression": "\"truncate\""
+        },
+        {
+          "line": 236,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 px-2 py-1.5 border-b border-black/10 dark:border-white/10 mb-1\""
         },
         {
-          "line": 212,
+          "line": 240,
           "attribute": "className",
           "expression": "\"p-1 rounded-lg text-gray-500 dark:text-zinc-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10\""
         },
         {
-          "line": 214,
+          "line": 242,
           "attribute": "className",
           "expression": "\"w-4 h-4\""
         },
         {
-          "line": 216,
+          "line": 244,
           "attribute": "className",
           "expression": "\"text-xs font-bold text-gray-900 dark:text-white\""
-        },
-        {
-          "line": 220,
-          "attribute": "className",
-          "expression": "\"space-y-0.5\""
-        },
-        {
-          "line": 229,
-          "attribute": "className",
-          "expression": "{`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${\n                      playbackRate === s\n                        ? 'bg-purple-500/20 text-purple-600 dark:text-purple-300 font-bold'\n                        : 'text-gray-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'\n                    }`}"
-        },
-        {
-          "line": 237,
-          "attribute": "className",
-          "expression": "\"w-3.5 h-3.5 text-purple-600 dark:text-purple-400\""
         },
         {
           "line": 248,
           "attribute": "className",
+          "expression": "\"space-y-0.5\""
+        },
+        {
+          "line": 257,
+          "attribute": "className",
+          "expression": "{`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${\n                      playbackRate === s\n                        ? 'bg-purple-500/20 text-purple-600 dark:text-purple-300 font-bold'\n                        : 'text-gray-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'\n                    }`}"
+        },
+        {
+          "line": 265,
+          "attribute": "className",
+          "expression": "\"w-3.5 h-3.5 text-purple-600 dark:text-purple-400\""
+        },
+        {
+          "line": 276,
+          "attribute": "className",
           "expression": "\"flex items-center gap-2 px-2 py-1.5 border-b border-black/10 dark:border-white/10 mb-1\""
         },
         {
-          "line": 252,
+          "line": 280,
           "attribute": "className",
           "expression": "\"p-1 rounded-lg text-gray-500 dark:text-zinc-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10\""
         },
         {
-          "line": 254,
+          "line": 282,
           "attribute": "className",
           "expression": "\"w-4 h-4\""
         },
         {
-          "line": 256,
+          "line": 284,
           "attribute": "className",
           "expression": "\"text-xs font-bold text-gray-900 dark:text-white\""
-        },
-        {
-          "line": 260,
-          "attribute": "className",
-          "expression": "\"space-y-0.5\""
-        },
-        {
-          "line": 269,
-          "attribute": "className",
-          "expression": "{`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${\n                      quality === q\n                        ? 'bg-blue-500/20 text-blue-600 dark:text-blue-300 font-bold'\n                        : 'text-gray-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'\n                    }`}"
-        },
-        {
-          "line": 277,
-          "attribute": "className",
-          "expression": "\"w-3.5 h-3.5 text-blue-600 dark:text-blue-400\""
         },
         {
           "line": 288,
           "attribute": "className",
+          "expression": "\"space-y-0.5\""
+        },
+        {
+          "line": 297,
+          "attribute": "className",
+          "expression": "{`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${\n                      quality === q\n                        ? 'bg-blue-500/20 text-blue-600 dark:text-blue-300 font-bold'\n                        : 'text-gray-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'\n                    }`}"
+        },
+        {
+          "line": 305,
+          "attribute": "className",
+          "expression": "\"w-3.5 h-3.5 text-blue-600 dark:text-blue-400\""
+        },
+        {
+          "line": 316,
+          "attribute": "className",
           "expression": "\"flex items-center gap-2 px-2 py-1.5 border-b border-black/10 dark:border-white/10 mb-1\""
         },
         {
-          "line": 292,
+          "line": 320,
           "attribute": "className",
           "expression": "\"p-1 rounded-lg text-gray-500 dark:text-zinc-400 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10\""
         },
         {
-          "line": 294,
+          "line": 322,
           "attribute": "className",
           "expression": "\"w-4 h-4\""
         },
         {
-          "line": 296,
+          "line": 324,
           "attribute": "className",
           "expression": "\"text-xs font-bold text-gray-900 dark:text-white\""
         },
         {
-          "line": 300,
+          "line": 328,
           "attribute": "className",
           "expression": "\"space-y-0.5 max-h-56 overflow-y-auto\""
         },
         {
-          "line": 309,
+          "line": 337,
           "attribute": "className",
           "expression": "{`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${\n                      subtitleLanguage === lang.id\n                        ? 'bg-pink-500/20 text-pink-600 dark:text-pink-300 font-bold'\n                        : 'text-gray-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-950 dark:hover:text-white'\n                    }`}"
         },
         {
-          "line": 317,
+          "line": 345,
           "attribute": "className",
           "expression": "\"w-3.5 h-3.5 text-pink-600 dark:text-pink-400\""
         }
@@ -132794,6 +133318,85 @@
       ]
     },
     {
+      "path": "apps/web/src/pages/FeatureUnavailable/FeatureUnavailablePage.tsx",
+      "utilityLiterals": [
+        "bg-violet-500",
+        "bg-white/5",
+        "border-white/10",
+        "flex",
+        "flex-col",
+        "font-medium",
+        "font-semibold",
+        "h-12",
+        "h-6",
+        "hover:bg-violet-400",
+        "items-center",
+        "justify-center",
+        "leading-relaxed",
+        "max-w-md",
+        "mb-5",
+        "mt-1",
+        "mt-2",
+        "mt-6",
+        "mx-auto",
+        "px-4",
+        "py-2",
+        "py-24",
+        "rounded-2xl",
+        "rounded-xl",
+        "text-center",
+        "text-slate-400",
+        "text-sm",
+        "text-violet-300",
+        "text-white",
+        "text-xl",
+        "text-xs",
+        "tracking-wider",
+        "transition-colors",
+        "w-12",
+        "w-6",
+        "w-full"
+      ],
+      "colorLiterals": [],
+      "presentation": [
+        {
+          "line": 18,
+          "attribute": "className",
+          "expression": "\"mx-auto flex w-full max-w-md flex-col items-center px-4 py-24 text-center\""
+        },
+        {
+          "line": 20,
+          "attribute": "className",
+          "expression": "\"mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5\""
+        },
+        {
+          "line": 21,
+          "attribute": "className",
+          "expression": "\"h-6 w-6 text-violet-300\""
+        },
+        {
+          "line": 23,
+          "attribute": "className",
+          "expression": "\"text-xs font-medium uppercase tracking-wider text-violet-300\""
+        },
+        {
+          "line": 26,
+          "attribute": "className",
+          "expression": "\"mt-1 text-xl font-semibold text-white\""
+        },
+        {
+          "line": 29,
+          "attribute": "className",
+          "expression": "\"mt-2 text-sm leading-relaxed text-slate-400\""
+        },
+        {
+          "line": 34,
+          "attribute": "className",
+          "expression": "\"mt-6 rounded-xl bg-violet-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300\""
+        }
+      ]
+    },
+    {
       "path": "apps/web/src/pages/Feed/Feed.tsx",
       "utilityLiterals": [
         "animate-fadeIn",
@@ -146350,202 +146953,202 @@
       "colorLiterals": ["#0b0b0c"],
       "presentation": [
         {
-          "line": 35,
+          "line": 41,
           "attribute": "className",
           "expression": "\"w-full\""
         },
         {
-          "line": 36,
+          "line": 42,
           "attribute": "className",
           "expression": "\"h-44 w-full\""
         },
         {
-          "line": 37,
+          "line": 43,
           "attribute": "className",
           "expression": "\"px-6 pb-6 relative\""
         },
         {
-          "line": 38,
+          "line": 44,
           "attribute": "className",
           "expression": "\"absolute -top-16 left-6 w-28 h-28 rounded-full border-4 border-[#0b0b0c]\""
         },
         {
-          "line": 39,
+          "line": 45,
           "attribute": "className",
           "expression": "\"pt-20 flex flex-col gap-2\""
         },
         {
-          "line": 40,
+          "line": 46,
           "attribute": "className",
           "expression": "\"h-6 w-40 rounded\""
         },
         {
-          "line": 41,
+          "line": 47,
           "attribute": "className",
           "expression": "\"h-4 w-24 rounded\""
         },
         {
-          "line": 42,
+          "line": 48,
           "attribute": "className",
           "expression": "\"h-4 w-full max-w-sm rounded mt-2\""
         },
         {
-          "line": 217,
+          "line": 224,
           "attribute": "className",
           "expression": "\"w-full min-h-112.5 flex flex-col items-center justify-center bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] animate-fadeIn\""
         },
         {
-          "line": 218,
+          "line": 225,
           "attribute": "className",
           "expression": "\"text-lg font-bold text-white mb-2\""
         },
         {
-          "line": 219,
+          "line": 226,
           "attribute": "className",
           "expression": "\"text-xs text-gray-500 max-w-xs mb-6\""
         },
         {
-          "line": 224,
+          "line": 231,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 bg-white/7 hover:bg-white/12 border border-white/8 text-white font-medium text-xs px-5 py-3 rounded-xl transition-all duration-200\""
         },
         {
-          "line": 234,
+          "line": 241,
           "attribute": "className",
           "expression": "\"w-full flex justify-center gap-6 xl:gap-8 animate-fadeIn\""
         },
         {
-          "line": 235,
+          "line": 242,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl flex flex-col\""
         },
         {
-          "line": 236,
+          "line": 243,
           "attribute": "className",
           "expression": "\"bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.6)] mb-6\""
         },
         {
-          "line": 246,
+          "line": 253,
           "attribute": "className",
           "expression": "\"w-full min-h-112.5 flex flex-col items-center justify-center bg-white/2 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] animate-fadeIn\""
         },
         {
-          "line": 252,
+          "line": 259,
           "attribute": "className",
           "expression": "\"relative mb-6 flex items-center justify-center\""
         },
         {
-          "line": 253,
+          "line": 260,
           "attribute": "className",
           "expression": "\"absolute inset-0 rounded-full bg-red-500/20 blur-xl animate-pulse motion-reduce:animate-none w-24 h-24\""
         },
         {
-          "line": 254,
+          "line": 261,
           "attribute": "className",
           "expression": "\"relative w-20 h-20 flex items-center justify-center bg-[#0b0b0c] border border-red-500/30 rounded-2xl animate-bounce motion-reduce:animate-none shadow-2xl\""
         },
         {
-          "line": 257,
+          "line": 264,
           "attribute": "fill",
           "expression": "\"none\""
         },
         {
-          "line": 258,
+          "line": 265,
           "attribute": "viewBox",
           "expression": "\"0 0 24 24\""
         },
         {
-          "line": 259,
+          "line": 266,
           "attribute": "strokeWidth",
           "expression": "{1.5}"
         },
         {
-          "line": 260,
+          "line": 267,
           "attribute": "stroke",
           "expression": "\"currentColor\""
         },
         {
-          "line": 261,
+          "line": 268,
           "attribute": "className",
           "expression": "\"w-10 h-10 text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]\""
         },
         {
-          "line": 264,
+          "line": 271,
           "attribute": "strokeLinecap",
           "expression": "\"round\""
         },
         {
-          "line": 265,
+          "line": 272,
           "attribute": "strokeLinejoin",
           "expression": "\"round\""
         },
         {
-          "line": 272,
+          "line": 279,
           "attribute": "className",
           "expression": "\"text-base font-medium text-red-400/90 tracking-wide mb-1\""
         },
         {
-          "line": 275,
+          "line": 282,
           "attribute": "className",
           "expression": "\"text-xs text-gray-500 max-w-xs mb-6\""
         },
         {
-          "line": 281,
+          "line": 288,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 bg-white/7 hover:bg-white/12 border border-white/8 text-white font-medium text-xs px-5 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg\""
         },
         {
-          "line": 295,
+          "line": 302,
           "attribute": "className",
           "expression": "\"w-full flex justify-center gap-6 xl:gap-8 animate-fadeIn\""
         },
         {
-          "line": 297,
+          "line": 304,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl flex flex-col transition-all duration-300 ease-in-out\""
         },
         {
-          "line": 318,
+          "line": 325,
           "attribute": "className",
           "expression": "\"mb-6\""
         },
         {
-          "line": 322,
+          "line": 329,
           "attribute": "className",
           "expression": "{`border rounded-[2.5rem] overflow-hidden shadow-[0_16px_50px_rgba(0,0,0,0.6)] transition-all duration-300 relative ${\n              profileTheme ? 'border-white/15' : 'glass-card border-white/5'\n            }`}"
         },
         {
-          "line": 325,
+          "line": 332,
           "attribute": "style",
           "expression": "{\n              profileTheme\n                ? {\n                    backgroundColor: profileTheme.accent,\n                    backgroundImage: `linear-gradient(180deg, ${profileTheme.primary} 0%, ${profileTheme.accent} 100%)`,\n                    backgroundRepeat: 'no-repeat',\n                    backgroundSize: '100% 100%',\n                  }\n                : undefined\n            }"
         },
         {
-          "line": 366,
+          "line": 373,
           "attribute": "className",
           "expression": "\"px-6 pt-2 lg:hidden relative z-20\""
         },
         {
-          "line": 390,
+          "line": 398,
           "attribute": "className",
           "expression": "\"scroll-mt-24\""
         },
         {
-          "line": 396,
+          "line": 404,
           "attribute": "className",
           "expression": "\"mb-4\""
         },
         {
-          "line": 407,
+          "line": 415,
           "attribute": "className",
           "expression": "\"space-y-8\""
         },
         {
-          "line": 425,
+          "line": 439,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center py-20 text-center border border-dashed border-white/5 rounded-4xl bg-white/1\""
         },
         {
-          "line": 426,
+          "line": 440,
           "attribute": "className",
           "expression": "\"text-gray-500 font-medium text-base\""
         }
@@ -146685,202 +147288,202 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 306,
+          "line": 317,
           "attribute": "className",
           "expression": "\"relative w-full h-full flex justify-center bg-transparent overflow-hidden select-none\""
         },
         {
-          "line": 308,
+          "line": 319,
           "attribute": "className",
           "expression": "\"sr-only\""
         },
         {
-          "line": 336,
+          "line": 347,
           "attribute": "className",
           "expression": "\"fixed top-3 right-3 sm:top-4 sm:right-4 md:top-auto md:bottom-8 md:right-8 z-40 flex items-center gap-2 p-2.5 sm:px-5 sm:py-3 rounded-full bg-linear-to-r from-pink-600 via-purple-600 to-indigo-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:opacity-90 active:scale-95 transition-all group backdrop-blur-sm cursor-pointer\""
         },
         {
-          "line": 339,
+          "line": 350,
           "attribute": "className",
           "expression": "\"w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-300\""
         },
         {
-          "line": 340,
+          "line": 351,
           "attribute": "className",
           "expression": "\"hidden sm:inline\""
         },
         {
-          "line": 344,
+          "line": 355,
           "attribute": "className",
           "expression": "\"hidden min-[880px]:flex flex-col gap-3 fixed right-5 lg:right-8 top-1/2 -translate-y-1/2 z-30 pointer-events-auto\""
         },
         {
-          "line": 351,
+          "line": 362,
           "attribute": "className",
           "expression": "{`w-12 h-12 rounded-full glass-modal border border-black/10 dark:border-white/15 text-gray-800 dark:text-white shadow-xl backdrop-blur-2xl flex items-center justify-center transition-all ${\n            activeReelIndex === 0\n              ? 'opacity-25 cursor-not-allowed'\n              : 'hover:scale-110 active:scale-90 hover:bg-black/10 dark:hover:bg-white/20 cursor-pointer shadow-purple-500/10'\n          }`}"
         },
         {
-          "line": 357,
+          "line": 368,
           "attribute": "className",
           "expression": "\"w-6 h-6\""
         },
         {
-          "line": 366,
+          "line": 377,
           "attribute": "className",
           "expression": "{`w-12 h-12 rounded-full glass-modal border border-black/10 dark:border-white/15 text-gray-800 dark:text-white shadow-xl backdrop-blur-2xl flex items-center justify-center transition-all ${\n            activeReelIndex >= reels.length - 1\n              ? 'opacity-25 cursor-not-allowed'\n              : 'hover:scale-110 active:scale-90 hover:bg-black/10 dark:hover:bg-white/20 cursor-pointer shadow-purple-500/10'\n          }`}"
         },
         {
-          "line": 372,
+          "line": 383,
           "attribute": "className",
           "expression": "\"w-6 h-6\""
         },
         {
-          "line": 381,
+          "line": 392,
           "attribute": "className",
           "expression": "\"relative h-full aspect-9/16 max-w-full overflow-hidden rounded-2xl\""
         },
         {
-          "line": 383,
+          "line": 394,
           "attribute": "className",
           "expression": "\"sr-only\""
         },
         {
-          "line": 384,
+          "line": 395,
           "attribute": "className",
           "expression": "\"absolute inset-0 h-full w-full rounded-2xl\""
         },
         {
-          "line": 385,
+          "line": 396,
           "attribute": "className",
           "expression": "\"absolute bottom-8 left-5 right-5 space-y-4\""
         },
         {
-          "line": 386,
+          "line": 397,
           "attribute": "className",
           "expression": "\"flex items-center gap-3\""
         },
         {
-          "line": 387,
+          "line": 398,
           "attribute": "className",
           "expression": "\"h-10 w-10 rounded-full\""
         },
         {
-          "line": 388,
+          "line": 399,
           "attribute": "className",
           "expression": "\"h-4 w-32 rounded-md\""
         },
         {
-          "line": 390,
+          "line": 401,
           "attribute": "className",
           "expression": "\"h-3 w-3/4 rounded-md\""
         },
         {
-          "line": 391,
+          "line": 402,
           "attribute": "className",
           "expression": "\"h-3 w-1/2 rounded-md\""
         },
         {
-          "line": 395,
+          "line": 406,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center h-full gap-3 text-zinc-400\""
         },
         {
-          "line": 396,
+          "line": 407,
           "attribute": "className",
           "expression": "\"text-base text-red-400\""
         },
         {
-          "line": 399,
+          "line": 410,
           "attribute": "className",
           "expression": "\"px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-xl text-sm font-medium transition-colors cursor-pointer\""
         },
         {
-          "line": 406,
+          "line": 417,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center h-full text-center px-4 max-w-sm\""
         },
         {
-          "line": 407,
+          "line": 418,
           "attribute": "className",
           "expression": "\"w-20 h-20 rounded-3xl bg-linear-to-tr from-pink-500/20 to-purple-500/20 border border-pink-500/30 flex items-center justify-center mb-6 shadow-xl\""
         },
         {
-          "line": 408,
+          "line": 419,
           "attribute": "className",
           "expression": "\"w-10 h-10 text-pink-500\""
         },
         {
-          "line": 410,
+          "line": 421,
           "attribute": "className",
           "expression": "\"text-2xl font-black text-white tracking-tight flex items-center gap-2\""
         },
         {
-          "line": 411,
+          "line": 422,
           "attribute": "className",
           "expression": "\"w-5 h-5 text-amber-400\""
         },
         {
-          "line": 413,
+          "line": 424,
           "attribute": "className",
           "expression": "\"text-zinc-400 text-sm mt-2 leading-relaxed\""
         },
         {
-          "line": 418,
+          "line": 429,
           "attribute": "className",
           "expression": "\"mt-6 px-6 py-3 rounded-2xl bg-linear-to-r from-pink-600 to-indigo-600 text-white font-bold text-sm shadow-lg hover:from-pink-500 hover:to-indigo-500 transition-all flex items-center gap-2 cursor-pointer\""
         },
         {
-          "line": 420,
+          "line": 431,
           "attribute": "className",
           "expression": "\"w-4 h-4\""
         },
         {
-          "line": 430,
+          "line": 441,
           "attribute": "className",
           "expression": "\"w-full h-full overflow-y-auto snap-y snap-mandatory scrollbar-none flex flex-col items-center py-0 gap-0\""
         },
         {
-          "line": 431,
+          "line": 442,
           "attribute": "style",
           "expression": "{{ scrollbarWidth: 'none', msOverflowStyle: 'none', overflowAnchor: 'none' }}"
         },
         {
-          "line": 436,
+          "line": 447,
           "attribute": "className",
           "expression": "\"w-full shrink-0\""
         },
         {
-          "line": 437,
+          "line": 448,
           "attribute": "style",
           "expression": "{{ height: windowStart * reelHeight }}"
         },
         {
-          "line": 453,
+          "line": 464,
           "attribute": "className",
           "expression": "\"w-full flex items-center justify-center snap-center snap-always shrink-0 py-2 sm:py-3\""
         },
         {
-          "line": 454,
+          "line": 465,
           "attribute": "style",
           "expression": "{{ height: reelHeight }}"
         },
         {
-          "line": 477,
+          "line": 489,
           "attribute": "className",
           "expression": "\"w-full shrink-0\""
         },
         {
-          "line": 478,
+          "line": 490,
           "attribute": "style",
           "expression": "{{ height: (reels.length - windowEnd) * reelHeight }}"
         },
         {
-          "line": 482,
+          "line": 494,
           "attribute": "className",
           "expression": "\"flex justify-center py-6\""
         },
         {
-          "line": 483,
+          "line": 495,
           "attribute": "className",
           "expression": "\"w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin\""
         }
@@ -182491,72 +183094,72 @@
       "colorLiterals": [],
       "presentation": [
         {
-          "line": 70,
+          "line": 75,
           "attribute": "className",
           "expression": "{`flex overflow-x-auto tabs-scrollbar ${hasProfileTheme ? 'bg-black/35 backdrop-blur-xl border-t border-white/10' : 'border-t border-black/10 dark:border-white/5'}`}"
         },
         {
-          "line": 76,
+          "line": 81,
           "attribute": "className",
           "expression": "{`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(\n          'posts',\n        )}`}"
         },
         {
-          "line": 80,
+          "line": 85,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 82,
+          "line": 87,
           "attribute": "className",
           "expression": "{indicatorClass}"
         },
         {
-          "line": 89,
+          "line": 94,
           "attribute": "className",
           "expression": "{`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(\n          'reposts',\n        )}`}"
         },
         {
-          "line": 93,
+          "line": 98,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 95,
+          "line": 100,
           "attribute": "className",
           "expression": "{indicatorClass}"
-        },
-        {
-          "line": 102,
-          "attribute": "className",
-          "expression": "{`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(\n          'reels',\n        )}`}"
-        },
-        {
-          "line": 106,
-          "attribute": "size",
-          "expression": "{15}"
         },
         {
           "line": 108,
           "attribute": "className",
-          "expression": "{indicatorClass}"
+          "expression": "{`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(\n            'reels',\n          )}`}"
         },
         {
-          "line": 116,
-          "attribute": "className",
-          "expression": "{`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(\n            'saved',\n          )}`}"
-        },
-        {
-          "line": 121,
+          "line": 112,
           "attribute": "size",
           "expression": "{15}"
         },
         {
-          "line": 122,
+          "line": 114,
+          "attribute": "className",
+          "expression": "{indicatorClass}"
+        },
+        {
+          "line": 123,
+          "attribute": "className",
+          "expression": "{`flex-1 shrink-0 whitespace-nowrap py-4 cursor-pointer text-center text-sm relative flex items-center justify-center gap-2 transition-colors ${getTabButtonClass(\n            'saved',\n          )}`}"
+        },
+        {
+          "line": 128,
+          "attribute": "size",
+          "expression": "{15}"
+        },
+        {
+          "line": 129,
           "attribute": "className",
           "expression": "{\n              activeTab === 'saved'\n                ? hasProfileTheme\n                  ? 'fill-white'\n                  : 'fill-gray-900 dark:fill-white'\n                : ''\n            }"
         },
         {
-          "line": 131,
+          "line": 138,
           "attribute": "className",
           "expression": "{indicatorClass}"
         }
@@ -187878,442 +188481,442 @@
       ],
       "presentation": [
         {
-          "line": 463,
+          "line": 464,
           "attribute": "className",
           "expression": "\"fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-md p-0 sm:p-3 md:p-6 animate-fadeIn\""
         },
         {
-          "line": 469,
+          "line": 470,
           "attribute": "className",
           "expression": "\"fixed top-4 right-4 text-gray-300 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors z-50 cursor-pointer hidden md:flex items-center justify-center shadow-lg\""
         },
         {
-          "line": 472,
+          "line": 473,
           "attribute": "size",
           "expression": "{24}"
         },
         {
-          "line": 477,
+          "line": 478,
           "attribute": "className",
           "expression": "\"w-full max-w-[1240px] h-[92vh] max-h-[920px] min-h-[560px] flex flex-col md:flex-row glass-modal border-t md:border border-black/10 dark:border-white/[0.12] rounded-t-3xl md:rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.7)] overflow-hidden animate-slideUp relative text-gray-900 dark:text-white\""
         },
         {
-          "line": 481,
+          "line": 482,
           "attribute": "className",
           "expression": "\"md:hidden pt-3 pb-1 flex justify-center shrink-0 bg-transparent\""
         },
         {
-          "line": 482,
+          "line": 483,
           "attribute": "className",
           "expression": "\"w-12 h-1.5 bg-black/20 dark:bg-white/20 rounded-full\""
         },
         {
-          "line": 489,
+          "line": 490,
           "attribute": "className",
           "expression": "\"w-full md:w-[56%] lg:w-[58%] h-[280px] sm:h-[360px] md:h-full flex flex-col bg-black md:bg-[#06070a] border-b md:border-b-0 md:border-r border-white/[0.08] relative overflow-hidden shrink-0 select-none group\""
         },
         {
-          "line": 494,
+          "line": 495,
           "attribute": "className",
           "expression": "\"absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-popIn\""
         },
         {
-          "line": 496,
+          "line": 497,
           "attribute": "size",
           "expression": "{88}"
         },
         {
-          "line": 497,
+          "line": 498,
           "attribute": "className",
           "expression": "\"fill-[#ec4899] text-[#ec4899] drop-shadow-[0_0_30px_rgba(236,72,153,0.9)]\""
         },
         {
-          "line": 504,
+          "line": 505,
           "attribute": "className",
           "expression": "\"relative w-full h-full flex items-center justify-center bg-black/90\""
         },
         {
-          "line": 508,
+          "line": 509,
           "attribute": "className",
           "expression": "{`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${\n                    i === carouselIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'\n                  }`}"
         },
         {
-          "line": 513,
+          "line": 514,
           "attribute": "className",
           "expression": "\"w-full h-full flex items-center justify-center\""
         },
         {
-          "line": 524,
+          "line": 525,
           "attribute": "className",
           "expression": "\"w-full h-full object-contain\""
         },
         {
-          "line": 539,
+          "line": 540,
           "attribute": "className",
           "expression": "\"absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-lg\""
         },
         {
-          "line": 542,
+          "line": 543,
           "attribute": "size",
           "expression": "{20}"
         },
         {
-          "line": 550,
+          "line": 551,
           "attribute": "className",
           "expression": "\"absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-lg\""
         },
         {
-          "line": 553,
+          "line": 554,
           "attribute": "size",
           "expression": "{20}"
         },
         {
-          "line": 556,
+          "line": 557,
           "attribute": "className",
           "expression": "\"absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10\""
         },
         {
-          "line": 565,
+          "line": 566,
           "attribute": "className",
           "expression": "{`h-1.5 rounded-full transition-all cursor-pointer ${\n                          i === carouselIndex ? 'bg-white w-5' : 'bg-white/40 w-1.5'\n                        }`}"
         },
         {
-          "line": 576,
+          "line": 577,
           "attribute": "className",
           "expression": "\"relative w-full h-full flex flex-col justify-center items-center p-6 sm:p-10 bg-gradient-to-br from-[#121324] via-[#090a12] to-[#18112a] text-center overflow-y-auto\""
         },
         {
-          "line": 577,
+          "line": 578,
           "attribute": "className",
           "expression": "\"absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(147,51,234,0.25),rgba(255,255,255,0))]\""
         },
         {
-          "line": 579,
+          "line": 580,
           "attribute": "className",
           "expression": "\"relative z-10 max-w-lg mx-auto flex flex-col items-center gap-4\""
         },
         {
-          "line": 586,
+          "line": 587,
           "attribute": "size",
           "expression": "\"lg\""
         },
         {
-          "line": 594,
+          "line": 595,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5\""
         },
         {
-          "line": 602,
+          "line": 603,
           "attribute": "size",
           "expression": "\"md\""
         },
         {
-          "line": 606,
+          "line": 607,
           "attribute": "className",
           "expression": "\"text-gray-100 text-base sm:text-lg font-normal leading-relaxed break-words [overflow-wrap:anywhere] max-h-64 overflow-y-auto px-2\""
         },
         {
-          "line": 611,
+          "line": 612,
           "attribute": "className",
           "expression": "\"w-full max-w-md mt-2\""
         },
         {
-          "line": 617,
+          "line": 618,
           "attribute": "className",
           "expression": "\"w-full max-w-md mt-2 text-left\""
         },
         {
-          "line": 634,
+          "line": 635,
           "attribute": "className",
           "expression": "\"w-full md:w-[44%] lg:w-[42%] flex flex-col flex-1 h-full glass-panel border-t md:border-t-0 md:border-l border-black/10 dark:border-white/[0.08] relative min-w-0 overflow-hidden text-gray-900 dark:text-white\""
         },
         {
-          "line": 636,
+          "line": 637,
           "attribute": "className",
           "expression": "\"flex items-center justify-between px-4 py-3 border-b border-black/10 dark:border-white/[0.08] bg-transparent shrink-0\""
         },
         {
-          "line": 637,
+          "line": 638,
           "attribute": "className",
           "expression": "\"flex items-center gap-3 min-w-0\""
         },
         {
-          "line": 641,
+          "line": 642,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 649,
+          "line": 650,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 min-w-0\""
         },
         {
-          "line": 653,
+          "line": 654,
           "attribute": "className",
           "expression": "\"hover:underline inline-flex items-center min-w-0\""
         },
         {
-          "line": 662,
+          "line": 663,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 669,
+          "line": 670,
           "attribute": "className",
           "expression": "\"text-gray-500 text-xs select-none\""
         },
         {
-          "line": 679,
+          "line": 680,
           "attribute": "className",
           "expression": "\"flex items-center gap-1\""
         },
         {
-          "line": 696,
+          "line": 706,
           "attribute": "className",
           "expression": "\"text-gray-400 hover:text-gray-900 dark:hover:text-white p-1 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer md:hidden\""
         },
         {
-          "line": 699,
+          "line": 709,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 717,
+          "line": 727,
           "attribute": "className",
           "expression": "\"flex-1 overflow-y-auto px-4 py-3.5 space-y-4 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-black/10 dark:[&::-webkit-scrollbar-thumb]:bg-white/10 [&::-webkit-scrollbar-thumb]:rounded-full\""
         },
         {
-          "line": 720,
+          "line": 730,
           "attribute": "className",
           "expression": "\"flex gap-3 items-start pb-3.5 border-b border-black/10 dark:border-white/[0.06]\""
         },
         {
-          "line": 722,
+          "line": 732,
           "attribute": "className",
           "expression": "\"shrink-0 pt-0.5\""
         },
         {
-          "line": 724,
+          "line": 734,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 731,
+          "line": 741,
           "attribute": "className",
           "expression": "\"flex-1 min-w-0\""
         },
         {
-          "line": 732,
+          "line": 742,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5 flex-wrap\""
         },
         {
-          "line": 736,
+          "line": 746,
           "attribute": "className",
           "expression": "\"hover:underline inline-flex items-center\""
         },
         {
-          "line": 745,
+          "line": 755,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 749,
+          "line": 759,
           "attribute": "className",
           "expression": "\"text-[11px] text-gray-500 dark:text-gray-400 font-normal\""
         },
         {
-          "line": 754,
+          "line": 764,
           "attribute": "className",
           "expression": "\"text-gray-800 dark:text-gray-200 text-sm mt-1 leading-relaxed break-words [overflow-wrap:anywhere]\""
         },
         {
-          "line": 761,
+          "line": 771,
           "attribute": "className",
           "expression": "\"space-y-3\""
         },
         {
-          "line": 763,
+          "line": 773,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center py-12 gap-2 text-gray-500\""
         },
         {
-          "line": 764,
+          "line": 774,
           "attribute": "className",
           "expression": "\"w-6 h-6 animate-spin rounded-full border-2 border-purple-500 border-t-transparent\""
         },
         {
-          "line": 765,
+          "line": 775,
           "attribute": "className",
           "expression": "\"text-xs\""
         },
         {
-          "line": 768,
+          "line": 778,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center py-10 px-4 text-center rounded-2xl bg-red-500/[0.04] border border-red-500/20\""
         },
         {
-          "line": 769,
+          "line": 779,
           "attribute": "className",
           "expression": "\"text-red-400 text-xs font-semibold\""
         },
         {
-          "line": 770,
+          "line": 780,
           "attribute": "className",
           "expression": "\"text-gray-500 text-[11px] mt-1\""
         },
         {
-          "line": 776,
+          "line": 786,
           "attribute": "className",
           "expression": "\"mt-3 px-3 py-1 text-xs font-medium text-purple-300 bg-purple-500/20 hover:bg-purple-500/30 rounded-xl border border-purple-500/30 transition-colors cursor-pointer\""
         },
         {
-          "line": 784,
+          "line": 794,
           "attribute": "style",
           "expression": "{{\n                      height: `${commentVirtualizer.getTotalSize()}px`,\n                      width: '100%',\n                      position: 'relative',\n                    }}"
         },
         {
-          "line": 798,
+          "line": 808,
           "attribute": "style",
           "expression": "{{\n                            position: 'absolute',\n                            top: 0,\n                            left: 0,\n                            width: '100%',\n                            transform: `translateY(${virtualItem.start}px)`,\n                            paddingBottom: '12px',\n                          }}"
         },
         {
-          "line": 831,
+          "line": 852,
           "attribute": "className",
           "expression": "\"flex justify-center py-3\""
         },
         {
-          "line": 832,
+          "line": 853,
           "attribute": "className",
           "expression": "\"w-5 h-5 animate-spin rounded-full border-2 border-purple-500 border-t-transparent\""
         },
         {
-          "line": 838,
+          "line": 859,
           "attribute": "className",
           "expression": "\"flex flex-col items-center justify-center py-10 px-4 text-center rounded-2xl bg-black/[0.02] dark:bg-white/[0.01] border border-black/10 dark:border-white/[0.04]\""
         },
         {
-          "line": 839,
+          "line": 860,
           "attribute": "className",
           "expression": "\"w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 mb-3 shadow-[0_0_20px_rgba(168,85,247,0.15)]\""
         },
         {
-          "line": 840,
+          "line": 861,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 842,
+          "line": 863,
           "attribute": "className",
           "expression": "\"text-gray-900 dark:text-white font-bold text-sm\""
         },
         {
-          "line": 845,
+          "line": 866,
           "attribute": "className",
           "expression": "\"text-gray-500 dark:text-gray-400 text-xs mt-1 max-w-xs\""
         },
         {
-          "line": 849,
+          "line": 870,
           "attribute": "className",
           "expression": "\"flex items-center justify-center gap-1.5 flex-wrap mt-4 max-w-sm\""
         },
         {
-          "line": 859,
+          "line": 880,
           "attribute": "className",
           "expression": "\"px-2.5 py-1 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.1] border border-black/10 dark:border-white/[0.08] hover:border-purple-500/30 text-base transition-all transform active:scale-95 cursor-pointer shadow-sm\""
         },
         {
-          "line": 871,
+          "line": 892,
           "attribute": "className",
           "expression": "\"px-4 py-2.5 border-t border-black/10 dark:border-white/[0.08] bg-transparent shrink-0 flex flex-col gap-1.5\""
         },
         {
-          "line": 872,
+          "line": 893,
           "attribute": "className",
           "expression": "\"flex items-center justify-between\""
         },
         {
-          "line": 873,
+          "line": 894,
           "attribute": "className",
           "expression": "\"flex items-center gap-4\""
         },
         {
-          "line": 878,
+          "line": 899,
           "attribute": "className",
           "expression": "{`p-1 -ml-1 cursor-pointer transition-transform duration-200 active:scale-125 ${\n                    activePostForComments.isLiked\n                      ? 'text-[#ec4899]'\n                      : 'text-gray-500 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white'\n                  }`}"
         },
         {
-          "line": 886,
+          "line": 907,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 887,
+          "line": 908,
           "attribute": "fill",
           "expression": "{activePostForComments.isLiked ? 'currentColor' : 'none'}"
         },
         {
-          "line": 888,
+          "line": 909,
           "attribute": "className",
           "expression": "{`transition-transform duration-200 ${\n                      isLikePopping ? 'scale-125 animate-pulse' : ''\n                    }`}"
         },
         {
-          "line": 898,
+          "line": 919,
           "attribute": "className",
           "expression": "{`p-1 cursor-pointer transition-colors duration-200 ${\n                    activePostForComments.isReposted\n                      ? 'text-green-500 dark:text-green-400'\n                      : 'text-gray-500 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white'\n                  }`}"
         },
         {
-          "line": 906,
+          "line": 927,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 907,
+          "line": 928,
           "attribute": "className",
           "expression": "{`transition-all duration-300 ${\n                      isRepostSpinning\n                        ? 'rotate-180 scale-125 text-green-500 dark:text-green-400'\n                        : ''\n                    }`}"
         },
         {
-          "line": 919,
+          "line": 940,
           "attribute": "className",
           "expression": "\"p-1 text-gray-500 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white cursor-pointer transition-transform duration-200 active:scale-125\""
         },
         {
-          "line": 922,
+          "line": 943,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 930,
+          "line": 951,
           "attribute": "className",
           "expression": "\"p-1 text-gray-500 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white cursor-pointer transition-transform duration-200 active:scale-125\""
         },
         {
-          "line": 934,
+          "line": 955,
           "attribute": "size",
           "expression": "{22}"
         },
         {
-          "line": 935,
+          "line": 956,
           "attribute": "className",
           "expression": "{\n                    activePostForComments.isSaved\n                      ? 'fill-current text-gray-900 dark:text-white'\n                      : ''\n                  }"
         },
         {
-          "line": 945,
+          "line": 966,
           "attribute": "className",
           "expression": "\"flex flex-col text-xs\""
         },
         {
-          "line": 947,
+          "line": 968,
           "attribute": "className",
           "expression": "\"font-semibold text-gray-900 dark:text-white\""
         },
         {
-          "line": 952,
+          "line": 973,
           "attribute": "className",
           "expression": "\"text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider mt-0.5\""
         },
         {
-          "line": 960,
+          "line": 981,
           "attribute": "className",
           "expression": "\"p-4 bg-black/[0.02] dark:bg-white/[0.02] border-t border-black/10 dark:border-white/[0.06] text-center text-xs font-medium text-gray-500 dark:text-gray-400 select-none\""
         }
@@ -195993,227 +196596,227 @@
       "colorLiterals": ["#1c1c20"],
       "presentation": [
         {
-          "line": 217,
+          "line": 218,
           "attribute": "style",
           "expression": "{{\n        // Virtual rows must expose their real height to the list's measurement owner.\n        contentVisibility: isVirtualized || isMenuOpen || isPopoverOpen ? 'visible' : 'auto',\n        containIntrinsicSize: isVirtualized ? undefined : 'auto 600px',\n        contain: isVirtualized && !isMenuOpen && !isPopoverOpen ? 'layout style paint' : undefined,\n      }}"
         },
         {
-          "line": 223,
+          "line": 224,
           "attribute": "className",
           "expression": "{`glass-card border border-white/5 rounded-3xl shadow-lg flex flex-col gap-3 transition-all duration-300 ease-out scroll-mt-20 relative ${\n        isCollapsing\n          ? 'max-h-0 opacity-0 py-0 -my-2 border-0 pointer-events-none scale-95 overflow-hidden'\n          : 'max-h-[3000px] opacity-100 p-3 sm:p-5 hover:border-white/20'\n      }`}"
         },
         {
-          "line": 230,
+          "line": 231,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5 text-xs text-purple-400 font-semibold mb-0.5 animate-fadeIn\""
         },
         {
-          "line": 232,
+          "line": 233,
           "attribute": "size",
           "expression": "{13}"
         },
         {
-          "line": 233,
+          "line": 234,
           "attribute": "className",
           "expression": "\"text-purple-400 fill-purple-400/20 drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]\""
         },
         {
-          "line": 240,
+          "line": 241,
           "attribute": "className",
           "expression": "\"flex items-center gap-2 text-xs text-gray-500 font-medium pl-10\""
         },
         {
-          "line": 241,
+          "line": 242,
           "attribute": "size",
           "expression": "{12}"
         },
         {
-          "line": 245,
+          "line": 246,
           "attribute": "className",
           "expression": "\"flex gap-2 sm:gap-4 items-start\""
         },
         {
-          "line": 249,
+          "line": 250,
           "attribute": "size",
           "expression": "\"md\""
         },
         {
-          "line": 257,
+          "line": 258,
           "attribute": "className",
           "expression": "\"flex flex-col flex-1 gap-1 min-w-0\""
         },
         {
-          "line": 258,
+          "line": 259,
           "attribute": "className",
           "expression": "\"flex items-center justify-between gap-2\""
         },
         {
-          "line": 259,
+          "line": 260,
           "attribute": "className",
           "expression": "\"flex flex-wrap items-center gap-2 min-w-0 flex-1\""
         },
         {
-          "line": 260,
+          "line": 261,
           "attribute": "className",
           "expression": "\"flex items-center gap-1.5 min-w-0 max-w-full\""
         },
         {
-          "line": 261,
+          "line": 262,
           "attribute": "className",
           "expression": "\"min-w-0 max-w-full\""
         },
         {
-          "line": 264,
+          "line": 265,
           "attribute": "className",
           "expression": "\"hover:underline font-semibold text-sm text-gray-900 dark:text-white truncate block max-w-full\""
         },
         {
-          "line": 272,
+          "line": 273,
           "attribute": "className",
           "expression": "\"inline-flex items-center\""
         },
         {
-          "line": 280,
+          "line": 281,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 281,
+          "line": 282,
           "attribute": "className",
           "expression": "\"self-center\""
         },
         {
-          "line": 284,
+          "line": 285,
           "attribute": "className",
           "expression": "\"text-xs text-gray-400 inline-flex items-center gap-1 min-w-0\""
         },
         {
-          "line": 285,
+          "line": 286,
           "attribute": "className",
           "expression": "\"break-all\""
         },
         {
-          "line": 290,
+          "line": 291,
           "attribute": "className",
           "expression": "\"text-gray-400 hover:text-gray-200 cursor-help relative group/edited\""
         },
         {
-          "line": 294,
+          "line": 295,
           "attribute": "className",
           "expression": "\"pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/edited:flex px-2.5 py-1 text-[11px] font-medium text-white bg-[#1c1c20]/95 backdrop-blur-md border border-white/10 rounded-lg shadow-xl whitespace-nowrap z-30\""
         },
         {
-          "line": 408,
+          "line": 418,
           "attribute": "className",
           "expression": "\"text-xs text-gray-500 hover:text-gray-300 self-start cursor-pointer\""
         },
         {
-          "line": 423,
+          "line": 433,
           "attribute": "className",
           "expression": "\"flex flex-wrap gap-2 justify-between items-center text-gray-400 text-xs mt-4\""
         },
         {
-          "line": 424,
+          "line": 434,
           "attribute": "className",
           "expression": "\"flex flex-wrap items-center gap-3 sm:gap-6\""
         },
         {
-          "line": 429,
+          "line": 439,
           "attribute": "className",
           "expression": "{`min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-pink-500 transition-colors group relative ${\n                  optimisticLikes.isLiked ? 'text-pink-500' : ''\n                }`}"
         },
         {
-          "line": 435,
+          "line": 445,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 436,
+          "line": 446,
           "attribute": "fill",
           "expression": "{optimisticLikes.isLiked ? 'currentColor' : 'none'}"
         },
         {
-          "line": 437,
+          "line": 447,
           "attribute": "className",
           "expression": "{`transition-all duration-300 ${\n                    isLikePopping\n                      ? 'scale-150 text-pink-500 animate-pulse'\n                      : 'group-hover:scale-110'\n                  } ${optimisticLikes.isLiked ? 'scale-105' : ''}`}"
         },
         {
-          "line": 456,
+          "line": 466,
           "attribute": "className",
           "expression": "\"min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-blue-400 transition-colors group\""
         },
         {
-          "line": 459,
+          "line": 469,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 461,
+          "line": 471,
           "attribute": "className",
           "expression": "\"transition-transform duration-200 group-hover:scale-110\""
         },
         {
-          "line": 470,
+          "line": 480,
           "attribute": "className",
           "expression": "{`min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-green-400 transition-colors group ${\n                  optimisticReposts.isReposted ? 'text-green-400 font-semibold' : ''\n                }`}"
         },
         {
-          "line": 476,
+          "line": 486,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 477,
+          "line": 487,
           "attribute": "className",
           "expression": "{`transition-all duration-300 ${\n                    isRepostSpinning\n                      ? 'rotate-180 scale-125 text-green-400'\n                      : 'group-hover:scale-110'\n                  }`}"
         },
         {
-          "line": 491,
+          "line": 501,
           "attribute": "className",
           "expression": "\"min-h-8 min-w-8 flex items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors group\""
         },
         {
-          "line": 494,
+          "line": 504,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 495,
+          "line": 505,
           "attribute": "className",
           "expression": "\"transition-transform duration-200 group-hover:scale-110\""
         },
         {
-          "line": 502,
+          "line": 512,
           "attribute": "className",
           "expression": "\"relative flex items-center\""
         },
         {
-          "line": 504,
+          "line": 514,
           "attribute": "className",
           "expression": "\"flex items-center rounded-full hover:bg-white/10 transition-colors p-0.5\""
         },
         {
-          "line": 514,
+          "line": 524,
           "attribute": "className",
           "expression": "\"min-h-8 min-w-8 flex items-center justify-center p-1 cursor-pointer text-gray-400 hover:text-white transition-colors\""
         },
         {
-          "line": 517,
+          "line": 527,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 518,
+          "line": 528,
           "attribute": "className",
           "expression": "{`transition-all duration-200 active:scale-125 ${\n                      optimisticSaved ? 'fill-white text-white' : 'text-gray-400 hover:text-white'\n                    }`}"
         },
         {
-          "line": 531,
+          "line": 541,
           "attribute": "className",
           "expression": "\"min-h-8 min-w-8 flex items-center justify-center p-0.5 text-gray-400 hover:text-white transition-colors cursor-pointer\""
         },
         {
-          "line": 533,
+          "line": 543,
           "attribute": "size",
           "expression": "{12}"
         }
@@ -207922,11 +208525,6 @@
       "colorLiterals": ["#16161a"],
       "presentation": [
         {
-          "line": 35,
-          "attribute": "size",
-          "expression": "{22}"
-        },
-        {
           "line": 36,
           "attribute": "size",
           "expression": "{22}"
@@ -207967,247 +208565,252 @@
           "expression": "{22}"
         },
         {
-          "line": 153,
+          "line": 44,
+          "attribute": "size",
+          "expression": "{22}"
+        },
+        {
+          "line": 155,
           "attribute": "className",
           "expression": "{`sidebar-navigation-shell group/sidebar fixed top-0 left-0 bottom-0 flex flex-col justify-between py-6 glass-sidebar border-r border-black/10 dark:border-white/10 z-50 transition-all duration-300 ease-in-out ${\n        isSidebarExpanded ? 'w-[220px] px-3' : 'w-16 px-0'\n      }`}"
         },
         {
-          "line": 157,
+          "line": 159,
           "attribute": "className",
           "expression": "\"flex flex-col w-full h-full min-h-0\""
         },
         {
-          "line": 159,
+          "line": 161,
           "attribute": "className",
           "expression": "{`relative flex items-center sidebar-navigation-brand h-12 mb-6 w-full shrink-0 transition-all duration-300 ${\n            isSidebarExpanded ? 'px-1 justify-between' : 'justify-center'\n          }`}"
         },
         {
-          "line": 164,
+          "line": 166,
           "attribute": "className",
           "expression": "{`font-sans font-bold text-2xl text-gray-900 dark:text-white tracking-wider whitespace-nowrap transition-all duration-300 ${\n              isSidebarExpanded\n                ? 'opacity-100 translate-x-0'\n                : 'opacity-0 -translate-x-2 absolute pointer-events-none'\n            }`}"
         },
         {
-          "line": 180,
+          "line": 182,
           "attribute": "className",
           "expression": "{`group/logo relative flex-shrink-0 flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer ${\n                isSidebarExpanded\n                  ? 'w-8 h-8 bg-transparent hover:bg-black/5 dark:hover:bg-white/5'\n                  : 'w-10 h-10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10'\n              }`}"
         },
         {
-          "line": 188,
+          "line": 190,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 189,
+          "line": 191,
           "attribute": "className",
           "expression": "\"text-gray-700 dark:text-gray-400 group-hover/logo:text-gray-950 dark:group-hover/logo:text-white transition-colors duration-150\""
         },
         {
-          "line": 193,
+          "line": 195,
           "attribute": "className",
           "expression": "\"font-sans font-black text-xl text-gray-900 dark:text-white opacity-90 group-hover/logo:opacity-0 transition-opacity duration-150\""
         },
         {
-          "line": 197,
+          "line": 199,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 198,
+          "line": 200,
           "attribute": "className",
           "expression": "\"absolute text-gray-900 dark:text-white opacity-0 group-hover/logo:opacity-100 transition-opacity duration-150\""
         },
         {
-          "line": 206,
+          "line": 208,
           "attribute": "className",
           "expression": "\"relative flex-1 min-h-0 w-full flex flex-col\""
         },
         {
-          "line": 207,
+          "line": 209,
           "attribute": "className",
           "expression": "\"flex flex-col gap-1.5 w-full px-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden sidebar-scrollbar sidebar-nav relative py-1\""
         },
         {
-          "line": 211,
+          "line": 213,
           "attribute": "className",
           "expression": "\"relative shrink-0\""
         },
         {
-          "line": 233,
+          "line": 235,
           "attribute": "className",
           "expression": "{`flex items-center rounded-2xl transition-all duration-200 group relative h-12 text-gray-500 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white cursor-pointer ${\n                        isCreateMenuOpen\n                          ? 'bg-black/10 dark:bg-white/10 text-gray-900 dark:text-white font-semibold'\n                          : ''\n                      } ${isSidebarExpanded ? 'w-full px-3 gap-3 justify-start' : 'w-12 justify-center mx-auto'}`}"
         },
         {
-          "line": 239,
+          "line": 241,
           "attribute": "className",
           "expression": "\"w-8 h-8 shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105\""
         },
         {
-          "line": 240,
+          "line": 242,
           "attribute": "className",
           "expression": "\"relative flex items-center justify-center text-purple-500 dark:text-purple-400 group-hover:text-purple-600 dark:group-hover:text-purple-300\""
         },
         {
-          "line": 245,
+          "line": 247,
           "attribute": "className",
           "expression": "{`text-[15px] font-medium transition-all duration-200 whitespace-nowrap truncate min-w-0 ${\n                          isSidebarExpanded\n                            ? 'opacity-100 translate-x-0'\n                            : 'opacity-0 -translate-x-2 absolute'\n                        }`}"
         },
         {
-          "line": 265,
+          "line": 267,
           "attribute": "className",
           "expression": "{({ isActive }) =>\n                    `flex items-center rounded-2xl transition-all duration-200 group relative h-12 shrink-0 ${\n                      isActive\n                        ? 'bg-black/8 dark:bg-white/10 text-gray-950 dark:text-white font-bold shadow-xs'\n                        : 'text-gray-600 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5 hover:text-gray-950 dark:hover:text-white'\n                    } ${isSidebarExpanded ? 'w-full px-3 gap-3 justify-start' : 'w-12 justify-center mx-auto'}`\n                  }"
         },
         {
-          "line": 273,
+          "line": 275,
           "attribute": "className",
           "expression": "\"w-8 h-8 shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105\""
         },
         {
-          "line": 274,
+          "line": 276,
           "attribute": "className",
           "expression": "\"relative flex items-center justify-center\""
         },
         {
-          "line": 277,
+          "line": 279,
           "attribute": "className",
           "expression": "\"absolute left-[18px] top-1/2 -translate-y-1/2 min-w-[18px] h-[18px] px-1 rounded-full bg-gray-900 text-white dark:bg-white dark:text-black border-2 border-white dark:border-[#16161a] text-[10px] font-bold leading-none flex items-center justify-center\""
         },
         {
-          "line": 285,
+          "line": 287,
           "attribute": "className",
           "expression": "\"absolute left-[18px] top-1/2 -translate-y-1/2 min-w-[18px] h-[18px] px-1 rounded-full bg-purple-500 text-white border-2 border-white dark:border-[#16161a] text-[10px] font-bold leading-none flex items-center justify-center\""
         },
         {
-          "line": 292,
+          "line": 294,
           "attribute": "className",
           "expression": "{`text-[15px] font-medium transition-all duration-200 whitespace-nowrap truncate min-w-0 ${\n                      isSidebarExpanded\n                        ? 'opacity-100 translate-x-0'\n                        : 'opacity-0 -translate-x-2 absolute'\n                    }`}"
         },
         {
-          "line": 301,
+          "line": 303,
           "attribute": "className",
           "expression": "\"ml-auto shrink-0 min-w-5 h-5 px-1.5 rounded-full bg-gray-900 text-white dark:bg-white dark:text-black text-[11px] font-bold leading-none flex items-center justify-center\""
         },
         {
-          "line": 309,
+          "line": 311,
           "attribute": "className",
           "expression": "\"ml-auto shrink-0 min-w-5 h-5 px-1.5 rounded-full bg-purple-500 text-white text-[11px] font-bold leading-none flex items-center justify-center\""
         },
         {
-          "line": 319,
+          "line": 321,
           "attribute": "className",
           "expression": "\"w-full shrink-0 mt-auto pt-2 flex flex-col\""
         },
         {
-          "line": 320,
+          "line": 322,
           "attribute": "className",
           "expression": "\"w-full px-1\""
         },
         {
-          "line": 321,
+          "line": 323,
           "attribute": "className",
           "expression": "\"h-px w-full bg-black/10 dark:bg-white/10 my-2\""
         },
         {
-          "line": 324,
+          "line": 326,
           "attribute": "className",
           "expression": "\"w-full mt-1\""
         },
         {
-          "line": 328,
+          "line": 330,
           "attribute": "className",
           "expression": "\"w-full mt-2\""
         },
         {
-          "line": 331,
+          "line": 333,
           "attribute": "className",
           "expression": "{`nameplate-row flex items-center rounded-2xl transition-all duration-200 h-12 w-full relative overflow-hidden ${\n                isProfileActive\n                  ? 'bg-black/8 dark:bg-white/10 text-gray-950 dark:text-white font-bold'\n                  : 'hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white'\n              } ${isSidebarExpanded ? 'px-3 gap-3 justify-start' : 'justify-center mx-auto w-12'}`}"
         },
         {
-          "line": 338,
+          "line": 340,
           "attribute": "className",
           "expression": "\"w-8 h-8 relative shrink-0 z-10 flex items-center justify-center\""
         },
         {
-          "line": 340,
+          "line": 342,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 350,
+          "line": 352,
           "attribute": "className",
           "expression": "{`flex items-center justify-between flex-1 transition-all duration-300 overflow-hidden min-w-0 z-10 ${\n                  isSidebarExpanded\n                    ? 'opacity-100 translate-x-0'\n                    : 'opacity-0 -translate-x-4 hidden'\n                }`}"
         },
         {
-          "line": 358,
+          "line": 360,
           "attribute": "style",
           "expression": "{currentUser?.displayNameStyle}"
         },
         {
-          "line": 360,
+          "line": 362,
           "attribute": "className",
           "expression": "\"text-sm font-semibold whitespace-nowrap truncate text-gray-900 dark:text-white\""
         },
         {
-          "line": 362,
+          "line": 364,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 362,
+          "line": 364,
           "attribute": "className",
           "expression": "\"text-gray-500 shrink-0 ml-1\""
         },
         {
-          "line": 375,
+          "line": 377,
           "attribute": "style",
           "expression": "{{\n              top: createMenuPos ? `${createMenuPos.top}px` : '200px',\n              left: createMenuPos ? `${createMenuPos.left}px` : '100px',\n            }}"
         },
         {
-          "line": 379,
+          "line": 381,
           "attribute": "className",
           "expression": "\"fixed z-[100] min-w-[210px] glass-menu border border-black/10 dark:border-white/10 rounded-2xl p-2 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl animate-popIn before:absolute before:-left-4 before:top-0 before:bottom-0 before:w-4\""
         },
         {
-          "line": 384,
+          "line": 386,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer\""
         },
         {
-          "line": 386,
+          "line": 388,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 386,
+          "line": 388,
           "attribute": "className",
           "expression": "\"text-purple-500 dark:text-purple-400\""
         },
         {
-          "line": 392,
+          "line": 394,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer mt-1\""
         },
         {
-          "line": 394,
+          "line": 396,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 394,
+          "line": 396,
           "attribute": "className",
           "expression": "\"text-pink-500 dark:text-pink-400\""
         },
         {
-          "line": 400,
+          "line": 402,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer mt-1\""
         },
         {
-          "line": 402,
+          "line": 404,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 402,
+          "line": 404,
           "attribute": "className",
           "expression": "\"text-cyan-500 dark:text-cyan-400\""
         }
@@ -208729,11 +209332,6 @@
       "colorLiterals": ["#16161a"],
       "presentation": [
         {
-          "line": 36,
-          "attribute": "size",
-          "expression": "{24}"
-        },
-        {
           "line": 37,
           "attribute": "size",
           "expression": "{24}"
@@ -208774,297 +209372,302 @@
           "expression": "{24}"
         },
         {
-          "line": 259,
+          "line": 45,
+          "attribute": "size",
+          "expression": "{24}"
+        },
+        {
+          "line": 261,
           "attribute": "className",
           "expression": "\"glass-sidebar md:hidden fixed top-0 inset-x-0 h-16 flex items-center justify-around border-b border-black/10 dark:border-white/10 z-[60]\""
         },
         {
-          "line": 264,
+          "line": 266,
           "attribute": "className",
           "expression": "\"min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-700 dark:text-gray-300\""
         },
         {
-          "line": 266,
+          "line": 268,
           "attribute": "size",
           "expression": "{24}"
-        },
-        {
-          "line": 271,
-          "attribute": "className",
-          "expression": "\"min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-700 dark:text-gray-300\""
         },
         {
           "line": 273,
-          "attribute": "size",
-          "expression": "{24}"
-        },
-        {
-          "line": 278,
           "attribute": "className",
           "expression": "\"min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-700 dark:text-gray-300\""
+        },
+        {
+          "line": 275,
+          "attribute": "size",
+          "expression": "{24}"
         },
         {
           "line": 280,
-          "attribute": "size",
-          "expression": "{24}"
-        },
-        {
-          "line": 288,
           "attribute": "className",
           "expression": "\"min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-700 dark:text-gray-300\""
         },
         {
-          "line": 290,
+          "line": 282,
           "attribute": "size",
           "expression": "{24}"
         },
         {
           "line": 290,
+          "attribute": "className",
+          "expression": "\"min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-700 dark:text-gray-300\""
+        },
+        {
+          "line": 292,
           "attribute": "size",
           "expression": "{24}"
         },
         {
-          "line": 302,
+          "line": 292,
+          "attribute": "size",
+          "expression": "{24}"
+        },
+        {
+          "line": 304,
           "attribute": "className",
           "expression": "{`sidebar-navigation-shell group/sidebar glass-sidebar fixed top-4 left-4 h-[calc(100vh-2rem)] border border-black/10 dark:border-white/8 flex flex-col justify-between py-6 z-50 ease-out transition-[width,padding,border-radius,background-color] duration-200 motion-reduce:transition-none ${\n          isSidebarExpanded ? 'w-[256px] px-4 rounded-4xl' : 'w-20 px-0 rounded-[2.5rem]'\n        } ${isReels || !isSidebarExpanded ? 'max-md:hidden' : 'max-md:top-20 max-md:h-[calc(100vh-6rem)] max-md:overflow-y-auto scrollbar-none'}`}"
         },
         {
-          "line": 306,
+          "line": 308,
           "attribute": "className",
           "expression": "\"flex flex-col w-full h-full min-h-0\""
         },
         {
-          "line": 308,
+          "line": 310,
           "attribute": "className",
           "expression": "{`flex items-center sidebar-navigation-brand h-12 mb-6 overflow-hidden w-full transition-all duration-200 shrink-0 ${\n              isSidebarExpanded ? 'px-2 justify-between' : 'justify-center'\n            }`}"
         },
         {
-          "line": 313,
+          "line": 315,
           "attribute": "className",
           "expression": "{`font-sans font-bold text-2xl text-gray-950 dark:text-white tracking-wider transition-all duration-150 ${\n                isSidebarExpanded\n                  ? 'opacity-100 translate-x-0'\n                  : 'opacity-0 scale-90 -translate-x-2 absolute pointer-events-none duration-100'\n              }`}"
         },
         {
-          "line": 322,
+          "line": 324,
           "attribute": "className",
           "expression": "\"hidden md:flex items-center\""
         },
         {
-          "line": 329,
+          "line": 331,
           "attribute": "className",
           "expression": "\"flex items-center justify-center size-11 rounded-xl cursor-pointer text-gray-500 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 aria-pressed:text-purple-500 aria-pressed:bg-purple-500/10\""
         },
         {
-          "line": 331,
+          "line": 333,
           "attribute": "size",
           "expression": "{17}"
         },
         {
-          "line": 341,
+          "line": 343,
           "attribute": "className",
           "expression": "\"flex items-center justify-center size-11 rounded-xl cursor-pointer text-gray-500 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500\""
         },
         {
-          "line": 343,
+          "line": 345,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 352,
+          "line": 354,
           "attribute": "className",
           "expression": "\"size-11 flex items-center justify-center rounded-xl cursor-pointer font-sans font-bold text-xl text-gray-950 dark:text-white opacity-80 hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500\""
         },
         {
-          "line": 359,
+          "line": 361,
           "attribute": "className",
           "expression": "\"relative flex-1 min-h-0 w-full flex flex-col\""
         },
         {
-          "line": 360,
+          "line": 362,
           "attribute": "className",
           "expression": "\"flex flex-col gap-2 w-full px-2 flex-1 min-h-0 overflow-y-auto overflow-x-hidden sidebar-scrollbar sidebar-nav relative py-1\""
         },
         {
-          "line": 364,
+          "line": 366,
           "attribute": "className",
           "expression": "\"relative shrink-0\""
         },
         {
-          "line": 389,
+          "line": 391,
           "attribute": "className",
           "expression": "{`flex items-center rounded-2xl transition-all duration-200 ease-out group relative h-12 text-gray-600 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5 hover:text-gray-950 dark:hover:text-white cursor-pointer ${\n                          isCreateMenuOpen\n                            ? 'bg-black/8 dark:bg-white/10 text-gray-950 dark:text-white font-bold'\n                            : ''\n                        } ${\n                          isSidebarExpanded\n                            ? 'w-full px-4 gap-4 justify-start'\n                            : 'w-12 justify-center mx-auto'\n                        }`}"
         },
         {
-          "line": 399,
+          "line": 401,
           "attribute": "className",
           "expression": "\"shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105\""
         },
         {
-          "line": 400,
+          "line": 402,
           "attribute": "className",
           "expression": "\"relative flex items-center justify-center text-purple-500 dark:text-purple-400 group-hover:text-purple-600 dark:group-hover:text-purple-300\""
         },
         {
-          "line": 405,
+          "line": 407,
           "attribute": "className",
           "expression": "{`text-[15px] font-medium transition-all duration-150 ease-out whitespace-nowrap ${\n                            isSidebarExpanded\n                              ? 'opacity-100 translate-x-0'\n                              : 'opacity-0 -translate-x-2 absolute pointer-events-none duration-100'\n                          }`}"
         },
         {
-          "line": 425,
+          "line": 427,
           "attribute": "className",
           "expression": "{({ isActive }) =>\n                      `flex items-center rounded-2xl transition-all duration-300 ease-out group relative h-12 shrink-0 ${\n                        isActive\n                          ? 'bg-black/8 dark:bg-white/10 text-gray-950 dark:text-white font-bold shadow-xs'\n                          : 'text-gray-600 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5 hover:text-gray-950 dark:hover:text-white'\n                      } ${\n                        isSidebarExpanded\n                          ? 'w-full px-4 gap-4 justify-start'\n                          : 'w-12 justify-center mx-auto'\n                      }`\n                    }"
         },
         {
-          "line": 437,
+          "line": 439,
           "attribute": "className",
           "expression": "\"shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105\""
         },
         {
-          "line": 438,
+          "line": 440,
           "attribute": "className",
           "expression": "\"relative flex items-center justify-center\""
         },
         {
-          "line": 443,
+          "line": 445,
           "attribute": "className",
           "expression": "\"absolute left-4.5 top-1/2 -translate-y-1/2 min-w-4.5 h-4.5 px-1 rounded-full bg-gray-900 text-white dark:bg-white dark:text-black border-2 border-white dark:border-[#16161a] text-[10px] font-bold leading-none flex items-center justify-center animate-badgeCollapse pointer-events-none\""
         },
         {
-          "line": 451,
+          "line": 453,
           "attribute": "className",
           "expression": "\"absolute left-4.5 top-1/2 -translate-y-1/2 min-w-4.5 h-4.5 px-1 rounded-full bg-purple-500 text-white border-2 border-white dark:border-[#16161a] text-[10px] font-bold leading-none flex items-center justify-center animate-badgeCollapse pointer-events-none\""
         },
         {
-          "line": 458,
+          "line": 460,
           "attribute": "className",
           "expression": "{`text-[15px] font-medium transition-all duration-150 ease-out whitespace-nowrap ${\n                        isSidebarExpanded\n                          ? 'opacity-100 translate-x-0'\n                          : 'opacity-0 -translate-x-2 absolute pointer-events-none duration-100'\n                      }`}"
         },
         {
-          "line": 467,
+          "line": 469,
           "attribute": "className",
           "expression": "\"ml-auto min-w-5 h-5 px-1.5 rounded-full bg-gray-900 text-white dark:bg-white dark:text-black text-[11px] font-bold leading-none flex items-center justify-center animate-badgeExpand select-none\""
         },
         {
-          "line": 475,
+          "line": 477,
           "attribute": "className",
           "expression": "\"ml-auto min-w-5 h-5 px-1.5 rounded-full bg-purple-500 text-white text-[11px] font-bold leading-none flex items-center justify-center animate-badgeExpand select-none\""
         },
         {
-          "line": 485,
+          "line": 487,
           "attribute": "className",
           "expression": "\"w-full shrink-0 mt-auto pt-2 flex flex-col\""
         },
         {
-          "line": 486,
+          "line": 488,
           "attribute": "className",
           "expression": "\"w-full px-4\""
         },
         {
-          "line": 487,
+          "line": 489,
           "attribute": "className",
           "expression": "\"h-px w-full bg-black/10 dark:bg-white/10 my-2\""
         },
         {
-          "line": 490,
+          "line": 492,
           "attribute": "className",
           "expression": "\"w-full px-2 mt-2\""
         },
         {
-          "line": 494,
+          "line": 496,
           "attribute": "className",
           "expression": "\"w-full px-2 mt-2\""
         },
         {
-          "line": 497,
+          "line": 499,
           "attribute": "className",
           "expression": "{`nameplate-row flex items-center rounded-2xl transition-all duration-200 h-12 w-full relative overflow-hidden ${\n                  isProfileActive\n                    ? 'bg-black/8 dark:bg-white/10 text-gray-950 dark:text-white font-bold'\n                    : 'hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white'\n                } ${isSidebarExpanded ? 'px-3 gap-3' : 'justify-center mx-auto w-12'}`}"
         },
         {
-          "line": 504,
+          "line": 506,
           "attribute": "className",
           "expression": "\"relative shrink-0 z-10\""
         },
         {
-          "line": 506,
+          "line": 508,
           "attribute": "size",
           "expression": "\"sm\""
         },
         {
-          "line": 518,
+          "line": 520,
           "attribute": "className",
           "expression": "{`flex items-center justify-between flex-1 transition-all duration-150 overflow-hidden min-w-0 z-10 ${\n                    isSidebarExpanded\n                      ? 'opacity-100 translate-x-0'\n                      : 'opacity-0 -translate-x-4 hidden duration-100'\n                  }`}"
         },
         {
-          "line": 526,
+          "line": 528,
           "attribute": "style",
           "expression": "{currentUser?.displayNameStyle}"
         },
         {
-          "line": 528,
+          "line": 530,
           "attribute": "className",
           "expression": "\"text-sm font-semibold whitespace-nowrap truncate text-gray-900 dark:text-white\""
         },
         {
-          "line": 531,
+          "line": 533,
           "attribute": "size",
           "expression": "{18}"
         },
         {
-          "line": 532,
+          "line": 534,
           "attribute": "className",
           "expression": "\"text-gray-500 dark:text-gray-400 shrink-0 ml-1\""
         },
         {
-          "line": 546,
+          "line": 548,
           "attribute": "style",
           "expression": "{{\n                top: createMenuPos ? `${createMenuPos.top}px` : '200px',\n                left: createMenuPos ? `${createMenuPos.left}px` : '100px',\n              }}"
         },
         {
-          "line": 550,
+          "line": 552,
           "attribute": "className",
           "expression": "\"fixed z-[100] min-w-[210px] glass-menu border border-black/10 dark:border-white/10 rounded-2xl p-2 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl animate-popIn before:absolute before:-left-4 before:top-0 before:bottom-0 before:w-4\""
         },
         {
-          "line": 555,
+          "line": 557,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer\""
         },
         {
-          "line": 557,
+          "line": 559,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 557,
+          "line": 559,
           "attribute": "className",
           "expression": "\"text-purple-500 dark:text-purple-400\""
         },
         {
-          "line": 563,
+          "line": 565,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer mt-1\""
         },
         {
-          "line": 565,
+          "line": 567,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 565,
+          "line": 567,
           "attribute": "className",
           "expression": "\"text-pink-500 dark:text-pink-400\""
         },
         {
-          "line": 571,
+          "line": 573,
           "attribute": "className",
           "expression": "\"w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left cursor-pointer mt-1\""
         },
         {
-          "line": 573,
+          "line": 575,
           "attribute": "size",
           "expression": "{16}"
         },
         {
-          "line": 573,
+          "line": 575,
           "attribute": "className",
           "expression": "\"text-cyan-500 dark:text-cyan-400\""
         }
