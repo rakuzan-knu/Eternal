@@ -10,6 +10,7 @@ import {
   Post,
   Query,
   UseGuards,
+  Optional,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
@@ -48,7 +49,7 @@ import { FeatureSwitchesService } from '../../feature-flags/feature-switches.ser
 export class CommunitiesController {
   constructor(
     private readonly service: CommunitiesService,
-    private readonly featureSwitches: FeatureSwitchesService,
+    @Optional() private readonly featureSwitches?: FeatureSwitchesService,
   ) {}
 
   @Get()
@@ -86,7 +87,7 @@ export class CommunitiesController {
     @CurrentUser() user: RequestUser,
     @Body(new ZodValidationPipe(createCommunitySchema)) dto: CreateCommunityDto,
   ) {
-    this.featureSwitches.assertEnabled('community_create');
+    this.featureSwitches?.assertEnabled('community_create');
     return this.service.create(user.id, dto);
   }
 
