@@ -433,7 +433,7 @@
     }
   },
   "summary": {
-    "scannedSources": 1023,
+    "scannedSources": 1024,
     "designSources": 590,
     "literalColors": 1488,
     "assets": 690,
@@ -1275,9 +1275,9 @@
         "apps/web/index.html:255",
         "apps/web/public/manifest.json:8",
         "apps/web/public/manifest.json:9",
-        "apps/web/src/app/App.tsx:381",
-        "apps/web/src/app/App.tsx:493",
-        "apps/web/src/app/App.tsx:503",
+        "apps/web/src/app/App.tsx:402",
+        "apps/web/src/app/App.tsx:514",
+        "apps/web/src/app/App.tsx:524",
         "apps/web/src/features/profile/ui/appearance/CanvasThemesSection.tsx:16",
         "apps/web/src/features/profile/ui/appearance/ThemeLivePreviewCard.tsx:17",
         "apps/web/src/features/stories/ui/StoryViewerModal.tsx:895",
@@ -13088,62 +13088,62 @@
       "colorLiterals": ["#070709"],
       "presentation": [
         {
-          "line": 217,
+          "line": 219,
           "attribute": "className",
           "expression": "\"flex h-64 w-full items-center justify-center\""
         },
         {
-          "line": 218,
+          "line": 220,
           "attribute": "className",
           "expression": "\"h-8 w-8 animate-spin rounded-full border-2 border-violet-500 border-t-transparent\""
         },
         {
-          "line": 225,
+          "line": 227,
           "attribute": "className",
           "expression": "\"flex w-full justify-center py-8\""
         },
         {
-          "line": 226,
+          "line": 228,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl px-4\""
         },
         {
-          "line": 232,
+          "line": 234,
           "attribute": "className",
           "expression": "\"flex w-full justify-center py-8 px-4\""
         },
         {
-          "line": 237,
+          "line": 239,
           "attribute": "className",
           "expression": "\"flex w-full justify-center gap-8 py-8 px-4\""
         },
         {
-          "line": 238,
+          "line": 240,
           "attribute": "className",
           "expression": "\"w-full max-w-2xl\""
         },
         {
-          "line": 493,
+          "line": 514,
           "attribute": "className",
           "expression": "\"relative min-h-screen bg-[#070709] text-white flex items-center justify-center\""
         },
         {
-          "line": 503,
+          "line": 524,
           "attribute": "className",
           "expression": "\"relative min-h-screen bg-[#070709] text-white\""
         },
         {
-          "line": 631,
+          "line": 652,
           "attribute": "className",
           "expression": "{`relative ${isGameModeOpen || isReelsRoute ? 'h-screen overflow-hidden' : 'min-h-screen'} text-white transition-colors duration-200`}"
         },
         {
-          "line": 632,
+          "line": 653,
           "attribute": "style",
           "expression": "{appBackgroundStyle}"
         },
         {
-          "line": 684,
+          "line": 707,
           "attribute": "className",
           "expression": "{\n                  isStandaloneRoute\n                    ? `min-h-screen flex-1 transition-[padding-bottom] duration-300 ${\n                        isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''\n                      }`\n                    : isCommunityWorkspace\n                      ? `flex h-dvh min-h-0 flex-1 overflow-hidden transition-[padding-left] duration-200 motion-reduce:transition-none ${isSidebarPinned ? 'pl-72' : 'pl-24'} max-md:pl-0 max-md:pt-16 ${isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''}`\n                      : isReelsRoute\n                        ? `h-screen overflow-hidden flex-1 transition-[padding-left] duration-200 ease-out motion-reduce:transition-none ${\n                            isSidebarExpanded ? 'pl-72' : 'pl-24'\n                          } max-md:pl-0`\n                        : `flex min-h-screen flex-1 justify-center py-8 transition-[padding-left,padding-bottom] duration-300 motion-reduce:transition-none ${\n                            isSidebarExpanded ? 'pl-72' : 'pl-24'\n                          } max-md:pl-0 max-md:pt-20 ${isSpotifyDockVisible ? (isSpotifyDockMinimized ? 'pb-14' : 'pb-28') : ''}`\n                }"
         }

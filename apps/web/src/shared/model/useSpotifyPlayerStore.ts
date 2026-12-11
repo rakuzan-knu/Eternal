@@ -15,6 +15,10 @@ import { musicEventBridge } from '@/shared/lib/musicEvents';
 import { integrationsApi } from '../api/integrationsApi';
 import { getApiUrl } from '../api/httpClient';
 import { getSocket } from '@/shared/api/socket';
+import { findSubstituteTrack, isTrackPlayable } from '@/shared/lib/musicSourceFallback';
+import { isFeatureOn } from './useFeatureSwitchesStore';
+
+let fallbackGeneration = 0;
 
 declare global {
   interface Window {
@@ -73,6 +77,12 @@ interface SpotifyPlayerState {
   initSpotifySDK: (forceReconnect?: boolean) => void;
   reauthorizeSpotify: () => void;
   playTrack: (
+    track: SpotifyTrack,
+    newQueue?: SpotifyTrack[],
+    contextName?: string,
+    addToHistory?: boolean,
+  ) => void;
+  playTrackUnchecked: (
     track: SpotifyTrack,
     newQueue?: SpotifyTrack[],
     contextName?: string,
@@ -962,6 +972,37 @@ export const useSpotifyPlayerStore = create<SpotifyPlayerState>()(
       },
 
       playTrack: (track, newQueue, contextName, addToHistory = true) => {
+        if (isTrackPlayable(track)) {
+          get().playTrackUnchecked(track, newQueue, contextName, addToHistory);
+          return;
+        }
+        // The track's music source is switched off: keep the playlist going with the
+        // same song from another enabled source, or skip to the next playable track.
+        const attempt = ++fallbackGeneration;
+        void (async () => {
+          const substitute = await findSubstituteTrack(track);
+          if (attempt !== fallbackGeneration) return;
+          if (substitute) {
+            get().playTrackUnchecked(
+              { ...substitute, contextName: contextName || track.contextName },
+              newQueue,
+              contextName,
+              addToHistory,
+            );
+            return;
+          }
+          const rest = newQueue ?? get().queue;
+          if (rest.length > 0 && isFeatureOn('music')) {
+            const [next, ...remaining] = rest;
+            get().playTrack(next, remaining, contextName, addToHistory);
+            return;
+          }
+          get().pause();
+        })();
+      },
+
+      playTrackUnchecked: (track, newQueue, contextName, addToHistory = true) => {
+        fallbackGeneration++;
         // Retire the old stream/metadata callbacks before resolving the next URL.
         teardownSoundCloudAudio();
         const lookupGeneration = streamGeneration;

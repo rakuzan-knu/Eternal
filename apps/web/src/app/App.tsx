@@ -1,3 +1,5 @@
+import { useJamStore } from '@/features/music/model/useJamStore';
+import { isTrackPlayable } from '@/shared/lib/musicSourceFallback';
 import React, { lazy, Suspense, useMemo } from 'react';
 import { useLocation, Navigate, Routes, Route } from 'react-router-dom';
 
@@ -352,6 +354,25 @@ function AppContent() {
       useSpotifyPlayerStore.getState().closeDock();
     }
   }, [musicEnabled]);
+  const spotifySourceOn = useFeatureEnabled('spotify');
+  const soundcloudSourceOn = useFeatureEnabled('soundcloud');
+  React.useEffect(() => {
+    if (!musicEnabled) return;
+    const player = useSpotifyPlayerStore.getState();
+    const track = player.currentTrack;
+    if (!track || !player.isDockVisible || isTrackPlayable(track)) return;
+    // The source of the song that is playing was just switched off: continue the same
+    // song from another source, or move on to the next playable track in the queue.
+    const wasPlaying = player.isPlaying;
+    player.pause();
+    if (wasPlaying) player.playTrack(track, player.queue, track.contextName, false);
+  }, [musicEnabled, spotifySourceOn, soundcloudSourceOn]);
+  const jamEnabled = useFeatureEnabled('jam');
+  React.useEffect(() => {
+    // Jam switched off: drop the shared room but keep the user's own music playing.
+    if (jamEnabled) return;
+    if (useJamStore.getState().roomId) useJamStore.getState().resetJam();
+  }, [jamEnabled]);
   const isSpotifyDockMinimized = useSpotifyPlayerStore((s) => s.isDockMinimized);
   const isGameModeOpen = useSpotifyPlayerStore((s) => s.isGameModeOpen);
 
@@ -655,10 +676,12 @@ function AppContent() {
                 )}
                 {isStoryViewerOpen && storiesEnabled && <StoryViewerModal />}
                 {isStoryEditorOpen && storiesEnabled && <StoryEditorModal />}
-                {callStatus !== 'idle' && callsEnabled && <CallModal />}
+                {callStatus !== 'idle' && (callsEnabled || callStatus === 'connected') && (
+                  <CallModal />
+                )}
                 {hasIncomingCall && callsEnabled && <IncomingCallToast />}
-                {isCallPiP && callsEnabled && <PictureInPicture />}
-                {callStatus === 'connected' && callsEnabled && <VoiceWarningBanner />}
+                {isCallPiP && (callsEnabled || callStatus === 'connected') && <PictureInPicture />}
+                {callStatus === 'connected' && <VoiceWarningBanner />}
                 <MediaDetailModal />
               </Suspense>
               <Suspense fallback={null}>
