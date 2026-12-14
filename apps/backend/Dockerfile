@@ -1,5 +1,5 @@
 # Stage 1: Base image with shared build tools and cache
-FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS base
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS base
 
 RUN apk update && apk upgrade --no-cache \
     && apk add --no-cache libc6-compat build-base python3 openssl
@@ -58,7 +58,7 @@ RUN cd /app/deploy \
     && node -e "const { PrismaClient } = require('@prisma/client'); if (typeof PrismaClient !== 'function') process.exit(1)"
 
 # Stage 5: Minimal Production Runtime
-FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS production
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS production
 
 RUN apk update && apk upgrade --no-cache \
     && apk add --no-cache tini openssl libc6-compat bash 'ffmpeg>=8.1.4-r0' \
