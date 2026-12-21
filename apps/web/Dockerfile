@@ -39,7 +39,7 @@ RUN --mount=type=cache,target=/app/apps/web/node_modules/.vite \
     pnpm --filter frontend build
 
 # Stage 2: Production (Nginx)
-FROM nginx:alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc AS production
+FROM nginx:alpine-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865 AS production
 
 RUN apk update && apk upgrade --no-cache \
     && apk add --no-cache --upgrade 'busybox>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' \
