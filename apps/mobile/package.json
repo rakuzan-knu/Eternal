@@ -33,7 +33,7 @@
     "@social-network/shared-stores": "workspace:*",
     "@social-network/shared-utils": "workspace:*",
     "@tanstack/react-query": "5.104.0",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "expo": "~52.0.0",
     "expo-asset": "~11.0.5",
     "expo-build-properties": "^58.0.12",

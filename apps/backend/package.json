@@ -79,7 +79,7 @@
     "@social-network/text-pipeline": "workspace:*",
     "@socket.io/redis-adapter": "^8.3.0",
     "argon2": "^0.45.2",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "blurhash": "^2.0.5",
     "bullmq": "^5.81.5",
     "cassandra-driver": "4.10.0",
